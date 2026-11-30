@@ -34,3 +34,5 @@ Pro verwendeter Rolle Zweck, erlaubte Paarung, Zustände und Geltung klären. Hi
 Bei Carbon als Referenz Elementgruppen und konkrete Rollennamen anhand der aktuellen Originalquelle abgleichen. Eine fachliche Rolle kann mehrere Tokens benötigen. Blau kann sowohl Handlung als auch Sachinformation tragen: Form, Text und Kontext unterscheiden deren Funktion. Sekundär bedeutet bei Text etwas anderes als bei Handlungen.
 
 Zeigen statt alle Fragen in lange Fliesstexte umzuwandeln: Skalen mit Werten, kompakte Rollenzuordnung und wenige Kontextvergleiche. Mobile Lesereihenfolge, lesbare Beschriftungen und genügend Raum mitprüfen. Werte und Regeln müssen auch ohne Grafik abrufbar bleiben. Diagrammfarben separat unter Datenvisualisierung behandeln, wenn beauftragt.
+
+Bei Kontrasten die [Darstellungsregeln](color-contrast.md) anwenden: Die Auswahlhilfe bleibt sichtbar, die Herleitung kann aufklappen. Ein Rollenname oder eine Hexliste ersetzt kein beschriftetes Kontrastbeispiel.

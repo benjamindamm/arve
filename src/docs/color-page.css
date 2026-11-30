@@ -2,3 +2,28 @@
 @media(max-width:900px){.cp-swatches{grid-template-columns:repeat(5,minmax(0,1fr));gap:16px 8px}.color-page .cp-swatch code{font-size:11px}.cp-neutral{gap:24px;padding:24px}.cp-role-card{padding:22px}}
 @media(max-width:600px){.cp-section{margin:40px 0}.color-page h2{font-size:23px}.cp-roles{grid-template-columns:1fr}.cp-role-card:nth-child(odd){border-right:0}.cp-role-card:nth-last-child(-n+2){border-bottom:1px solid var(--cp-border)}.cp-role-card:last-child{border-bottom:0}.cp-role-card{padding:22px 18px}.cp-role-card>p{min-height:0}.cp-scale header{display:block}.cp-scale header span{display:block;margin-top:6px}.cp-chip{height:52px}.color-page .cp-swatch code{font-size:10px;letter-spacing:-.02em}.cp-neutral{grid-template-columns:1fr;padding:18px;gap:20px}.cp-neutral-card{padding:18px}.cp-state-examples{padding:20px 16px}.cp-state-row{grid-template-columns:1fr;gap:18px}.cp-state-row figure{display:grid;grid-template-columns:68px 1fr;gap:5px 12px;align-items:center}.cp-state-row figcaption{margin:0}.cp-state-row code{grid-column:2;margin:0}.cp-toolbar{align-items:center}.cp-toggle button{padding:8px 12px}.color-page .cp-intro{margin-bottom:36px}}
 .cp-layer-stage{padding:28px;border:1px solid var(--border);border-radius:10px}.cp-layer-base{padding:24px;border-radius:6px;min-height:280px;position:relative;isolation:isolate}.cp-layer-base>strong{font-size:16px}.color-page .cp-layer-base>p{font-size:13px;color:var(--cp-muted)}.cp-layer-menu{position:relative;z-index:1;margin:16px 0 -16px auto;max-width:270px;padding:20px;border:1px solid;border-radius:6px;box-shadow:0 10px 24px #0003;display:flex;flex-direction:column;gap:16px;font-size:14px}.cp-layer-menu strong{font-size:13px}.cp-layer-neighbor{border-top:1px solid var(--cp-border);padding-top:30px;color:var(--cp-muted);font-size:13px}.cp-context{border:1px solid var(--border);border-radius:10px;padding:28px}.cp-context>.cp-selected{margin-top:24px;max-width:380px}.cp-context>span{font-size:14px}@media(max-width:600px){.cp-layer-stage{padding:16px}.cp-layer-base{padding:18px}.cp-layer-menu{padding:16px}.cp-context{padding:20px}}
+/* Contrast decisions stay beside the example; derivations remain in the evidence foldout. */
+.cp-pair-values{grid-template-columns:1fr 1fr}
+.cp-contrast-result{display:flex;flex-direction:column;gap:4px;margin-top:14px;min-width:0;font-size:12px;line-height:1.55}
+.cp-contrast-result>div{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 10px}
+.cp-contrast-result strong{font-size:16px;line-height:1.4}
+.cp-contrast-subject{font-weight:500}
+.color-page .cp-contrast-result code{font-size:11px}
+.cp-contrast-texts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.cp-contrast-guide{padding:24px;border:1px solid var(--border);border-radius:10px}
+.cp-contrast-guide figure,.cp-field-comparison figure{margin:0;min-width:0}
+.cp-contrast-texts>figure{padding:20px;border:1px solid var(--cp-border);border-radius:8px}
+.cp-contrast-texts figcaption,.cp-field-comparison figcaption{font-size:14px;font-weight:600;line-height:1.5;margin-bottom:18px}
+.cp-contrast-stage{display:flex;flex-direction:column;justify-content:center;gap:6px;min-height:92px;font-size:14px;padding:12px;border-radius:6px}
+.cp-contrast-action{display:block;text-align:center;padding:12px 18px;border-radius:5px;font-weight:600}
+.cp-field-comparison{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin:28px 0}
+.cp-field-comparison>figure{padding:16px;background:var(--cp-contrast-ground);border:1px solid var(--cp-border);border-radius:8px}
+.cp-contrast-field{display:flex;flex-direction:column;gap:6px;border:2px solid;border-radius:5px;padding:12px;overflow-wrap:anywhere;font-size:12px;line-height:1.6;margin:8px 0 14px}
+.cp-contrast-field>span{font-size:11px}
+.cp-contrast-field[data-focus=true]{outline:2px solid var(--cp-field-focus);outline-offset:3px}
+.color-page .cp-field-error{font-size:12px;line-height:1.5;margin:12px 0}
+.cp-focus-heading{margin-top:36px}
+.cp-focus-heading h2{font-size:20px}
+.cp-focus-heading p{margin-bottom:16px}
+@media(max-width:900px){.cp-field-comparison{grid-template-columns:1fr;gap:16px}.cp-contrast-guide{padding:20px}}
+@media(max-width:600px){.cp-contrast-texts{grid-template-columns:1fr;gap:16px}.cp-contrast-guide{padding:16px}.cp-contrast-texts>figure{padding:16px}.cp-state-row .cp-contrast-result{grid-column:2;margin:0}.cp-state-row .cp-contrast-result strong{font-size:14px}.cp-field-comparison{margin:24px 0}.cp-contrast-result>div{gap:2px 8px}}

@@ -56,7 +56,7 @@ export function decisionText(review:ColorReview,selection:ColorChoice){
 }
 export function readableComparison(review:ColorReview){
   return [`System: ${review.discussion.system}`,`Geltungsbereich: ${review.discussion.scope}`,review.discussion.question,`Grundlage: ${review.discussion.source}`,
-    ...review.discussion.variants.map(v=>`${v.id}: ${v.title} — primäre Handlung ${v.primary}, Fehler ${v.error}. ${v.explanation}`),
+    ...review.discussion.variants.map(v=>`${v.id}: ${v.title}. Primäre Handlung ${v.primary}, Fehler ${v.error}. ${v.explanation}`),
     'Antwortmöglichkeiten: eine Variante, Änderung mit Beschreibung oder bewusst offenlassen. Ohne UI dieselben Optionen im Gespräch anbieten. Eine Auswahl speichert oder veröffentlicht nichts.',
     `Vergleichsstand: ${review.snapshot}`].join('\n')
 }

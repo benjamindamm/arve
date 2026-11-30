@@ -5,7 +5,7 @@ import type { Page } from '../payload-types'
 import { Content } from './content'
 import { RichText } from './rich-text'
 import { blockAnchor } from './content-outline'
-import { colorContrast } from './color-page-values'
+import {ContrastResult,FieldContrastExamples,PaletteContrastExamples} from './color-contrast-examples'
 import palette from './foundation-colors.json'
 import './color-page.css'
 
@@ -18,7 +18,7 @@ export function ColorPage({content, presentation='palette'}: {content:Page['cont
  const intro=(key:string)=>{const b=map.get(key);return b?.blockType==='text'?<RichText data={{...b.body,root:{...b.body.root,children:b.body.root.children.slice(0,2)}}}/>:null}
  const heading=(key:string)=>{const b=map.get(key);return b?blockAnchor(b):undefined}
  const n=palette.neutral[theme]
- const sectionStyle={background:n.background,color:n.foreground,'--cp-surface':n.surface,'--cp-border':n.border,'--cp-muted':n.muted,'--cp-focus':n.focus} as CSSProperties
+ const sectionStyle={background:n.background,color:n.foreground,'--cp-surface':n.surface,'--cp-border':n.border,'--cp-muted':n.muted,'--cp-focus':n.focus,'--cp-contrast-ground':n.background} as CSSProperties
  const roleToken=(r:typeof palette.roles[number])=>r.group==='action'?'button-'+r.id:'support-'+r.id
  return <div className="color-page">
   {presentation==='palette'&&<div className="cp-intro">{(()=>{const b=map.get('col-intro');return b?.blockType==='text'?<RichText data={{...b.body,root:{...b.body.root,children:b.body.root.children.slice(1,2)}}}/>:null})()}</div>}
@@ -31,10 +31,11 @@ export function ColorPage({content, presentation='palette'}: {content:Page['cont
      <header><span className="cp-dot" style={{background:p.border}} aria-hidden="true"/><h3>{r.label}</h3><code>{roleToken(r)}</code></header>
      <p>{r.use}</p>
      <div className={'cp-example '+(r.group==='action'?'cp-action':'cp-notice')} style={{background:p.background,color:p.foreground,borderColor:p.border}}><span aria-hidden="true">{r.symbol}</span><strong>{r.example}</strong></div>
-     <div className="cp-pair-values"><span><small>Fläche</small><code>{p.background}</code></span><span><small>Inhalt</small><code>{p.foreground}</code></span><span><small>Kontrast</small><strong>{colorContrast(p.foreground,p.background)}:1</strong></span></div>
+     <div className="cp-pair-values"><span><small>Fläche</small><code>{p.background}</code></span><span><small>Inhalt</small><code>{p.foreground}</code></span></div><ContrastResult foreground={p.foreground} background={p.background} label="Text auf Rollenfläche · Standard"/>
     </section>
    })}</div>
    <p className="cp-caption">Aktionsbeispiele zeigen die Gestaltung. Statusmeldungen vermitteln ihre Bedeutung zusätzlich mit Symbol und Text.</p>
+   <p className="cp-caption">Die Messwerte beziehen sich auf normalen Text im gezeigten Standardzustand.</p>
   </section>}
   {presentation==='palette'&&<section className="cp-section" id={heading('col-scales')}>
    {text('col-scales')}
@@ -43,6 +44,12 @@ export function ColorPage({content, presentation='palette'}: {content:Page['cont
     <div className="cp-swatches">{Object.entries(s.values).map(([step,hex])=><div className="cp-swatch" key={step}><div className="cp-chip" style={{background:hex}} aria-label={`${s.label} ${step}: ${hex}`}/><strong>{step}</strong><code>{hex}</code></div>)}</div>
    </section>)}</div>
    <div className="cp-extremes">{['#FFFFFF','#000000'].map(hex=><span key={hex}><i style={{background:hex}} aria-hidden="true"/>{hex==='#FFFFFF'?'Weiss':'Schwarz'} <code>{hex}</code></span>)}</div>
+  </section>}
+  {presentation==='palette'&&<section className="cp-section" id={heading('col-contrast')}>
+   {intro('col-contrast')}
+   <div className="cp-toolbar"><span>Kontraste vergleichen</span><div className="cp-toggle" role="group" aria-label="Theme der Kontrastbeispiele">{(['light','dark'] as const).map(t=><button type="button" key={t} aria-pressed={theme===t} onClick={()=>setTheme(t)}>{t==='light'?'Hell':'Dunkel'}</button>)}</div></div>
+   <div className="cp-contrast-guide" style={sectionStyle}><PaletteContrastExamples theme={theme}/></div>
+   <p className="cp-caption">Berechnete opake sRGB-Paare. Die lokalen Ziele gelten für die benannten Texte, Feldgrenzen und Fokusringe.</p>
   </section>}
   {presentation==='usage'&&<section className="cp-section" id={heading('col-neutral')}>
    <div className="cp-short"><h2>Flächen, Text und Rahmen</h2><p>Neutrale Flächen gliedern Inhalte. Farbe hebt nur hervor, was Aufmerksamkeit braucht.</p></div>
@@ -61,12 +68,13 @@ export function ColorPage({content, presentation='palette'}: {content:Page['cont
   </section>}
   {presentation==='usage'&&<section className="cp-section" id={heading('col-states')}>
    <div className="cp-short"><h2>Interaktion und Status trennen</h2><p>Hover und Gedrückt gehören zur Handlung. Fokus bleibt auch bei einem Fehler sichtbar.</p></div>
-   <div className="cp-state-examples" style={sectionStyle}><div className="cp-state-row">{(['background','hover','active'] as const).map((state,i)=><figure key={state}><figcaption>{['Standard','Hover','Gedrückt'][i]}</figcaption><div className="cp-state-button" style={{background:palette.roles[0][theme][state],color:palette.roles[0][theme].foreground}}>Speichern</div><code>{palette.roles[0][theme][state]}</code></figure>)}</div>
-    <div className="cp-error-example"><span>E-Mail-Adresse · Fokus und Fehler</span><div className="cp-error-field" style={{background:n.background,borderColor:palette.roles[5][theme].border,outlineColor:n.focus}}>alex.example.ch</div><strong style={{color:palette.roles[5][theme].foreground}}><span aria-hidden="true">× </span>Ergänze das @ in der Adresse.</strong></div>
+   <div className="cp-state-examples" style={sectionStyle}><div className="cp-state-row">{(['background','hover','active'] as const).map((state,i)=><figure key={state}><figcaption>{['Standard','Hover','Gedrückt'][i]}</figcaption><div className="cp-state-button" style={{background:palette.roles[0][theme][state],color:palette.roles[0][theme].foreground}}>Speichern</div><ContrastResult foreground={palette.roles[0][theme].foreground} background={palette.roles[0][theme][state]} label="Normaler Text"/></figure>)}</div>
+    <div className="cp-focus-heading">{intro('col-focus-contrast')}</div>
+    <FieldContrastExamples theme={theme}/>
     <div className="cp-disabled"><span aria-disabled="true">Speichern</span><p>Ergänze zuerst die E-Mail-Adresse.</p></div>
    </div>
   </section>}
-  <details className="cp-evidence" id={heading('col-evidence')}><summary>Herkunft, Werte und Kontrastprüfung</summary>{text('col-evidence')}<p><a href="https://flatuicolors.com/palette/defo">Flat UI Palette v1</a> · <a href="https://www.carbondesignsystem.com/building-blocks/foundations/color/overview">Carbon: Farbe und Rollen</a></p><h3>Vollständige Rollenwerte</h3>{palette.roles.map(r=><div key={r.id}>{text('col-role-'+r.id)}</div>)}{text('col-neutral')}{text('col-states')}<p>Geltungsbereich: {palette.scope}</p></details>
+  <details className="cp-evidence" id={heading('col-evidence')}><summary>Quellen, Rechenweg und vollständige Farbwerte</summary>{text('col-evidence')}<p><a href="https://flatuicolors.com/palette/defo">Flat UI Palette v1</a> · <a href="https://www.carbondesignsystem.com/building-blocks/foundations/color/overview">Carbon: Farbe und Rollen</a></p><h3>Vollständige Rollenwerte</h3>{palette.roles.map(r=><div key={r.id}>{text('col-role-'+r.id)}</div>)}{text('col-neutral')}{text('col-states')}<p>Geltungsbereich: {palette.scope}</p></details>
   {map.has('col-charts')&&<section className="cp-section" id={heading('col-charts')}>{text('col-charts')}</section>}
   <SiteAnchor className="cp-next" href={presentation==='palette'?'/systems/shadcn/themes-und-zustaende':'/systems/shadcn/farben'}>{presentation==='palette'?'Farben anwenden: Themes und visuelle Zustände →':'Zur Farbpalette →'}</SiteAnchor>
  </div>

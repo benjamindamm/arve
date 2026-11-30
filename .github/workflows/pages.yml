@@ -37,7 +37,9 @@ jobs:
       - name: Check editorial status and reference copies
         run: node --import tsx --test scripts/editorial.test.ts scripts/system-template.test.ts
       - name: Check foundation color scales and contrast
-        run: node --import tsx scripts/check-foundation-colors.ts
+        run: |
+          node --import tsx --test src/docs/contrast.test.ts
+          node --import tsx scripts/check-foundation-colors.ts
       - name: Check handbook hierarchy and compatibility links
         run: npm run check:handbook-paths
       - name: Check component documentation reference

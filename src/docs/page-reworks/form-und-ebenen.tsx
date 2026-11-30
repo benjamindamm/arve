@@ -44,7 +44,7 @@ export default function ShapePage({ content }: { content: Page['content'] }) {
             <div className="sh-scene-activity"><strong>Letzte Änderung</strong><span>Heute · E-Mail-Adresse aktualisiert</span></div>
           </div>
         </div>
-        <figcaption aria-live="polite"><strong>{active.label}</strong> — {active.rule}</figcaption>
+        <figcaption aria-live="polite"><strong>{active.label}</strong>: {active.rule}</figcaption>
         <p className="sh-note">Illustration · die Auswahl verändert nur die Kontaktfläche.</p>
       </figure>
       {text('shape-surfaces', 'rest')}

@@ -21,7 +21,7 @@ Das Ergebnis beantwortet relevante Farbfragen für ein ausdrücklich gewähltes 
 4. Stelle kleine zusammenhängende Fragebündel, in der Regel ein bis drei Fragen. Beginne mit der Frage, deren Antwort weitere Fragen erspart oder freischaltet. Beschreibe die konkrete Entscheidung in verständlicher Sprache. Begründe, wenn eine Rückfrage Auswirkungen auf andere Regeln hat. Frage nicht nach der ganzen Palette, wenn nur eine Regel geprüft werden soll.
 5. Biete bei fehlender Orientierung begründete Optionen an. Kennzeichne sie als Vorschläge, nicht als bestehende Vorgaben. „Noch nicht entschieden“ ist eine zulässige Antwort. Ein Vorschlag, Schweigen oder ein Ablauf einer Wartezeit ist keine Annahme. Auf eine notwendige Antwort warten; unabhängige Quellenarbeit kann weitergehen.
 6. Fasse fachlich folgenreiche neue Entscheidungen kurz zusammen und gib Gelegenheit zur Korrektur. Diese Klärung ist kein allgemeiner Freigabeschritt für jede Textänderung. Präzise Nutzerangaben dürfen unmittelbar festgehalten werden. Verbleibende Widersprüche und offene Fragen sichtbar lassen.
-7. Erstelle einen passenden Teilstand: nachvollziehbare Antworten/Regeln und konkrete offene Entscheidungen. Nutze etwa eine Rollenübersicht, Paarungsmatrix oder kurze Erklärung, wenn dies die Entscheidung verständlicher macht. Keine Pflichtgeschichte, Mindestzahl von Beispielen oder shadcn-Werte zur Lückenfüllung. Illustrationen getrennt und als solche kennzeichnen.
+7. Erstelle einen passenden Teilstand: nachvollziehbare Antworten/Regeln und konkrete offene Entscheidungen. Wähle eine Darstellung, mit der Leser eine Verwendung beurteilen können. Bei Kontrasten müssen Beispiel, gemessenes Paar, geltendes Ziel und Ergebnis beziehungsweise offene Prüfung zusammen sichtbar sein. Keine Pflichtgeschichte, Mindestzahl von Beispielen oder shadcn-Werte zur Lückenfüllung. Illustrationen getrennt und als solche kennzeichnen.
 
 ## Tiefe und Gewichtung
 
@@ -32,6 +32,10 @@ Vertiefe dort, wo eine Begründung, Alternative, Grenzsituation oder Prüfmethod
 Ordne das Ergebnis nach den Aufgaben der Leser: Die geltende Verwendung und ihre Grenzen müssen schnell auffindbar sein. Herkunft, Begründungen und Prüfungen bleiben zugänglich und dürfen ausführlich sein. Je nach Thema eignen sich integrierte Erläuterungen, aufklappbare Vertiefungen, Querverweise oder Begleitdokumente; keine dieser Darstellungen ist vorgeschrieben. Eine lokale Grenze gehört direkt zur betroffenen Verwendung. Allgemeine Einschränkungen einmal verständlich erklären, statt jede Aussage mit demselben Vorbehalt zu versehen.
 
 Unterscheide bei offenen Punkten aktuelle ungeregelte Anwendungen, unzureichende Nachweise und mögliche spätere Erweiterungen. Erkläre die praktische Konsequenz: Was lässt sich bereits gestalten, und wozu liefert das Kapitel noch keine Vorgabe? Lege keine erfundene Priorität, Zuständigkeit oder Frist fest.
+
+## Kontraste als Entscheidungshilfe
+
+Wenn Kontraste zum Auftrag gehören, lies die [Darstellungsregeln für Kontraste](references/color-contrast.md). Zeige die relevanten Anwendungen mit ihren Ergebnissen direkt im Kapitel. Eine allgemeine Erklärung oder ein geschlossenes Accordion allein beantwortet die Kontrastfrage nicht. Anforderung, Messwert und Geltung gehören zum jeweiligen Beispiel; Rechenweg, Quellen und vollständige Paarlisten dürfen in eine Vertiefung. Form, Anzahl der Fälle und Seitenaufteilung bleiben frei.
 
 ## Palette und Anwendung auseinanderhalten
 

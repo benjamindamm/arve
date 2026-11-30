@@ -186,6 +186,24 @@ export const release = {
                   "text": "Farbgruppe blue. Tokens: button-primary; Hintergrund, Inhalt und Rahmen gemeinsam verwenden. Dies sind lokale Rollenbezeichnungen, keine behaupteten Bibliotheks-Tokens."
                 }
               ]
+            },
+            {
+              "type": "paragraph",
+              "version": 1,
+              "format": "",
+              "indent": 0,
+              "direction": null,
+              "children": [
+                {
+                  "type": "text",
+                  "version": 1,
+                  "text": "Kontrast für normalen Text (berechnete opake sRGB-Paare): Hell Standard / Hover / Gedrückt: 6,66:1 / 9,99:1 / 14,65:1. Dunkel Standard / Hover / Gedrückt: 12,72:1 / 15,43:1 / 17,41:1. Textziel 4,5:1 jeweils erreicht.",
+                  "format": 0,
+                  "detail": 0,
+                  "mode": "normal",
+                  "style": ""
+                }
+              ]
             }
           ]
         }
@@ -270,6 +288,24 @@ export const release = {
                   "type": "text",
                   "version": 1,
                   "text": "Farbgruppe purple. Tokens: button-secondary; Hintergrund, Inhalt und Rahmen gemeinsam verwenden. Dies sind lokale Rollenbezeichnungen, keine behaupteten Bibliotheks-Tokens."
+                }
+              ]
+            },
+            {
+              "type": "paragraph",
+              "version": 1,
+              "format": "",
+              "indent": 0,
+              "direction": null,
+              "children": [
+                {
+                  "type": "text",
+                  "version": 1,
+                  "text": "Kontrast für normalen Text (berechnete opake sRGB-Paare): Hell Standard / Hover / Gedrückt: 11,37:1 / 9,88:1 / 7,68:1. Dunkel Standard / Hover / Gedrückt: 13,12:1 / 9,88:1 / 9,88:1. Textziel 4,5:1 jeweils erreicht.",
+                  "format": 0,
+                  "detail": 0,
+                  "mode": "normal",
+                  "style": ""
                 }
               ]
             }
@@ -358,6 +394,24 @@ export const release = {
                   "text": "Farbgruppe blue. Tokens: support-info; Hintergrund, Inhalt und Rahmen gemeinsam verwenden. Dies sind lokale Rollenbezeichnungen, keine behaupteten Bibliotheks-Tokens."
                 }
               ]
+            },
+            {
+              "type": "paragraph",
+              "version": 1,
+              "format": "",
+              "indent": 0,
+              "direction": null,
+              "children": [
+                {
+                  "type": "text",
+                  "version": 1,
+                  "text": "Kontrast für normalen Text (berechnete opake sRGB-Paare): Hell Standard / Hover / Gedrückt: 9,41:1 / 8,33:1 / 6,87:1. Dunkel Standard / Hover / Gedrückt: 12,23:1 / 8,33:1 / 8,33:1. Textziel 4,5:1 jeweils erreicht.",
+                  "format": 0,
+                  "detail": 0,
+                  "mode": "normal",
+                  "style": ""
+                }
+              ]
             }
           ]
         }
@@ -442,6 +496,24 @@ export const release = {
                   "type": "text",
                   "version": 1,
                   "text": "Farbgruppe green. Tokens: support-success; Hintergrund, Inhalt und Rahmen gemeinsam verwenden. Dies sind lokale Rollenbezeichnungen, keine behaupteten Bibliotheks-Tokens."
+                }
+              ]
+            },
+            {
+              "type": "paragraph",
+              "version": 1,
+              "format": "",
+              "indent": 0,
+              "direction": null,
+              "children": [
+                {
+                  "type": "text",
+                  "version": 1,
+                  "text": "Kontrast für normalen Text (berechnete opake sRGB-Paare): Hell Standard / Hover / Gedrückt: 8,95:1 / 8,00:1 / 6,67:1. Dunkel Standard / Hover / Gedrückt: 12,03:1 / 8,00:1 / 8,00:1. Textziel 4,5:1 jeweils erreicht.",
+                  "format": 0,
+                  "detail": 0,
+                  "mode": "normal",
+                  "style": ""
                 }
               ]
             }
@@ -530,6 +602,24 @@ export const release = {
                   "text": "Farbgruppe amber. Tokens: support-warning; Hintergrund, Inhalt und Rahmen gemeinsam verwenden. Dies sind lokale Rollenbezeichnungen, keine behaupteten Bibliotheks-Tokens."
                 }
               ]
+            },
+            {
+              "type": "paragraph",
+              "version": 1,
+              "format": "",
+              "indent": 0,
+              "direction": null,
+              "children": [
+                {
+                  "type": "text",
+                  "version": 1,
+                  "text": "Kontrast für normalen Text (berechnete opake sRGB-Paare): Hell Standard / Hover / Gedrückt: 7,65:1 / 7,02:1 / 6,08:1. Dunkel Standard / Hover / Gedrückt: 11,43:1 / 7,02:1 / 7,02:1. Textziel 4,5:1 jeweils erreicht.",
+                  "format": 0,
+                  "detail": 0,
+                  "mode": "normal",
+                  "style": ""
+                }
+              ]
             }
           ]
         }
@@ -616,6 +706,24 @@ export const release = {
                   "text": "Farbgruppe red. Tokens: support-error; Hintergrund, Inhalt und Rahmen gemeinsam verwenden. Dies sind lokale Rollenbezeichnungen, keine behaupteten Bibliotheks-Tokens."
                 }
               ]
+            },
+            {
+              "type": "paragraph",
+              "version": 1,
+              "format": "",
+              "indent": 0,
+              "direction": null,
+              "children": [
+                {
+                  "type": "text",
+                  "version": 1,
+                  "text": "Kontrast für normalen Text (berechnete opake sRGB-Paare): Hell Standard / Hover / Gedrückt: 10,40:1 / 9,05:1 / 7,07:1. Dunkel Standard / Hover / Gedrückt: 12,63:1 / 9,05:1 / 9,05:1. Textziel 4,5:1 jeweils erreicht.",
+                  "format": 0,
+                  "detail": 0,
+                  "mode": "normal",
+                  "style": ""
+                }
+              ]
             }
           ]
         }
@@ -700,6 +808,24 @@ export const release = {
                   "type": "text",
                   "version": 1,
                   "text": "Farbgruppe red. Tokens: button-destructive; Hintergrund, Inhalt und Rahmen gemeinsam verwenden. Dies sind lokale Rollenbezeichnungen, keine behaupteten Bibliotheks-Tokens."
+                }
+              ]
+            },
+            {
+              "type": "paragraph",
+              "version": 1,
+              "format": "",
+              "indent": 0,
+              "direction": null,
+              "children": [
+                {
+                  "type": "text",
+                  "version": 1,
+                  "text": "Kontrast für normalen Text (berechnete opake sRGB-Paare): Hell Standard / Hover / Gedrückt: 7,70:1 / 11,23:1 / 15,67:1. Dunkel Standard / Hover / Gedrückt: 11,87:1 / 15,21:1 / 17,48:1. Textziel 4,5:1 jeweils erreicht.",
+                  "format": 0,
+                  "detail": 0,
+                  "mode": "normal",
+                  "style": ""
                 }
               ]
             }
@@ -1236,6 +1362,148 @@ export const release = {
                   "type": "text",
                   "version": 1,
                   "text": "Nicht verfügbare Aktionen verwenden neutrale Farben. Der Grund bleibt daneben lesbar. Ein grauer Button allein erklärt die Einschränkung nicht."
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "blockType": "text",
+      "blockName": "col-contrast",
+      "body": {
+        "root": {
+          "type": "root",
+          "version": 1,
+          "format": "",
+          "indent": 0,
+          "direction": "ltr",
+          "children": [
+            {
+              "type": "heading",
+              "tag": "h2",
+              "version": 1,
+              "format": "",
+              "indent": 0,
+              "direction": null,
+              "children": [
+                {
+                  "type": "text",
+                  "version": 1,
+                  "text": "Kontraste auswählen",
+                  "format": 0,
+                  "detail": 0,
+                  "mode": "normal",
+                  "style": ""
+                }
+              ]
+            },
+            {
+              "type": "paragraph",
+              "version": 1,
+              "format": "",
+              "indent": 0,
+              "direction": null,
+              "children": [
+                {
+                  "type": "text",
+                  "version": 1,
+                  "text": "Vergleiche Text auf einer Handlung, ergänzenden Text und die Grenzen eines Felds. Messwert und Ziel stehen direkt am Beispiel. Die berechneten opaken sRGB-Paare gelten für die gezeigten Flächen und Zustände.",
+                  "format": 0,
+                  "detail": 0,
+                  "mode": "normal",
+                  "style": ""
+                }
+              ]
+            },
+            {
+              "type": "paragraph",
+              "version": 1,
+              "format": "",
+              "indent": 0,
+              "direction": null,
+              "children": [
+                {
+                  "type": "text",
+                  "version": 1,
+                  "text": "Hell: Normaler Text #FFFFFF auf primärer Handlung #21618C: 6,66:1. Hinterlegtes Textziel 4,5:1 erreicht. Ergänzender Text #525252 auf Grundfläche #FFFFFF: 7,81:1; Textziel 4,5:1 erreicht.",
+                  "format": 0,
+                  "detail": 0,
+                  "mode": "normal",
+                  "style": ""
+                }
+              ]
+            },
+            {
+              "type": "paragraph",
+              "version": 1,
+              "format": "",
+              "indent": 0,
+              "direction": null,
+              "children": [
+                {
+                  "type": "text",
+                  "version": 1,
+                  "text": "Dunkel: Normaler Text #07151F auf primärer Handlung #B8DBF2: 12,72:1. Hinterlegtes Textziel 4,5:1 erreicht. Ergänzender Text #D4D4D4 auf Grundfläche #0A0A0A: 13,36:1; Textziel 4,5:1 erreicht.",
+                  "format": 0,
+                  "detail": 0,
+                  "mode": "normal",
+                  "style": ""
+                }
+              ]
+            },
+            {
+              "type": "paragraph",
+              "version": 1,
+              "format": "",
+              "indent": 0,
+              "direction": null,
+              "children": [
+                {
+                  "type": "text",
+                  "version": 1,
+                  "text": "Hell: Feldgrenze #737373 auf Grundfläche #FFFFFF: 4,74:1; Grenzziel 3:1 erreicht. Fokusring #21618C auf derselben Grundfläche: 6,66:1; Fokusziel 3:1 erreicht. Bei gleichzeitigem Fehler: Fehlergrenze #943126 auf #FFFFFF, 7,70:1; Grenzziel 3:1 erreicht. Der Fokusring bleibt unverändert sichtbar.",
+                  "format": 0,
+                  "detail": 0,
+                  "mode": "normal",
+                  "style": ""
+                }
+              ]
+            },
+            {
+              "type": "paragraph",
+              "version": 1,
+              "format": "",
+              "indent": 0,
+              "direction": null,
+              "children": [
+                {
+                  "type": "text",
+                  "version": 1,
+                  "text": "Dunkel: Feldgrenze #737373 auf Grundfläche #0A0A0A: 4,18:1; Grenzziel 3:1 erreicht. Fokusring #B8DBF2 auf derselben Grundfläche: 13,63:1; Fokusziel 3:1 erreicht. Bei gleichzeitigem Fehler: Fehlergrenze #F1948A auf #0A0A0A, 8,81:1; Grenzziel 3:1 erreicht. Der Fokusring bleibt unverändert sichtbar.",
+                  "format": 0,
+                  "detail": 0,
+                  "mode": "normal",
+                  "style": ""
+                }
+              ]
+            },
+            {
+              "type": "paragraph",
+              "version": 1,
+              "format": "",
+              "indent": 0,
+              "direction": null,
+              "children": [
+                {
+                  "type": "text",
+                  "version": 1,
+                  "text": "Die Ziele sind lokale Vorgaben der shadcn-Ausarbeitung für die benannten Fälle. Ein erfülltes Paarziel ist keine Freigabe der vollständigen Komponente.",
+                  "format": 0,
+                  "detail": 0,
+                  "mode": "normal",
+                  "style": ""
                 }
               ]
             }

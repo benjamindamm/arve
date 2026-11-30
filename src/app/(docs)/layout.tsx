@@ -9,7 +9,7 @@ import { sitePath, staticPublication } from '../../docs/site-path'
 import {SiteMenu} from '../../docs/site-menu'
 
 export const metadata: Metadata = {
-  title: { default: 'Arve — Design-Systeme', template: '%s | Arve' },
+  title: { default: 'Arve · Design-Systeme', template: '%s | Arve' },
   description: 'Arve verbindet Designwissen, UI Contracts und Komponentenbibliotheken. Eine gemeinsame Grundlage für Teams und KI-Agenten.',
 }
 
