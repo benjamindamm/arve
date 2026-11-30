@@ -1,3 +1,4 @@
+import {arveVersion} from '../src/version'
 import {authoringSkills} from '../src/docs/authoring-skills'
 import {pagePath} from '../src/docs/systems'
 import {snapshotData} from '../src/docs/snapshot-data'
@@ -73,6 +74,7 @@ for(const [name,descriptor]of Object.entries(manifest.files) as [string,{sitePat
  assert.equal(bytes.length,descriptor.bytes,relative)
  assert.equal(createHash('sha256').update(bytes).digest('hex'),descriptor.sha256,relative)
 }
+assert.deepEqual(publication.software,{name:'Arve',version:arveVersion})
 assert.equal(publication.machineReadable.release,current.release)
 assert(!(await exists(path.join(root,'admin'))));assert(!(await exists(path.join(root,'mcp'))))
 assert(await exists(path.join(root,'404.html')))

@@ -1,3 +1,4 @@
+import {componentReleaseOf} from '../src/docs/component-release'
 /** One-time, read-only capture; only the public shadcn handbook is allowlisted. */
 import {mapHomeTargets} from '../src/docs/system-home-template'
 import { getPayload } from 'payload'
@@ -26,7 +27,7 @@ try{
  if(revisions.size!==1||![...revisions].every(revision=>typeof revision==='string'&&/^[a-f0-9]{64}$/.test(revision)))throw Error('Snapshot format requires one explicit component reference revision')
  const revision=[...revisions][0]
  const impl=implementations.map((d:any)=>({...pick(d,['name','platform','releaseStatus','packageName','packageVersion','owner','contexts','contract','verification','_status']),componentPage:ids.get(d.componentPage)}))
- const snapshot={format:1,sourceCommit:execFileSync('git',['rev-parse','HEAD'],{encoding:'utf8'}).trim(),capturedAt:new Date().toISOString(),contractRevision:revision,system:{...pick(system,['name','slug','description','theme']),home:ids.get(system.home as number)},pages:pageData,implementations:impl,media}
+ const snapshot={format:1,sourceCommit:execFileSync('git',['rev-parse','HEAD'],{encoding:'utf8'}).trim(),capturedAt:new Date().toISOString(),contractRevision:revision,system:{...pick(system,['name','slug','description','theme']),...(componentReleaseOf(system)?{componentRelease:componentReleaseOf(system)}:{}),home:ids.get(system.home as number)},pages:pageData,implementations:impl,media}
  await writeFile('scripts/content/handbook-snapshot.json',JSON.stringify(snapshot,null,2)+'\n');console.log(JSON.stringify({pages:pages.length,implementations:impl.length,media:media.length,sourceCommit:snapshot.sourceCommit}))
 }finally{await p.destroy()}
 process.exit(0)

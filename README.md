@@ -8,6 +8,8 @@ Mit Arve lassen sich mehrere Design-Systeme parallel verwalten. Jedes hat einen 
 
 **Für Agenten im Repository:** Zum Erarbeiten oder Prüfen von Handbuchinhalten zuerst den passenden [Autoren-Skill](#autoren-skills) lesen.
 
+[Changelog](CHANGELOG.md) · [Versionen und Releases](docs/releases.md)
+
 ## Was ihr damit machen könnt
 
 - **Gestaltung dokumentieren:** Farben, Typografie, Seitentypen, Layouts, UX-Patterns und Komponenten mit Beispielen sowie Do’s und Don’ts beschreiben.
@@ -104,6 +106,10 @@ Die Autoren-Skills liegen im Repository und können direkt gelesen werden. Über
 Das [Arve-Handbuch](http://127.0.0.1:3010/handbuch) dokumentiert Arve selbst mit eigener Navigation ausserhalb der Design-Systeme. Unter **Redaktion und Seitenstatus** lässt sich die farbige Umrandung ausprobieren. Unter **Autoren-Skills** sind die Originaldateien aufklappbar lesbar.
 
 Unter **Seiten → Externe Quellen** lassen sich Figma-Dateien, Storybook-Seiten, Repositories und weitere Quellen verlinken. Typ, optionale Beschriftung und URL werden je Seite gepflegt und im Seitenkopf als Link-Badges angezeigt. Die Links gehören zur Seitenversion und erscheinen nach Veröffentlichung auch über MCP und im statischen Export. Bestehende Installationen ergänzen die Tabellen mit `npm run db:external-links -- --apply` (ohne `--apply` nur Vorschau).
+
+Unter **Design-Systeme → Dokumentierter Komponentenrelease** den Zielstand des Handbuchs eintragen, etwa `2.4.0`. Optional können unter **Referenzbibliotheken** Bibliothek, Plattform/Framework und konkrete Version oder Revision ergänzt werden. Die Angabe erscheint auf allen Seiten im Redaktions-Header; Bibliotheksstände sind aufklappbar. MCP liefert sie als `componentRelease` bei der Systemauswahl sowie auf Dokumentations- und Komponentenseiten, auch in kompakten Abrufen.
+
+Die zentrale Angabe beschreibt den Zielstand des aktiven Handbuchs. Sie ist unabhängig von Arves Softwareversion und ersetzt keine technische Komponentenprüfung. Änderungen gelten im laufenden Portal sofort für das ganze System, ohne Seiteninhalte oder Freigaben zu ändern. Ein statischer Export behält den erfassten Stand bis zum nächsten Export und Deployment. Beim Kopieren in ein neues System wird die Release-Zuordnung bewusst geleert. Für ältere Datenbanken zuerst `npm run db:component-release` prüfen und mit `npm run db:component-release -- --apply` ergänzen.
 
 Die Admin-Felder sind zentral in `src/collections/Pages.ts` definiert. Die typabhängigen Felder unter **Seitenvorlage** stammen aus `src/docs/page-templates.ts`; der Quellenabschnitt gilt für alle Seitentypen. Payload erzeugt daraus die Bearbeitungsoberfläche.
 
@@ -235,7 +241,7 @@ Alternativ die URL über `ARVE_BASE_URL` setzen. Das ist die Website-Adresse ink
 
 Die [Exportstruktur und Prüfung](docs/mcp/static-export.md) sind separat dokumentiert. Die Werkzeuge bleiben gleich: Seitenbaum, Suche, veröffentlichte Seiten, Komponenten, optionale Contracts und beide Arten von Skills. Eine Sitzung bleibt auf einer Exportversion; nach einem Deployment neu verbinden. Jeder nachgeladene Inhalt wird anhand seines SHA256-Hashes geprüft. Es gibt keine CMS-Schreibrechte.
 
-`npm run check:mcp:static` installiert das gepackte npm-Artefakt isoliert und vergleicht die Abrufe mit dem bisherigen Datenzugang. `npm run pack:mcp` erzeugt das installierbare Paket unter `.runtime/`. Der manuelle Workflow **Release Arve MCP on GitHub** prüft und liefert ebenfalls ein Paketartefakt; eine Veröffentlichung in GitHub Packages mit einem GitHub-Release ist eine separate Auswahl. Die Einrichtung steht in der [Paket-README](packages/arve-mcp/README.md#build-and-release-in-the-arve-repository).
+`npm run check:mcp:static` installiert das gepackte npm-Artefakt isoliert und vergleicht die Abrufe mit dem bisherigen Datenzugang. `npm run pack:mcp` erzeugt das installierbare Paket unter `.runtime/`. Der gemeinsame Workflow **Release Arve** veröffentlicht das geprüfte MCP-Paket zusammen mit Arve unter derselben Versionsnummer. GitHub Packages ist dabei optional; der Download im GitHub-Release benötigt keinen Registry-Login. Der Workflow **Check Arve MCP package** liefert bei Bedarf nur ein Prüfartefakt. Die Einrichtung steht in der [Paket-README](packages/arve-mcp/README.md#build-and-release-in-the-arve-repository).
 
 [Inhalte aktualisieren und auf GitHub Pages veröffentlichen](docs/deployment/github-pages.md)
 

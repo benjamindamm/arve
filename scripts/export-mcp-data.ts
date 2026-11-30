@@ -1,3 +1,4 @@
+import {componentReleaseOf} from '../src/docs/component-release'
 import {readFile,mkdir,writeFile} from 'node:fs/promises'
 import path from 'node:path'
 import {createHash} from 'node:crypto'
@@ -19,7 +20,7 @@ export async function exportMcpData(output:string,emitAsset?:(name:string,bytes:
   pending.set(name,bytes);files[name]={sha256:digest,bytes:bytes.length};return name
  }
  const systems=await source.listSystems(),data=await documentationData()
- const index:any={systems:put(systems.map(({slug,name})=>({slug,name}))),documentation:{},components:{},trees:{},search:{},mappings:put(await Promise.all(systems.map(s=>data.pages(s))).then(rows=>rows.flatMap((pages,i)=>pages.filter(p=>p.component&&p.contract?.library).map(p=>({system:systems[i].slug,component:p.component,title:p.title,contractReference:p.contract,read:{tool:'get_component_page',arguments:{system:systems[i].slug,component:p.component}}}))).sort((a,b)=>a.system.localeCompare(b.system)||a.component!.localeCompare(b.component!)))),authoring:put(await source.authoringSkills()),libraries:{},skillResources:{},artifacts:{},colorReview:put(await source.colorReviewHtml())}
+ const index:any={systems:put(systems.map(system=>({slug:system.slug,name:system.name,componentRelease:componentReleaseOf(system)}))),documentation:{},components:{},trees:{},search:{},mappings:put(await Promise.all(systems.map(s=>data.pages(s))).then(rows=>rows.flatMap((pages,i)=>pages.filter(p=>p.component&&p.contract?.library).map(p=>({system:systems[i].slug,component:p.component,title:p.title,contractReference:p.contract,read:{tool:'get_component_page',arguments:{system:systems[i].slug,component:p.component}}}))).sort((a,b)=>a.system.localeCompare(b.system)||a.component!.localeCompare(b.component!)))),authoring:put(await source.authoringSkills()),libraries:{},skillResources:{},artifacts:{},colorReview:put(await source.colorReviewHtml())}
  for(const system of systems){
   const tree=await source.documentationTree(system.slug)
   if(!tree)throw Error('Missing published tree')

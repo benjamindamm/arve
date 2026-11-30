@@ -1,3 +1,4 @@
+import {componentReleaseOf} from '../../../../docs/component-release'
 import {externalSourcesOf} from '../../../../docs/external-sources'
 import {notFound} from 'next/navigation'
 import {EditorialPage} from '../../../../docs/editorial-page'
@@ -13,5 +14,5 @@ export default async function SystemHome({params}:{params:Promise<{system:string
   if(!system||!documentation)notFound()
   const pages=await data.pages(system)
   const home=pages.find(page=>page.id===relationId(system.home))
-  return <EditorialPage as="section" className="shell system-home-editorial" externalLinks={externalSourcesOf(home)} editorial={editorialOf(home)}><SystemHomeTemplate system={system} home={home} pages={pages} entries={documentation.tree}/></EditorialPage>
+  return <EditorialPage componentRelease={componentReleaseOf(system)} as="section" className="shell system-home-editorial" externalLinks={externalSourcesOf(home)} editorial={editorialOf(home)}><SystemHomeTemplate system={system} home={home} pages={pages} entries={documentation.tree}/></EditorialPage>
 }

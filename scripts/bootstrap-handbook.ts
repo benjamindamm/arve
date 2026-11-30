@@ -1,3 +1,4 @@
+import {componentReleaseOf} from '../src/docs/component-release'
 import {bindImportedReferences} from '../src/contracts/payload/bootstrap-bindings'
 /** Public handbook bootstrap. Preview by default; never overwrites differing content. */
 import assert from 'node:assert/strict'
@@ -42,7 +43,7 @@ export async function bootstrap(payload:any,snapshot:any,apply=false){
    const published=await payload.findByID({collection:'pages',id:current.id,depth:0,draft:false,req})
    if(!same(pick(current,pageFields),pick(published,pageFields)))conflicts.push('unpublished changes/'+wanted.slug)
   }
-  if(system&&!same({...pick(system,['name','slug','description','theme']),home:system.home?byID.get(system.home)??'UNRESOLVED':undefined},snapshot.system))conflicts.push('design-systems/shadcn')
+  if(system&&!same({...pick(system,['name','slug','description','theme']),...(componentReleaseOf(system)?{componentRelease:componentReleaseOf(system)}:{}),home:system.home?byID.get(system.home)??'UNRESOLVED':undefined},snapshot.system))conflicts.push('design-systems/shadcn')
   const existingImpl=system?(await payload.find({collection:'implementations',where:{componentPage:{in:all.filter((p:any)=>p.designSystem===system.id).map((p:any)=>p.id)}},pagination:false,depth:0,draft:true,req})).docs:[]
   const implByKey=new Map<string,any>();for(const d of existingImpl){const logical={...pick(d,implementationFields),componentPage:byID.get(d.componentPage)};assert(!implByKey.has(key(logical)),'Duplicate implementation key');implByKey.set(key(logical),d)}
   for(const wanted of snapshot.implementations){const current=implByKey.get(key(wanted));if(!current)continue

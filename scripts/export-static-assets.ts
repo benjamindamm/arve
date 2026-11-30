@@ -1,3 +1,4 @@
+import {arveVersion} from '../src/version'
 import { readFile, mkdir, writeFile, copyFile } from 'node:fs/promises'
 import path from 'node:path'
 import { createHash } from 'node:crypto'
@@ -41,5 +42,5 @@ for(const invoice of invoices) {
 }
 await copyFile('scripts/content/handbook-snapshot.json',path.join(output,'handbook-snapshot.json'))
 const machine=await exportMcpData(output,emit)
-await writeFile(path.join(output,'publication.json'),JSON.stringify({format:1,kind:'static-handbook',capturedAt:snapshot.capturedAt,pages:snapshot.pages.length,components:snapshot.pages.filter(p=>p.component).length,mcp:false,machineReadable:machine,admin:false,assets:Object.fromEntries(hashes)},null,2)+'\n')
+await writeFile(path.join(output,'publication.json'),JSON.stringify({format:1,kind:'static-handbook',software:{name:'Arve',version:arveVersion},capturedAt:snapshot.capturedAt,pages:snapshot.pages.length,components:snapshot.pages.filter(p=>p.component).length,mcp:false,machineReadable:machine,admin:false,assets:Object.fromEntries(hashes)},null,2)+'\n')
 console.log(JSON.stringify({status:'PASS',files:hashes.size,pages:snapshot.pages.length,output}))

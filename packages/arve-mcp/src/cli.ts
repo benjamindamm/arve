@@ -1,10 +1,12 @@
 #!/usr/bin/env node
+import {arveVersion} from '../../../src/version'
 import {StdioServerTransport} from '@modelcontextprotocol/sdk/server/stdio.js'
 import {createHandbookServer} from '../../../src/mcp/server'
 import {staticProvider} from './static-provider'
 const args=process.argv.slice(2)
+if(args.length===1&&args[0]==='--version'){process.stdout.write(arveVersion+'\n');process.exit(0)}
 if(args.includes('--help')){
- process.stdout.write('Arve MCP 0.1.0\nUsage: arve-mcp --base-url https://example.org/arve/\nAlternative: ARVE_BASE_URL environment variable. Read-only stdio MCP; no CMS or database required.\n');process.exit(0)
+ process.stdout.write(`Arve MCP ${arveVersion}\nUsage: arve-mcp --base-url https://example.org/arve/\nAlternative: ARVE_BASE_URL environment variable. Read-only stdio MCP; no CMS or database required.\n`);process.exit(0)
 }
 try{
  const flag=args.indexOf('--base-url')

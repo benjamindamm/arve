@@ -2,6 +2,8 @@
 
 Read a published Arve UX handbook from a static website through MCP. The website needs no application server. This package runs locally and contains no handbook or company data.
 
+Arve and this package now share one version and one `arve-vX.Y.Z` release. See the [release guide](../../docs/releases.md). Changing a manifest does not publish a release; see [GitHub Releases](https://github.com/benjamindamm/arve/releases) for published versions. The installation examples below intentionally refer to the unchanged historical MCP release `0.1.0`. New releases use the `arve-v` prefix.
+
 ## Install from GitHub
 
 Download the npm `.tgz` from [Arve MCP 0.1.0](https://github.com/benjamindamm/arve/releases/tag/mcp-v0.1.0), then install:
@@ -69,6 +71,8 @@ npm run pack:mcp
 
 The `.tgz` contains the executable and this guide, without Payload, Next.js, a database or design-system content. Its runtime dependencies are declared in the npm manifest.
 
-Run **Release Arve MCP on GitHub**, select `main`, set `publish=true` and enter the exact package version. The workflow validates and packs the package, publishes it to GitHub Packages with the repository's `GITHUB_TOKEN`, then creates `mcp-v<version>` with the same `.tgz` asset. No npmjs account or stored personal publishing token is needed. Versions cannot be overwritten.
+Run **Release Arve**, select `main` and enter the prepared Arve version. The workflow checks Arve and MCP together, then creates `arve-v<version>` with the checked `.tgz` and SHA256 checksums. Optionally enable `publish_package` to publish the same artifact to GitHub Packages. No npmjs account or stored personal publishing token is needed. Versions cannot be overwritten. The old `mcp-v0.1.0` release remains available.
+
+Use `npm run release:prepare -- X.Y.Z` at the repository root to update the manifests and changelog together. Do not bump this package independently. **Check Arve MCP package** remains available for verification without publication.
 
 A new GitHub package is initially private. Set its visibility to public in its package settings if desired; the release asset is public when the repository is public. `UNLICENSED` preserves the existing rights until an explicit license is chosen.

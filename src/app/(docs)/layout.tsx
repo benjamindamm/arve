@@ -6,9 +6,11 @@ import './docs.css'
 import './handbook.css'
 import '../../docs/native-select.css'
 import { sitePath, staticPublication } from '../../docs/site-path'
+import {arveVersion} from '../../version'
 import {SiteMenu} from '../../docs/site-menu'
 
 export const metadata: Metadata = {
+  generator: `Arve ${arveVersion}`,
   title: { default: 'Arve · Design-Systeme', template: '%s | Arve' },
   description: 'Arve verbindet Designwissen, UI Contracts und Komponentenbibliotheken. Eine gemeinsame Grundlage für Teams und KI-Agenten.',
 }
@@ -21,7 +23,7 @@ export default function DocsLayout({ children }: { children: ReactNode }) {
         <header className="site-header">
           <div className="shell topbar">
             <Link href="/" className="brand arve-brand"><span aria-hidden="true" className="arve-mark" />Arve</Link>
-            <SiteMenu cmsEnabled={!staticPublication}/>
+            <SiteMenu cmsEnabled={!staticPublication} version={arveVersion}/>
           </div>
         </header>
         {children}

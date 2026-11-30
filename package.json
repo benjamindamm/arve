@@ -1,6 +1,6 @@
 {
   "name": "design-system",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "private": true,
   "type": "module",
   "engines": {
@@ -49,7 +49,11 @@
     "pack:mcp": "npm pack ./packages/arve-mcp --pack-destination .runtime",
     "check:mcp:static": "node --import tsx scripts/static-mcp.integration.ts",
     "db:external-links": "node --env-file-if-exists=.env --import tsx scripts/migrate-external-links.ts",
-    "check:external-links:db": "node --env-file-if-exists=.env --import tsx scripts/external-links.integration.ts"
+    "check:external-links:db": "node --env-file-if-exists=.env --import tsx scripts/external-links.integration.ts",
+    "check:release": "node --test scripts/release.test.mjs && node scripts/release.mjs check",
+    "release:prepare": "node scripts/release.mjs prepare",
+    "db:component-release": "node --env-file-if-exists=.env --import tsx scripts/migrate-component-release.ts",
+    "check:component-release": "node --env-file-if-exists=.env --import tsx scripts/component-release.integration.ts"
   },
   "dependencies": {
     "@angular/cdk": "21.2.14",

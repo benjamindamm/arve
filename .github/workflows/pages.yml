@@ -24,6 +24,8 @@ jobs:
           node-version: '24'
           cache: npm
       - run: npm ci
+      - name: Check Arve version and changelog
+        run: npm run check:release
       - name: Check shared system startpage templates
         run: npm run check:home-template
       - name: Check optional contract connector

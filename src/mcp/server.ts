@@ -1,3 +1,5 @@
+import {componentReleaseOf} from '../docs/component-release'
+import {arveVersion} from '../version'
 import {publicUrl} from '../docs/public-url'
 import {McpServer} from '@modelcontextprotocol/sdk/server/mcp.js'
 import {z} from 'zod'
@@ -19,7 +21,7 @@ function notFound(message: string) {
 
 export function createHandbookServer(provider:HandbookProvider,baseUrl:string){
   const {findContractPages,getLibrarySkill,listLibrarySkills,compactLibrarySkills,getComponentPage,listSystems,documentationTree,getDocumentationPage,searchDocumentationDetailed,componentFile,authoringSkills,colorReviewHtml}=provider
-  const server=new McpServer({name:'arve',version:'0.1.0'})
+  const server=new McpServer({name:'arve',version:arveVersion})
   registerColorReview(server,colorReviewHtml)
   registerAuthoringSkillsFrom(server,authoringSkills)
   const slug = z.string().regex(/^[a-z][a-z0-9-]{0,79}$/)
@@ -72,12 +74,12 @@ export function createHandbookServer(provider:HandbookProvider,baseUrl:string){
   })
 
   server.registerTool('list_design_systems', {
-    description: 'Discover design-system keys before searching. Returns published-portal system names and exact hierarchy calls, without inferring framework or component coverage.',
+    description: 'Discover design-system keys before searching. Returns published-portal system names, declared component-release targets and exact hierarchy calls, without inferring framework or component coverage.',
     inputSchema: { offset: z.number().int().min(0).default(0), limit: z.number().int().min(1).max(20).default(10), snapshot: hashSchema.optional() },
     annotations: { readOnlyHint: true },
   }, async ({ offset, limit, snapshot }) => {
     try {
-      const systems = (await listSystems()).map(system => ({system: system.slug, name: system.name, read: {tool: 'list_documentation_tree', arguments: {system: system.slug}}}))
+      const systems = (await listSystems()).map(system => ({system: system.slug, name: system.name, componentRelease:componentReleaseOf(system), read: {tool: 'list_documentation_tree', arguments: {system: system.slug}}}))
       const currentSnapshot = snapshotOf(systems)
       if (snapshot && snapshot !== currentSnapshot) throw new ReadError('SNAPSHOT_MISMATCH','System inventory changed. Start discovery again.')
       if (offset > 0 && !snapshot) throw new ReadError('SNAPSHOT_REQUIRED','Pass the system inventory snapshot when continuing.')

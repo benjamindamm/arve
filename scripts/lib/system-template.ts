@@ -36,6 +36,8 @@ export function prepareTemplate(source: Snapshot, slug: string, name: string) {
   }
   const result = rewrite(source) as Snapshot
   result.system = { ...result.system, slug, name: name.trim(), home: slugs.get(source.system.home) }
+  // A new system must choose its own documented release, never inherit a reference's claim.
+  delete result.system.componentRelease
   result.pages = result.pages.map(page => ({ ...page, slug: slugs.get(page.slug), parent: page.parent ? slugs.get(page.parent) : undefined, system: slug, _status: 'draft', editorialStatus:'draft', editorialNote:null, editorialOwner:null, ...(page.homeTemplate?{homeTemplate:mapHomeTargets(page.homeTemplate,target=>{assert(slugs.has(target),'External home template target');return slugs.get(target)})}:{}) }))
   result.implementations = result.implementations.map(impl => {
     assert(slugs.has(impl.componentPage), 'External implementation page')

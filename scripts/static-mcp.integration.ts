@@ -1,3 +1,4 @@
+import {arveVersion} from '../src/version'
 /** Actual packed/installed stdio client versus the existing published-data adapter. No database. */
 import assert from 'node:assert/strict'
 import {createServer} from 'node:http'
@@ -34,6 +35,7 @@ let comparisons=0
 try{
  await mkdir('.runtime',{recursive:true})
  const pack=JSON.parse(run(['pack','./packages/arve-mcp','--pack-destination',temp,'--json']))[0]
+ assert.equal(pack.version,arveVersion)
  assert.deepEqual(pack.files.map((f:any)=>f.path).sort(),['README.md','dist/cli.js','package.json'])
  await writeFile(path.join(temp,'package.json'),JSON.stringify({private:true,type:'module'}))
  run(['install','--prefix',temp,path.join(temp,pack.filename),'--omit=dev','--ignore-scripts','--no-audit','--no-fund'])
@@ -45,6 +47,8 @@ try{
  sourceServer=createHandbookServer(liveProvider,baseUrl)
  local=new Client({name:'existing-handbook-agent',version:'1.0.0'},{capabilities:{}})
  const [a,b]=InMemoryTransport.createLinkedPair();await sourceServer.connect(a);await local.connect(b)
+ assert.equal(remote.getServerVersion()?.version,arveVersion)
+ assert.equal(local.getServerVersion()?.version,arveVersion)
  assert.deepEqual(await remote.listTools(),wire(await local.listTools()))
  assert.deepEqual(await remote.listResources(),wire(await local.listResources()))
  assert.deepEqual(await remote.readResource({uri:'ui://arve/color-review-v1.html'}),wire(await local.readResource({uri:'ui://arve/color-review-v1.html'})))

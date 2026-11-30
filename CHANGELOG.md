@@ -1,0 +1,31 @@
+# Changelog
+
+Änderungen an Arve. Arve und das [MCP-Paket](packages/arve-mcp/README.md) verwenden dieselbe Versionsnummer.
+
+## [Unreleased]
+
+## [0.2.0] - 2026-11-30
+
+Erste gemeinsam versionierte Arve-Basis mit MCP-Paket. Die bisherige Entwicklungsnummer war `0.1.0`; das veröffentlichte MCP-Paket `mcp-v0.1.0` bleibt unverändert. Frühere Änderungen bleiben in der Git-Historie nachvollziehbar.
+
+### Hinzugefügt
+
+- Mehrere Design-Systeme mit eigenem Seitenbaum und editierbaren Inhalten in Payload CMS.
+- shadcn-Referenz mit Grundlagen, Layouts, UX-Patterns und 69 Komponentenseiten; Import als Ausgangspunkt für eigene Systeme.
+- Autoren-Skills für die Ausarbeitung von Handbuchinhalten und Zugriff über MCP.
+- Redaktionelle Zustände, Rechte je Design-System, Seitenversionen und protokollierte Freigaben.
+- Optionale UI-Contracts-Anbindung mit Registry, importierbaren Paketen und frei zugeordneten Komponentenseiten.
+- Statischer Export für GitHub Pages und versionierte JSON-Daten für das separat installierbare MCP-Paket.
+- Externe Quellen wie Figma und Storybook als Links im Seitenkopf.
+- Zentraler dokumentierter Komponentenrelease je Design-System mit optionalen Bibliotheksständen, Anzeige im Seitenkopf und Zugriff über MCP sowie statische Exporte.
+- Zentrale Arve-Versionsangabe im Menü und statischen Export; geprüfter Ablauf für Changelog und GitHub-Releases.
+
+### Verbessert
+
+- Kontrastbeispiele zeigen Verwendung, Farbpaar, Messwert und Ziel gemeinsam, auch in schmalen Ansichten.
+- Der Farben-Autoren-Skill fordert sichtbare Ergebnisse und ausdrücklich offene Prüfungen statt allgemeiner Kontrasttexte.
+
+### Hinweise zum Betrieb
+
+- GitHub Pages zeigt den aktuellen Stand von `main`. Ein Arve-Release erstellt keine zusätzliche Website.
+- Bestehende Datenbanken benötigen je nach Ausgangsstand die im README beschriebenen Erweiterungen, für den zentralen Komponentenrelease insbesondere `npm run db:component-release -- --apply`. Ein Code-Release enthält weder Datenbanksicherung noch vollständige Seitenhistorie.

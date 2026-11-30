@@ -1,3 +1,4 @@
+import {componentReleaseOf} from '../../../../../../docs/component-release'
 import {EditorialPage} from '../../../../../../docs/editorial-page'
 import { SiteAnchor } from '../../../../../../docs/site-anchor'
 import '../../../../../../docs/component-page.css'
@@ -50,7 +51,7 @@ export default async function ComponentPage({ params }: {
   return (
     <main id="inhalt" className="shell docs-layout" data-system-theme={designSystem.theme}>
       <DocumentationNav system={system} tree={documentation.tree} current={page.path} />
-      <EditorialPage className="article component-documentation" externalLinks={page.externalLinks} editorial={page.editorial}>
+      <EditorialPage componentRelease={componentReleaseOf(designSystem)} className="article component-documentation" externalLinks={page.externalLinks} editorial={page.editorial}>
         <ComponentHashLinks pagePath={page.path}/>
         <HandbookContext system={system} name={designSystem.name} tree={documentation.tree} current={page.path} />
         <h1>{page.title}</h1>

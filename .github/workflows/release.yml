@@ -1,0 +1,137 @@
+name: Release Arve
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: Prepared Arve version, matching package.json and CHANGELOG.md
+        required: true
+        type: string
+      publish_package:
+        description: Also publish the checked MCP package to GitHub Packages
+        type: boolean
+        default: false
+permissions:
+  contents: read
+concurrency:
+  group: arve-release
+  cancel-in-progress: false
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_USER: arve
+          POSTGRES_PASSWORD: integration-only
+          POSTGRES_DB: arve_test
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U arve -d arve_test"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+    env:
+      DATABASE_URI: postgres://arve:integration-only@localhost:5432/arve_test
+      PAYLOAD_SECRET: integration-only-not-a-production-secret-123456789
+    steps:
+      - name: Require main
+        run: test "$GITHUB_REF" = refs/heads/main
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '24'
+          cache: npm
+      - run: npm ci
+      - run: npm run check:release
+      - name: Extract notes for exactly the requested release
+        env:
+          RELEASE_VERSION: ${{ inputs.version }}
+        run: node scripts/release.mjs check --version "$RELEASE_VERSION" --notes .runtime/arve-release-notes.md
+      - name: Check types, publishing and database upgrades
+        run: |
+          npm run typecheck
+          npm run check:publishing:db
+          npm run check:publishing:migration
+          npm run check:home-template:db
+          npm run check:connector:db
+          npm run check:external-links:db
+          npm run check:component-release
+      - name: Check handbook and MCP
+        run: |
+          npm run check:home-template
+          npm run check:reference
+          npm run check:connector
+          npm run check:mcp:unit
+          npm run check:handbook-paths
+          node --import tsx --test scripts/editorial.test.ts src/docs/contrast.test.ts
+          node --import tsx scripts/check-foundation-colors.ts
+          npm run build:mcp-apps
+          npm run check:agent-ui
+      - name: Build and check static handbook and installable MCP package
+        run: |
+          npm run build:static
+          npm run check:static
+          npm run check:mcp:static
+          npm run pack:mcp
+          cd .runtime
+          sha256sum benjamindamm-arve-mcp-*.tgz > SHA256SUMS
+      - uses: actions/upload-artifact@v6
+        with:
+          name: arve-release
+          path: |
+            .runtime/arve-release-notes.md
+            .runtime/benjamindamm-arve-mcp-*.tgz
+            .runtime/SHA256SUMS
+          if-no-files-found: error
+          include-hidden-files: true
+  publish:
+    needs: verify
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      packages: write
+    env:
+      GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      GH_REPO: ${{ github.repository }}
+      RELEASE_VERSION: ${{ inputs.version }}
+      RELEASE_COMMIT: ${{ github.sha }}
+    steps:
+      - uses: actions/download-artifact@v7
+        with:
+          name: arve-release
+          path: release
+      - name: Refuse to overwrite an existing tag or release
+        run: |
+          tag="arve-v$RELEASE_VERSION"
+          if gh api "repos/$GH_REPO/git/ref/tags/$tag" > /dev/null 2>&1; then
+            echo "Tag already exists; refusing to overwrite it." >&2
+            exit 1
+          fi
+          if gh release view "$tag" > /dev/null 2>&1; then
+            echo "Release already exists; refusing to overwrite it." >&2
+            exit 1
+          fi
+      - name: Verify artifact checksums
+        working-directory: release
+        run: sha256sum --check SHA256SUMS
+      - name: Publish MCP package to GitHub Packages
+        if: ${{ inputs.publish_package }}
+        uses: actions/setup-node@v7
+        with:
+          node-version: '24'
+          registry-url: https://npm.pkg.github.com
+          scope: '@benjamindamm'
+      - name: Publish checked npm artifact
+        if: ${{ inputs.publish_package }}
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: npm publish ./release/*.tgz --registry=https://npm.pkg.github.com --ignore-scripts
+      - name: Create the shared Arve release at the verified commit
+        run: |
+          gh release create "arve-v$RELEASE_VERSION" release/*.tgz release/SHA256SUMS \
+            --target "$RELEASE_COMMIT" --title "Arve $RELEASE_VERSION" \
+            --notes-file release/arve-release-notes.md --latest

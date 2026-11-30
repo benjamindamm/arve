@@ -177,6 +177,26 @@ export interface DesignSystem {
   name: string;
   slug: string;
   description?: string | null;
+  /**
+   * Zielstand für das gesamte aktive Handbuch. Unabhängig von der Arve-Version und technischen Freigaben. Änderungen gelten sofort für alle Seiten; für statische Websites den Snapshot neu exportieren.
+   */
+  componentRelease?: {
+    /**
+     * Gemeinsame Release-Bezeichnung eures Design-Systems. Leer lassen, solange kein Stand festgelegt ist.
+     */
+    version?: string | null;
+    /**
+     * Optional: konkrete Bibliotheksstände, etwa für React, Angular oder iOS. Die Einträge belegen keine Verfügbarkeit einzelner Komponenten.
+     */
+    libraries?:
+      | {
+          library: string;
+          platform?: string | null;
+          version: string;
+          id?: string | null;
+        }[]
+      | null;
+  };
   theme?: ('neutral' | 'blue') | null;
   home?: (number | null) | Page;
   updatedAt: string;
@@ -673,6 +693,19 @@ export interface DesignSystemsSelect<T extends boolean = true> {
   name?: T;
   slug?: T;
   description?: T;
+  componentRelease?:
+    | T
+    | {
+        version?: T;
+        libraries?:
+          | T
+          | {
+              library?: T;
+              platform?: T;
+              version?: T;
+              id?: T;
+            };
+      };
   theme?: T;
   home?: T;
   updatedAt?: T;

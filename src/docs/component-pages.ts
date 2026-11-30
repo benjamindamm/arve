@@ -1,3 +1,4 @@
+import {componentReleaseOf} from './component-release'
 import {externalSourcesOf} from './external-sources'
 import {editorialOf} from './editorial'
 import { readTemplate } from './page-templates'
@@ -33,6 +34,7 @@ export async function getComponentPage(system: string, component: string) {
     path: pagePath(system, page),
     title: page.title,
     editorial:editorialOf(page),
+    componentRelease:componentReleaseOf(designSystem),
     externalLinks:externalSourcesOf(page),
     summary: page.summary,
     updatedAt: page.updatedAt,
