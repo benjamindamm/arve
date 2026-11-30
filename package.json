@@ -53,7 +53,8 @@
     "check:release": "node --test scripts/release.test.mjs && node scripts/release.mjs check",
     "release:prepare": "node scripts/release.mjs prepare",
     "db:component-release": "node --env-file-if-exists=.env --import tsx scripts/migrate-component-release.ts",
-    "check:component-release": "node --env-file-if-exists=.env --import tsx scripts/component-release.integration.ts"
+    "check:component-release": "node --env-file-if-exists=.env --import tsx scripts/component-release.integration.ts",
+    "precheck:component-release": "npm run build:mcp-apps"
   },
   "dependencies": {
     "@angular/cdk": "21.2.14",

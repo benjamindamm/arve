@@ -25,6 +25,10 @@ Erste gemeinsam versionierte Arve-Basis mit MCP-Paket. Die bisherige Entwicklung
 - Kontrastbeispiele zeigen Verwendung, Farbpaar, Messwert und Ziel gemeinsam, auch in schmalen Ansichten.
 - Der Farben-Autoren-Skill fordert sichtbare Ergebnisse und ausdrücklich offene Prüfungen statt allgemeiner Kontrasttexte.
 
+### Behoben
+
+- Der Komponentenrelease-Test erzeugt die benötigte MCP-Oberfläche selbst, damit er auch in einer frischen CI-Umgebung läuft.
+
 ### Hinweise zum Betrieb
 
 - GitHub Pages zeigt den aktuellen Stand von `main`. Ein Arve-Release erstellt keine zusätzliche Website.
