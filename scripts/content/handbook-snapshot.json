@@ -1,7 +1,7 @@
 {
   "format": 1,
-  "sourceCommit": "a8057176feb1588061c054b2e0644c62172d9cec",
-  "capturedAt": "2026-11-30T08:22:12.398Z",
+  "sourceCommit": "4bfe7c61461c30bdf8a1aeaa7c163f4640760018",
+  "capturedAt": "2026-12-01T13:23:26.926Z",
   "contractRevision": "30c4964806cddb026155c6d3126dbe8251b34c34f81640b07b0d59b916343c90",
   "system": {
     "name": "shadcn",
@@ -47509,8 +47509,18 @@
         "pattern": {},
         "component": {}
       },
+      "homeTemplate": {
+        "page": {},
+        "flow": {},
+        "components": {},
+        "foundations": {},
+        "collaboration": {},
+        "example": {}
+      },
+      "externalLinks": [],
       "order": 0,
       "summary": "Farbe, Schrift, Abstände und Zustände für deine Oberfläche wählen.",
+      "editorialStatus": "checked",
       "contract": {},
       "demo": {},
       "slug": "shadcn-grundlagen",
@@ -47961,10 +47971,86 @@
             }
           },
           "blockType": "text"
+        },
+        {
+          "blockType": "text",
+          "blockName": "interaction-overview",
+          "body": {
+            "root": {
+              "type": "root",
+              "version": 1,
+              "direction": "ltr",
+              "format": "",
+              "indent": 0,
+              "children": [
+                {
+                  "type": "heading",
+                  "tag": "h2",
+                  "version": 1,
+                  "direction": "ltr",
+                  "format": "",
+                  "indent": 0,
+                  "children": [
+                    {
+                      "type": "text",
+                      "version": 1,
+                      "text": "Interaktion",
+                      "detail": 0,
+                      "format": 0,
+                      "mode": "normal",
+                      "style": ""
+                    }
+                  ]
+                },
+                {
+                  "type": "paragraph",
+                  "version": 1,
+                  "direction": "ltr",
+                  "format": "",
+                  "indent": 0,
+                  "children": [
+                    {
+                      "type": "text",
+                      "version": 1,
+                      "text": "Bedienbarkeit sichtbar machen: durch Form, Unterstreichung, Zustände und einen klaren Fokusring.",
+                      "detail": 0,
+                      "format": 0,
+                      "mode": "normal",
+                      "style": ""
+                    }
+                  ]
+                },
+                {
+                  "type": "paragraph",
+                  "version": 1,
+                  "direction": "ltr",
+                  "format": "",
+                  "indent": 0,
+                  "children": [
+                    {
+                      "type": "link",
+                      "version": 1,
+                      "fields": {
+                        "linkType": "custom",
+                        "url": "/systems/shadcn/interaktion",
+                        "newTab": false
+                      },
+                      "children": [
+                        {
+                          "type": "text",
+                          "version": 1,
+                          "text": "Interaktion öffnen"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          }
         }
       ],
-      "_status": "published",
-      "editorialStatus": "checked"
+      "_status": "published"
     },
     {
       "title": "Hover Card",
@@ -51848,6 +51934,1089 @@
       "_status": "published",
       "parent": "shadcn-komponenten",
       "editorialStatus": "checked"
+    },
+    {
+      "title": "Interaktion",
+      "system": "shadcn",
+      "pageType": "foundation",
+      "template": {
+        "foundation": {},
+        "layout": {},
+        "pattern": {},
+        "component": {}
+      },
+      "homeTemplate": {
+        "page": {},
+        "flow": {},
+        "components": {},
+        "foundations": {},
+        "collaboration": {},
+        "example": {}
+      },
+      "externalLinks": [],
+      "order": 80,
+      "summary": "Woran man erkennt, was bedienbar ist und wo man gerade bedient.",
+      "editorialStatus": "review",
+      "editorialNote": "Lokale Web-Referenz. Keine vollständige Prüfung mit Hilfstechnologien.",
+      "contract": {},
+      "demo": {},
+      "slug": "shadcn-interaktion",
+      "content": [
+        {
+          "blockType": "text",
+          "blockName": "interaction-recognition",
+          "body": {
+            "root": {
+              "type": "root",
+              "version": 1,
+              "direction": "ltr",
+              "format": "",
+              "indent": 0,
+              "children": [
+                {
+                  "type": "heading",
+                  "tag": "h2",
+                  "version": 1,
+                  "direction": "ltr",
+                  "format": "",
+                  "indent": 0,
+                  "children": [
+                    {
+                      "type": "text",
+                      "version": 1,
+                      "text": "Bedienbarkeit beginnt vor dem Hover",
+                      "detail": 0,
+                      "format": 0,
+                      "mode": "normal",
+                      "style": ""
+                    }
+                  ]
+                },
+                {
+                  "type": "paragraph",
+                  "version": 1,
+                  "direction": "ltr",
+                  "format": "",
+                  "indent": 0,
+                  "children": [
+                    {
+                      "type": "text",
+                      "version": 1,
+                      "text": "Ein Link im Lesetext ist unterstrichen. Eine Aktion hat eine erkennbare Schaltfläche und eine klare Beschriftung. Ein Eingabefeld zeigt seine Grenze und sein Label.",
+                      "detail": 0,
+                      "format": 0,
+                      "mode": "normal",
+                      "style": ""
+                    }
+                  ]
+                },
+                {
+                  "type": "paragraph",
+                  "version": 1,
+                  "direction": "ltr",
+                  "format": "",
+                  "indent": 0,
+                  "children": [
+                    {
+                      "type": "text",
+                      "version": 1,
+                      "text": "Hover verstärkt ein vorhandenes Signal; er macht ein verborgenes Element nicht erst auffindbar. Auf Touch-Geräten muss die Bedienbarkeit ohne Hover erkennbar bleiben. Ein Handzeiger allein reicht nicht.",
+                      "detail": 0,
+                      "format": 0,
+                      "mode": "normal",
+                      "style": ""
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        {
+          "blockType": "text",
+          "blockName": "interaction-states",
+          "body": {
+            "root": {
+              "type": "root",
+              "version": 1,
+              "direction": "ltr",
+              "format": "",
+              "indent": 0,
+              "children": [
+                {
+                  "type": "heading",
+                  "tag": "h2",
+                  "version": 1,
+                  "direction": "ltr",
+                  "format": "",
+                  "indent": 0,
+                  "children": [
+                    {
+                      "type": "text",
+                      "version": 1,
+                      "text": "Ein Element, vier sichtbare Zustände",
+                      "detail": 0,
+                      "format": 0,
+                      "mode": "normal",
+                      "style": ""
+                    }
+                  ]
+                },
+                {
+                  "type": "paragraph",
+                  "version": 1,
+                  "direction": "ltr",
+                  "format": "",
+                  "indent": 0,
+                  "children": [
+                    {
+                      "type": "text",
+                      "version": 1,
+                      "text": "Ruhezustand zeigt Bedienbarkeit. Hover bestätigt das berührte Ziel. Der Fokusring zeigt die Tastaturposition. Gedrückt gibt während der Betätigung Rückmeldung.",
+                      "detail": 0,
+                      "format": 0,
+                      "mode": "normal",
+                      "style": ""
+                    }
+                  ]
+                },
+                {
+                  "type": "paragraph",
+                  "version": 1,
+                  "direction": "ltr",
+                  "format": "",
+                  "indent": 0,
+                  "children": [
+                    {
+                      "type": "text",
+                      "version": 1,
+                      "text": "Lokaler Gestaltungsvergleich: Beim Textlink wird die Unterstreichung bei Hover kräftiger, beim Button die Fläche. Fokus ergänzt einen abgesetzten Ring. Gedrückt erhält eine andere Fläche beziehungsweise Textdekoration. Diese Muster zeigen Zustände; sie sind keine zusätzlichen klickbaren Bedienelemente.",
+                      "detail": 0,
+                      "format": 0,
+                      "mode": "normal",
+                      "style": ""
+                    }
+                  ]
+                },
+                {
+                  "type": "paragraph",
+                  "version": 1,
+                  "direction": "ltr",
+                  "format": "",
+                  "indent": 0,
+                  "children": [
+                    {
+                      "type": "text",
+                      "version": 1,
+                      "text": "Hover und Tastaturfokus können gleichzeitig auftreten. Der Fokusring bleibt dann erhalten. Gedrückt ist kein dauerhaft ausgewählter Zustand; Auswahl braucht ein eigenes, beständiges Zeichen.",
+                      "detail": 0,
+                      "format": 0,
+                      "mode": "normal",
+                      "style": ""
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        {
+          "blockType": "text",
+          "blockName": "interaction-ring",
+          "body": {
+            "root": {
+              "type": "root",
+              "version": 1,
+              "direction": "ltr",
+              "format": "",
+              "indent": 0,
+              "children": [
+                {
+                  "type": "heading",
+                  "tag": "h2",
+                  "version": 1,
+                  "direction": "ltr",
+                  "format": "",
+                  "indent": 0,
+                  "children": [
+                    {
+                      "type": "text",
+                      "version": 1,
+                      "text": "Der Fokusring zeigt: Hier bin ich",
+                      "detail": 0,
+                      "format": 0,
+                      "mode": "normal",
+                      "style": ""
+                    }
+                  ]
+                },
+                {
+                  "type": "paragraph",
+                  "version": 1,
+                  "direction": "ltr",
+                  "format": "",
+                  "indent": 0,
+                  "children": [
+                    {
+                      "type": "text",
+                      "version": 1,
+                      "text": "Ein abgesetzter Ring umschliesst das ganze Bedienelement. Er muss auf der Fläche dahinter und neben dem Element erkennbar bleiben; Abstand verhindert, dass er mit der Kontur verschmilzt.",
+                      "detail": 0,
+                      "format": 0,
+                      "mode": "normal",
+                      "style": ""
+                    }
+                  ]
+                },
+                {
+                  "type": "paragraph",
+                  "version": 1,
+                  "direction": "ltr",
+                  "format": "",
+                  "indent": 0,
+                  "children": [
+                    {
+                      "type": "text",
+                      "version": 1,
+                      "text": "Lokales Rezept: 2 px Kontur mit 4 px Abstand. Der Vergleich zeigt zusätzlich eine zweifarbige Variante auf dunkler Fläche. Das ist eine Gestaltungsentscheidung, keine pauschale Kontrastfreigabe. Fokus darf weder abgeschnitten noch durch andere Inhalte verdeckt werden.",
+                      "detail": 0,
+                      "format": 0,
+                      "mode": "normal",
+                      "style": ""
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        {
+          "blockType": "text",
+          "blockName": "interaction-flying",
+          "body": {
+            "root": {
+              "type": "root",
+              "version": 1,
+              "direction": "ltr",
+              "format": "",
+              "indent": 0,
+              "children": [
+                {
+                  "type": "heading",
+                  "tag": "h2",
+                  "version": 1,
+                  "direction": "ltr",
+                  "format": "",
+                  "indent": 0,
+                  "children": [
+                    {
+                      "type": "text",
+                      "version": 1,
+                      "text": "Fokus verfolgen: direkt oder bewegt",
+                      "detail": 0,
+                      "format": 0,
+                      "mode": "normal",
+                      "style": ""
+                    }
+                  ]
+                },
+                {
+                  "type": "paragraph",
+                  "version": 1,
+                  "direction": "ltr",
+                  "format": "",
+                  "indent": 0,
+                  "children": [
+                    {
+                      "type": "text",
+                      "version": 1,
+                      "text": "Tabbe durch die drei Aktionen. Der feste Ring markiert das aktuelle Ziel sofort. Optional begleitet ein bewegter Rahmen den Wechsel: Flying Focus.",
+                      "detail": 0,
+                      "format": 0,
+                      "mode": "normal",
+                      "style": ""
+                    }
+                  ]
+                },
+                {
+                  "type": "paragraph",
+                  "version": 1,
+                  "direction": "ltr",
+                  "format": "",
+                  "indent": 0,
+                  "children": [
+                    {
+                      "type": "text",
+                      "version": 1,
+                      "text": "Flying Focus ist eine lokale, optionale Erweiterung und kein shadcn-Standard. Er ergänzt die sofort sichtbare Fokusmarkierung. Bei reduzierter Bewegung wechselt der Rahmen ohne Animation; die Einstellung lässt sich auch hier vergleichen. Auswahl und Fokus bleiben unabhängig.",
+                      "detail": 0,
+                      "format": 0,
+                      "mode": "normal",
+                      "style": ""
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        {
+          "blockType": "text",
+          "blockName": "interaction-choice",
+          "body": {
+            "root": {
+              "type": "root",
+              "version": 1,
+              "direction": "ltr",
+              "format": "",
+              "indent": 0,
+              "children": [
+                {
+                  "type": "heading",
+                  "tag": "h2",
+                  "version": 1,
+                  "direction": "ltr",
+                  "format": "",
+                  "indent": 0,
+                  "children": [
+                    {
+                      "type": "text",
+                      "version": 1,
+                      "text": "Link oder Button?",
+                      "detail": 0,
+                      "format": 0,
+                      "mode": "normal",
+                      "style": ""
+                    }
+                  ]
+                },
+                {
+                  "type": "paragraph",
+                  "version": 1,
+                  "direction": "ltr",
+                  "format": "",
+                  "indent": 0,
+                  "children": [
+                    {
+                      "type": "text",
+                      "version": 1,
+                      "text": "Das Ergebnis entscheidet, nicht die Form: Ein Link öffnet ein Ziel. Ein Button führt eine Aktion aus.",
+                      "detail": 0,
+                      "format": 0,
+                      "mode": "normal",
+                      "style": ""
+                    }
+                  ]
+                },
+                {
+                  "type": "paragraph",
+                  "version": 1,
+                  "direction": "ltr",
+                  "format": "",
+                  "indent": 0,
+                  "children": [
+                    {
+                      "type": "text",
+                      "version": 1,
+                      "text": "Im Beispiel führen Textlink und gefüllter Link zum selben Abschnitt „Deine Übersicht“. Beide behalten ihre Adresse und lassen sich in einem neuen Tab öffnen. „Filter zurücksetzen“ ändert dagegen die aktuelle Auswahl.",
+                      "detail": 0,
+                      "format": 0,
+                      "mode": "normal",
+                      "style": ""
+                    }
+                  ]
+                },
+                {
+                  "type": "paragraph",
+                  "version": 1,
+                  "direction": "ltr",
+                  "format": "",
+                  "indent": 0,
+                  "children": [
+                    {
+                      "type": "text",
+                      "version": 1,
+                      "text": "Primär und sekundär beschreiben die Gewichtung. Auch ein dezenter Textbutton bleibt eine Aktion. Die shadcn-Variante „link“ allein macht aus einem Button keinen Link. Ein Formularabschluss bleibt eine Aktion, auch wenn danach eine andere Seite erscheint.",
+                      "detail": 0,
+                      "format": 0,
+                      "mode": "normal",
+                      "style": ""
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        {
+          "blockType": "text",
+          "blockName": "interaction-focus",
+          "body": {
+            "root": {
+              "type": "root",
+              "version": 1,
+              "direction": "ltr",
+              "format": "",
+              "indent": 0,
+              "children": [
+                {
+                  "type": "heading",
+                  "tag": "h2",
+                  "version": 1,
+                  "direction": "ltr",
+                  "format": "",
+                  "indent": 0,
+                  "children": [
+                    {
+                      "type": "text",
+                      "version": 1,
+                      "text": "Fokus ist nicht Auswahl",
+                      "detail": 0,
+                      "format": 0,
+                      "mode": "normal",
+                      "style": ""
+                    }
+                  ]
+                },
+                {
+                  "type": "paragraph",
+                  "version": 1,
+                  "direction": "ltr",
+                  "format": "",
+                  "indent": 0,
+                  "children": [
+                    {
+                      "type": "text",
+                      "version": 1,
+                      "text": "Der Fokusrahmen zeigt, wo die Tastatur bedient. Der ausgefüllte Auswahlpunkt zeigt, welcher Wert gilt. Er bleibt bestehen, wenn der Fokus weiterwandert.",
+                      "detail": 0,
+                      "format": 0,
+                      "mode": "normal",
+                      "style": ""
+                    }
+                  ]
+                },
+                {
+                  "type": "paragraph",
+                  "version": 1,
+                  "direction": "ltr",
+                  "format": "",
+                  "indent": 0,
+                  "children": [
+                    {
+                      "type": "text",
+                      "version": 1,
+                      "text": "Im Beispiel wählst du einen Zeitraum. Tab führt zur Auswahlgruppe und danach weiter; Pfeiltasten wechseln innerhalb der nativen Radiogruppe Fokus und Auswahl. Hover hebt nur das berührte Element hervor und ersetzt keinen Fokus.",
+                      "detail": 0,
+                      "format": 0,
+                      "mode": "normal",
+                      "style": ""
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        {
+          "blockType": "text",
+          "blockName": "interaction-close",
+          "body": {
+            "root": {
+              "type": "root",
+              "version": 1,
+              "direction": "ltr",
+              "format": "",
+              "indent": 0,
+              "children": [
+                {
+                  "type": "heading",
+                  "tag": "h2",
+                  "version": 1,
+                  "direction": "ltr",
+                  "format": "",
+                  "indent": 0,
+                  "children": [
+                    {
+                      "type": "text",
+                      "version": 1,
+                      "text": "Schliessen und weiterarbeiten",
+                      "detail": 0,
+                      "format": 0,
+                      "mode": "normal",
+                      "style": ""
+                    }
+                  ]
+                },
+                {
+                  "type": "paragraph",
+                  "version": 1,
+                  "direction": "ltr",
+                  "format": "",
+                  "indent": 0,
+                  "children": [
+                    {
+                      "type": "text",
+                      "version": 1,
+                      "text": "Öffne den Dialog, ändere den Namen und schliesse mit Escape oder „Abbrechen“: Der bisherige Name bleibt erhalten. Erst „Übernehmen“ speichert den Entwurf für dieses Beispiel.",
+                      "detail": 0,
+                      "format": 0,
+                      "mode": "normal",
+                      "style": ""
+                    }
+                  ]
+                },
+                {
+                  "type": "paragraph",
+                  "version": 1,
+                  "direction": "ltr",
+                  "format": "",
+                  "indent": 0,
+                  "children": [
+                    {
+                      "type": "text",
+                      "version": 1,
+                      "text": "Der Fokus beginnt im Namensfeld, bleibt beim Tabben im modalen Dialog und kehrt nach dem Schliessen zu „Name bearbeiten“ zurück. Diese Vereinbarung gilt für dieses Beispiel; Escape verwirft nicht pauschal Eingaben auf der ganzen Seite.",
+                      "detail": 0,
+                      "format": 0,
+                      "mode": "normal",
+                      "style": ""
+                    }
+                  ]
+                },
+                {
+                  "type": "paragraph",
+                  "version": 1,
+                  "direction": "ltr",
+                  "format": "",
+                  "indent": 0,
+                  "children": [
+                    {
+                      "type": "text",
+                      "version": 1,
+                      "text": "Die Einfügemarke zeigt, wo Text entsteht. Textmarkierung zeigt den ersetzten Bereich; der Fokusrahmen das aktive Feld. Der native Textcursor folgt der Umgebung. Eigenes Blinken ist hier weder Ladeanzeige noch zusätzliche Vorgabe.",
+                      "detail": 0,
+                      "format": 0,
+                      "mode": "normal",
+                      "style": ""
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        {
+          "blockType": "text",
+          "blockName": "interaction-availability",
+          "body": {
+            "root": {
+              "type": "root",
+              "version": 1,
+              "direction": "ltr",
+              "format": "",
+              "indent": 0,
+              "children": [
+                {
+                  "type": "heading",
+                  "tag": "h2",
+                  "version": 1,
+                  "direction": "ltr",
+                  "format": "",
+                  "indent": 0,
+                  "children": [
+                    {
+                      "type": "text",
+                      "version": 1,
+                      "text": "Wenn eine Aktion nicht verfügbar ist",
+                      "detail": 0,
+                      "format": 0,
+                      "mode": "normal",
+                      "style": ""
+                    }
+                  ]
+                },
+                {
+                  "type": "paragraph",
+                  "version": 1,
+                  "direction": "ltr",
+                  "format": "",
+                  "indent": 0,
+                  "children": [
+                    {
+                      "type": "text",
+                      "version": 1,
+                      "text": "Die abgeschwächte Darstellung zeigt eine Sperre; der Hinweis daneben erklärt den Grund. Die freigegebene Variante bleibt klar als Aktion erkennbar. Native deaktivierte Buttons werden beim Tabben übersprungen.",
+                      "detail": 0,
+                      "format": 0,
+                      "mode": "normal",
+                      "style": ""
+                    }
+                  ]
+                },
+                {
+                  "type": "paragraph",
+                  "version": 1,
+                  "direction": "ltr",
+                  "format": "",
+                  "indent": 0,
+                  "children": [
+                    {
+                      "type": "text",
+                      "version": 1,
+                      "text": "Bei einer laufenden Aktion: Ergebnis rückmelden und versehentliche Mehrfachausführung verhindern. Eine Statusmeldung allein soll den Fokus nicht aus der aktuellen Aufgabe ziehen.",
+                      "detail": 0,
+                      "format": 0,
+                      "mode": "normal",
+                      "style": ""
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        {
+          "blockType": "text",
+          "blockName": "interaction-scope",
+          "body": {
+            "root": {
+              "type": "root",
+              "version": 1,
+              "direction": "ltr",
+              "format": "",
+              "indent": 0,
+              "children": [
+                {
+                  "type": "heading",
+                  "tag": "h2",
+                  "version": 1,
+                  "direction": "ltr",
+                  "format": "",
+                  "indent": 0,
+                  "children": [
+                    {
+                      "type": "text",
+                      "version": 1,
+                      "text": "Geltungsbereich",
+                      "detail": 0,
+                      "format": 0,
+                      "mode": "normal",
+                      "style": ""
+                    }
+                  ]
+                },
+                {
+                  "type": "paragraph",
+                  "version": 1,
+                  "direction": "ltr",
+                  "format": "",
+                  "indent": 0,
+                  "children": [
+                    {
+                      "type": "text",
+                      "version": 1,
+                      "text": "Die Beispiele sind lokale Web-Referenzen für das shadcn-Handbuch. Sie verwenden native HTML-Bedienung und die Gestaltung des Portals; sie sind keine zusätzlichen ui-contracts und kein Nachweis für iOS oder Android.",
+                      "detail": 0,
+                      "format": 0,
+                      "mode": "normal",
+                      "style": ""
+                    }
+                  ]
+                },
+                {
+                  "type": "paragraph",
+                  "version": 1,
+                  "direction": "ltr",
+                  "format": "",
+                  "indent": 0,
+                  "children": [
+                    {
+                      "type": "text",
+                      "version": 1,
+                      "text": "Gemeinsam gilt die Absicht: Ziel, Aktion und Auswahl unterscheiden, Orientierung erhalten und Schliessfolgen erklären. Konkrete Tasten und Navigationskonventionen richten sich nach Plattform und Komponente. Eine vollständige Prüfung mit Hilfstechnologien steht aus.",
+                      "detail": 0,
+                      "format": 0,
+                      "mode": "normal",
+                      "style": ""
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        {
+          "blockType": "text",
+          "blockName": "interaction-sources",
+          "body": {
+            "root": {
+              "type": "root",
+              "version": 1,
+              "direction": "ltr",
+              "format": "",
+              "indent": 0,
+              "children": [
+                {
+                  "type": "heading",
+                  "tag": "h2",
+                  "version": 1,
+                  "direction": "ltr",
+                  "format": "",
+                  "indent": 0,
+                  "children": [
+                    {
+                      "type": "text",
+                      "version": 1,
+                      "text": "Quellen",
+                      "detail": 0,
+                      "format": 0,
+                      "mode": "normal",
+                      "style": ""
+                    }
+                  ]
+                },
+                {
+                  "type": "paragraph",
+                  "version": 1,
+                  "direction": "ltr",
+                  "format": "",
+                  "indent": 0,
+                  "children": [
+                    {
+                      "type": "link",
+                      "version": 1,
+                      "fields": {
+                        "linkType": "custom",
+                        "url": "https://www.w3.org/WAI/WCAG22/Understanding/focus-visible.html",
+                        "newTab": false
+                      },
+                      "children": [
+                        {
+                          "type": "text",
+                          "version": 1,
+                          "text": "W3C: Sichtbarer Tastaturfokus"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "paragraph",
+                  "version": 1,
+                  "direction": "ltr",
+                  "format": "",
+                  "indent": 0,
+                  "children": [
+                    {
+                      "type": "link",
+                      "version": 1,
+                      "fields": {
+                        "linkType": "custom",
+                        "url": "https://www.w3.org/WAI/WCAG22/Understanding/use-of-color.html",
+                        "newTab": false
+                      },
+                      "children": [
+                        {
+                          "type": "text",
+                          "version": 1,
+                          "text": "W3C: Bedeutung nicht nur durch Farbe"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "paragraph",
+                  "version": 1,
+                  "direction": "ltr",
+                  "format": "",
+                  "indent": 0,
+                  "children": [
+                    {
+                      "type": "link",
+                      "version": 1,
+                      "fields": {
+                        "linkType": "custom",
+                        "url": "https://www.w3.org/WAI/WCAG22/Understanding/animation-from-interactions.html",
+                        "newTab": false
+                      },
+                      "children": [
+                        {
+                          "type": "text",
+                          "version": 1,
+                          "text": "W3C: Bewegung durch Interaktion"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "paragraph",
+                  "version": 1,
+                  "direction": "ltr",
+                  "format": "",
+                  "indent": 0,
+                  "children": [
+                    {
+                      "type": "link",
+                      "version": 1,
+                      "fields": {
+                        "linkType": "custom",
+                        "url": "https://www.w3.org/WAI/ARIA/apg/patterns/link/",
+                        "newTab": false
+                      },
+                      "children": [
+                        {
+                          "type": "text",
+                          "version": 1,
+                          "text": "WAI-ARIA APG: Links"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "paragraph",
+                  "version": 1,
+                  "direction": "ltr",
+                  "format": "",
+                  "indent": 0,
+                  "children": [
+                    {
+                      "type": "link",
+                      "version": 1,
+                      "fields": {
+                        "linkType": "custom",
+                        "url": "https://www.w3.org/WAI/ARIA/apg/patterns/button/",
+                        "newTab": false
+                      },
+                      "children": [
+                        {
+                          "type": "text",
+                          "version": 1,
+                          "text": "WAI-ARIA APG: Buttons"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "paragraph",
+                  "version": 1,
+                  "direction": "ltr",
+                  "format": "",
+                  "indent": 0,
+                  "children": [
+                    {
+                      "type": "link",
+                      "version": 1,
+                      "fields": {
+                        "linkType": "custom",
+                        "url": "https://www.w3.org/WAI/ARIA/apg/practices/keyboard-interface/",
+                        "newTab": false
+                      },
+                      "children": [
+                        {
+                          "type": "text",
+                          "version": 1,
+                          "text": "Tastatur, Fokus und Auswahl"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "paragraph",
+                  "version": 1,
+                  "direction": "ltr",
+                  "format": "",
+                  "indent": 0,
+                  "children": [
+                    {
+                      "type": "link",
+                      "version": 1,
+                      "fields": {
+                        "linkType": "custom",
+                        "url": "https://www.w3.org/WAI/ARIA/apg/patterns/dialog-modal/",
+                        "newTab": false
+                      },
+                      "children": [
+                        {
+                          "type": "text",
+                          "version": 1,
+                          "text": "Modale Dialoge"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "paragraph",
+                  "version": 1,
+                  "direction": "ltr",
+                  "format": "",
+                  "indent": 0,
+                  "children": [
+                    {
+                      "type": "link",
+                      "version": 1,
+                      "fields": {
+                        "linkType": "custom",
+                        "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/caret-color",
+                        "newTab": false
+                      },
+                      "children": [
+                        {
+                          "type": "text",
+                          "version": 1,
+                          "text": "MDN: Einfügemarke"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        {
+          "blockType": "text",
+          "blockName": "interaction-related",
+          "body": {
+            "root": {
+              "type": "root",
+              "version": 1,
+              "direction": "ltr",
+              "format": "",
+              "indent": 0,
+              "children": [
+                {
+                  "type": "heading",
+                  "tag": "h2",
+                  "version": 1,
+                  "direction": "ltr",
+                  "format": "",
+                  "indent": 0,
+                  "children": [
+                    {
+                      "type": "text",
+                      "version": 1,
+                      "text": "Vertiefen",
+                      "detail": 0,
+                      "format": 0,
+                      "mode": "normal",
+                      "style": ""
+                    }
+                  ]
+                },
+                {
+                  "type": "paragraph",
+                  "version": 1,
+                  "direction": "ltr",
+                  "format": "",
+                  "indent": 0,
+                  "children": [
+                    {
+                      "type": "link",
+                      "version": 1,
+                      "fields": {
+                        "linkType": "custom",
+                        "url": "/systems/shadcn/button",
+                        "newTab": false
+                      },
+                      "children": [
+                        {
+                          "type": "text",
+                          "version": 1,
+                          "text": "Button"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "paragraph",
+                  "version": 1,
+                  "direction": "ltr",
+                  "format": "",
+                  "indent": 0,
+                  "children": [
+                    {
+                      "type": "link",
+                      "version": 1,
+                      "fields": {
+                        "linkType": "custom",
+                        "url": "/systems/shadcn/input",
+                        "newTab": false
+                      },
+                      "children": [
+                        {
+                          "type": "text",
+                          "version": 1,
+                          "text": "Input"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "paragraph",
+                  "version": 1,
+                  "direction": "ltr",
+                  "format": "",
+                  "indent": 0,
+                  "children": [
+                    {
+                      "type": "link",
+                      "version": 1,
+                      "fields": {
+                        "linkType": "custom",
+                        "url": "/systems/shadcn/themes-und-zustaende",
+                        "newTab": false
+                      },
+                      "children": [
+                        {
+                          "type": "text",
+                          "version": 1,
+                          "text": "Visuelle Zustände"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "paragraph",
+                  "version": 1,
+                  "direction": "ltr",
+                  "format": "",
+                  "indent": 0,
+                  "children": [
+                    {
+                      "type": "link",
+                      "version": 1,
+                      "fields": {
+                        "linkType": "custom",
+                        "url": "/systems/shadcn/barrierefreiheit",
+                        "newTab": false
+                      },
+                      "children": [
+                        {
+                          "type": "text",
+                          "version": 1,
+                          "text": "Barrierefreiheit"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        }
+      ],
+      "_status": "published",
+      "parent": "shadcn-grundlagen"
     },
     {
       "title": "Item",

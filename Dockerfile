@@ -1,0 +1,38 @@
+# syntax=docker/dockerfile:1
+ARG NODE_VERSION=22.23.5
+FROM node:${NODE_VERSION}-bookworm-slim AS base
+WORKDIR /app
+ENV NEXT_TELEMETRY_DISABLED=1
+
+FROM base AS dependencies
+COPY package.json package-lock.json ./
+RUN npm ci --no-audit --no-fund
+
+FROM dependencies AS build
+COPY . .
+# Build without access to an installation's database or production secrets.
+RUN PAYLOAD_SECRET=arve-build-placeholder-not-a-runtime-secret \
+    DATABASE_URI=postgresql://build:build@127.0.0.1:5432/build \
+    npm run build
+RUN npm prune --omit=dev --no-audit --no-fund && rm -rf .next/cache
+
+FROM base AS runtime
+ENV NODE_ENV=production PORT=3010
+COPY --from=build --chown=node:node /app/node_modules ./node_modules
+COPY --from=build --chown=node:node /app/.next ./.next
+COPY --from=build --chown=node:node /app/public ./public
+# Payload initialization and runtime contract/skill reads need these files.
+COPY --from=build --chown=node:node /app/src ./src
+COPY --from=build --chown=node:node /app/scripts ./scripts
+COPY --from=build --chown=node:node /app/.agents ./.agents
+COPY --from=build --chown=node:node /app/docs ./docs
+COPY --from=build --chown=node:node /app/docker ./docker
+COPY --from=build --chown=node:node /app/package.json /app/package-lock.json /app/next.config.mjs /app/tsconfig.json ./
+COPY --chmod=755 docker/entrypoint.sh /usr/local/bin/arve-entrypoint
+RUN mkdir -p /app/media && chown node:node /app/media
+USER node
+EXPOSE 3010
+HEALTHCHECK --interval=30s --timeout=10s --start-period=180s --retries=3 \
+  CMD node -e "fetch('http://127.0.0.1:'+process.env.PORT+'/').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"
+ENTRYPOINT ["arve-entrypoint"]
+CMD ["node", "node_modules/next/dist/bin/next", "start", "--hostname", "0.0.0.0"]

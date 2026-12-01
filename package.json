@@ -54,7 +54,9 @@
     "release:prepare": "node scripts/release.mjs prepare",
     "db:component-release": "node --env-file-if-exists=.env --import tsx scripts/migrate-component-release.ts",
     "check:component-release": "node --env-file-if-exists=.env --import tsx scripts/component-release.integration.ts",
-    "precheck:component-release": "npm run build:mcp-apps"
+    "precheck:component-release": "npm run build:mcp-apps",
+    "check:docker-config": "node --test docker/database-uri.test.mjs",
+    "check:reference:start": "node --env-file-if-exists=.env --import tsx scripts/setup-reference.integration.ts"
   },
   "dependencies": {
     "@angular/cdk": "21.2.14",
@@ -67,6 +69,7 @@
     "@modelcontextprotocol/ext-apps": "1.7.5",
     "@modelcontextprotocol/sdk": "1.32.2",
     "@payloadcms/db-postgres": "3.93.0",
+    "@payloadcms/drizzle": "3.93.0",
     "@payloadcms/next": "3.93.0",
     "@payloadcms/richtext-lexical": "3.93.0",
     "@spartan-ng/brain": "1.9.0",
@@ -80,6 +83,7 @@
     "react": "^19.2.0",
     "react-dom": "^19.2.0",
     "rxjs": "7.8.2",
+    "tsx": "4.23.15",
     "zod": "4.6.7"
   },
   "devDependencies": {
@@ -88,7 +92,6 @@
     "@types/react-dom": "^19.0.0",
     "esbuild": "0.25.12",
     "parse5": "8.1.1",
-    "tsx": "4.23.15",
     "typescript": "~5.9.3"
   }
 }

@@ -9,6 +9,7 @@ import { resolve } from 'node:path'
 import { parseArgs } from 'node:util'
 import { getPayload } from 'payload'
 import { postgresAdapter } from '@payloadcms/db-postgres'
+import { pushDevSchema } from '@payloadcms/drizzle'
 import config from '../src/payload.config'
 
 import { shadcnReferenceRevision } from '../src/contracts/current-reference'
@@ -70,8 +71,18 @@ export async function bootstrap(payload:any,snapshot:any,apply=false){
 }
 export async function connect(uri:string,schema?:string,initialize=false){
  if(initialize){if(schema)assert(/^handbook_bootstrap_[a-z0-9_]+$/.test(schema));const client=new pg.Client({connectionString:uri});await client.connect();try{if(schema){const result=await client.query('SELECT 1 FROM information_schema.schemata WHERE schema_name=$1',[schema]);assert.equal(result.rowCount,0,'Initialization refuses an existing schema')}else{const result=await client.query("SELECT 1 FROM pg_class c JOIN pg_namespace n ON n.oid=c.relnamespace WHERE n.nspname !~ '^pg_' AND n.nspname <> 'information_schema' AND c.relkind IN ('r','p','v','m','S','f') LIMIT 1");assert.equal(result.rowCount,0,'Initialization refuses a nonempty database')}}finally{await client.end()}}
- const c=await config;c.db={...postgresAdapter({pool:{connectionString:uri},push:initialize,schemaName:schema}),allowIDOnCreate:false,name:'postgres'}
- return getPayload({config:c})
+ const c=await config;c.db={...postgresAdapter({pool:{connectionString:uri},push:false,schemaName:schema}),allowIDOnCreate:false,name:'postgres'}
+ const payload=await getPayload({config:c})
+ if(initialize){
+  // Payload skips automatic push in production. Explicit initialization is allowed
+  // only after the empty database/new isolated schema checks above.
+  const previous=process.env.PAYLOAD_FORCE_DRIZZLE_PUSH
+  process.env.PAYLOAD_FORCE_DRIZZLE_PUSH='true'
+  try{await pushDevSchema(payload.db as Parameters<typeof pushDevSchema>[0])}
+  catch(error){await payload.destroy();throw error}
+  finally{if(previous===undefined)delete process.env.PAYLOAD_FORCE_DRIZZLE_PUSH;else process.env.PAYLOAD_FORCE_DRIZZLE_PUSH=previous}
+ }
+ return payload
 }
 async function main(){
  const {values}=parseArgs({options:{apply:{type:'boolean'},schema:{type:'string'},'initialize-schema':{type:'boolean'},'initialize-empty-database':{type:'boolean'},help:{type:'boolean'}}})

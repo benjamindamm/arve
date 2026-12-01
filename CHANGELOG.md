@@ -4,6 +4,11 @@
 
 ## [Unreleased]
 
+- Dockerfile und Compose-Deployment mit konfigurierbarer Datenbank, dauerhaftem Upload-Speicher und Healthcheck.
+- Erstaufbau der Referenz funktioniert auch im Produktionsmodus; vorhandene Inhalte bleiben beim Neustart erhalten.
+- Kürzere README mit Arve-Logo und getrennten Einstiegen für Autoren-Skills, Redaktion und Betrieb.
+- Interaktionsgrundlagen mit visuellen Zustandsvergleichen, Fokusringen und optionaler Flying-Focus-Probe; zugehöriger Autoren-Skill.
+
 ## [0.2.0] - 2026-11-30
 
 Erste gemeinsam versionierte Arve-Basis mit MCP-Paket. Die bisherige Entwicklungsnummer war `0.1.0`; das veröffentlichte MCP-Paket `mcp-v0.1.0` bleibt unverändert. Frühere Änderungen bleiben in der Git-Historie nachvollziehbar.
