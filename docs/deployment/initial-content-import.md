@@ -1,73 +1,84 @@
 # Eigene Seiten beim ersten Deployment importieren
 
-**Status: geplant, noch nicht implementiert.** Der aktuelle Erststart importiert die mitgelieferte shadcn-Referenz. Zusätzlich soll ein Betreiber eigene Seiten als JSON mitbringen können. Danach ist die Datenbank der Arbeitsstand; das JSON ist die Ausgangsbasis.
+Über `ARVE_BOOTSTRAP_FILE` lässt sich eine JSON-Datei beim Start in PostgreSQL übernehmen. Arve prüft das Format **vor dem ersten Datenbankzugriff**. Nach dem Import ist die Datenbank der Arbeitsstand; Neustarts setzen die Inhalte nicht zurück.
 
-## Vorgesehener Ablauf
+## Datei vorbereiten und prüfen
 
-```mermaid
-flowchart TD
-  A[Container startet mit .env] --> B[Konfiguration und JSON prüfen]
-  B --> C[Neue Datenbank einrichten oder vorhandenes Schema verwenden]
-  C --> D[shadcn-Referenz bei Bedarf einrichten]
-  D --> E{Eigenes Seitenpaket bereits importiert?}
-  E -->|Nein| F[System und Seiten gemeinsam importieren]
-  F --> G[Importstand in der Datenbank festhalten]
-  E -->|Ja| H[Bestehende Inhalte erhalten]
-  G --> I[Portal, CMS und MCP starten]
-  H --> I
+Das [Formatbeispiel](examples/system.json) enthält ein System mit Startseite, Unterseite, Inhaltsblock und externer Quelle. Es benötigt keine UI Contracts.
+
+```sh
+cp docs/deployment/examples/system.json bootstrap/system.json
+npm run bootstrap:validate -- bootstrap/system.json
 ```
 
-1. Betreiber exportieren ein Handbuch oder bereiten ein Seiten-JSON vor. System, Titel, Hierarchie, Sortierung, Inhaltsblöcke und externe Links sind enthalten. Beziehungen verwenden Slugs, keine Datenbank-IDs.
-2. Die Datei wird schreibgeschützt in den Container eingebunden und per `.env` ausgewählt. Das Image bleibt für verschiedene Installationen gleich.
-3. Arve prüft das gesamte Dokument vor Inhaltsänderungen: Formatversion, erforderliche Felder, eindeutige Kennungen, Elternbeziehungen, Startseite, interne Links und optionale Abhängigkeiten.
-4. Bei einer neuen Datenbank wird das Schema eingerichtet. Bestehende Datenbanken benötigen das passende Schema; der Import ist kein automatisches Datenbank-Upgrade.
-5. Das Zielsystem und seine Seiten werden in einer Transaktion angelegt. Neue Datenbank-IDs werden zugeordnet; Verknüpfungen bleiben innerhalb des Zielsystems. Ein Fehler rollt diesen Import vollständig zurück.
-6. Ein Importnachweis mit Systemkennung, Dateihash, Zeitpunkt und Seitenzahl wird in derselben Transaktion gespeichert.
-7. Bei weiteren Starts bleibt das importierte System erhalten, einschliesslich aller redaktionellen Änderungen.
+Die Prüfung benötigt keine Datenbank. Sie liefert Systemkennung, Seitenzahl und SHA256-Hash. Fehler enthalten die Fundstelle, etwa `pages.0.title`. Der Prozess endet bei Fehlern mit einem Fehlercode, sodass eine Pipeline vor dem Deployment abbrechen kann.
 
-Die shadcn-Referenz bleibt unabhängig davon über `ARVE_BOOTSTRAP_REFERENCE` steuerbar. Das eigene Paket ist eine Ergänzung, kein automatischer Ersatz. Beide dürfen nicht dieselbe Systemkennung belegen. Ein fehlgeschlagener eigener Import verändert keine zuvor vorhandene Referenz.
+## Deployment konfigurieren
 
-## Vorgesehene Konfiguration
-
-Diese Konfiguration beschreibt die geplante Schnittstelle; sie wird heute noch nicht ausgewertet:
+In `.env.docker`:
 
 ```dotenv
 ARVE_BOOTSTRAP_FILE=/bootstrap/system.json
+ARVE_BOOTSTRAP_DIRECTORY=./bootstrap
+ARVE_BOOTSTRAP_REFERENCE=0
 ```
 
-Beispiel für die spätere Compose-Ergänzung:
+Compose bindet das Verzeichnis schreibgeschützt unter `/bootstrap` ein. Der Benutzer `node` im Container muss die Datei lesen können. Dateien unter `bootstrap/*.json` werden weder in Git aufgenommen noch in das Image eingebaut. Bei Bedarf kann `ARVE_BOOTSTRAP_DIRECTORY` auf ein von der Pipeline bereitgestelltes Verzeichnis zeigen.
 
-```yaml
-services:
-  arve:
-    environment:
-      ARVE_BOOTSTRAP_FILE: /bootstrap/system.json
-    volumes:
-      - ./bootstrap/system.json:/bootstrap/system.json:ro
+`ARVE_BOOTSTRAP_REFERENCE=0` richtet nur das eigene System ein. Mit `1` bleibt die shadcn-Referenz zusätzlich verfügbar. Die Systemkennungen müssen verschieden sein. Wer eine eigene shadcn-Datei importiert, deaktiviert die eingebaute Referenz.
+
+## In der Pipeline
+
+Mit Node.js kann die Prüfung vor dem Image-Build erfolgen. Ist nur Docker verfügbar, das fertige Image zur Prüfung verwenden:
+
+```sh
+docker build -t arve:local .
+docker run --rm --entrypoint node \
+  --mount "type=bind,src=$(pwd)/bootstrap,dst=/bootstrap,readonly" \
+  arve:local --import tsx scripts/validate-bootstrap.ts /bootstrap/system.json
+docker compose --env-file .env.docker -f compose.production.yaml up -d --wait
 ```
 
-Der Dateipfad gehört in die Umgebung, nicht in den Anwendungscode. Es werden nur lokale eingebundene Dateien gelesen; kein automatischer Download fremder Quellen. Zugangsdaten und Benutzerkonten gehören nicht ins Seiten-JSON.
+Die Validierung braucht weder Datenbankzugang noch `PAYLOAD_SECRET`. Erst der Anwendungsstart benötigt die [Betriebskonfiguration](docker.md). Er prüft die eingebundene Datei erneut und verwendet genau die geprüften Daten im Speicher.
 
-## Datenformat und Grenzen
+Für einen einzelnen Container ebenfalls die Datei oder ihr Verzeichnis schreibgeschützt einhängen und `ARVE_BOOTSTRAP_FILE` über `--env-file` übergeben. Im lokalen npm-Start kann die Variable direkt auf einen vorhandenen Dateipfad zeigen.
 
-Den vorhandenen Snapshot-Aufbau mit `format`, `system`, `pages`, `implementations` und `media` wiederverwenden, statt ein zweites Seitenmodell zu erfinden. Den Importkern von `reference:import` nutzen; der neue Einstieg darf weder eine shadcn-Kennung noch vorhandene Contracts voraussetzen. Zusätzlich wird ein systembezogener Export benötigt, da der bisherige Referenzexport auf shadcn ausgerichtet ist.
+## Was das Format enthält
 
-Die erste Ausbaustufe unterstützt Seiten und externe Links. Ohne Contracts bleibt der Import vollständig nutzbar. Angegebene Contracts müssen bereits in der Installation vorhanden sein; fehlende Referenzen werden vor dem Import gemeldet. Binäre Uploads gehören in ein späteres Paket mit Manifest und Prüfsummen, nicht als grosse Datenblöcke ins Seiten-JSON. Nicht unterstützte Medien werden ausdrücklich abgelehnt.
+`format: 1` verwendet Arves vorhandenen Snapshot-Aufbau:
 
-Eigene Seiten beginnen standardmässig als Entwurf. Eine Übernahme veröffentlichter Inhalte muss ein eigener ausdrücklicher Importmodus sein; er darf keine erfundene redaktionelle Freigabe erzeugen. Benutzer, Sitzungen und Versionshistorien werden nicht übertragen.
+| Feld | Inhalt |
+| --- | --- |
+| `system` | Name, Slug, Startseiten-Slug und optionale Beschreibung, Theme und Komponentenrelease |
+| `pages` | Mindestens eine Seite mit Titel und eindeutigem Slug; Inhalte und Vorlagen entsprechen den CMS-Feldern |
+| `implementations` | Optional; Verweise auf Komponentenseiten innerhalb der Datei |
+| `media` | Leer oder weggelassen; binäre Uploads sind in diesem Import nicht unterstützt |
 
-## Neustart und Konflikte
+Eltern- und Startseitenbeziehungen verwenden **Slugs statt Datenbank-IDs**. Alle referenzierten Seiten müssen in der Datei stehen; Zyklen und doppelte Kennungen sind ungültig. Die Inhaltsblocktypen, Pflichtfelder und Auswahlwerte werden aus den CMS-Definitionen abgeleitet. Unbekannte Felder, ungültige Rich-Text-Strukturen und unsichere Linkprotokolle werden abgelehnt. Einfache externe Quellenlinks bleiben Links; ihre Inhalte werden nicht heruntergeladen.
 
-- **Gleiche Datei, vorhandener Importnachweis:** überspringen; keine Seitenänderung.
-- **Datei nachträglich verändert:** nicht erneut anwenden; im Startprotokoll auf den abweichenden Hash hinweisen. Aktualisierungen erfolgen später bewusst, nicht durch Neustarts.
-- **Zielkennung bereits ohne passenden Importnachweis vorhanden:** abbrechen statt überschreiben oder automatisch umbenennen.
-- **Ungültige Datei oder fehlende Abhängigkeit beim Erstimport:** Start mit verständlichem Fehler abbrechen; keine teilweise importierten Seiten.
+Optionale Contracts müssen bereits in der Installation vorhanden sein. Ohne Contract-Verweise ist keine Bibliothek erforderlich. Es werden weder Benutzerkonten noch Sitzungen, Freigaben oder Bearbeitungsverläufe importiert. Höchstgrenzen: 25 MiB pro Datei, 2.000 Seiten und 500 Inhaltsblöcke pro Seite.
 
-## Umsetzung und Abnahme
+## Import und Neustart
 
-1. Snapshot-Prüfung und Importkern für beliebige Zielsysteme freilegen; separaten JSON-Prüfaufruf ohne Schreibzugriff anbieten.
-2. Export eines gewählten Systems und Importnachweis ergänzen.
-3. Den optionalen Erstimport nach der Schemaeinrichtung an den Containerstart anschliessen und `.env`-Beispiel sowie Compose ergänzen.
-4. In einer kurzlebigen Datenbank prüfen: neues System, Hierarchie und Inhalte vollständig; fehlerhaftes Paket ohne Teilimport; identischer Neustart ohne Änderungen; redaktionelle Änderung nach Neustart erhalten; anderer Hash ohne Überschreiben; fehlende Contracts bei ansonsten unabhängiger Installation.
+1. JSON lesen und vollständig prüfen. Bei ungültigem Format wird noch keine Datenbankverbindung geöffnet und kein Schema angelegt.
+2. Einen gemeinsamen Datenbank-Lock belegen. Eine leere Datenbank wird eingerichtet; bestehende Schemata werden nicht automatisch migriert.
+3. Die optionale shadcn-Referenz unabhängig einrichten, sofern noch nicht vorhanden.
+4. Das eigene System mit seinen Seiten und Beziehungen in einer Transaktion importieren. **Eigene Seiten und Implementierungen beginnen als Entwurf**, auch wenn die Quelldatei einen veröffentlichten Stand enthält.
+5. Systemkennung, System-ID, Dateihash, Seitenzahl und Zeitpunkt in derselben Transaktion in `public.arve_bootstrap_imports` speichern. Ein Fehler rollt den gesamten eigenen Import zurück. Vorhandene Systeme bleiben erhalten.
+6. Beim nächsten Start den Importnachweis prüfen und vorhandene Inhalte unverändert lassen. Eine andere gültige Datei zur gleichen Systemkennung wird als `sourceChanged: true` gemeldet, nicht angewendet.
 
-[Aktuelles Docker-Deployment](docker.md) · [Bisheriger Referenzimport](../handbook/reference-template.md)
+Gibt es das Zielsystem bereits ohne passenden Importnachweis oder sind Seitenslugs schon belegt, bricht der Import ab. Ein nachträglich gelöschtes importiertes System wird nicht automatisch neu angelegt. Die Importdatei muss weiterhin lesbar und gültig sein, solange sie in der Umgebung konfiguriert bleibt. Nach erfolgreichem Import kann `ARVE_BOOTSTRAP_FILE` aus der Umgebung entfernt werden.
+
+Aktualisierungen erfolgen anschliessend im CMS oder über einen bewusst ausgeführten Importprozess, nicht durch Austausch der Startdatei. Veröffentlicht wird über den normalen redaktionellen Ablauf. Die Referenz und eigene Systeme werden getrennt importiert: Ein Fehler im eigenen Import verändert keine bereits angelegte Referenz.
+
+## Prüfungen
+
+```sh
+npm run check:bootstrap
+npm run check:bootstrap:db
+npm run check:reference:start
+```
+
+Der Datenbanktest benötigt `DATABASE_URI` mit dem Recht zum Anlegen kurzlebiger Testdatenbanken. Er prüft Formatfehler vor Schemaaufbau, Erstimport im Produktionsmodus, Beziehungen, Entwurfsstatus, unveränderte Neustarts nach einer echten redaktionellen Änderung, geänderte Dateien, Kennungskollisionen sowie einen absichtlich ausgelösten Fehler beim Speichern des Importnachweises. Die Testdatenbanken werden anschliessend entfernt. Dieselben Prüfungen sind im GitHub-Workflow für Datenbank- und Freigabechecks eingetragen.
+
+[Docker-Deployment](docker.md) · [Bisheriger Referenzimport](../handbook/reference-template.md)

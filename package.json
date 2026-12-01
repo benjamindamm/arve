@@ -56,7 +56,10 @@
     "check:component-release": "node --env-file-if-exists=.env --import tsx scripts/component-release.integration.ts",
     "precheck:component-release": "npm run build:mcp-apps",
     "check:docker-config": "node --test docker/database-uri.test.mjs",
-    "check:reference:start": "node --env-file-if-exists=.env --import tsx scripts/setup-reference.integration.ts"
+    "check:reference:start": "node --env-file-if-exists=.env --import tsx scripts/setup-reference.integration.ts",
+    "bootstrap:validate": "node --env-file-if-exists=.env --import tsx scripts/validate-bootstrap.ts",
+    "check:bootstrap": "node --import tsx --test scripts/bootstrap-format.test.ts",
+    "check:bootstrap:db": "node --env-file-if-exists=.env --import tsx scripts/initial-content.integration.ts"
   },
   "dependencies": {
     "@angular/cdk": "21.2.14",
@@ -73,6 +76,7 @@
     "@payloadcms/next": "3.93.0",
     "@payloadcms/richtext-lexical": "3.93.0",
     "@spartan-ng/brain": "1.9.0",
+    "drizzle-orm": "0.45.2",
     "graphql": "^16.11.0",
     "highlight.js": "11.12.0",
     "next": "16.4.6",

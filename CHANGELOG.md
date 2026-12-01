@@ -4,6 +4,8 @@
 
 ## [Unreleased]
 
+- Validierter JSON-Erstimport über `.env`, atomarer Importnachweis und Schutz bestehender Inhalte beim Neustart.
+
 - Dockerfile und Compose-Deployment mit konfigurierbarer Datenbank, dauerhaftem Upload-Speicher und Healthcheck.
 - Erstaufbau der Referenz funktioniert auch im Produktionsmodus; vorhandene Inhalte bleiben beim Neustart erhalten.
 - Kürzere README mit Arve-Logo und getrennten Einstiegen für Autoren-Skills, Redaktion und Betrieb.

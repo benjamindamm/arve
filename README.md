@@ -41,6 +41,8 @@ Beim ersten Besuch unter `/admin` ein Konto anlegen. Dieses Konto wird Administr
 
 [Docker-Deployment, externe Datenbank und Updates](docs/deployment/docker.md)
 
+[Eigene Seiten beim ersten Deployment aus JSON importieren](docs/deployment/initial-content-import.md)
+
 ## Mit einem Agenten ausprobieren
 
 Ein MCP-fähiges Werkzeug über **Streamable HTTP** mit `http://127.0.0.1:3010/mcp` verbinden. Dann beispielsweise:

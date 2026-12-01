@@ -65,6 +65,6 @@ export const release = {
       ['Modale Dialoge', 'https://www.w3.org/WAI/ARIA/apg/patterns/dialog-modal/'],
       ['MDN: Einfügemarke', 'https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/caret-color'],
     ]),
-    interactionLinks('interaction-related', 'Vertiefen', [['Button','/systems/shadcn/button'],['Input','/systems/shadcn/input'],['Visuelle Zustände','/systems/shadcn/themes-und-zustaende'],['Barrierefreiheit','/systems/shadcn/barrierefreiheit']]),
+    interactionLinks('interaction-related', 'Vertiefen', [['Button','/systems/shadcn/components/button'],['Input','/systems/shadcn/components/input'],['Visuelle Zustände','/systems/shadcn/themes-und-zustaende'],['Barrierefreiheit','/systems/shadcn/barrierefreiheit']]),
   ],
 } satisfies Pick<Page, 'title' | 'summary' | 'content'>

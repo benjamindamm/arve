@@ -1,26 +1,13 @@
-# Inhalte, Redaktion und Betrieb
+# Redaktion und Betrieb
 
-Das [Arve-Handbuch](http://127.0.0.1:3010/handbuch) dokumentiert Arve selbst mit eigener Navigation ausserhalb der Design-Systeme. Unter **Redaktion und Seitenstatus** lässt sich die farbige Umrandung ausprobieren. Unter **Autoren-Skills** sind die Originaldateien aufklappbar lesbar.
+## Inhalte pflegen
 
-Unter **Seiten → Externe Quellen** lassen sich Figma-Dateien, Storybook-Seiten, Repositories und weitere Quellen verlinken. Typ, optionale Beschriftung und URL werden je Seite gepflegt und im Seitenkopf als Link-Badges angezeigt. Die Links gehören zur Seitenversion und erscheinen nach Veröffentlichung auch über MCP und im statischen Export. Bestehende Installationen ergänzen die Tabellen mit `npm run db:external-links -- --apply` (ohne `--apply` nur Vorschau).
+- **Seiten bearbeiten:** Texte und Beispiele im CMS unter **Seiten** ändern. Seitentyp, übergeordnete Seite und Sortierung bestimmen die Gliederung.
+- **Quellen verlinken:** Figma, Storybook und weitere Links unter **Externe Quellen** ergänzen. Sie erscheinen im Seitenkopf.
+- **Stand festhalten:** Redaktionellen Status je Seite pflegen; den dokumentierten Komponentenrelease zentral unter **Design-Systeme** eintragen.
+- **Veröffentlichen:** Entwurf speichern, prüfen und freigeben. Portal und MCP zeigen weiterhin die veröffentlichte Fassung, bis die neue veröffentlicht ist.
 
-Unter **Design-Systeme → Dokumentierter Komponentenrelease** den Zielstand des Handbuchs eintragen, etwa `2.4.0`. Optional können unter **Referenzbibliotheken** Bibliothek, Plattform/Framework und konkrete Version oder Revision ergänzt werden. Die Angabe erscheint auf allen Seiten im Redaktions-Header; Bibliotheksstände sind aufklappbar. MCP liefert sie als `componentRelease` bei der Systemauswahl sowie auf Dokumentations- und Komponentenseiten, auch in kompakten Abrufen.
-
-Die zentrale Angabe beschreibt den Zielstand des aktiven Handbuchs. Sie ist unabhängig von Arves Softwareversion und ersetzt keine technische Komponentenprüfung. Änderungen gelten im laufenden Portal sofort für das ganze System, ohne Seiteninhalte oder Freigaben zu ändern. Ein statischer Export behält den erfassten Stand bis zum nächsten Export und Deployment. Beim Kopieren in ein neues System wird die Release-Zuordnung bewusst geleert. Für ältere Datenbanken zuerst `npm run db:component-release` prüfen und mit `npm run db:component-release -- --apply` ergänzen.
-
-Die Admin-Felder sind zentral in `src/collections/Pages.ts` definiert. Die typabhängigen Felder unter **Seitenvorlage** stammen aus `src/docs/page-templates.ts`; der Quellenabschnitt gilt für alle Seitentypen. Payload erzeugt daraus die Bearbeitungsoberfläche.
-
-Seiten besitzen einen redaktionellen Stand: **Entwurf**, **Zu klären**, **Im Review** oder **Geprüft**. Er ist unabhängig von Payloads Veröffentlichung. Klärungsnotiz und optionale Zuständigkeit erscheinen im Portal und über MCP; bei „Zu klären“ ist eine Notiz erforderlich. Bestehende Seiten ohne Zuordnung zeigen „Nicht eingeordnet“. Der Seitenstatus steuert automatisch einen farbigen Rahmen um die gesamte Browseransicht. Bei **Geprüft** entfällt er; auch **Nicht eingeordnet** bleibt als offener Stand sichtbar. In der Navigation steht bei offenen Seiten ein Farbpunkt vor dem Titel; der genaue Status ist per Tooltip und für Screenreader zugänglich. Geprüfte Seiten haben dort keinen Indikator. Einen separaten Redaktionsmodus gibt es nicht mehr.
-
-Bei einer bestehenden Datenbank vor dem Start nach diesem Update einmal `npm run db:editorial` ausführen. Das ergänzt ausschliesslich die Statusfelder an Seiten und Versionen; bestehende Inhalte und Prüfstände werden nicht überschrieben. Neue leere Datenbanken erhalten die Felder beim Erstaufbau. Beim Kopieren eines Systems beginnen die redaktionellen Stände als Entwurf, ohne übernommene Klärungsnotizen oder Zuständigkeiten.
-
-Texte und Inhalte liegen in **PostgreSQL** und werden mit **Payload CMS** bearbeitet. Für Grundlagen, Layouts, UX-Patterns und Komponenten gibt es eigene Inhaltsvorlagen. Seitentyp, übergeordnete Seite und Sortierung bestimmen den Seitenbaum.
-
-Veröffentlichte Inhalte erscheinen im Portal und über MCP. Entwürfe bleiben im CMS. Ein gespeicherter Export der shadcn-Referenz liefert die Basis für neue Installationen; spätere Änderungen in der Datenbank werden bewusst mit `npm run reference:capture` in diesen Export übernommen.
-
-Unter **Implementierungen** lässt sich dokumentieren, welche Bibliothek eine Komponente für Web, iOS oder Android umsetzt – einschließlich Paketversion, Freigabestatus und Prüfumfang. Eine veröffentlichte Dokumentation bedeutet dabei noch keine technische Freigabe der Implementierung.
-
-[Komponentenvorlage](handbook/component-template/README.md) · [Komponentenkatalog](handbook/component-catalog/README.md)
+[Schema für bestehende Installationen aktualisieren](deployment/database-upgrades.md) · [Arve-Handbuch](https://benjamindamm.github.io/arve/handbuch/)
 
 ## Gemeinsame Startseitenvorlage
 
@@ -80,6 +67,8 @@ Prüfen mit `npm run check:publishing:db` und `npm run check:publishing:migratio
 
 
 ## API und Entwicklung
+
+Die CMS-Felder stehen in `src/collections/Pages.ts`, die typabhängigen Vorlagen in `src/docs/page-templates.ts`. Änderungen im CMS liegen in PostgreSQL; `npm run reference:capture` übernimmt den veröffentlichten Referenzstand bewusst in den versionierten Export.
 
 Payload bietet unter `/api/pages` und den weiteren Sammlungen eine REST-API. API-Schlüssel verwenden `Authorization: users API-Key <Schlüssel>`.
 

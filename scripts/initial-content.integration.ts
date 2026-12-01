@@ -1,0 +1,79 @@
+/** Disposable databases only; exercises the same production startup as Docker. */
+import assert from 'node:assert/strict'
+import {readFile,writeFile,mkdtemp,rm} from 'node:fs/promises'
+import {tmpdir} from 'node:os'
+import {join} from 'node:path'
+import {spawnSync} from 'node:child_process'
+import pg from 'pg'
+
+const uri=process.env.DATABASE_URI;assert(uri,'DATABASE_URI required for isolated integration test')
+const admin=new pg.Client({connectionString:uri});await admin.connect()
+const directory=await mkdtemp(join(tmpdir(),'arve-bootstrap-json-'))
+const file=join(directory,'system.json')
+const example=JSON.parse(await readFile('docs/deployment/examples/system.json','utf8'))
+// Imported source approval must never become a new system's approval.
+example.pages[0]._status='published';example.pages[0].editorialStatus='checked'
+const databases:string[]=[]
+const write=(value:unknown)=>writeFile(file,JSON.stringify(value))
+async function database(){
+  const name='handbook_bootstrap_json_'+Date.now()+'_'+databases.length+'_'+process.pid
+  await admin.query('CREATE DATABASE "'+name+'"');databases.push(name)
+  const target=new URL(uri!);target.pathname='/'+name
+  const db=new pg.Client({connectionString:target.toString()});await db.connect()
+  return {uri:target.toString(),db}
+}
+function run(target:string,code?:string){
+  return spawnSync(process.execPath,['--import','tsx',...(code?['--input-type=module','-e',code]:['scripts/setup-reference.ts'])],{encoding:'utf8',timeout:60000,env:{...process.env,NODE_ENV:'production',DATABASE_URI:target,ARVE_BOOTSTRAP_REFERENCE:'0',ARVE_BOOTSTRAP_FILE:file}})
+}
+const ok=(result:ReturnType<typeof run>)=>assert.equal(result.status,0,result.stdout+result.stderr)
+const content=async(db:pg.Client)=>(await db.query('SELECT row_to_json(p) AS page FROM pages p ORDER BY id')).rows
+try{
+  const target=await database()
+  try{
+    await write({...example,format:2})
+    const invalid=run(target.uri);assert.notEqual(invalid.status,0);assert.match(invalid.stderr,/format/)
+    assert.equal((await target.db.query("SELECT count(*) FROM pg_tables WHERE schemaname='public'")).rows[0].count,'0','Invalid format must not create any schema')
+    const offline=run('postgresql://invalid:invalid@127.0.0.1:1/absent');assert.match(offline.stderr,/format/,'Format must be checked before attempting to connect')
+    await write(example)
+    ok(run(target.uri))
+    const inspect=run(target.uri,'import {connect} from "./scripts/bootstrap-handbook.ts"; const p=await connect(process.env.DATABASE_URI);try{const pages=(await p.find({collection:"pages",draft:true,depth:0,pagination:false})).docs; console.log(JSON.stringify({testPages:pages})); const child=pages.find(p=>p.slug==="mein-system-farben");await p.update({collection:"pages",id:child.id,draft:true,data:{summary:"Editorial change survives restart"}})}finally{await p.destroy()}process.exit(0)')
+    ok(inspect)
+    const pages=JSON.parse(inspect.stdout.split('\n').find(line=>line.startsWith('{"testPages":'))!).testPages
+    assert.equal(pages.length,2);assert(pages.every((p:any)=>p._status==='draft'&&p.editorialStatus==='draft'))
+    const home=pages.find((p:any)=>p.slug===example.system.home),child=pages.find((p:any)=>p.slug==='mein-system-farben')
+    assert.equal(child.parent,home.id)
+    assert.equal(child.externalLinks[0].url,example.pages[1].externalLinks[0].url)
+    assert.equal((await target.db.query('SELECT home_id FROM design_systems WHERE slug=$1',[example.system.slug])).rows[0].home_id,home.id)
+    assert.equal((await target.db.query('SELECT count(*) FROM public.arve_bootstrap_imports')).rows[0].count,'1')
+    const before=await content(target.db)
+    const versions=(await target.db.query('SELECT * FROM _pages_v ORDER BY id')).rows
+    const restart=run(target.uri);ok(restart);assert.match(restart.stdout,/preserved/)
+    assert.deepEqual(await content(target.db),before)
+    assert.deepEqual((await target.db.query('SELECT * FROM _pages_v ORDER BY id')).rows,versions)
+    const changed=structuredClone(example);changed.system.name='Should not replace the name';changed.pages[1].title='Should not replace the title'
+    await write(changed);const newer=run(target.uri);ok(newer);assert.match(newer.stdout,/"sourceChanged":true/)
+    assert.deepEqual(await content(target.db),before)
+    assert.deepEqual((await target.db.query('SELECT * FROM _pages_v ORDER BY id')).rows,versions)
+    assert.equal((await target.db.query('SELECT name FROM design_systems WHERE slug=$1',[example.system.slug])).rows[0].name,example.system.name)
+    await target.db.query('DELETE FROM public.arve_bootstrap_imports')
+    const collision=run(target.uri);assert.notEqual(collision.status,0);assert.match(collision.stderr,/already exists/)
+    assert.deepEqual(await content(target.db),before)
+  }finally{await target.db.end()}
+
+  // Inject failure at receipt insertion, after the system and all pages were written.
+  const rollback=await database()
+  try{
+    await write(example)
+    ok(run(rollback.uri,'import {connect} from "./scripts/bootstrap-handbook.ts"; const p=await connect(process.env.DATABASE_URI,undefined,true);await p.destroy();process.exit(0)'))
+    await rollback.db.query('CREATE TABLE public.arve_bootstrap_imports (system_slug text PRIMARY KEY, system_id integer NOT NULL, source_sha256 text NOT NULL, page_count integer CHECK(page_count < 0), imported_at timestamptz DEFAULT now())')
+    assert.notEqual(run(rollback.uri).status,0)
+    for(const table of ['pages','design_systems','arve_bootstrap_imports'])assert.equal((await rollback.db.query(`SELECT count(*) FROM public.${table}`)).rows[0].count,'0','Failure must roll back '+table)
+    await rollback.db.query('DROP TABLE public.arve_bootstrap_imports')
+    ok(run(rollback.uri))
+    assert.equal((await rollback.db.query('SELECT count(*) FROM pages')).rows[0].count,'2')
+  }finally{await rollback.db.end()}
+  console.log('PASS: JSON prevalidation before database access, empty production database, draft import with relationships, atomic receipt, restart and changed-file preservation, target collision rejection, full rollback and retry.')
+}finally{
+  for(const name of databases)await admin.query('DROP DATABASE IF EXISTS "'+name+'" WITH (FORCE)')
+  await admin.end();await rm(directory,{recursive:true,force:true})
+}

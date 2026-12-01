@@ -36,6 +36,9 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run typecheck
+      - run: npm run check:bootstrap
+      - run: npm run check:bootstrap:db
+      - run: npm run check:reference:start
       - run: npm run check:publishing:db
       - run: npm run check:publishing:migration
       - run: npm run check:home-template:db

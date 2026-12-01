@@ -87,4 +87,4 @@ Der Healthcheck prüft, ob das Portal antwortet. Er ersetzt keine Prüfung der B
 
 Der Aufbau orientiert sich an den offiziellen Anleitungen für [Payload-Deployment](https://payloadcms.com/docs/production/deployment) und [Next.js-Self-Hosting](https://nextjs.org/docs/app/guides/self-hosting).
 
-Als nächster Ausbauschritt ist der [Erstimport eigener Seiten aus JSON](initial-content-import.md) geplant. Aktuell wird beim automatischen Erststart die mitgelieferte shadcn-Referenz eingerichtet.
+Zusätzlich können [eigene Seiten aus JSON beim Erststart importiert](initial-content-import.md) werden. Das Format wird vor dem Datenbankzugriff geprüft; ein Importnachweis verhindert erneutes Überschreiben beim Neustart.

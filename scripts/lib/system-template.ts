@@ -7,13 +7,20 @@ import { basename, resolve } from 'node:path'
 import { randomUUID, createHash } from 'node:crypto'
 export type Snapshot = { format: number; system: any; pages: any[]; implementations: any[]; media: any[]; [key: string]: any }
 export function prepareTemplate(source: Snapshot, slug: string, name: string) {
+  return prepareSnapshot(source,slug,name,true)
+}
+/** Initial deployment keeps the supplied identities; it never claims approval. */
+export function prepareInitialTemplate(source:Snapshot){
+  return prepareSnapshot(source,source.system.slug,source.system.name,false)
+}
+function prepareSnapshot(source:Snapshot,slug:string,name:string,copy:boolean){
   assert.equal(source.format, 1)
   assert(/^[a-z][a-z0-9-]{0,79}$/.test(slug), 'Invalid target slug')
   assert(name.trim(), 'Target name required')
-  assert.notEqual(slug, source.system.slug, 'Choose a new system slug')
+  if(copy)assert.notEqual(slug, source.system.slug, 'Choose a new system slug')
   const original = source.system.slug
   assert(/^[a-z][a-z0-9-]{0,79}$/.test(original), 'Invalid source slug')
-  const slugs = new Map<string,string>(source.pages.map(p => [p.slug, slug + '-' + (p.slug.startsWith(original + '-') ? p.slug.slice(original.length + 1) : p.slug)]))
+  const slugs = new Map<string,string>(source.pages.map(p => [p.slug, copy?slug + '-' + (p.slug.startsWith(original + '-') ? p.slug.slice(original.length + 1) : p.slug):p.slug]))
   assert.equal(slugs.size, source.pages.length, 'Duplicate page slug')
   assert.equal(new Set(slugs.values()).size, source.pages.length, 'Target page slug collision')
   assert(slugs.has(source.system.home), 'Missing home page')
@@ -37,15 +44,15 @@ export function prepareTemplate(source: Snapshot, slug: string, name: string) {
   const result = rewrite(source) as Snapshot
   result.system = { ...result.system, slug, name: name.trim(), home: slugs.get(source.system.home) }
   // A new system must choose its own documented release, never inherit a reference's claim.
-  delete result.system.componentRelease
+  if(copy)delete result.system.componentRelease
   result.pages = result.pages.map(page => ({ ...page, slug: slugs.get(page.slug), parent: page.parent ? slugs.get(page.parent) : undefined, system: slug, _status: 'draft', editorialStatus:'draft', editorialNote:null, editorialOwner:null, ...(page.homeTemplate?{homeTemplate:mapHomeTargets(page.homeTemplate,target=>{assert(slugs.has(target),'External home template target');return slugs.get(target)})}:{}) }))
   result.implementations = result.implementations.map(impl => {
     assert(slugs.has(impl.componentPage), 'External implementation page')
-    return { ...impl, componentPage: slugs.get(impl.componentPage), _status: 'draft', releaseStatus: 'draft', verification: { ...impl.verification, scope: `Aus der Referenz ${original} übernommen; für ${name.trim()} noch nicht geprüft.\n${impl.verification?.scope ?? ''}` } }
+    return { ...impl, componentPage: slugs.get(impl.componentPage), _status: 'draft', releaseStatus: 'draft', ...(!copy?{editorialStatus:'draft'}:{}), verification: { ...impl.verification, scope: copy?`Aus der Referenz ${original} übernommen; für ${name.trim()} noch nicht geprüft.\n${impl.verification?.scope ?? ''}`:impl.verification?.scope } }
   })
   return result
 }
-export async function importTemplate(payload: any, template: Snapshot, apply = false, mediaDirectory?: string) {
+export async function importTemplate(payload: any, template: Snapshot, apply = false, mediaDirectory?: string, options?:{onCreated?:(system:any,req:any)=>Promise<void>}) {
   const uploads = []
   for (const media of template.media) {
     assert(mediaDirectory && basename(media.key) === media.key, 'Invalid media path')
@@ -81,6 +88,7 @@ export async function importTemplate(payload: any, template: Snapshot, apply = f
       await payload.update({ collection: 'design-systems', id: system.id, data: { home: pages.get(home).id }, req })
       await bindImportedReferences(payload,system.id,[...template.pages,...template.implementations].map(item=>item.contract),req)
       for (const impl of template.implementations) await payload.create({ collection: 'implementations', data: { ...impl, componentPage: pages.get(impl.componentPage).id }, draft: true, req })
+      await options?.onCreated?.(system,req)
     }
     if (apply) await payload.db.commitTransaction(tx); else await payload.db.rollbackTransaction(tx)
     return report

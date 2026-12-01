@@ -9,7 +9,7 @@ const target=new URL(uri);target.pathname='/'+name
 const client=new pg.Client({connectionString:uri});await client.connect()
 try {
  await client.query('CREATE DATABASE "'+name+'"')
- const run=()=>spawnSync(process.execPath,['--import','tsx','scripts/setup-reference.ts'],{env:{...process.env,NODE_ENV:'production',DATABASE_URI:target.toString()},encoding:'utf8'})
+ const run=()=>spawnSync(process.execPath,['--import','tsx','scripts/setup-reference.ts'],{env:{...process.env,NODE_ENV:'production',DATABASE_URI:target.toString(),ARVE_BOOTSTRAP_REFERENCE:'1',ARVE_BOOTSTRAP_FILE:''},encoding:'utf8'})
  const first=run();assert.equal(first.status,0,first.stdout+first.stderr);assert.match(first.stdout,new RegExp('"create":'+snapshot.pages.length))
  const db=new pg.Client({connectionString:target.toString()});await db.connect()
  try {

@@ -14,10 +14,17 @@ services:
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD}
       PAYLOAD_SECRET: ${PAYLOAD_SECRET:?Set PAYLOAD_SECRET}
       ARVE_BOOTSTRAP_REFERENCE: ${ARVE_BOOTSTRAP_REFERENCE:-1}
+      ARVE_BOOTSTRAP_FILE: ${ARVE_BOOTSTRAP_FILE:-}
     ports:
       - '${ARVE_BIND_ADDRESS:-127.0.0.1}:${ARVE_PORT:-3010}:3010'
     volumes:
       - media_data:/app/media
+      - type: bind
+        source: ${ARVE_BOOTSTRAP_DIRECTORY:-./bootstrap}
+        target: /bootstrap
+        read_only: true
+        bind:
+          create_host_path: false
     depends_on:
       postgres:
         condition: service_healthy
