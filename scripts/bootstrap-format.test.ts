@@ -58,3 +58,47 @@ test('reject malformed rich text and unmapped upload/document references',()=>{
     (v:any)=>{v.pages[0].content[0].body.root.children[0]={type:'link',version:1,fields:{url:'javascript:alert(1)'},children:[]}},
   ]){const value=structuredClone(valid);mutate(value);assert.throws(()=>validateBootstrap(value))}
 })
+test('portable color blocks reject unsafe colors, missing rows and invalid targets',()=>{
+  const blocks=[{blockType:'colorPalette',title:'Palette',colors:[{name:'Tinte',value:'#123456'}]},
+    {blockType:'contrastComparison',title:'Textpaare',pairs:[{label:'Text',preview:'text',foregroundName:'Tinte',foreground:'#123456',backgroundName:'Papier',background:'#FFFFFF',target:4.5}]}]
+  assert.doesNotThrow(()=>validateBootstrap(changed(v=>{v.pages[0].content=blocks})))
+  for(const mutate of [
+    (v:any)=>{v.pages[0].content[0].colors[0].value='red'},
+    (v:any)=>{v.pages[0].content[0].colors[0].value='#00000080'},
+    (v:any)=>{v.pages[0].content[0].colors=[]},
+    (v:any)=>{v.pages[0].content[1].pairs[0].background='url(https://example.org)'},
+    (v:any)=>{v.pages[0].content[1].pairs[0].target=22},
+    (v:any)=>{v.pages[0].content[1].pairs[0].preview='invented'},
+  ]){const value=changed(v=>{v.pages[0].content=structuredClone(blocks)});mutate(value);assert.throws(()=>validateBootstrap(value))}
+})
+test('portable typography and spacing retain units and reject invalid recipes',()=>{
+  const blocks=[{blockType:'typographySpecimen',title:'Text',fontFamily:'system-ui, sans-serif',mode:'comparison',samples:[{role:'Lesetext',sample:'Eigene Worte',sizeRem:1,lineHeight:1.5,weight:400,letterSpacingEm:0}]},
+    {blockType:'spacingScale',title:'Skala',steps:[{name:'Eng',valueRem:.25}]},
+    {blockType:'spacingExample',title:'Gruppen',paddingRem:1,labelGapRem:.5,helpGapRem:.25,groupGapRem:1.5,outerGapRem:2,groups:[{label:'A',value:'B'},{label:'C',value:'D'}]}]
+  assert.doesNotThrow(()=>validateBootstrap(changed(v=>{v.pages[0].content=blocks})))
+  for(const mutate of [
+    (v:any)=>{v.pages[0].content[0].fontFamily='url(https://example.org/font)'},
+    (v:any)=>{v.pages[0].content[0].samples[0].sizeRem=-1},
+    (v:any)=>{delete v.pages[0].content[0].samples[0].letterSpacingEm},
+    (v:any)=>{v.pages[0].content[1].steps[0].valueRem=200},
+    (v:any)=>{v.pages[0].content[2].groups.pop()},
+    (v:any)=>{v.pages[0].content[2].groupGapRem=-1},
+  ]){const value=changed(v=>{v.pages[0].content=structuredClone(blocks)});mutate(value);assert.throws(()=>validateBootstrap(value))}
+})
+test('portable layout validation checks relationships as well as individual fields',()=>{
+  const block={blockType:'layoutSpecimen',title:'Regions',arrangement:'main-sidebar',containerMaxRem:75,gapRem:3,mainMinRem:35,sidebarRem:20,breakpointRem:58,narrowGapRem:2,regions:[{role:'main',label:'Task',content:'Own content'},{role:'aside',label:'Context',content:'Own context'}]}
+  assert.doesNotThrow(()=>validateBootstrap(changed(v=>{v.pages[0].content=[block]})))
+  for(const alter of [
+    (b:any)=>{b.breakpointRem=57},(b:any)=>{b.regions.reverse()},(b:any)=>{delete b.sidebarRem},
+    (b:any)=>{b.regions.push({role:'main',label:'Second',content:'Duplicate'})},(b:any)=>{b.gapRem=-1},
+    (b:any)=>{b.arrangement='grid';b.columns=4.5},
+  ]){const value=changed(v=>{v.pages[0].content=[structuredClone(block)]});alter(value.pages[0].content[0]);assert.throws(()=>validateBootstrap(value))}
+})
+
+test('portable component probes reject mixed axes, missing reasons and unsafe colors',()=>{
+ const block={blockType:'componentSpecimen',title:'Field',kind:'input',axis:'states',recipe:{minHeightRem:2.75,paddingXRem:.75,paddingYRem:.5,radiusRem:.375,fontSizeRem:1,maxWidthRem:36,ringWidthPx:3,ringOffsetPx:2,background:'#FFFFFF',foreground:'#24342F',border:'#66786F',focus:'#6336B3',error:'#A82F32',hoverBorder:'#24342F'},samples:[{title:'Unavailable',variant:'Regular',state:'disabled',label:'Name',reason:'Select a type first.'}]}
+ assert.doesNotThrow(()=>validateBootstrap(changed(v=>{v.pages[0].content=[block]})))
+ for(const alter of [(b:any)=>{b.samples[0].reason=''},(b:any)=>{b.recipe.focus='url(https://example.org)'},(b:any)=>{b.samples.push({...b.samples[0],variant:'Other'})},(b:any)=>{b.samples[0].state='invalid';delete b.samples[0].error}]){
+  const value=changed(v=>{v.pages[0].content=[structuredClone(block)]});alter(value.pages[0].content[0]);assert.throws(()=>validateBootstrap(value))
+ }
+})

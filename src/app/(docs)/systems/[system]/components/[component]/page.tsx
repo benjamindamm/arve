@@ -45,7 +45,7 @@ export default async function ComponentPage({ params }: {
   const editorialContent = page.content.filter(block => block !== scopeNote)
   const usesComponentStandard = componentTemplateCoverage(editorialContent as unknown as Page['content']).every(section=>section.blocks.length===1)
   const platformLabels = { web: 'Web', ios: 'iOS', android: 'Android' } as const
-  const useSharedHandbook = usesComponentStandard && component !== 'button'
+  const useSharedHandbook = usesComponentStandard && !(system === 'shadcn' && component === 'button')
   const ReworkedPage = system === 'shadcn' && !useSharedHandbook ? await loadPageRework(component) : undefined
 
   return (

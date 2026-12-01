@@ -5,6 +5,9 @@
 - **Seiten bearbeiten:** Texte und Beispiele im CMS unter **Seiten** ändern. Seitentyp, übergeordnete Seite und Sortierung bestimmen die Gliederung.
 - **Quellen verlinken:** Figma, Storybook und weitere Links unter **Externe Quellen** ergänzen. Sie erscheinen im Seitenkopf.
 - **Stand festhalten:** Redaktionellen Status je Seite pflegen; den dokumentierten Komponentenrelease zentral unter **Design-Systeme** eintragen.
+- **Farben zeigen:** Unter **Inhalt** die Bausteine **Farbproben** und **Kontrastvergleich** wählen. Eigene Hexwerte und Verwendungen eintragen; Kontraste werden berechnet. Ohne gewähltes Ziel bleibt die Bewertung offen. [Autorenhinweise](../.agents/skills/arve-color-handbook/references/cms-color-blocks.md)
+- **Schrift und Abstände zeigen:** **Typografieprobe**, **Abstandsskala** und **Abstandsanwendung** mit eigenen Rezepten und Texten befüllen. Die Proben zeigen relative Masse, keine automatisch installierten Schriften oder bedienbaren Komponenten.
+- **Layouts zeigen:** **Layoutprobe** mit eigenen Bereichen, Breiten und Umbruchregeln befüllen. Breite und schmale Anordnung sind beschriftete Schemata; optionale Bereiche können entfallen. [Autorenhinweise](../.agents/skills/arve-page-layouts-handbook/references/cms-layout-probes.md)
 - **Veröffentlichen:** Entwurf speichern, prüfen und freigeben. Portal und MCP zeigen weiterhin die veröffentlichte Fassung, bis die neue veröffentlicht ist.
 
 [Schema für bestehende Installationen aktualisieren](deployment/database-upgrades.md) · [Arve-Handbuch](https://benjamindamm.github.io/arve/handbuch/)
@@ -83,3 +86,5 @@ Mehrere Systeme in einer Instanz sind keine getrennten privaten Mandanten. Dafü
 - [Optionale UI Contracts](contracts/connector-usage.md)
 - [Statisch veröffentlichen](deployment/github-pages.md)
 - [Interaktive Klärung im Chat](arve-handbook/color-dialog-pilot.md)
+
+Komponentenproben (`componentSpecimen`) halten Varianten oder Zustände als CMS-Daten fest. Eigene Farben, Masse, Beschriftungen und Meldungen bleiben im JSON-Export und über MCP erhalten. Die native Gestaltungsprobe ersetzt keinen Framework-Test. [Autorenanleitung](../.agents/skills/arve-component-handbook/SKILL.md).

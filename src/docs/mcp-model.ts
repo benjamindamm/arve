@@ -1,4 +1,8 @@
+import {componentSpecimenText,type ComponentSpecimenData} from './component-specimen-data'
 import {publicUrl} from './public-url'
+import {colorBlockText,type ColorPaletteData,type ContrastComparisonData} from './color-block-data'
+import {typeSpacingText,type TypeSpacingData} from './type-spacing-data'
+import {layoutSpecimenText,type LayoutSpecimenData} from './layout-specimen-data'
 /** MCP-only projections. Portal data and the full compatibility view remain unchanged. */
 import { createHash } from 'node:crypto'
 import path from 'node:path'
@@ -24,6 +28,10 @@ function plain(value: unknown): string {
   if (Array.isArray(value)) return value.map(plain).filter(Boolean).join('\n')
   if (!value || typeof value !== 'object') return ''
   const node = value as Record<string, unknown>
+  if(node.blockType==='colorPalette'||node.blockType==='contrastComparison')return colorBlockText(node as unknown as ColorPaletteData|ContrastComparisonData)
+  if(['typographySpecimen','spacingScale','spacingExample'].includes(String(node.blockType)))return typeSpacingText(node as unknown as TypeSpacingData)
+  if(node.blockType==='componentSpecimen')return componentSpecimenText(node as unknown as ComponentSpecimenData)
+  if(node.blockType==='layoutSpecimen')return layoutSpecimenText(node as unknown as LayoutSpecimenData)
   // Lexical structural fields carry no editorial wording. Keep all human strings from other blocks, including scope/limits/source.
   return Object.entries(node).filter(([key]) => !['id','type','version','format','indent','direction','mode','detail','blockType'].includes(key))
     .map(([key, child]) => { const text = plain(child); return text ? (['children','root','body','text'].includes(key) ? text : `${key}: ${text}`) : '' }).filter(Boolean).join('\n')

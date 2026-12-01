@@ -10,6 +10,10 @@ Neue, leere Datenbanken erhalten das vollständige Schema beim Erststart. Besteh
 | Optionale Contract-Zuordnungen | `npm run db:contract-bindings` | `npm run db:contract-bindings -- --apply` |
 | Externe Quellen | `npm run db:external-links` | `npm run db:external-links -- --apply` |
 | Dokumentierter Komponentenrelease | `npm run db:component-release` | `npm run db:component-release -- --apply` |
+| Farbproben und Kontrastvergleiche | `npm run db:color-blocks` | `npm run db:color-blocks -- --apply` |
+| Typografie- und Abstandsproben | `npm run db:type-spacing` | `npm run db:type-spacing -- --apply` |
+| Komponentenproben für Varianten und Zustände | `npm run db:component-specimens` | `npm run db:component-specimens -- --apply` |
+| Wiederverwendbare Layoutproben | `npm run db:layout-specimens` | `npm run db:layout-specimens -- --apply` |
 
 Nur fehlende Erweiterungen anwenden. Bei älteren Installationen zuerst die redaktionellen Statusfelder, danach Rechte und Freigaben ergänzen. Gibt es mehrere Benutzer und noch keinen Administrator, benötigt die Freigabe-Migration ausdrücklich `--administrator=ID`. Bestehende Inhalte und Veröffentlichungen bleiben erhalten; es werden keine historischen Freigaben erfunden.
 

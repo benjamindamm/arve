@@ -37,6 +37,8 @@ Plattformabweichungen folgen tatsächlichen Kontexten. Mobiles Web ist keine nat
 
 ## Anschauliche Handbuchseite
 
+Bei einer Ausarbeitung in Arve die allgemeine [Layoutprobe im CMS](references/cms-layout-probes.md) nutzen. Regionen, Inhalte und bekannte Masse aus dem Zielsystem eintragen. Breite und schmale Anordnung zeigen denselben Inhalt in derselben Lesereihenfolge. Die Probe ist ein gekennzeichnetes Schema, kein massstäblicher oder ausführbarer Umbruchnachweis. Doppelte Werteprosa und eine zusätzliche Ablaufliste als Ersatz für die räumliche Darstellung vermeiden; andere Zielwerkzeuge bleiben möglich.
+
 Eine Katalogseite hilft bei der Layoutauswahl und führt zu Einzelrezepten. Ein Einzelrezept zeigt früh die Anordnung mit verständlichem Inhalt und wenigen externen Regionsbeschriftungen. Füge nur Vergleiche hinzu, die eine Entscheidung erklären. Breite und kompakte Darstellung verwenden denselben Inhalt und dieselbe Prioritätslogik.
 
 Am Beispiel schnell auffindbar: wofür die Anordnung passt, was zusammengehört, wo die Hauptaktion liegt und wie die schmale Darstellung entsteht. Breiten, Spannen oder Sticky-Regeln direkt an ihrem Wirkungsort erläutern. Lange technische Absätze und doppelte Inhaltslisten vermeiden. Ein reines Kästchenschema darf eine Regel erklären, ersetzt aber nicht jeden Kontextbeleg.

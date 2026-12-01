@@ -1,4 +1,8 @@
+import {componentSpecimenText,type ComponentSpecimenData} from './component-specimen-data'
 import {componentReleaseOf} from './component-release'
+import {colorBlockText} from './color-block-data'
+import {typeSpacingText} from './type-spacing-data'
+import {layoutSpecimenText} from './layout-specimen-data'
 import {externalSourcesOf} from './external-sources'
 import {editorialOf,type Editorial} from './editorial'
 import type {Page,DesignSystem} from '../payload-types'
@@ -131,7 +135,11 @@ function plainText(content: Parameters<typeof publicContent>[0]) {
     if ('children' in node && Array.isArray(node.children)) node.children.forEach(visit)
   }
   for (const block of content ?? []) {
-    if (block.blockType === 'text') visit(block.body.root)
+    if(block.blockType==='componentSpecimen')text.push(componentSpecimenText(block))
+    else if(block.blockType==='layoutSpecimen')text.push(layoutSpecimenText(block))
+    else if(block.blockType==='typographySpecimen'||block.blockType==='spacingScale'||block.blockType==='spacingExample')text.push(typeSpacingText(block))
+    else if (block.blockType === 'colorPalette'||block.blockType==='contrastComparison')text.push(colorBlockText(block))
+    else if (block.blockType === 'text') visit(block.body.root)
     else if (block.blockType === 'workflowStudy') {
       text.push(block.blockName ?? '', block.title, block.summary, block.caption, block.source, ...block.steps.flatMap(step => [step.title, step.description, step.next ?? '']))
     } else if (block.blockType === 'messageComparison') {

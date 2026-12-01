@@ -41,6 +41,10 @@ jobs:
       - name: Check foundation color scales and contrast
         run: |
           node --import tsx --test src/docs/contrast.test.ts
+          npm run check:color-blocks
+          npm run check:type-spacing
+          npm run check:layout-specimens
+          npm run check:component-specimens
           node --import tsx scripts/check-foundation-colors.ts
       - name: Check handbook hierarchy and compatibility links
         run: npm run check:handbook-paths

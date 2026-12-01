@@ -37,7 +37,16 @@ jobs:
       - run: npm ci
       - run: npm run typecheck
       - run: npm run check:bootstrap
+      - run: npm run check:color-blocks
+      - run: npm run check:color-blocks:db
+      - run: npm run check:type-spacing
+      - run: npm run check:type-spacing:db
+      - run: npm run check:layout-specimens
+      - run: npm run check:component-specimens
+      - run: npm run check:layout-specimens:db
+      - run: npm run check:component-specimens:db
       - run: npm run check:bootstrap:db
+      - run: npm run check:admin-export:db
       - run: npm run check:reference:start
       - run: npm run check:publishing:db
       - run: npm run check:publishing:migration

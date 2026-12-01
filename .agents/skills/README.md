@@ -19,6 +19,8 @@ Die [Autoren-Skills](./) helfen, ein eigenes Design-System inhaltlich auszuarbei
 
 Für die Arbeit mit vorhandenen Komponenten-Contracts gibt es ergänzend [arve-ui-contracts](./arve-ui-contracts/SKILL.md).
 
+- [Komponenten](arve-component-handbook/SKILL.md): Einsatz, Varianten, Zustände und Bedienung mit eigenen CMS-Proben.
+
 So arbeitet ein Agent damit:
 
 1. Zielsystem und Thema bestimmen, dann die verlinkte `SKILL.md` lesen. Weitere Referenzen nach Bedarf über deren Verweise laden.

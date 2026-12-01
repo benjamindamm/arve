@@ -60,7 +60,20 @@
     "bootstrap:validate": "node --env-file-if-exists=.env --import tsx scripts/validate-bootstrap.ts",
     "check:bootstrap": "node --import tsx --test scripts/bootstrap-format.test.ts",
     "check:bootstrap:db": "node --env-file-if-exists=.env --import tsx scripts/initial-content.integration.ts",
-    "system:export": "node --env-file-if-exists=.env --import tsx scripts/export-system.ts"
+    "system:export": "node --env-file-if-exists=.env --import tsx scripts/export-system.ts",
+    "check:admin-export:db": "node --env-file-if-exists=.env --import tsx scripts/admin-system-export.integration.ts",
+    "db:color-blocks": "node --env-file-if-exists=.env --import tsx scripts/migrate-color-blocks.ts",
+    "check:color-blocks": "node --import tsx --test src/docs/contrast.test.ts src/docs/color-blocks.test.ts",
+    "check:color-blocks:db": "node --env-file-if-exists=.env --import tsx scripts/color-blocks.integration.ts",
+    "db:type-spacing": "node --env-file-if-exists=.env --import tsx scripts/migrate-type-spacing.ts",
+    "check:type-spacing": "node --import tsx --test src/docs/type-spacing-blocks.test.ts",
+    "check:type-spacing:db": "node --env-file-if-exists=.env --import tsx scripts/type-spacing.integration.ts",
+    "db:layout-specimens": "node --env-file-if-exists=.env --import tsx scripts/migrate-layout-specimens.ts",
+    "check:layout-specimens": "node --import tsx --test src/docs/layout-specimen.test.ts",
+    "check:layout-specimens:db": "node --env-file-if-exists=.env --import tsx scripts/layout-specimen.integration.ts",
+    "db:component-specimens": "node --env-file-if-exists=.env --import tsx scripts/migrate-component-specimens.ts",
+    "check:component-specimens": "node --import tsx --test src/docs/component-specimen.test.ts",
+    "check:component-specimens:db": "node --env-file-if-exists=.env --import tsx scripts/component-specimen.integration.ts"
   },
   "dependencies": {
     "@angular/cdk": "21.2.14",

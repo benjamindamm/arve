@@ -37,6 +37,8 @@ Unterscheide bei offenen Punkten aktuelle ungeregelte Anwendungen, unzureichende
 
 Wenn Kontraste zum Auftrag gehören, lies die [Darstellungsregeln für Kontraste](references/color-contrast.md). Zeige die relevanten Anwendungen mit ihren Ergebnissen direkt im Kapitel. Eine allgemeine Erklärung oder ein geschlossenes Accordion allein beantwortet die Kontrastfrage nicht. Anforderung, Messwert und Geltung gehören zum jeweiligen Beispiel; Rechenweg, Quellen und vollständige Paarlisten dürfen in eine Vertiefung. Form, Anzahl der Fälle und Seitenaufteilung bleiben frei.
 
+Wenn das Ergebnis in Arve gepflegt wird, nutze die allgemeinen [CMS-Bausteine für Farbproben und Kontrastvergleiche](references/cms-color-blocks.md). Befülle sie mit den Werten des Zielsystems. Beschreibe Farben und Messwerte nicht noch einmal in langen Textlisten; die Bausteine zeigen und berechnen diese Angaben. Allgemeine Vorlagenfelder und Kapiteltext sollen unterschiedliche Aufgaben erfüllen, statt denselben Inhalt zweimal einzuleiten. Andere Zielwerkzeuge bleiben möglich.
+
 ## Palette und Anwendung auseinanderhalten
 
 Dokumentiere die verfügbaren Farben und ihre Abstufungen unter Farbe. Beschreibe die Zuordnung zu Flächen, Handlungen und Rückmeldungen bei den visuellen Zuständen; bei kleinen Kapiteln sind dies klar getrennte Abschnitte. Verlinke beide Richtungen. Theme ist der Erscheinungsmodus, Interaktionszustand etwa Hover oder Fokus, semantische Rolle etwa Fehler oder primäre Handlung. Diese Dimensionen nicht zu einer einzigen Farbenliste vermischen.

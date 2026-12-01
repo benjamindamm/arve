@@ -1,6 +1,12 @@
 # Ein Design-System als JSON exportieren
 
-`system:export` liest ein gewähltes System direkt aus der in `.env` konfigurierten Datenbank. Die Datei passt zum [JSON-Erstimport](initial-content-import.md). Der Export verändert weder Inhalte noch Versionen in der Quelldatenbank.
+Ein Design-System lässt sich in der Admin-Oberfläche oder per Kommandozeile herunterladen. Beide Wege erzeugen dasselbe geprüfte Format für den [JSON-Erstimport](initial-content-import.md). Der Export verändert weder Inhalte noch Versionen in der Quelldatenbank.
+
+## In der Admin-Oberfläche
+
+Unter **Design-Systeme** das gewünschte System öffnen. Im Abschnitt **Als JSON exportieren** den Stand wählen und **JSON herunterladen** anklicken. Standardmässig sind Entwürfe enthalten; alternativ lassen sich nur veröffentlichte Seiten exportieren. Ungespeicherte Änderungen müssen zuerst gespeichert werden.
+
+Autoren und Herausgeber dürfen ihre zugewiesenen Systeme exportieren, Administratoren alle Systeme. Leser erhalten keinen Export. Die Datei heisst nach der Systemkennung, zum Beispiel `shadcn.json`.
 
 ## Aus dem lokalen Repository
 

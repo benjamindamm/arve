@@ -4,13 +4,13 @@ import { ComponentComparisons } from './component-comparisons'
 import type { Page } from '../payload-types'
 import { HandbookOutline } from './handbook-outline'
 import { RichText } from './rich-text'
+import {Content} from './content'
 import { blockAnchor } from './content-outline'
 import { ComponentDemo } from './demo'
 import { sitePath } from './site-path'
 import { SiteAnchor } from './site-anchor'
 import './component-handbook.css'
 
-type Text=Extract<NonNullable<Page['content']>[number],{blockType:'text'}>
 type Node={type?:string;text?:string;fields?:{url?:string;editorialMinWidth?:number};children?:Node[]}
 const flatten=(node:Node):string=>node.text??(node.children??[]).map(flatten).join('')
 function illustration(node:Node):Node|undefined {
@@ -19,11 +19,12 @@ function illustration(node:Node):Node|undefined {
 }
 /** One shared layout; all headings, rules and example references come from the CMS. */
 export function ComponentHandbook({content,demo,component,contract}:{content:Page['content'];demo?:Page['demo'];component:string;contract:ReturnType<typeof getContract>}){
-  const sourceBlocks=(content??[]).filter((b):b is Text=>b.blockType==='text')
+  const sourceBlocks=content??[]
   const blocks=[...sourceBlocks.filter(block=>block.blockName==='example'),...sourceBlocks.filter(block=>block.blockName!=='example')]
   return <div className="component-handbook">
     {!blocks.some(block=>block.blockName==='example')&&<HandbookOutline initiallyCollapsed scopeSelector=".component-handbook" />}
-    {blocks.map(block=>{
+    {blocks.map((block,index)=>{
+      if(block.blockType!=='text')return <Fragment key={block.id??`block-${index}`}><div id={block.blockName==='example'?'komponenten-beispiel':undefined}><Content blocks={[block]}/></div>{block.blockName==='example'&&<HandbookOutline initiallyCollapsed scopeSelector=".component-handbook" />}</Fragment>
       const heading=flatten(block.body.root.children[0] as Node)
       // An introductory editorial quote is an editable prerequisite, shown before the illustration.
       const notices=block.blockName==='example'?block.body.root.children.slice(1).filter((node,index,nodes)=>node.type==='quote'&&nodes.slice(0,index).every(previous=>previous.type==='quote')):[]
@@ -35,7 +36,7 @@ export function ComponentHandbook({content,demo,component,contract}:{content:Pag
       const rest={...block.body,root:{...block.body.root,children:block.body.root.children.filter((_,index)=>index>0&&index!==pictureIndex&&index!==captionIndex&&!notices.includes(block.body.root.children[index]))}}
       const body=<>
         {!!notices.length&&<aside className="component-handbook-notice" aria-label="Hinweis zum Einsatz"><RichText data={{...block.body,root:{...block.body.root,children:notices}}}/></aside>}
-        {(block.blockName==='variants'||block.blockName==='states')&&<ComponentComparisons component={component} contract={contract} section={block.blockName}/>}
+        {(block.blockName==='variants'||block.blockName==='states')&&!sourceBlocks.some(b=>b.blockType==='componentSpecimen'&&b.blockName===block.blockName)&&<ComponentComparisons component={component} contract={contract} section={block.blockName}/>}
         {picture&&<figure className="component-handbook-example" style={{maxWidth:Math.max(560,Math.min(800,picture.fields?.editorialMinWidth??320))}}><div className="component-handbook-illustration" role="region" aria-label="Statisches Gestaltungsbeispiel, bei Bedarf scrollbar" tabIndex={0}>
           <img src={sitePath(picture.fields!.url!)} alt={flatten(picture)} style={{minWidth:Math.min(800,Math.max(280,picture.fields?.editorialMinWidth??320))}} />
         </div><figcaption>{captionIndex>=0?caption:'Statische Illustration'} <SiteAnchor href={picture.fields!.url!}>In Originalgrösse öffnen ↗</SiteAnchor></figcaption></figure>}

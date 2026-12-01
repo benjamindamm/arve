@@ -1,6 +1,7 @@
 import {componentReleaseField} from './component-release'
 import {administrators,scope,relationID} from '../access/permissions'
 import {APIError,type CollectionConfig } from 'payload'
+import {systemExportEndpoint} from '../admin/system-export'
 
 export const systemSlug = /^[a-z][a-z0-9-]{0,79}$/
 
@@ -8,6 +9,7 @@ export const DesignSystems: CollectionConfig = {
   slug: 'design-systems',
   labels: { singular: 'Design-System', plural: 'Design-Systeme' },
   admin: { useAsTitle: 'name' },
+  endpoints:[systemExportEndpoint],
   access:{read:()=>true,create:administrators,update:({req})=>scope(req.user,'id','publisher'),delete:administrators},
   hooks:{beforeChange:[async({data,originalDoc,req})=>{
     const home=relationID(data.home);
@@ -22,5 +24,6 @@ export const DesignSystems: CollectionConfig = {
     componentReleaseField,
     { name: 'theme', type: 'select', label: 'Theme', defaultValue: 'neutral', options: ['neutral', 'blue'] },
     { name: 'home', type: 'relationship', relationTo: 'pages', label: 'Startseite' },
+    {name:'jsonExport',type:'ui',admin:{components:{Field:'/src/admin/system-export-field#SystemExportField'}}},
   ],
 }

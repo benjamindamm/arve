@@ -45,6 +45,8 @@ Leite im Entwurfsmodus eine konsistente Auswahl aus diesen Aufgaben ab. Begründ
 
 ## Dialog, Tiefe und Darstellung
 
+In Arve stehen dafür die allgemeinen [CMS-Bausteine für Skala und Abstandsanwendung](references/cms-spacing.md) bereit. Nutze eigene Werte und beschriftete Beziehungen; die Skala allein ersetzt die Anordnung nicht. Innenraum, Nähe zur Hilfe, Gruppentrennung und Abstand zum Umfeld getrennt befüllen. Proben statt zusätzlicher langer Werteprosa verwenden; dieselbe Aussage nicht als Vorlagenvorspann und als Kapiteltext wiederholen.
+
 Lies Quellen vor Rückfragen. Beginne mit offenen Entscheidungen, die andere Fragen freischalten: Umfang, führende Definitionen, tatsächliche Skala, Gruppierungsaufgaben und Nutzung. Frage in kleinen zusammenhängenden Bündeln. „Noch nicht entschieden“ ist ein gültiges Ergebnis. Vorschläge sind nicht angenommen, nur weil sie angeboten wurden. Präzise Nutzerangaben direkt festhalten; folgenreiche neue Entscheidungen kurz zur Korrektur zusammenfassen. Keine Nutzerantworten, Zuständigkeiten oder Freigaben simulieren.
 
 Grundfragen sichern die Orientierung für den beauftragten Bereich. Bedingte Fragen vertiefen tatsächlich relevante Kontexte; unbekannter Bedarf bleibt unbekannt. Unterscheide aktuelle ungeregelte Anwendungen, offene Prüfungen und mögliche spätere Erweiterungen. Vertiefungen dürfen ausführlich begründen, vergleichen und Grenzfälle erklären. Es gibt keine feste Seitenlänge, Anzahl Stufen, Anzahl Beispiele oder vorgeschriebene Seitenaufteilung.

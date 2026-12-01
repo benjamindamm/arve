@@ -7,9 +7,13 @@ import { MessageComparison } from './message-comparison'
 import { WorkflowStudy } from './workflow-study'
 import { ComponentStudy } from './component-studies'
 import { FoundationStudy } from './foundation-studies'
+import {ColorPalette,ContrastComparison} from './color-blocks'
+import {TypographySpecimen,SpacingScale,SpacingExample} from './type-spacing-blocks'
+import {ComponentSpecimen} from './component-specimen'
+import {LayoutSpecimen} from './layout-specimen'
 
 type Block = NonNullable<Page['content']>[number]
-type ContentBlock = Extract<Block, { blockType: 'text' | 'study' | 'componentStudy' | 'workflowStudy' | 'messageComparison' }> |
+type ContentBlock = Extract<Block, { blockType: 'text' | 'study' | 'componentStudy' | 'workflowStudy' | 'messageComparison' | 'colorPalette' | 'contrastComparison' | 'typographySpecimen' | 'spacingScale' | 'spacingExample' | 'layoutSpecimen' | 'componentSpecimen' }> |
   (Omit<Extract<Block, { blockType: 'guideline' }>, 'image'> & {
     image?: number | { url?: string | null; alt: string } | null
   })
@@ -17,6 +21,13 @@ type ContentBlock = Extract<Block, { blockType: 'text' | 'study' | 'componentStu
 export function Content({ blocks }: { blocks?: ContentBlock[] | null }) {
   return blocks?.map((block, index) => {
     const key = block.id ?? index
+    if(block.blockType==='colorPalette')return <ColorPalette key={key} {...block}/>
+    if(block.blockType==='contrastComparison')return <ContrastComparison key={key} {...block}/>
+    if(block.blockType==='typographySpecimen')return <TypographySpecimen key={key} {...block}/>
+    if(block.blockType==='spacingScale')return <SpacingScale key={key} {...block}/>
+    if(block.blockType==='spacingExample')return <SpacingExample key={key} {...block}/>
+    if(block.blockType==='componentSpecimen')return <ComponentSpecimen key={key} {...block}/>
+    if(block.blockType==='layoutSpecimen')return <LayoutSpecimen key={key} {...block}/>
     if (block.blockType === 'text') {
       return <RichText key={key} data={block.body} className="rich-text" />
     }

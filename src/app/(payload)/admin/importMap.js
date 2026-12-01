@@ -1,3 +1,4 @@
+import { SystemExportField as SystemExportField_5493df07fb7f9e3e834cf2cb222826b5 } from '../../../../src/admin/system-export-field'
 import { ContractPicker as ContractPicker_9757f07ed861bd3f3ac709af728c6fb3 } from '../../../../src/contracts/payload/contract-picker'
 import { RscEntryLexicalCell as RscEntryLexicalCell_44fe37237e0ebf4470c9990d8cb7b07e } from '@payloadcms/richtext-lexical/rsc'
 import { RscEntryLexicalField as RscEntryLexicalField_44fe37237e0ebf4470c9990d8cb7b07e } from '@payloadcms/richtext-lexical/rsc'
@@ -26,6 +27,7 @@ import { CollectionCards as CollectionCards_f9c02e79a4aed9a3924487c0cd4cafb1 } f
 
 /** @type import('payload').ImportMap */
 export const importMap = {
+  "/src/admin/system-export-field#SystemExportField": SystemExportField_5493df07fb7f9e3e834cf2cb222826b5,
   "/src/contracts/payload/contract-picker#ContractPicker": ContractPicker_9757f07ed861bd3f3ac709af728c6fb3,
   "@payloadcms/richtext-lexical/rsc#RscEntryLexicalCell": RscEntryLexicalCell_44fe37237e0ebf4470c9990d8cb7b07e,
   "@payloadcms/richtext-lexical/rsc#RscEntryLexicalField": RscEntryLexicalField_44fe37237e0ebf4470c9990d8cb7b07e,

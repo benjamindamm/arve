@@ -7,6 +7,10 @@ import type { CollectionConfig, Field } from 'payload'
 import { pageTemplates } from '../docs/page-templates'
 import { componentTemplateHelp } from '../docs/component-standard'
 import {editorialStates} from '../docs/editorial'
+import {colorPaletteBlock,contrastComparisonBlock} from './color-blocks'
+import {typographySpecimenBlock,spacingScaleBlock,spacingExampleBlock} from './type-spacing-blocks'
+import {componentSpecimenBlock} from './component-specimen'
+import {layoutSpecimenBlock} from './layout-specimen'
 
 export const Pages: CollectionConfig = {
   slug: 'pages',
@@ -62,6 +66,13 @@ export const Pages: CollectionConfig = {
       label: 'Inhalt',
       type: 'blocks',
       blocks: [
+        colorPaletteBlock,
+        contrastComparisonBlock,
+        typographySpecimenBlock,
+        spacingScaleBlock,
+        spacingExampleBlock,
+        layoutSpecimenBlock,
+        componentSpecimenBlock,
         {
           slug: 'study',
           labels: { singular: 'Gestaltungsstudie', plural: 'Gestaltungsstudien' },

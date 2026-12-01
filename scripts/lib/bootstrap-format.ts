@@ -1,3 +1,4 @@
+import {componentSpecimenIssue} from '../../src/docs/component-specimen-data'
 /** Portable pages, validated before opening a database connection. */
 import {readFile,stat} from 'node:fs/promises'
 import {createHash} from 'node:crypto'
@@ -8,6 +9,8 @@ import {Implementations} from '../../src/collections/Implementations'
 import {mapHomeTargets} from '../../src/docs/system-home-template'
 import {validSourceUrl} from '../../src/docs/external-sources'
 import {getContract} from '../../src/contracts/catalog'
+import {fontStackPattern} from '../../src/docs/type-spacing-data'
+import {layoutSpecimenIssue} from '../../src/docs/layout-specimen-data'
 import type {Snapshot} from './system-template'
 
 export class BootstrapFormatError extends Error {}
@@ -41,11 +44,13 @@ const richText=z.object({root:z.record(z.string(),z.unknown())}).strict().superR
 function fieldsSchema(fields:readonly any[]):z.ZodObject<any>{
   const shape:Record<string,z.ZodType>={}
   for(const field of fields){
-    if(!field.name||['ui','tabs','row','collapsible'].includes(field.type)||field.name==='publication')continue
+    // Payload adds these managed fields when the live CMS initializes. They are
+    // not portable content fields, including inside arrays and groups.
+    if(!field.name||['ui','tabs','row','collapsible'].includes(field.type)||['publication','id','createdAt','updatedAt','deletedAt'].includes(field.name))continue
     let schema:z.ZodType
     switch(field.type){
-      case 'text':case 'textarea':schema=z.string().max(field.maxLength??100000);if(field.required)schema=(schema as z.ZodString).refine(v=>!!v.trim(),'Non-empty text required.');break
-      case 'number':schema=z.number().finite();break
+      case 'text':case 'textarea':schema=z.string().max(field.maxLength??100000);if(field.custom?.portableFormat==='opaque-srgb')schema=(schema as z.ZodString).regex(/^#[a-f0-9]{6}$/i,'Opaque six-digit sRGB color required.');if(field.custom?.portableFormat==='font-stack')schema=(schema as z.ZodString).regex(fontStackPattern,'Font names or fallback stack required.');if(field.required)schema=(schema as z.ZodString).refine(v=>!!v.trim(),'Non-empty text required.');break
+      case 'number':{let number=z.number().finite();if(field.min!=null)number=number.min(field.min);if(field.max!=null)number=number.max(field.max);schema=number;break}
       case 'checkbox':schema=z.boolean();break
       case 'select':{const values=field.options.map((v:any)=>typeof v==='string'?v:v.value);schema=z.enum(values);if(field.hasMany)schema=z.array(schema);break}
       case 'relationship':schema=slug;break
@@ -83,6 +88,8 @@ export function validateBootstrap(value:unknown):Snapshot {
   const fail=(path:string,message:string):never=>{throw new BootstrapFormatError(`${path}: ${message}`)}
   const pages=new Map<string,any>()
   for(const [i,page]of data.pages.entries()){
+    for(const [j,block]of (page.content??[]).entries())if(block.blockType==='componentSpecimen'){const issue=componentSpecimenIssue(block);if(issue)fail(`pages.${i}.content.${j}`,issue)}
+    for(const [j,block]of (page.content??[]).entries())if(block.blockType==='layoutSpecimen'){const issue=layoutSpecimenIssue(block);if(issue)fail(`pages.${i}.content.${j}`,issue)}
     if(pages.has(page.slug))fail(`pages.${i}.slug`,'Duplicate page slug.')
     pages.set(page.slug,page)
     if(page.system!=null&&page.system!==data.system.slug)fail(`pages.${i}.system`,'Page belongs to another system.')
@@ -111,4 +118,11 @@ export async function readBootstrapFile(file:string){
   let value:unknown
   try{value=JSON.parse(bytes.toString('utf8'))}catch{throw new BootstrapFormatError('Invalid JSON syntax.')}
   return {snapshot:validateBootstrap(value),sha256:createHash('sha256').update(bytes).digest('hex')}
+}
+
+/** Shared size limit for CLI files and authenticated admin downloads. */
+export function serializeBootstrap(snapshot:Snapshot){
+  const json=JSON.stringify(snapshot,null,2)+'\n'
+  if(Buffer.byteLength(json)>maxBootstrapBytes)throw new BootstrapFormatError('Export exceeds the 25 MiB initial import limit. No file was written.')
+  return json
 }

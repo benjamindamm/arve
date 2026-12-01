@@ -52,6 +52,8 @@ Grundfragen geben dem beauftragten Thema Orientierung. Bedingte Fragen werden au
 
 ## Ergebnis für Leser und Autoren
 
+Bei einer Ausarbeitung in Arve die allgemeine [Typografieprobe im CMS](references/cms-typography.md) mit den Werten des Zielsystems befüllen. Zeige Rollen beziehungsweise relevante Schnitte sichtbar und ergänze bei Bedarf einen gemeinsamen Textaufbau. Eine beschreibende Liste von Schriftgrössen ersetzt diese Proben nicht. Werte nicht noch einmal als lange Rezeptliste wiederholen; Vorlagenfelder dienen der Einordnung, die Proben zeigen die Anwendung. Andere Zielwerkzeuge bleiben möglich.
+
 Die folgenden fachlichen Teile sollen auffindbar sein; sie sind keine Pflichtreihenfolge sichtbarer Abschnitte:
 
 - Geltung, Quellen und Stand (TYP-01/02).

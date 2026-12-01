@@ -3,7 +3,7 @@ import {writeFile} from 'node:fs/promises'
 import {resolve} from 'node:path'
 import {parseArgs} from 'node:util'
 import {databaseURI} from '../docker/database-uri.mjs'
-import {BootstrapFormatError,maxBootstrapBytes} from './lib/bootstrap-format'
+import {BootstrapFormatError,serializeBootstrap} from './lib/bootstrap-format'
 import {exportSystem} from './lib/export-system'
 
 let payload:any
@@ -18,8 +18,7 @@ try{
     payload=await connect(uri)
     const snapshot=await exportSystem(payload,values.system,values.state)
     const file=resolve(values.out)
-    const json=JSON.stringify(snapshot,null,2)+'\n'
-    if(Buffer.byteLength(json)>maxBootstrapBytes)throw new BootstrapFormatError('Export exceeds the 25 MiB initial import limit. No file was written.')
+    const json=serializeBootstrap(snapshot)
     await writeFile(file,json,{flag:'wx',mode:0o600})
     console.log(JSON.stringify({status:'exported',system:snapshot.system.slug,state:values.state,pages:snapshot.pages.length,implementations:snapshot.implementations.length,file,databaseWrites:false}))
   }

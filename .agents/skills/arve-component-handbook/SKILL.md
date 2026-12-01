@@ -1,0 +1,34 @@
+---
+name: arve-component-handbook
+description: Erarbeite oder prüfe eine Komponentenseite im UX-Handbuch mit Einsatz, anschaulichen Varianten und Zuständen, Beschriftung und Bedienung. Für beliebige Zielsysteme, auch ohne UI-Contracts; nicht zur Implementierung einer Komponentenbibliothek.
+---
+
+# Komponenten im Handbuch erklären
+
+Kläre Zielsystem, Komponente und Quellen. Lies die vorhandene Seite und gezielt ihre Grundlagen. Unterscheide belegte Regeln, delegierte Entwurfsentscheidungen und offene Fragen. Keine Inhalte aus dem Referenzsystem kopieren. Eine einzelne bekannte Variante reicht; keine zusätzlichen Grössen oder Zustände erfinden.
+
+## Inhalt erarbeiten
+
+Beantworte am konkreten Element:
+
+- **Einsatz:** Welche Aufgabe erfüllt es? Wann passt eine andere Komponente besser?
+- **Beispiel:** Wie sieht ein realistischer, beschrifteter Anwendungsfall aus?
+- **Aufbau:** Welche Teile sind erforderlich, welche ergänzend?
+- **Varianten:** Was ändert sich bewusst, und wann wird welche Variante verwendet?
+- **Zustände:** Was zeigt Verfügbarkeit, Fokus, Fehler und gegebenenfalls Auswahl oder Verarbeitung?
+- **Beschriftung:** Was steht in Label, Hilfe und Rückmeldung?
+- **Bedienung:** Welche Eingaben, Tastaturhandlungen und Fokuswechsel sind vorgesehen?
+- **Semantik:** Welche Rolle und welcher zugängliche Name sind erforderlich?
+- **Quellen:** Worauf beruhen die Aussagen, was ist noch nicht nachgewiesen?
+
+In Arve diese Fragen mit den bestehenden Abschnittsschlüsseln `usage`, `example`, `anatomy`, `variants`, `states`, `labels`, `keyboard`, `semantics`, `sources` verbinden. Die Schlüssel strukturieren die Seite; nicht zu jeder Frage lange Texte schreiben. Unbekanntes offen lassen.
+
+## Zeigen statt wiederholen
+
+Für Arve die [Komponentenproben im CMS](references/cms-component-specimens.md) nutzen. Werte und Inhalte gehören dem Zielsystem. Varianten bei gleichem Zustand, Zustände derselben Variante vergleichen. Relevante Kombinationen wie Fehler mit Fokus sichtbar machen. Aussagen neben der Probe auf die Entscheidung begrenzen; dargestellte Werte nicht nochmals als Fliesstext wiederholen.
+
+Bei anderen Komponenten ein geeignetes vorhandenes Darstellungsformat wählen oder die Lücke benennen. Keine Eingabefeldprobe als Ersatz für beliebige komplexe Widgets verwenden. UI-Contracts sind optional: Nur ausdrücklich gewählte, vorhandene Bindungen lesen und Implementierungsnachweise von Gestaltungsvorgaben trennen.
+
+## Prüfen
+
+Desktop und schmale Ansicht prüfen: Beschriftungen, lange Inhalte, Rückmeldungen und Fokusdarstellung bleiben lesbar, ohne dass die Seite seitlich scrollt. Statische Proben sind keine interaktiven Tests. Keine Bibliothekskonformität aus nativen HTML-Proben ableiten. Portabler Export und MCP müssen die Werte und Zustände einschliesslich eingeklappter Proben vollständig liefern.

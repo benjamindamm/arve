@@ -354,6 +354,182 @@ export interface Page {
   content?:
     | (
         | {
+            title: string;
+            description?: string | null;
+            colors: {
+              name: string;
+              value: string;
+              token?: string | null;
+              usage?: string | null;
+              id?: string | null;
+            }[];
+            source?: string | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'colorPalette';
+          }
+        | {
+            title: string;
+            description?: string | null;
+            /**
+             * Weitere Paare bleiben aufklappbar. Alle Paare sind über MCP lesbar.
+             */
+            initiallyVisible?: number | null;
+            pairs: {
+              label: string;
+              preview: 'text' | 'action' | 'boundary' | 'focus';
+              foregroundName: string;
+              foreground: string;
+              backgroundName: string;
+              background: string;
+              sample?: string | null;
+              /**
+               * Z. B. 4,5. Leer lassen, solange kein Ziel festgelegt ist. Ergebnis wird aus den Farben berechnet.
+               */
+              target?: number | null;
+              context?: string | null;
+              id?: string | null;
+            }[];
+            source?: string | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'contrastComparison';
+          }
+        | {
+            title: string;
+            description?: string | null;
+            /**
+             * Verwendet im Projekt verfügbare oder lokal installierte Schriften. Lädt keine Schriftdatei.
+             */
+            fontFamily: string;
+            mode: 'comparison' | 'composition';
+            gapRem?: number | null;
+            samples: {
+              role: string;
+              sample: string;
+              sizeRem: number;
+              lineHeight: number;
+              weight: number;
+              letterSpacingEm: number;
+              italic?: boolean | null;
+              maxWidthCh?: number | null;
+              usage?: string | null;
+              id?: string | null;
+            }[];
+            source?: string | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'typographySpecimen';
+          }
+        | {
+            title: string;
+            description?: string | null;
+            steps: {
+              name: string;
+              valueRem: number;
+              token?: string | null;
+              usage?: string | null;
+              id?: string | null;
+            }[];
+            source?: string | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'spacingScale';
+          }
+        | {
+            title: string;
+            description?: string | null;
+            paddingRem: number;
+            labelGapRem: number;
+            helpGapRem: number;
+            groupGapRem: number;
+            outerGapRem: number;
+            groups: {
+              label: string;
+              value: string;
+              help?: string | null;
+              id?: string | null;
+            }[];
+            source?: string | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'spacingExample';
+          }
+        | {
+            title: string;
+            description?: string | null;
+            arrangement: 'main-sidebar' | 'grid' | 'single' | 'sections';
+            containerMaxRem: number;
+            gapRem: number;
+            showNarrow?: boolean | null;
+            breakpointRem?: number | null;
+            narrowGapRem?: number | null;
+            mainMinRem?: number | null;
+            sidebarRem?: number | null;
+            singleMaxRem?: number | null;
+            columns?: number | null;
+            narrowColumns?: number | null;
+            regions: {
+              role: 'header' | 'navigation' | 'main' | 'aside' | 'card' | 'section' | 'footer';
+              label: string;
+              /**
+               * Für Inhaltsbereiche erforderlich. Kopf, Navigation und Abschluss können nur einen Titel tragen.
+               */
+              content?: string | null;
+              actionLabel?: string | null;
+              id?: string | null;
+            }[];
+            behavior?: string | null;
+            source?: string | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'layoutSpecimen';
+          }
+        | {
+            title: string;
+            description?: string | null;
+            kind: 'input' | 'textarea' | 'button' | 'checkbox';
+            axis: 'variants' | 'states';
+            recipe: {
+              minHeightRem: number;
+              paddingXRem: number;
+              paddingYRem: number;
+              radiusRem: number;
+              fontSizeRem: number;
+              maxWidthRem: number;
+              ringWidthPx: number;
+              ringOffsetPx: number;
+              background: string;
+              foreground: string;
+              border: string;
+              focus: string;
+              error: string;
+              hoverBorder: string;
+            };
+            samples: {
+              title: string;
+              variant: string;
+              label: string;
+              state: 'rest' | 'hover' | 'focus' | 'invalid' | 'invalid-focus' | 'readonly' | 'disabled';
+              value?: string | null;
+              help?: string | null;
+              error?: string | null;
+              reason?: string | null;
+              checked?: boolean | null;
+              minHeightRem?: number | null;
+              paddingXRem?: number | null;
+              radiusRem?: number | null;
+              background?: string | null;
+              foreground?: string | null;
+              border?: string | null;
+              id?: string | null;
+            }[];
+            source?: string | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'componentSpecimen';
+          }
+        | {
             kind: 'overview' | 'colors' | 'themes' | 'typography' | 'spacing' | 'shape' | 'icons' | 'motion';
             title: string;
             /**
@@ -853,6 +1029,193 @@ export interface PagesSelect<T extends boolean = true> {
   content?:
     | T
     | {
+        colorPalette?:
+          | T
+          | {
+              title?: T;
+              description?: T;
+              colors?:
+                | T
+                | {
+                    name?: T;
+                    value?: T;
+                    token?: T;
+                    usage?: T;
+                    id?: T;
+                  };
+              source?: T;
+              id?: T;
+              blockName?: T;
+            };
+        contrastComparison?:
+          | T
+          | {
+              title?: T;
+              description?: T;
+              initiallyVisible?: T;
+              pairs?:
+                | T
+                | {
+                    label?: T;
+                    preview?: T;
+                    foregroundName?: T;
+                    foreground?: T;
+                    backgroundName?: T;
+                    background?: T;
+                    sample?: T;
+                    target?: T;
+                    context?: T;
+                    id?: T;
+                  };
+              source?: T;
+              id?: T;
+              blockName?: T;
+            };
+        typographySpecimen?:
+          | T
+          | {
+              title?: T;
+              description?: T;
+              fontFamily?: T;
+              mode?: T;
+              gapRem?: T;
+              samples?:
+                | T
+                | {
+                    role?: T;
+                    sample?: T;
+                    sizeRem?: T;
+                    lineHeight?: T;
+                    weight?: T;
+                    letterSpacingEm?: T;
+                    italic?: T;
+                    maxWidthCh?: T;
+                    usage?: T;
+                    id?: T;
+                  };
+              source?: T;
+              id?: T;
+              blockName?: T;
+            };
+        spacingScale?:
+          | T
+          | {
+              title?: T;
+              description?: T;
+              steps?:
+                | T
+                | {
+                    name?: T;
+                    valueRem?: T;
+                    token?: T;
+                    usage?: T;
+                    id?: T;
+                  };
+              source?: T;
+              id?: T;
+              blockName?: T;
+            };
+        spacingExample?:
+          | T
+          | {
+              title?: T;
+              description?: T;
+              paddingRem?: T;
+              labelGapRem?: T;
+              helpGapRem?: T;
+              groupGapRem?: T;
+              outerGapRem?: T;
+              groups?:
+                | T
+                | {
+                    label?: T;
+                    value?: T;
+                    help?: T;
+                    id?: T;
+                  };
+              source?: T;
+              id?: T;
+              blockName?: T;
+            };
+        layoutSpecimen?:
+          | T
+          | {
+              title?: T;
+              description?: T;
+              arrangement?: T;
+              containerMaxRem?: T;
+              gapRem?: T;
+              showNarrow?: T;
+              breakpointRem?: T;
+              narrowGapRem?: T;
+              mainMinRem?: T;
+              sidebarRem?: T;
+              singleMaxRem?: T;
+              columns?: T;
+              narrowColumns?: T;
+              regions?:
+                | T
+                | {
+                    role?: T;
+                    label?: T;
+                    content?: T;
+                    actionLabel?: T;
+                    id?: T;
+                  };
+              behavior?: T;
+              source?: T;
+              id?: T;
+              blockName?: T;
+            };
+        componentSpecimen?:
+          | T
+          | {
+              title?: T;
+              description?: T;
+              kind?: T;
+              axis?: T;
+              recipe?:
+                | T
+                | {
+                    minHeightRem?: T;
+                    paddingXRem?: T;
+                    paddingYRem?: T;
+                    radiusRem?: T;
+                    fontSizeRem?: T;
+                    maxWidthRem?: T;
+                    ringWidthPx?: T;
+                    ringOffsetPx?: T;
+                    background?: T;
+                    foreground?: T;
+                    border?: T;
+                    focus?: T;
+                    error?: T;
+                    hoverBorder?: T;
+                  };
+              samples?:
+                | T
+                | {
+                    title?: T;
+                    variant?: T;
+                    label?: T;
+                    state?: T;
+                    value?: T;
+                    help?: T;
+                    error?: T;
+                    reason?: T;
+                    checked?: T;
+                    minHeightRem?: T;
+                    paddingXRem?: T;
+                    radiusRem?: T;
+                    background?: T;
+                    foreground?: T;
+                    border?: T;
+                    id?: T;
+                  };
+              source?: T;
+              id?: T;
+              blockName?: T;
+            };
         study?:
           | T
           | {

@@ -14,6 +14,10 @@ await cp('src',path.join(stage,'src'),{recursive:true})
 await cp('.agents/skills',path.join(stage,'.agents/skills'),{recursive:true})
 await mkdir(path.join(stage,'scripts/content'),{recursive:true})
 await cp('scripts/content/handbook-snapshot.json',path.join(stage,'scripts/content/handbook-snapshot.json'))
+// Type checking also follows the CMS collection definitions into the admin
+// export helpers. These dependencies are not public download/API routes.
+await mkdir(path.join(stage,'scripts/lib'),{recursive:true})
+for(const file of ['bootstrap-format.ts','export-system.ts','system-template.ts'])await cp(path.join('scripts/lib',file),path.join(stage,'scripts/lib',file))
 await cp('docs/handbook/design-resources/manifest.json',path.join(stage,'docs/handbook/design-resources/manifest.json'),{recursive:true})
 try { await cp('public',path.join(stage,'public'),{recursive:true}) } catch(error) { if(error.code!=='ENOENT')throw error }
 await mkdir(path.join(stage,'public'),{recursive:true})

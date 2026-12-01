@@ -7,13 +7,13 @@ const pick=(v:any,fields:string[])=>clean(Object.fromEntries(fields.filter(key=>
 const id=(value:any)=>typeof value==='object'?value?.id:value
 
 /** Consistent read-only snapshot. No CMS content, approvals or reference files change. */
-export async function exportSystem(payload:any,slug:string,state:'latest'|'published'='latest'){
-  assert(/^[a-z][a-z0-9-]{0,79}$/.test(slug),'Invalid design-system slug.')
+export async function exportSystem(payload:any,identity:string|number,state:'latest'|'published'='latest'){
+  assert(typeof identity==='number'?Number.isSafeInteger(identity)&&identity>0:/^[a-z][a-z0-9-]{0,79}$/.test(identity),'Invalid design-system identifier.')
   const tx=await payload.db.beginTransaction({isolationLevel:'repeatable read',accessMode:'read only'})
   assert(tx,'Export requires a read-only database transaction.')
   const req={transactionID:tx},draft=state==='latest'
   try{
-    const {docs:[system]}=await payload.find({collection:'design-systems',where:{slug:{equals:slug}},depth:0,limit:1,req})
+    const {docs:[system]}=await payload.find({collection:'design-systems',where:typeof identity==='number'?{id:{equals:identity}}:{slug:{equals:identity}},depth:0,limit:1,req})
     assert(system,'Design system not found.')
     const {docs:pages}=await payload.find({collection:'pages',where:{and:[{designSystem:{equals:system.id}},...(!draft?[{_status:{equals:'published'}}]:[])]},draft,depth:0,pagination:false,sort:'slug',req})
     assert(pages.length,'No pages in the selected export state.')

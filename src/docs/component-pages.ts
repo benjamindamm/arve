@@ -85,7 +85,7 @@ export async function listPublishedComponents(system: string) {
 
 export function publicContent(content: Page['content']) {
   return content?.map((block) => {
-      if (block.blockType === 'text' || block.blockType === 'study' || block.blockType === 'componentStudy' || block.blockType === 'workflowStudy' || block.blockType === 'messageComparison') return block
+      if (block.blockType !== 'guideline') return block
       const image = block.image
       return {
         ...block,

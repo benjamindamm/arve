@@ -11,6 +11,17 @@ const admin=new pg.Client({connectionString:uri});await admin.connect()
 const directory=await mkdtemp(join(tmpdir(),'arve-bootstrap-json-'))
 const file=join(directory,'system.json')
 const example=JSON.parse(await readFile('docs/deployment/examples/system.json','utf8'))
+// Exercise portable nested color rows through real initial import and export.
+const componentSample={blockType:'componentSpecimen',title:'Own field',kind:'input',axis:'states',recipe:{minHeightRem:2.75,paddingXRem:.75,paddingYRem:.5,radiusRem:.375,fontSizeRem:1,maxWidthRem:36,ringWidthPx:3,ringOffsetPx:2,background:'#FFFFFF',foreground:'#24342F',border:'#66786F',focus:'#6336B3',error:'#A82F32',hoverBorder:'#24342F'},samples:[{title:'Error',variant:'Regular',state:'invalid-focus',label:'Name',error:'Enter a name.'},{title:'Unavailable',variant:'Regular',state:'disabled',label:'Name',reason:'Select a type first.'}]}
+example.pages[1].content.push(
+  componentSample,
+  {blockType:'colorPalette',title:'Imported colors',colors:[{name:'Ink',value:'#123456',token:'text.strong'}]},
+  {blockType:'contrastComparison',title:'Imported pairs',pairs:[{label:'Reading',preview:'text',foregroundName:'Ink',foreground:'#123456',backgroundName:'Paper',background:'#FFFFFF',target:4.5}]},
+  {blockType:'typographySpecimen',title:'Imported text',fontFamily:'system-ui, sans-serif',mode:'comparison',samples:[{role:'Body',sample:'Own text',sizeRem:1,lineHeight:1.5,weight:400,letterSpacingEm:0}]},
+  {blockType:'spacingScale',title:'Imported scale',steps:[{name:'Close',valueRem:.25}]},
+  {blockType:'spacingExample',title:'Imported spacing',paddingRem:1,labelGapRem:.5,helpGapRem:.25,groupGapRem:1.5,outerGapRem:2,groups:[{label:'First',value:'One'},{label:'Second',value:'Two'}]},
+  {blockType:'layoutSpecimen',title:'Imported layout',arrangement:'main-sidebar',containerMaxRem:75,gapRem:3,mainMinRem:35,sidebarRem:20,breakpointRem:58,narrowGapRem:2,regions:[{role:'main',label:'Task',content:'Own task'},{role:'aside',label:'Context',content:'Own context'}]},
+)
 // Imported source approval must never become a new system's approval.
 example.pages[0]._status='published';example.pages[0].editorialStatus='checked'
 const databases:string[]=[]

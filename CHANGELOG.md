@@ -4,6 +4,16 @@
 
 ## [Unreleased]
 
+- CMS-Komponentenproben für Varianten und Zustände mit eigenen Darstellungswerten, validierten Vergleichen und vollständigem MCP-Abruf; allgemeiner Komponenten-Autoren-Skill.
+
+- Allgemeine CMS-Layoutprobe mit eigenen Bereichen, vier Anordnungsfamilien, breiten/schmalen Schemata, Geometrieprüfung und vollständigem MCP-Text; Layout-Autoren-Skill ergänzt.
+
+- Wiederverwendbare Typografieproben für Rollen, Schnitte und Textzusammenhänge sowie Abstandsskalen und Feldgruppenskizzen; eigene Werte im CMS, im Portal und über MCP, mit aktualisierten Autoren-Skills.
+
+- Wiederverwendbare CMS-Bausteine für eigene Farbproben und Kontrastvergleiche mit berechneten Ergebnissen, Ausgabe über Portal und MCP sowie aktualisiertem Farb-Autoren-Skill.
+
+- JSON-Download pro Design-System in der Admin-Oberfläche, mit Rechteprüfung und Auswahl des gespeicherten oder veröffentlichten Standes.
+
 - Schreibgeschützter JSON-Export eines frei gewählten Design-Systems aus der Datenbank, kompatibel mit dem Erstimport.
 
 - Validierter JSON-Erstimport über `.env`, atomarer Importnachweis und Schutz bestehender Inhalte beim Neustart.
