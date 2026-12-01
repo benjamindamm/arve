@@ -4,6 +4,8 @@
 
 ## [Unreleased]
 
+- Schreibgeschützter JSON-Export eines frei gewählten Design-Systems aus der Datenbank, kompatibel mit dem Erstimport.
+
 - Validierter JSON-Erstimport über `.env`, atomarer Importnachweis und Schutz bestehender Inhalte beim Neustart.
 
 - Dockerfile und Compose-Deployment mit konfigurierbarer Datenbank, dauerhaftem Upload-Speicher und Healthcheck.

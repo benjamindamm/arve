@@ -1,0 +1,39 @@
+import assert from 'node:assert/strict'
+import {mapHomeTargets} from '../../src/docs/system-home-template'
+import {BootstrapFormatError,validateBootstrap} from './bootstrap-format'
+
+const clean=(v:any):any=>Array.isArray(v)?v.map(clean):v&&typeof v==='object'?Object.fromEntries(Object.entries(v).filter(([key,value])=>!['id','createdAt','updatedAt'].includes(key)&&value!=null).map(([key,value])=>[key,clean(value)])):v
+const pick=(v:any,fields:string[])=>clean(Object.fromEntries(fields.filter(key=>v[key]!=null).map(key=>[key,v[key]])))
+const id=(value:any)=>typeof value==='object'?value?.id:value
+
+/** Consistent read-only snapshot. No CMS content, approvals or reference files change. */
+export async function exportSystem(payload:any,slug:string,state:'latest'|'published'='latest'){
+  assert(/^[a-z][a-z0-9-]{0,79}$/.test(slug),'Invalid design-system slug.')
+  const tx=await payload.db.beginTransaction({isolationLevel:'repeatable read',accessMode:'read only'})
+  assert(tx,'Export requires a read-only database transaction.')
+  const req={transactionID:tx},draft=state==='latest'
+  try{
+    const {docs:[system]}=await payload.find({collection:'design-systems',where:{slug:{equals:slug}},depth:0,limit:1,req})
+    assert(system,'Design system not found.')
+    const {docs:pages}=await payload.find({collection:'pages',where:{and:[{designSystem:{equals:system.id}},...(!draft?[{_status:{equals:'published'}}]:[])]},draft,depth:0,pagination:false,sort:'slug',req})
+    assert(pages.length,'No pages in the selected export state.')
+    const byID=new Map(pages.map((page:any)=>[page.id,page.slug]))
+    const resolve=(value:any)=>{const slug=byID.get(id(value));assert(slug,'A referenced page is missing from the selected export state.');return slug}
+    assert(system.home,'Choose a home page for this system before exporting.')
+    const rows=pages.map((page:any)=>{
+      const row=pick(page,['title','pageType','template','homeTemplate','externalLinks','order','summary','editorialStatus','editorialNote','editorialOwner','component','contract','demo','slug','content','_status'])
+      row.system=system.slug
+      if(page.parent!=null)row.parent=resolve(page.parent)
+      if(row.homeTemplate)row.homeTemplate=mapHomeTargets(row.homeTemplate,resolve)
+      if(row.content?.some((block:any)=>block.blockType==='guideline'&&block.image!=null))throw new BootstrapFormatError('Pages contain uploaded media; the initial JSON import currently supports content and external links only. No incomplete export was written.')
+      return row
+    })
+    const componentIDs=pages.filter((page:any)=>page.pageType==='component').map((page:any)=>page.id)
+    const implementations=componentIDs.length?(await payload.find({collection:'implementations',where:{and:[{componentPage:{in:componentIDs}},...(!draft?[{_status:{equals:'published'}}]:[])]},draft,depth:0,pagination:false,sort:'id',req})).docs:[]
+    const snapshot={format:1,capturedAt:new Date().toISOString(),
+      system:{...pick(system,['slug','name','description','theme','componentRelease']),home:resolve(system.home)},
+      pages:rows,implementations:implementations.map((impl:any)=>({...pick(impl,['name','editorialStatus','platform','releaseStatus','packageName','packageVersion','owner','contexts','contract','verification','_status']),componentPage:resolve(impl.componentPage)})),media:[],
+    }
+    return validateBootstrap(snapshot)
+  }finally{await payload.db.rollbackTransaction(tx)}
+}

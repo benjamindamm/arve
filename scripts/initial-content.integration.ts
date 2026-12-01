@@ -55,6 +55,29 @@ try{
     assert.deepEqual(await content(target.db),before)
     assert.deepEqual((await target.db.query('SELECT * FROM _pages_v ORDER BY id')).rows,versions)
     assert.equal((await target.db.query('SELECT name FROM design_systems WHERE slug=$1',[example.system.slug])).rows[0].name,example.system.name)
+
+    // Export the actual edited system, then restore it into another empty database.
+    const exported=join(directory,'exported.json'),exportAgain=join(directory,'restored.json')
+    const exportFrom=(uri:string,out:string,state='latest')=>spawnSync(process.execPath,['--import','tsx','scripts/export-system.ts','--system',example.system.slug,'--out',out,'--state',state],{encoding:'utf8',timeout:60000,env:{...process.env,NODE_ENV:'production',DATABASE_URI:uri}})
+    ok(exportFrom(target.uri,exported))
+    const sourceJSON=JSON.parse(await readFile(exported,'utf8'))
+    assert.equal(sourceJSON.pages.find((p:any)=>p.slug==='mein-system-farben').summary,'Editorial change survives restart')
+    assert.equal(sourceJSON.pages.find((p:any)=>p.slug==='mein-system-farben').parent,example.system.home)
+    const originalBytes=await readFile(exported)
+    assert.notEqual(exportFrom(target.uri,exported).status,0,'Existing export files must not be overwritten')
+    assert.deepEqual(await readFile(exported),originalBytes)
+    assert.notEqual(exportFrom(target.uri,join(directory,'published.json'),'published').status,0,'A draft-only system has no published snapshot')
+    assert.deepEqual(await content(target.db),before,'Export must not change source pages')
+    assert.deepEqual((await target.db.query('SELECT * FROM _pages_v ORDER BY id')).rows,versions,'Export must not create or update versions')
+    const restored=await database()
+    try{
+      await writeFile(file,originalBytes);ok(run(restored.uri))
+      ok(exportFrom(restored.uri,exportAgain))
+      const restoredJSON=JSON.parse(await readFile(exportAgain,'utf8'))
+      delete sourceJSON.capturedAt;delete restoredJSON.capturedAt
+      assert.deepEqual(restoredJSON,sourceJSON,'Round trip must retain content, templates, sources and slug relationships')
+    }finally{await restored.db.end()}
+
     await target.db.query('DELETE FROM public.arve_bootstrap_imports')
     const collision=run(target.uri);assert.notEqual(collision.status,0);assert.match(collision.stderr,/already exists/)
     assert.deepEqual(await content(target.db),before)
@@ -72,7 +95,7 @@ try{
     ok(run(rollback.uri))
     assert.equal((await rollback.db.query('SELECT count(*) FROM pages')).rows[0].count,'2')
   }finally{await rollback.db.end()}
-  console.log('PASS: JSON prevalidation before database access, empty production database, draft import with relationships, atomic receipt, restart and changed-file preservation, target collision rejection, full rollback and retry.')
+  console.log('PASS: JSON prevalidation, empty production database, draft relationships, atomic receipt, restart preservation, read-only system export and full round trip, output overwrite protection, target collision rejection, rollback and retry.')
 }finally{
   for(const name of databases)await admin.query('DROP DATABASE IF EXISTS "'+name+'" WITH (FORCE)')
   await admin.end();await rm(directory,{recursive:true,force:true})

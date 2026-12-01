@@ -13,7 +13,7 @@ import type {Snapshot} from './system-template'
 export class BootstrapFormatError extends Error {}
 const slug=z.string().regex(/^[a-z][a-z0-9-]{0,79}$/)
 const hash=z.string().regex(/^[a-f0-9]{64}$/)
-const MAX_BYTES=25*1024*1024
+export const maxBootstrapBytes=25*1024*1024
 const nodeTypes=new Set(['root','paragraph','heading','text','linebreak','tab','list','listitem','link','autolink','quote','horizontalrule','code','code-highlight'])
 function safeLink(value:unknown):boolean {
   if(typeof value!=='string'||!value||/[\u0000-\u0020\u007f]/.test(value))return false
@@ -105,9 +105,9 @@ export function validateBootstrap(value:unknown):Snapshot {
 }
 export async function readBootstrapFile(file:string){
   const info=await stat(file)
-  if(!info.isFile()||info.size>MAX_BYTES)throw new BootstrapFormatError('Bootstrap JSON must be a regular file no larger than 25 MiB.')
+  if(!info.isFile()||info.size>maxBootstrapBytes)throw new BootstrapFormatError('Bootstrap JSON must be a regular file no larger than 25 MiB.')
   const bytes=await readFile(file)
-  if(bytes.length>MAX_BYTES)throw new BootstrapFormatError('Bootstrap JSON exceeds 25 MiB.')
+  if(bytes.length>maxBootstrapBytes)throw new BootstrapFormatError('Bootstrap JSON exceeds 25 MiB.')
   let value:unknown
   try{value=JSON.parse(bytes.toString('utf8'))}catch{throw new BootstrapFormatError('Invalid JSON syntax.')}
   return {snapshot:validateBootstrap(value),sha256:createHash('sha256').update(bytes).digest('hex')}

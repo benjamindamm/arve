@@ -56,6 +56,7 @@ Portal und MCP lesen denselben veröffentlichten Stand. Umfangreiche Inhalte wer
 Die shadcn-Referenz zeigt eine mögliche Ausarbeitung. Eine Kopie bekommt eigene Seiten und beginnt als Entwurf. Regeln und Beispiele können anschliessend für das Zielsystem angepasst werden.
 
 - [Referenz kopieren oder als Paket weitergeben](docs/handbook/reference-template.md)
+- [Eigenes System als JSON exportieren](docs/deployment/system-export.md)
 - [Inhalte, Vorlagen, Rechte und Veröffentlichung](docs/operations.md)
 
 ### Autoren-Skills

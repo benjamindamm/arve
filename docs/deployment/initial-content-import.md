@@ -4,6 +4,8 @@
 
 ## Datei vorbereiten und prüfen
 
+Ein vorhandenes Design-System lässt sich mit [system:export aus der Datenbank exportieren](system-export.md).
+
 Das [Formatbeispiel](examples/system.json) enthält ein System mit Startseite, Unterseite, Inhaltsblock und externer Quelle. Es benötigt keine UI Contracts.
 
 ```sh
