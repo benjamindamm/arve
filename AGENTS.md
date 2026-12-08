@@ -12,6 +12,9 @@ Bearbeite den konkreten Nutzerauftrag. Plane, implementiere und veröffentliche 
 | Betrieb, Rechte, Veröffentlichungen | [Betrieb](docs/operations.md) |
 | Export und Erstimport | [Systemexport](docs/deployment/system-export.md), [Erstimport](docs/deployment/initial-content-import.md) |
 | UI Contracts anbinden | [Connector](docs/contracts/connector-usage.md) |
+| Seitendarstellungen prüfen | [Seitendarstellungen](docs/contracts/page-presentations.md) |
+| Suchmetadaten pflegen | [Suchmetadaten](docs/contracts/search-metadata.md) |
+| Autoren-Skills paketieren | [Skill-Pakete](docs/contracts/skill-packages.md) |
 | MCP ändern | [Gezieltes Lesen](docs/mcp/progressive-reading.md), danach betroffene Provider und Tests |
 | Container und Releases | [Docker](docs/deployment/docker.md), [Releases](docs/releases.md) |
 

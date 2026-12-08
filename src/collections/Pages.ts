@@ -15,6 +15,7 @@ import {arveRegistry} from '../modules/native'
 import {withPortableBlockIds} from '../modules/blocks'
 import {assignPortableBlockIds, enforceModuleBlocks} from '../modules/enforcement'
 import {validatePresentationBinding, validatePresentationCards} from '../modules/presentation-binding'
+import {validateSearchMetadata} from '../modules/search-metadata-binding'
 import {validateExampleBlocks} from '../modules/extension-validation'
 import {validateExternalEmbedBlocks} from '../modules/embed-validation'
 
@@ -26,7 +27,7 @@ export const Pages: CollectionConfig = {
   endpoints:[...pageTreeEndpoints,restoreDraftEndpoint('pages')],
   access: pageAccess,
   versions: { drafts: true, maxPerDoc: 0 },
-  hooks: { beforeOperation:[lockPageHierarchy,capturePublicationIntent],beforeChange:[enforcePublication,assignPortableBlockIds,enforceModuleBlocks,validateExampleBlocks,validateExternalEmbedBlocks,validatePresentationBinding,validatePresentationCards,validatePageHierarchy],afterChange:[recordPublicationEvent] },
+  hooks: { beforeOperation:[lockPageHierarchy,capturePublicationIntent],beforeChange:[enforcePublication,assignPortableBlockIds,enforceModuleBlocks,validateExampleBlocks,validateExternalEmbedBlocks,validatePresentationBinding,validatePresentationCards,validateSearchMetadata,validatePageHierarchy],afterChange:[recordPublicationEvent] },
   fields: pageEditorFields([
     publicationField,
     homeTemplateField,
@@ -52,6 +53,8 @@ export const Pages: CollectionConfig = {
         { name: 'key', type: 'text', label: 'Darstellungs-ID' },
         { name: 'version', type: 'text', label: 'Exakte Version' },
       ] },
+    { name: 'searchMetadata', type: 'json', label: 'Suchmetadaten',
+      admin: { description: 'Begrenzte Suchsynonyme, Aufgaben und explizite Quellenbeziehungen (JSON). Wird mit dem Inhalt veröffentlicht; Entwürfe werden nicht indiziert.' } },
     { name: 'template', type: 'group', label: 'Seitenvorlage',
       admin: { condition: (_, siblings) => pageTemplates.some(({ key }) => key === siblings.pageType) },
       fields: pageTemplates.map(({ key, label, fields }): Field => ({

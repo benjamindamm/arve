@@ -14,7 +14,7 @@ import config from '../src/payload.config'
 
 import { shadcnReferenceRevision } from '../src/contracts/current-reference'
 export const revision = shadcnReferenceRevision
-const pageFields=['title','system','pageType','presentation','template','homeTemplate','order','summary','editorialStatus','editorialNote','editorialOwner','component','contract','demo','slug','content','_status','parent']
+const pageFields=['title','system','pageType','presentation','searchMetadata','template','homeTemplate','order','summary','editorialStatus','editorialNote','editorialOwner','component','contract','demo','slug','content','_status','parent']
 const implementationFields=['name','platform','releaseStatus','packageName','packageVersion','owner','contexts','contract','verification','_status','componentPage']
 export function clean(x:any):any {
  if(Array.isArray(x))return x.map(clean)

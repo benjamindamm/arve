@@ -3,7 +3,7 @@ import {transactionLock} from './transaction-lock'
 import {createHash} from 'node:crypto'
 import {APIError,type CollectionBeforeOperationHook,type CollectionBeforeChangeHook,type CollectionAfterChangeHook,type GroupField} from 'payload'
 import {hasSystemRole,componentSystem,relationID,isAdministrator,systemIDs} from './permissions'
-const fields={pages:['title','designSystem','parent','system','slug','pageType','presentation','template','order','summary','externalLinks','homeTemplate','editorialNote','editorialOwner','component','contract','demo','content'],implementations:['name','componentPage','platform','releaseStatus','packageName','packageVersion','owner','contexts','contract','verification'],'system-module-configurations':['designSystem','modules']}
+const fields={pages:['title','designSystem','parent','system','slug','pageType','presentation','searchMetadata','template','order','summary','externalLinks','homeTemplate','editorialNote','editorialOwner','component','contract','demo','content'],implementations:['name','componentPage','platform','releaseStatus','packageName','packageVersion','owner','contexts','contract','verification'],'system-module-configurations':['designSystem','modules']}
 function canonical(value:any):any{
  if(Array.isArray(value))return value.map(canonical)
  if(value&&typeof value==='object')return Object.fromEntries(Object.keys(value).sort().filter(k=>k!=='blockId'&&value[k]!=null).map(k=>[k,canonical(value[k])]))

@@ -14,6 +14,8 @@
 - Referenzpaket `dev.arve.shadcn-examples@1.0.0` mit 69 bedienbaren shadcn-Beispielen, eigenem Container und gemeinsamem Referenz-Stack (`compose.reference.yaml`).
 - Contract-Dateien pro Komponente in der Datenbank, mit festen Admin-Feldern für technisches Interface, Tokens/CSS, Verhalten und Accessibility; Export und MCP liefern Einzeldateien.
 - Versionierte Seitendarstellungen (Pilot Grundlagenübersicht) mit expliziten Darstellungskarten und Legacy-Fallback.
+- Suchmetadaten pro Seite: begrenzte Synonyme, Aufgaben- und Quellenbeziehungen als veröffentlichter Inhalt; Live-Suche, MCP und statische Ausgabe nutzen dieselbe Projektion. Die historischen Sonderzuordnungen liegen als Seed in den shadcn-Seiten.
+- Autoren-Skills als versionierte Pakete: Manifest mit Namespace, exakter Version und Datei-Hashes, ausschliesslich Markdown, Realpath- und Grössenprüfung; Herkunft in Portal und MCP, Installationsprüfung für Profil-Empfehlungen.
 
 ### Verbessert
 - Referenzbeispiele auf die Standard-shadcn-Bibliothek umgestellt; Angular/Spartan aus Demos, Abhängigkeiten und Referenzinhalt entfernt.
@@ -25,7 +27,7 @@
 - Statische Seiten-Contract-Assets verlinken korrekt auf `/contracts/page/<revision>/…`.
 
 ### Hinweise zum Betrieb
-- Bestehende Datenbanken additiv migrieren: `db:module-configurations`, `db:page-block-ids`, `db:profile-chapter-key`, `db:extension-origin-blocks`, `db:extension-example`, `db:contract-asset-sets`, `db:external-embeds` und `db:presentation-pilot` (jeweils mit `--apply`).
+- Bestehende Datenbanken additiv migrieren: `db:module-configurations`, `db:page-block-ids`, `db:profile-chapter-key`, `db:extension-origin-blocks`, `db:extension-example`, `db:contract-asset-sets`, `db:external-embeds`, `db:presentation-pilot` und `db:search-metadata` (jeweils mit `--apply`).
 - Der Referenz-Stack ist lokal: `docker compose -f compose.reference.yaml up --build`. Produktions-Origins benötigen HTTPS; die Referenz-Manifeste nutzen die Entwicklungsausnahme für localhost.
 
 ## [0.3.0] - 2026-12-08

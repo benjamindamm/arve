@@ -36,3 +36,7 @@ Die Autoren-Skills liegen im Repository und können direkt gelesen werden. Über
 ## Strukturprofile und Bausteine
 
 Strukturprofile sind versionierte, deklarative Empfehlungen: Kapitel-Schlüssel, Seitentypen, Autorenfragen und optionale Modul-Empfehlungen. Sie enthalten keine inhaltlichen Antworten. Im Admin zeigt die Systemansicht unter „Strukturprofil“ die Vorschau (bestehende, neue und konfliktäre Kapitel sowie deaktivierte Module) und die verfügbaren Bausteine. Erst die bestätigte Anwendung legt fehlende Kapitel als leere Entwürfe mit den Fragen an; bestehende Titel, URLs, Freigaben und Fachtexte bleiben unverändert. Die Ausarbeitung bleibt Autorenarbeit.
+
+## Skill-Pakete
+
+Zusätzlich zu diesem Verzeichnis können administrativ kontrollierte Pakete unter `skill-packages/` oder via `ARVE_SKILL_PACKAGES` eingebunden werden. Format, Grenzen und Sicherheitsregeln stehen in [docs/contracts/skill-packages.md](../../docs/contracts/skill-packages.md).

@@ -11,6 +11,7 @@ import {documentationData} from '../../../../../docs/documentation-data'
 import {canonicalHandbookHref} from '../../../../../docs/handbook-paths'
 import { loadPageRework } from '../../../../../docs/page-reworks/registry'
 import { arveRegistry } from '../../../../../modules/native'
+import { resolvePresentationCards } from '../../../../../docs/presentation-cards'
 import { ColorPage } from '../../../../../docs/color-page'
 import { FoundationsOverview } from '../../../../../docs/foundations-overview'
 import { HandbookOutline } from '../../../../../docs/handbook-outline'
@@ -98,11 +99,7 @@ export default async function SectionPage({ params }: { params: Promise<{ system
   const dataVisualization=!bound&&page.content?.some(b=>b.blockName==='data-viz-guide')
   const rendererKey=({'label-value':'content-layout-label-value','section-header':'content-layout-card-header'} as Record<string,string>)[section]??section
   const ReworkedPage = !bound&&shadcn&&!guide&&!pilot ? await loadPageRework(rendererKey) : undefined
-  const presentationCards = (page.content ?? []).flatMap((block:any) => {
-    if (block.blockType !== 'presentationCard') return []
-    const target = pages.find(candidate => candidate.slug === block.pageSlug)
-    return target ? [{id: block.id ?? block.pageSlug, title: block.title, summary: block.summary, preview: block.preview ?? 'palette', href: pagePath(system, target, pages)}] : []
-  })
+  const presentationCards = resolvePresentationCards(page.content, pages, system)
 
   return (
     <main id="inhalt" className="shell docs-layout" data-system-theme={designSystem.theme}>

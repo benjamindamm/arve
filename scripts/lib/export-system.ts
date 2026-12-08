@@ -29,7 +29,7 @@ export async function exportSystem(payload:any,identity:string|number,state:'lat
     const resolve=(value:any)=>{const slug=byID.get(id(value));assert(slug,'A referenced page is missing from the selected export state.');return slug}
     assert(system.home,'Choose a home page for this system before exporting.')
     const rows=pages.map((page:any)=>{
-      const row=pick(page,['title','pageType','presentation','template','homeTemplate','externalLinks','order','summary','editorialStatus','editorialNote','editorialOwner','component','contract','demo','slug','content','_status','profileChapterKey'])
+      const row=pick(page,['title','pageType','presentation','searchMetadata','template','homeTemplate','externalLinks','order','summary','editorialStatus','editorialNote','editorialOwner','component','contract','demo','slug','content','_status','profileChapterKey'])
       row.system=system.slug
       const setID=id(page.contractAssets)
       if(typeof setID==='number'){

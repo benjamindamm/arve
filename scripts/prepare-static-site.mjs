@@ -13,6 +13,7 @@ await rm(stage,{recursive:true,force:true})
 await mkdir(stage,{recursive:true})
 await cp('src',path.join(stage,'src'),{recursive:true})
 await cp('.agents/skills',path.join(stage,'.agents/skills'),{recursive:true})
+await cp('skill-packages',path.join(stage,'skill-packages'),{recursive:true})
 // Package manifests only; the example origins stay external.
 await cp('extension-packages',path.join(stage,'extension-packages'),{recursive:true})
 await mkdir(path.join(stage,'scripts/content'),{recursive:true})

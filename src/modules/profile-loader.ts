@@ -1,5 +1,6 @@
 import {readdir, readFile, stat} from 'node:fs/promises'
 import {join, resolve} from 'node:path'
+import {authoringSkills} from '../docs/authoring-skills'
 import {ProfileFormatError, validateProfile, type StructureProfile} from './profiles'
 
 /** Read-only intake: every JSON file is validated as a complete profile before use. */
@@ -26,6 +27,10 @@ export async function loadProfiles(directory: string): Promise<StructureProfile[
       throw new ProfileFormatError(`${name}: Ungültiges JSON.`)
     }
     const profile = validateProfile(value)
+    const skillIds = new Set((await authoringSkills()).map(skill => skill.id))
+    for (const [index, chapter] of profile.chapters.entries()) {
+      for (const skill of chapter.skills ?? []) if (!skillIds.has(skill)) throw new ProfileFormatError(`${name}: chapters.${index}.skills: Skill ${skill} ist nicht installiert.`)
+    }
     const key = `${profile.id}@${profile.version}`
     if (seen.has(key)) throw new ProfileFormatError(`${name}: Doppeltes Profil ${key}.`)
     seen.add(key)

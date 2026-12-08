@@ -1,4 +1,8 @@
+> **Nicht erforderlich (8. Dezember 2026):** URL-Embeds decken das Einbetten bestehender Beispiele ab; ein Storybook-Addon wird nicht umgesetzt. Die Referenz nutzt die Standard-shadcn-Bibliothek. Keine Aufgaben abgehakt.
+
 # Offene Umsetzung
+
+
 
 Nur nach eigenem Implementierungsauftrag beginnen. Die Basis-OpenSpec muss Beispielpaket-, Intake- und Protokollverträge bereitstellen; daraus folgt kein Auftrag, die Basisphasen zuerst oder gleichzeitig umzusetzen. Alle Aufgaben bleiben bis zur tatsächlichen Umsetzung und Prüfung offen.
 

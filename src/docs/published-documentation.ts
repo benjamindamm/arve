@@ -10,6 +10,7 @@ import { designResources } from './design-resources'
 import { readTemplate } from './page-templates'
 import { documentationData } from './documentation-data'
 import { publicContent, readPublishedSection } from './component-pages'
+import { normalizeSearchMetadata, type SearchMetadata } from './search-metadata'
 import { layoutExamples } from './layout-metadata'
 import { searchDocuments, type SearchDocument } from './documentation-search'
 
@@ -34,22 +35,9 @@ export type Entry = {
   retrieval?: { tool: 'get_component_page' | 'get_documentation_page'; arguments: { system: string; component?: string; section?: string; example?: string } }
 }
 
-// Editorial discovery metadata only. These task labels describe the published
-// sums preview / offer comparison, and do not add rules, verification or approval.
-const patternDiscoveryAliases: Record<string, string[]> = {
-  'UX-021': ['Gesamtbetrag', 'Gesamtsumme', 'Betrag', 'Zusammenfassung', 'Summen prüfen', 'Folgen', 'Konsequenzen'],
-  'UX-024': ['Kostenvergleich', 'Preisvergleich'],
+const metadataForPage = (page: any): SearchMetadata => {
+  try { return normalizeSearchMetadata(page?.searchMetadata) } catch { return {} }
 }
-
-// Task-to-source navigation, not additional source wording. Each label is
-// attached to one original block; page-level example decisions stay out of scope.
-const guidanceDiscovery = [
-  { slug: 'main-sidebar', key: 'ms-rules', aliases: ['Kosten', 'Gesamtbetrag', 'Zusammenfassung', 'Folgen', 'Konsequenzen'], why: 'Place information needed for a decision in the main task content; this is an editorial task connection, not a cost calculation rule.' },
-  { slug: 'formulare-validierung', key: 'goals', aliases: ['Zusammenfassung', 'ungewisses Ergebnis', 'ungeklärtes Ergebnis', 'ungewiss', 'ungeklärt', 'unbekannt'], why: 'Explain required information and distinguish submitted, confirmed and unknown outcomes; local form examples remain separate.' },
-  { slug: 'content-design', key: 'writing-rules', aliases: [], why: 'Name the next action precisely: checking information and transmitting it are different actions.' },
-  { slug: 'content-design', key: 'writing-messages', aliases: ['ungewisses Ergebnis', 'ungeklärtes Ergebnis', 'ungewiss', 'ungeklärt', 'unbekannt'], why: 'Match messages to known outcome evidence; the project wording and numerical limits belong to the local example.' },
-  { slug: 'laden-leer-fehler', key: 'states-rules', aliases: ['ungewisses Ergebnis', 'ungeklärtes Ergebnis', 'ungewiss', 'ungeklärt', 'unbekannt'], why: 'Distinguish unknown saving results from confirmed failure and offer only available safe next steps.' },
-] as const
 
 export async function documentationTree(system: string) {
   const designSystem = await readSystem(system)
@@ -61,18 +49,21 @@ export async function documentationTree(system: string) {
   const searchText = new Map<string, string>()
   const searchDocuments: SearchDocument[] = []
   const visible = docs.filter((page) => !isLayoutRedirect(page) && (page.id !== relationId(designSystem.home) || page.pageType !== 'overview'))
-  const patternPage = visible.some(page => !page.component && sectionSlug(system, page.slug) === 'patterns') ? await getDocumentationPage(system, 'patterns',undefined,{designSystem,docs}) : null
-  const guidancePages = new Map(await Promise.all([...new Set(guidanceDiscovery.map(item => item.slug))].map(async slug => [slug, await getDocumentationPage(system, slug,undefined,{designSystem,docs})] as const)))
-  const guidanceHits: SearchDocument[] = guidanceDiscovery.flatMap(config => {
-    const page = guidancePages.get(config.slug)
-    const section = page && pageSections(page).find(section => section.key === config.key)
-    if (!page || !section) return []
-    return [{ entry: { slug: config.slug, title: page.title + ' · ' + section.title, path: page.path, kind: 'section' as const,
-      summary: config.why, editorial:page.editorial, guidance: { sourceBlock: config.key, scope: 'This original guidance block only; local examples and layout measurements elsewhere on the page are not general requirements.' },
-      retrieval: { tool: 'get_documentation_page' as const, arguments: { system, section: config.slug } },
-      matchedSection: { tool: 'get_documentation_section' as const, arguments: { system, section: config.slug, snapshot: snapshotOf(page), sectionId: section.id, offset: 0, limit: 6000 } } },
-      discoveryAliases: [...config.aliases], sections: [{ id: section.id, text: section.text }] }]
-  })
+  const rawPatternPage = visible.find(page => !page.component && sectionSlug(system, page.slug) === 'patterns')
+  const patternPage = rawPatternPage ? await getDocumentationPage(system, 'patterns', undefined, {designSystem,docs}) : null
+  const metadata = new Map(visible.map(page => [page.id, metadataForPage(page)]))
+  const guidanceModels = new Map(await Promise.all(visible.filter(page => (metadata.get(page.id)?.guidance ?? []).length).map(async page => [page.id, await getDocumentationPage(system, sectionSlug(system, page.slug), undefined, {designSystem,docs})] as const)))
+  const guidanceHits: SearchDocument[] = visible.flatMap(page => (metadata.get(page.id)?.guidance ?? []).flatMap(guidance => {
+    const model = guidanceModels.get(page.id)
+    const section = model && pageSections(model).find(candidate => candidate.key === guidance.section)
+    if (!model || !section) return []
+    const slug = sectionSlug(system, page.slug)
+    return [{ entry: { slug, title: model.title + ' · ' + section.title, path: model.path, kind: 'section' as const,
+      summary: guidance.why, editorial: model.editorial, guidance: { sourceBlock: guidance.section, scope: 'This original guidance block only; local examples and layout measurements elsewhere on the page are not general requirements.' },
+      retrieval: { tool: 'get_documentation_page' as const, arguments: { system, section: slug } },
+      matchedSection: { tool: 'get_documentation_section' as const, arguments: { system, section: slug, snapshot: snapshotOf(model), sectionId: section.id, offset: 0, limit: 6000 } } },
+      discoveryAliases: [...guidance.synonyms], sections: [{ id: section.id, text: section.text }] }]
+  }))
   searchDocuments.push(...guidanceHits)
   const patternSections = patternPage ? pageSections(patternPage) : []
   const patternSnapshot = patternPage ? snapshotOf(patternPage) : undefined
@@ -90,22 +81,28 @@ export async function documentationTree(system: string) {
       children: [],
     }
     const patterns = slug === 'patterns' && !page.component ? patternCatalog(page.content) : []
+    const patternMetadata = rawPatternPage ? (metadata.get(rawPatternPage.id)?.patterns ?? []) : []
     for (const pattern of patterns) {
+      const meta = patternMetadata.find(item => item.patternId === pattern.id)
       const block = page.content?.find(block => block.blockName === pattern.id)
       if (!block) continue
       const section = patternSections.find(section => section.key === pattern.id)
       searchDocuments.push({
         entry: { ...entry, children: undefined, title: pattern.title, summary: pattern.task, path,
           ...(section && patternSnapshot ? { matchedSection: { tool: 'get_documentation_section' as const, arguments: { system, section: slug, snapshot: patternSnapshot, sectionId: section.id, offset: 0, limit: 6000 } } } : {}),
-          ...(pattern.id === 'UX-021' ? { relatedGuidance: guidanceHits.filter(hit => ['ms-rules', 'goals', 'writing-rules'].includes(hit.entry.guidance!.sourceBlock)).map(hit => ({ title: hit.entry.title, why: hit.entry.summary!, scope: hit.entry.guidance!.scope, read: hit.entry.matchedSection! })) } : {}),
+          ...(meta?.relations?.length ? { relatedGuidance: meta.relations.flatMap(relation => {
+            const hit = guidanceHits.find(candidate => candidate.entry.slug === relation.target && candidate.entry.guidance?.sourceBlock === relation.section)
+            return hit ? [{ title: hit.entry.title, why: relation.why, scope: hit.entry.guidance!.scope, read: hit.entry.matchedSection! }] : []
+          }) } : {}),
           pattern: { id: pattern.id!, status: pattern.status as 'candidate', scope: 'Observed UI pattern candidate; not an approved rule or evidence of domain correctness.', observations: pattern.observations } },
         keywords: [pattern.category, ...pattern.tags].join(' '),
-        discoveryAliases: patternDiscoveryAliases[pattern.id!] ?? [],
+        discoveryAliases: meta?.synonyms ?? [],
         sections: [{ id: pattern.id!, text: [pattern.id, pattern.title, pattern.task, ...pattern.steps.flatMap(step => [step.title, step.description]), pattern.observations].join(' ') }],
       })
     }
     const legacyAliases=Object.entries(legacyLayoutSections).filter(([,target])=>target===slug).map(([alias])=>alias.replaceAll('-',' '))
-    searchDocuments.push({ entry, description: catalogue?.description, keywords: catalogue?.keywords, discoveryAliases:legacyAliases.length?legacyAliases:undefined,
+    const pageAliases = [...(metadata.get(page.id)?.synonyms ?? []), ...legacyAliases]
+    searchDocuments.push({ entry, description: catalogue?.description, keywords: catalogue?.keywords, discoveryAliases:pageAliases.length?pageAliases:undefined,
       sections: [...(page.content ?? []).filter(block => !patterns.some(pattern => pattern.id === block.blockName)).map(block => ({ id: block.blockName ?? undefined, text: plainText([block]) })),
         ...readTemplate(page.pageType, page.template).map(({ label, text }) => ({ text: label + ' ' + text }))] })
     return [page.id, entry] as const

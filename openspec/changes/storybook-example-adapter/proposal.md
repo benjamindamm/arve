@@ -1,4 +1,8 @@
+> **Nicht erforderlich (8. Dezember 2026):** URL-Embeds decken das Einbetten bestehender Beispiele ab; ein Storybook-Addon wird nicht umgesetzt. Die Referenz nutzt die Standard-shadcn-Bibliothek. Keine Aufgaben abgehakt.
+
 ## Why
+
+
 
 Unternehmen führen selten auf grüner Wiese neue Design-Systeme ein: Viele pflegen Angular-Komponentenbibliotheken als npm-Pakete und betreiben bereits ein Storybook als Showcase. Der Basisentwurf verlangt für externe Beispiele ein separat gebautes, protokollfähiges Browser-Paket. Ein Storybook-Addon, das kuratierte Stories als konformes Beispielpaket ausgibt (Manifest plus Protokoll-Adapter-Seite im statischen Build), senkt diesen Aufwand erheblich und macht Arve für bestehende Enterprise-Setups anschlussfähig.
 

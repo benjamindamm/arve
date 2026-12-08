@@ -27,14 +27,14 @@ export function registerAuthoringSkillsFrom(server:McpServer,authoringSkills:Sou
     if(snapshot&&snapshot!==current)return fail(new ReadError('SNAPSHOT_MISMATCH','Authoring inventory changed. Restart discovery.'))
     if(offset>0&&!snapshot)return fail(new ReadError('SNAPSHOT_REQUIRED','Pass the inventory snapshot when continuing.'))
     if(offset>skills.length)return fail(new ReadError('INVALID_RANGE','Offset exceeds skill inventory.'))
-    const entries=skills.slice(offset,offset+limit).map(s=>({skill:s.id,title:s.title,description:s.description,files:s.files.map(f=>({file:f.name,sha256:hash(f.content),read:{tool:'get_authoring_skill',arguments:{skill:s.id,file:f.name,sha256:hash(f.content)}}}))}))
+    const entries=skills.slice(offset,offset+limit).map(s=>({skill:s.id,title:s.title,description:s.description,source:s.source,...(s.source==='package'?{namespace:s.namespace,version:s.version}:{}),files:s.files.map(f=>({file:f.name,sha256:hash(f.content),read:{tool:'get_authoring_skill',arguments:{skill:s.id,file:f.name,sha256:hash(f.content)}}}))}))
     const nextOffset=offset+entries.length<skills.length?offset+entries.length:null
     const value={skills:entries,snapshot:current,nextOffset,...(nextOffset!==null?{next:{tool:'list_authoring_skills',arguments:{offset:nextOffset,limit,snapshot:current}}}:{})}
     return {structuredContent:value,content:[{type:'text',text:JSON.stringify(value)}]}
   })
   server.registerTool('get_authoring_skill',{
     description:'Read one exact original authoring Markdown file; SKILL.md by default. Follow next to finish long files; carry SHA256 for continuations. Relative links refer to this skill directory; discover neighboring skills separately. No execution or write operation.',
-    inputSchema:{skill:z.string().regex(/^arve-[a-z-]+-handbook$/),file:z.string().max(200).default('SKILL.md'),sha256:z.string().regex(/^[a-f0-9]{64}$/).optional(),offset:z.number().int().min(0).default(0),limit:z.number().int().min(1).max(12000).default(6000)},
+    inputSchema:{skill:z.string().regex(/^(?:arve-[a-z-]+-handbook|[a-z0-9]+(?:\.[a-z0-9-]+)+)$/),file:z.string().max(200).default('SKILL.md'),sha256:z.string().regex(/^[a-f0-9]{64}$/).optional(),offset:z.number().int().min(0).default(0),limit:z.number().int().min(1).max(12000).default(6000)},
     annotations:{readOnlyHint:true},
   },async({skill,file,sha256,offset,limit})=>{try{const result=await readAuthoringSkillFrom(authoringSkills,skill,file,sha256,offset,limit);return {structuredContent:result,content:[{type:'text',text:JSON.stringify(result)}]}}catch(e){return fail(e)}})
 }

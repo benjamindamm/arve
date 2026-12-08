@@ -717,6 +717,18 @@ export interface Page {
     key?: string | null;
     version?: string | null;
   };
+  /**
+   * Begrenzte Suchsynonyme, Aufgaben und explizite Quellenbeziehungen (JSON). Wird mit dem Inhalt veröffentlicht; Entwürfe werden nicht indiziert.
+   */
+  searchMetadata?:
+    | {
+        [k: string]: unknown;
+      }
+    | unknown[]
+    | string
+    | number
+    | boolean
+    | null;
   updatedAt: string;
   createdAt: string;
   _status?: ('draft' | 'published') | null;
@@ -1641,6 +1653,7 @@ export interface PagesSelect<T extends boolean = true> {
         key?: T;
         version?: T;
       };
+  searchMetadata?: T;
   updatedAt?: T;
   createdAt?: T;
   _status?: T;

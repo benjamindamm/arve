@@ -104,7 +104,8 @@
     "check:admin-editor": "node --import tsx --test src/admin/editor-fields.test.ts",
     "check:page-tree": "node --import tsx --test src/admin/page-tree-model.test.ts",
     "check:page-tree:db": "node --env-file-if-exists=.env --import tsx scripts/page-tree.integration.ts",
-    "db:presentation-pilot": "node --env-file-if-exists=.env --import tsx scripts/migrate-presentation-pilot.ts"
+    "db:presentation-pilot": "node --env-file-if-exists=.env --import tsx scripts/migrate-presentation-pilot.ts",
+    "db:search-metadata": "node --env-file-if-exists=.env --import tsx scripts/migrate-search-metadata.ts"
   },
   "dependencies": {
     "@base-ui/react": "1.9.0",

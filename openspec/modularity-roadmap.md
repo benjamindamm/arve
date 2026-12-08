@@ -10,7 +10,7 @@ Stand: 8. Dezember 2026. **Alle Vorhaben sind Entwürfe.** Diese Übersicht prio
 | 2 | [Übertragbare Seitendarstellungen](changes/decouple-page-presentations/proposal.md) | Hochwertige Darstellungen hängen teils an shadcn, Slugs oder Blocknachbarschaft | Ergänzt Seitenbindung und strukturierte Übersichten, baut keine zweite Registry |
 | 3 | [Redaktionelle Suchmetadaten](changes/structure-discovery-metadata/proposal.md) | Feste Pattern-IDs und Quellenbeziehungen im generischen Suchcode | Inhalte tragen Suchwissen; Suche und Freigabe bleiben Kern |
 | 4 | [Paketierbare Autoren-Skills](changes/package-authoring-skills/proposal.md) | Zusätzliche Fragen benötigen heute Dateien im Arve-Projekt | Versionierte Textpakete als Quelle für vorhandene Plugin-/Profilverweise |
-| 5 | [Storybook-Adapter](changes/storybook-example-adapter/proposal.md) | Bestehende Storybook-Builds brauchen eine Brücke zu konformen Beispielpaketen | Werkzeuging auf der Paketseite; Basisarchitektur und Protokoll unverändert |
+| 5 | [Storybook-Adapter](changes/storybook-example-adapter/proposal.md) | Bestehende Storybook-Builds brauchen eine Brücke zu konformen Beispielpaketen | Werkzeuging auf der Paketseite; Basisarchitektur und Protokoll unverändert. **Nicht erforderlich (8. Dezember 2026)** – URL-Embeds und das Paketmodell decken das Einbetten ab. |
 
 Reihenfolge 2 bis 5 ist eine Empfehlung nach dem Basisdurchstich. Die Folgevorhaben sind voneinander weitgehend unabhängig. Nicht alle Basisphasen müssen abgeschlossen sein; vor Beginn müssen aber die jeweils benötigten gemeinsamen Verträge stabil sein. Ein ausgewählter Auftrag darf auf einen kleinen Pilot begrenzt bleiben.
 
