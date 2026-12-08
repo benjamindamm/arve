@@ -42,9 +42,9 @@ try{
   const target=await database()
   try{
     await write({...example,format:2})
-    const invalid=run(target.uri);assert.notEqual(invalid.status,0);assert.match(invalid.stderr,/format/)
+    const invalid=run(target.uri);assert.notEqual(invalid.status,0);assert.match(invalid.stderr,/Format/)
     assert.equal((await target.db.query("SELECT count(*) FROM pg_tables WHERE schemaname='public'")).rows[0].count,'0','Invalid format must not create any schema')
-    const offline=run('postgresql://invalid:invalid@127.0.0.1:1/absent');assert.match(offline.stderr,/format/,'Format must be checked before attempting to connect')
+    const offline=run('postgresql://invalid:invalid@127.0.0.1:1/absent');assert.match(offline.stderr,/Format/,'Format must be checked before attempting to connect')
     await write(example)
     ok(run(target.uri))
     const inspect=run(target.uri,'import {connect} from "./scripts/bootstrap-handbook.ts"; const p=await connect(process.env.DATABASE_URI);try{const pages=(await p.find({collection:"pages",draft:true,depth:0,pagination:false})).docs; console.log(JSON.stringify({testPages:pages})); const child=pages.find(p=>p.slug==="mein-system-farben");await p.update({collection:"pages",id:child.id,draft:true,data:{summary:"Editorial change survives restart"}})}finally{await p.destroy()}process.exit(0)')

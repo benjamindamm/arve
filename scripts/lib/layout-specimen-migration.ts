@@ -21,7 +21,7 @@ export async function upgradeLayoutSpecimens(client:pg.Client,{schema='public',a
         arrangement ${ns}."${arrangement}",container_max_rem numeric,gap_rem numeric,
         show_narrow boolean DEFAULT true,breakpoint_rem numeric,narrow_gap_rem numeric,
         main_min_rem numeric,sidebar_rem numeric,single_max_rem numeric,"columns" numeric,narrow_columns numeric,
-        behavior varchar,source varchar,${version?'_uuid varchar,':''}block_name varchar,
+        behavior varchar,source varchar,${version?'_uuid varchar,':''}block_id varchar,block_name varchar,
         CONSTRAINT "${table}_parent_id_fk" FOREIGN KEY (_parent_id) REFERENCES ${ns}."${parent}"(id) ON DELETE CASCADE)`)
       await client.query(`CREATE TABLE IF NOT EXISTS ${ns}."${rows}" (
         _order integer NOT NULL,_parent_id ${version?'integer':'varchar'} NOT NULL,
