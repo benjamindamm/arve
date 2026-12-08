@@ -111,3 +111,5 @@ npm run check:mcp:unit
 ```
 
 [Entwicklung und Betrieb](docs/operations.md) · [Dokumentierte Agentenprobe](docs/handbook/independent-trial/README.md)
+
+Planung für Mitwirkende: [Plugins, Inhaltsblöcke und Modulsystem (OpenSpec-Entwurf)](openspec/changes/add-design-system-modules/START-HERE.md). Agenten beginnen bei [AGENTS.md](AGENTS.md).
