@@ -35,11 +35,12 @@ test('CLI validates before writing; failed preparation preserves all files',asyn
  const root=await mkdtemp(join(tmpdir(),'arve-release-'))
  try{
   await mkdir(join(root,'packages/arve-mcp'),{recursive:true})
-  const s=state(),original={'packages/arve-mcp/package.json':JSON.stringify(s.mcp),'package.json':JSON.stringify(s.manifest),'package-lock.json':JSON.stringify(s.lock),'CHANGELOG.md':s.changelog}
+  const s=state(),original={'packages/arve-mcp/package.json':JSON.stringify(s.mcp),'package.json':JSON.stringify(s.manifest),'package-lock.json':JSON.stringify(s.lock),'CHANGELOG.md':s.changelog,'compose.production.yaml':'services: {arve: {image: docker.io/bndamm/arve:0.1.0}}','.env.docker.example':'ARVE_IMAGE=docker.io/bndamm/arve:0.1.0\n'}
   for(const [file,value]of Object.entries(original))await writeFile(join(root,file),value)
   await assert.rejects(releaseCommand(['prepare','bad'],root))
   for(const [file,value]of Object.entries(original))assert.equal(await readFile(join(root,file),'utf8'),value)
   await releaseCommand(['prepare','0.1.1'],root)
+  assert.match(await readFile(join(root,'compose.production.yaml'),'utf8'),/arve:0.1.1/);assert.match(await readFile(join(root,'.env.docker.example'),'utf8'),/arve:0.1.1/)
   await releaseCommand(['check','--version','0.1.1','--notes','notes.md'],root)
   assert.match(await readFile(join(root,'notes.md'),'utf8'),/^# Arve 0.1.1/)
  }finally{await rm(root,{recursive:true,force:true})}

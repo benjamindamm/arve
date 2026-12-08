@@ -4,6 +4,17 @@
 
 ## [Unreleased]
 
+## [0.3.0] - 2026-12-08
+
+- Versionierte Container-Images aus Docker Hub für Linux AMD64 und ARM64, mit geprüftem Erststart, JSON-Import, MCP und Erhalt von Inhalten beim Neustart. Deployment verwendet ein fertiges Image statt eines lokalen Builds.
+- Sicherheitsprüfung des fertigen Images mit Veröffentlichungssperre für behebbare hohe/kritische Lücken und schwere Secret-Funde; SBOMs und Scanberichte pro Architektur. Globale Build-Werkzeuge werden nicht im Runtime-Image benötigt.
+
+- Autoren-Einstieg mit direktem Weg zum Seitenbaum, kontextbezogenem Rückweg aus dem Editor und aktualisierten Anleitungen. Themenwahl und nachgeladene Originaldateien bei Autoren-Skills; systembezogene Live-Beispiele, gesperrte Freigabeauswahl für Autoren und zentrale MCP-Release-Links.
+
+- Seitenbaum pro Design-System im Admin mit Suche, Status, Unterseiten und Einordnung als Entwurf. Bestehende Veröffentlichungen bleiben erhalten; ungültige Elternbezüge und Zyklen werden auch im Editor verhindert.
+
+- Seiteneditor mit getrennten Bereichen für Inhalt, Quellen und Einstellungen; deutsche Admin-Bedienung, gruppierte Bausteine mit Vorschaubildern, benannte Einträge und Farbauswahl. Bestehende Datenpfade bleiben erhalten.
+
 - CMS-Komponentenproben für Varianten und Zustände mit eigenen Darstellungswerten, validierten Vergleichen und vollständigem MCP-Abruf; allgemeiner Komponenten-Autoren-Skill.
 
 - Allgemeine CMS-Layoutprobe mit eigenen Bereichen, vier Anordnungsfamilien, breiten/schmalen Schemata, Geometrieprüfung und vollständigem MCP-Text; Layout-Autoren-Skill ergänzt.

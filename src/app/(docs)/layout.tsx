@@ -31,7 +31,7 @@ export default function DocsLayout({ children }: { children: ReactNode }) {
           </div>
         </header>
         {children}
-        <footer className="shell footer"><span>Arve · Design-Systeme</span>{staticPublication ? <span>Veröffentlichtes Handbuch</span> : <SiteAnchor href="/admin">Payload CMS</SiteAnchor>}</footer>
+        <footer className="shell footer"><span>Arve · Design-Systeme</span>{staticPublication ? <span>Veröffentlichtes Handbuch</span> : <SiteAnchor href="/admin/handbook">Handbuch pflegen</SiteAnchor>}</footer>
       </body>
     </html>
   )

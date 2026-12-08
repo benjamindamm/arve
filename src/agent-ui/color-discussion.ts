@@ -25,7 +25,7 @@ export type ColorChoice = {choice:string;note:string}
 
 // An Arve illustration, deliberately independent of any project palette.
 export const exampleDiscussion: ColorDiscussion = {
-  system:'Unbenanntes Design-System',
+  system:'Beispielsystem · Farbklärung',
   scope:'Primäre Handlung und Fehlermeldung im Formular',
   question:'Wie unterscheiden wir die primäre Handlung von einem Fehler, wenn die Markenfarbe Rot ist?',
   source:'Arve-Pilot: erfundene Varianten zur Klärung, keine bestehende Design-System-Regel.',

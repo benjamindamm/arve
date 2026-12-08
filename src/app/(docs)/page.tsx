@@ -21,6 +21,7 @@ export default async function Home() {
             <div className="platform-actions">
               <Link className="platform-primary-link" href="#workflows">Arbeitswege entdecken <span aria-hidden="true">↓</span></Link>
               <Link className="platform-text-link" href="#systeme">Design-Systeme öffnen <span aria-hidden="true">↗</span></Link>
+            {!staticPublication&&<Link className="platform-text-link" href="/admin/handbook">Handbuch pflegen <span aria-hidden="true">→</span></Link>}
             </div>
           </div>
           <figure className="platform-map">
@@ -54,7 +55,7 @@ export default async function Home() {
               <div><dt>Der Skill führt die Arbeit.</dt><dd>Auswählen, umsetzen und prüfen.</dd></div>
               <div><dt>Das Team entscheidet.</dt><dd>Über offene Fragen, Änderungen und Freigaben.</dd></div>
             </dl>
-            {staticPublication ? <p>Auch diese statische Website lässt sich über das lokale MCP-Paket verbinden.</p> : <Link className="platform-text-link" href="#systeme">Im Design-System ausprobieren <span aria-hidden="true">↓</span></Link>}
+            {staticPublication ? <p>Auch diese statische Website lässt sich über das lokale MCP-Paket verbinden.</p> : <Link className="platform-text-link" href="#systeme">Design-System auswählen <span aria-hidden="true">↓</span></Link>}
             <p><Link className="platform-text-link" href="/handbuch/statischer-mcp">MCP für statische Websites einrichten <span aria-hidden="true">→</span></Link></p>
           </div>
           <figure className="platform-agent-example">

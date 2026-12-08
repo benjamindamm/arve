@@ -9,6 +9,7 @@ GitHub Pages bleibt auf `main`: Es gibt genau eine aktive Website. Ein Release e
 | Stand | Zuständiger Ort |
 | --- | --- |
 | Arve-Software | `package.json`, `CHANGELOG.md`, Tags `arve-vX.Y.Z` |
+| Container-Image | Dieselbe Arve-Version auf Docker Hub unter `bndamm/arve`, AMD64 und ARM64 |
 | MCP-Paket | Dieselbe Arve-Version; Paket unter `packages/arve-mcp`, im gemeinsamen GitHub-Release |
 | Handbuch und dokumentierte Komponentenreleases | Payload: Design-Systeme → Dokumentierter Komponentenrelease; Zielstand des aktiven Handbuchs |
 | Seitenhistorie und Freigaben | Payload-Datenbank |
@@ -47,3 +48,13 @@ Der Workflow prüft Version, Lockfile und Changelog, führt die Datenbank- und P
 Ein fehlgeschlagener Prüflauf erzeugt keinen Release. Fehlschläge im separaten Pages-Workflow bleiben dort sichtbar; dessen Veröffentlichung erfolgt weiterhin bei Push auf `main`, unabhängig vom Release-Workflow.
 
 Für eine Wiederherstellung Code aus dem gewünschten Tag bereitstellen und erforderliche Datenbank-Backups verwenden. Ein Git-Tag enthält keine Datenbankinhalte, und ein älterer Code-Stand nimmt Schemaänderungen nicht automatisch zurück.
+
+## Docker Hub
+
+Vor dem ersten Release das öffentliche Repository `bndamm/arve` anlegen. In den GitHub-Repository-Secrets `DOCKERHUB_TOKEN` hinterlegen: Docker-Hub-PAT für `bndamm` mit **Read & Write**, ohne Delete- oder Cloud-Sandbox-Rechte. Ein ablaufendes Token rechtzeitig erneuern; ohne gültiges Token schlägt die Veröffentlichung fehl.
+
+Der gemeinsame Release-Workflow prüft beide Architekturen einschliesslich Schwachstellenscan vor dem Push eines Kandidaten. Nur bei Erfolg beider Läufe entsteht die gemeinsame Versionsmarke `bndamm/arve:X.Y.Z`. Die verwendeten Architektur-Digests werden unverändert zusammengeführt; es findet kein weiterer Build statt. Kandidaten tragen Commit, Laufnummer, Versuch und Architektur im Tag und sind keine fertigen Releases.
+
+Vorhandene Versions-Tags werden nicht überschrieben. `latest` ist bewusst beweglich. Für verbindliche Installationen die konkrete Version oder den im Release dokumentierten Digest verwenden. Sollte der letzte GitHub-Release-Schritt nach erfolgreicher Container-Veröffentlichung scheitern, das vorhandene Image nicht neu bauen oder überschreiben: die geprüften Workflow-Artefakte und Digests für die Wiederaufnahme verwenden.
+
+Mit dem Release werden auch Compose-Datei, Umgebungsbeispiel, SBOMs und Sicherheitsberichte bereitgestellt. Secrets werden nicht ins Image kopiert; gefundene Secret-Werte werden aus dem veröffentlichten Bericht entfernt.

@@ -88,3 +88,25 @@ Mehrere Systeme in einer Instanz sind keine getrennten privaten Mandanten. Dafü
 - [Interaktive Klärung im Chat](arve-handbook/color-dialog-pilot.md)
 
 Komponentenproben (`componentSpecimen`) halten Varianten oder Zustände als CMS-Daten fest. Eigene Farben, Masse, Beschriftungen und Meldungen bleiben im JSON-Export und über MCP erhalten. Die native Gestaltungsprobe ersetzt keinen Framework-Test. [Autorenanleitung](../.agents/skills/arve-component-handbook/SKILL.md).
+
+### Seiten im Admin bearbeiten
+
+Unter **Inhalt** bleiben Text und Darstellungen in ihrer gemeinsamen Reihenfolge. Ergänzende Seitenangaben sind eingeklappt und erscheinen ebenfalls im Handbuch. **Quellen und Beispiele** enthält externe Links, optionale Contract-Zuordnungen und Live-Beispiele. **Einstellungen** enthält URL und Sortierung. Systemzugehörigkeit, Kapitel und redaktioneller Stand stehen seitlich. Die Freigaberegeln bleiben unverändert.
+
+Bausteine sind nach Aufgabe gruppiert und tragen den Titel ihres Inhalts. Abschnittskennungen bleiben unter „Kennung“ zugänglich. Farbwerte lassen sich eingeben oder auswählen; der gespeicherte Wert bleibt ein Hexwert. Die Vorschaubilder in der Auswahl zeigen die Art des Bausteins, nicht den aktuellen Seiteninhalt. Diese Gliederung erfordert keine Datenbankmigration.
+
+### Seitenbaum
+
+Im Admin über **Seitenbaum**, die Seitenliste oder das jeweilige Design-System öffnen. System auswählen, nach Titel, URL-Kennung oder Seitentyp suchen und eine Seite zum Bearbeiten öffnen. Treffer zeigen ihre übergeordneten Seiten mit an. Autoren sehen den gespeicherten Stand inklusive Entwürfen; Leser sehen nur veröffentlichte Seiten.
+
+**Unterseite** legt einen neuen Entwurf im gewählten Kapitel an. **Einordnen** setzt die übergeordnete Seite und positioniert die Seite am Anfang oder Ende des Bereichs. Nur die gewählte Seite wird geändert. Veröffentlichung und Freigabe erfolgen weiterhin im Editor. Bei hierarchischen URLs kann eine Veröffentlichung nach dem Verschieben auch die Adressen von Unterseiten verändern. Vorhandene Links deshalb prüfen.
+
+Andere Systeme, Selbstbezüge und Kreise sind als Elternzuordnung ausgeschlossen. Die Prüfung gilt auch für normale Editor- und API-Änderungen. Übergeordnete Seiten zuerst veröffentlichen; auch der öffentliche Stand darf keinen Kreis enthalten. Veraltete Einordnungsaufträge werden abgewiesen; dann den Baum neu laden. Historische ungültige Zuordnungen werden sichtbar gemacht und nicht automatisch repariert. Keine neue Datenbankmigration erforderlich.
+
+### Ausführbare Beispiele und Autoren-Einstieg
+
+Das Dashboard führt direkt zum Seitenbaum. **Zum Seitenbaum** im Seiteneditor öffnet das zugehörige System und hebt die Seite hervor. Das [Arve-Handbuch](../src/docs/arve-guide.tsx) erklärt Seitenaufbau, Quellen, Proben und JSON-Export mit den aktuellen Feldnamen.
+
+Ausführbare Beispiele sind unter `src/docs/demo-registry.ts` ausdrücklich einer Systemkennung zugeordnet. Neue Framework-Beispiele brauchen zusätzlich eine passende Implementierung im Projekt. Die Registry allein macht keinen Code ausführbar. Ohne Registrierung bleibt die Auswahl leer; CMS-Komponentenproben sind davon unabhängig. Bestehende abweichende Zuordnungen bleiben lesbar und werden nicht automatisch geändert.
+
+Die Auswahl „Geprüft“ ist für Autoren deaktiviert. Die verbindliche Rechte- und Freigabeprüfung bleibt serverseitig. Die Originaldateien der Autoren-Skills werden in der Übersicht erst beim Öffnen geladen; ihre separaten Dateiseiten bleiben auch in statischen Veröffentlichungen verfügbar.

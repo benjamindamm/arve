@@ -54,6 +54,10 @@ jobs:
       - name: Check types, publishing and database upgrades
         run: |
           npm run typecheck
+          npm run check:admin-editor
+          npm run check:page-tree
+          npm run check:docker-config
+          node --test docker/security-policy.test.mjs
           npm run check:publishing:db
           npm run check:publishing:migration
           npm run check:home-template:db
@@ -77,8 +81,10 @@ jobs:
           npm run check:static
           npm run check:mcp:static
           npm run pack:mcp
+          cp compose.production.yaml .runtime/compose.production.yaml
+          cp .env.docker.example .runtime/arve.env.example
           cd .runtime
-          sha256sum benjamindamm-arve-mcp-*.tgz > SHA256SUMS
+          sha256sum benjamindamm-arve-mcp-*.tgz compose.production.yaml arve.env.example > SHA256SUMS
       - uses: actions/upload-artifact@v6
         with:
           name: arve-release
@@ -86,10 +92,82 @@ jobs:
             .runtime/arve-release-notes.md
             .runtime/benjamindamm-arve-mcp-*.tgz
             .runtime/SHA256SUMS
+            .runtime/compose.production.yaml
+            .runtime/arve.env.example
           if-no-files-found: error
           include-hidden-files: true
-  publish:
+  container:
     needs: verify
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - arch: amd64
+            runner: ubuntu-latest
+          - arch: arm64
+            runner: ubuntu-24.04-arm
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 45
+    env:
+      RELEASE_VERSION: ${{ inputs.version }}
+      DOCKERHUB_TOKEN: ${{ secrets.DOCKERHUB_TOKEN }}
+      DOCKER_IMAGE: docker.io/bndamm/arve
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '24'
+      - name: Refuse to overwrite a versioned image
+        run: |
+          node --input-type=module -e '
+            const url="https://hub.docker.com/v2/repositories/bndamm/arve/tags/"+encodeURIComponent(process.env.RELEASE_VERSION)+"/";
+            const r=await fetch(url);
+            if(r.status!==404)throw Error(r.ok?"Image version already exists":"Cannot verify image availability: "+r.status);
+          '
+          test -n "$DOCKERHUB_TOKEN"
+      - name: Authenticate image pulls and later publication
+        run: echo "$DOCKERHUB_TOKEN" | docker login docker.io -u bndamm --password-stdin
+      - name: Build the release commit on its native architecture
+        run: |
+          docker build --pull \
+            --build-arg ARVE_VERSION="$RELEASE_VERSION" \
+            --build-arg ARVE_REVISION="$GITHUB_SHA" \
+            -t arve:release-test .
+      - name: Test first start, JSON import, MCP and restart
+        run: node scripts/docker-smoke.mjs arve:release-test
+      - name: Scan vulnerabilities and secrets; generate SBOM
+        run: node scripts/docker-security.mjs arve:release-test .runtime/container-security
+      - name: Save security evidence even when the policy blocks publication
+        if: always()
+        uses: actions/upload-artifact@v6
+        with:
+          name: container-security-${{ matrix.arch }}
+          path: .runtime/container-security/*.json
+          if-no-files-found: warn
+          include-hidden-files: true
+      - name: Push only the tested candidate and record its immutable reference
+        env:
+          ARCH: ${{ matrix.arch }}
+        run: |
+          echo "$DOCKERHUB_TOKEN" | docker login docker.io -u bndamm --password-stdin
+          candidate="$DOCKER_IMAGE:sha-$GITHUB_SHA-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT-$ARCH"
+          docker tag arve:release-test "$candidate"
+          docker push "$candidate"
+          mkdir -p .runtime/image-refs
+          docker image inspect "$candidate" --format '{{index .RepoDigests 0}}' > ".runtime/image-refs/$ARCH.txt"
+      - uses: actions/upload-artifact@v6
+        with:
+          name: container-ref-${{ matrix.arch }}
+          path: .runtime/image-refs/*.txt
+          if-no-files-found: error
+          include-hidden-files: true
+      - name: Sign out of Docker Hub
+        if: always()
+        run: docker logout docker.io
+  publish:
+    needs: [verify, container]
     runs-on: ubuntu-latest
     permissions:
       contents: write
@@ -99,11 +177,22 @@ jobs:
       GH_REPO: ${{ github.repository }}
       RELEASE_VERSION: ${{ inputs.version }}
       RELEASE_COMMIT: ${{ github.sha }}
+      DOCKERHUB_TOKEN: ${{ secrets.DOCKERHUB_TOKEN }}
+      DOCKER_IMAGE: docker.io/bndamm/arve
     steps:
       - uses: actions/download-artifact@v7
         with:
           name: arve-release
           path: release
+      - uses: actions/download-artifact@v7
+        with:
+          pattern: container-ref-*
+          path: image-refs
+          merge-multiple: true
+      - uses: actions/download-artifact@v7
+        with:
+          pattern: container-security-*
+          path: security
       - name: Refuse to overwrite an existing tag or release
         run: |
           tag="arve-v$RELEASE_VERSION"
@@ -130,8 +219,28 @@ jobs:
         env:
           NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: npm publish ./release/*.tgz --registry=https://npm.pkg.github.com --ignore-scripts
+      - name: Publish the combined image from the verified architecture digests
+        run: |
+          node --input-type=module -e '
+            const r=await fetch("https://hub.docker.com/v2/repositories/bndamm/arve/tags/"+encodeURIComponent(process.env.RELEASE_VERSION)+"/");
+            if(r.status!==404)throw Error("Refusing to overwrite a versioned image, or registry unavailable: "+r.status);
+          '
+          echo "$DOCKERHUB_TOKEN" | docker login docker.io -u bndamm --password-stdin
+          amd=$(cat image-refs/amd64.txt)
+          arm=$(cat image-refs/arm64.txt)
+          test -n "$amd" && test -n "$arm"
+          docker buildx imagetools create --tag "$DOCKER_IMAGE:$RELEASE_VERSION" "$amd" "$arm"
+          docker buildx imagetools inspect "$DOCKER_IMAGE:$RELEASE_VERSION" > release/container-image.txt
+          docker buildx imagetools create --tag "$DOCKER_IMAGE:latest" "$DOCKER_IMAGE:$RELEASE_VERSION"
+          for arch in amd64 arm64; do
+            cp "security/container-security-$arch/sbom.cdx.json" "release/sbom-$arch.cdx.json"
+            cp "security/container-security-$arch/trivy.json" "release/security-$arch.json"
+            cp "security/container-security-$arch/policy.json" "release/security-policy-$arch.json"
+          done
+          docker logout docker.io
+          (cd release && sha256sum *.tgz *.json compose.production.yaml arve.env.example container-image.txt > SHA256SUMS)
       - name: Create the shared Arve release at the verified commit
         run: |
-          gh release create "arve-v$RELEASE_VERSION" release/*.tgz release/SHA256SUMS \
+          gh release create "arve-v$RELEASE_VERSION" release/*.tgz release/SHA256SUMS release/container-image.txt release/*.json release/compose.production.yaml release/arve.env.example \
             --target "$RELEASE_COMMIT" --title "Arve $RELEASE_VERSION" \
             --notes-file release/arve-release-notes.md --latest

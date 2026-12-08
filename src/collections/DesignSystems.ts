@@ -17,12 +17,13 @@ export const DesignSystems: CollectionConfig = {
     return data
   }]},
   fields: [
+    {name:'pageTree',type:'ui',admin:{components:{Field:'/src/admin/page-tree-links#PageTreeSystemLink'}}},
     { name: 'name', type: 'text', required: true },
-    { name: 'slug', type: 'text', required: true, unique: true,
+    { name: 'slug', label:'URL-Kennung', type: 'text', required: true, unique: true,
       validate: (value: string | null | undefined) => Boolean(value && systemSlug.test(value)) || 'Kleinbuchstaben, Ziffern und Bindestriche verwenden.' },
     { name: 'description', type: 'textarea', label: 'Beschreibung' },
     componentReleaseField,
-    { name: 'theme', type: 'select', label: 'Theme', defaultValue: 'neutral', options: ['neutral', 'blue'] },
+    { name: 'theme', type: 'select', label: 'Portalgestaltung', defaultValue: 'neutral', options: [{value:'neutral',label:'Neutral'},{value:'blue',label:'Blau'}] },
     { name: 'home', type: 'relationship', relationTo: 'pages', label: 'Startseite' },
     {name:'jsonExport',type:'ui',admin:{components:{Field:'/src/admin/system-export-field#SystemExportField'}}},
   ],

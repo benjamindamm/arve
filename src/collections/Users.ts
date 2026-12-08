@@ -40,7 +40,7 @@ export const Users:CollectionConfig={
  }]},
  fields:[
   {name:'isAdministrator',label:'Arve-Administrator',type:'checkbox',defaultValue:false,access:{create:({req})=>isAdministrator(req.user),update:({req})=>isAdministrator(req.user)},admin:{description:'Verwaltet Benutzer und alle Design-Systeme. Nur Administratoren dürfen diese Berechtigung vergeben.'}},
-  {name:'memberships',label:'Rechte pro Design-System',type:'array',access:{create:({req})=>isAdministrator(req.user),update:({req})=>isAdministrator(req.user)},fields:[
+  {name:'memberships',label:'Rechte pro Design-System',labels:{singular:'Systemberechtigung',plural:'Systemberechtigungen'},type:'array',access:{create:({req})=>isAdministrator(req.user),update:({req})=>isAdministrator(req.user)},fields:[
    {name:'designSystem',label:'Design-System',type:'relationship',relationTo:'design-systems',required:true},
    {name:'role',label:'Rolle',type:'select',options:[...systemRoles],required:true,defaultValue:'reader'},
   ]},

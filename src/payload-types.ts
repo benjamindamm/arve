@@ -208,17 +208,8 @@ export interface DesignSystem {
  */
 export interface Page {
   id: number;
-  /**
-   * Änderungen zuerst als Entwurf speichern, dann zur Prüfung geben. Ein Herausgeber setzt „Geprüft“ und speichert den Entwurf, bevor er ihn veröffentlicht.
-   */
-  publication?: {
-    contentHash?: string | null;
-    reviewedHash?: string | null;
-    reviewedBy?: string | null;
-    reviewedAt?: string | null;
-    publishedBy?: string | null;
-    publishedAt?: string | null;
-  };
+  title: string;
+  summary?: string | null;
   /**
    * Wird verwendet, wenn diese Seite unter Design-Systeme als Startseite gewählt ist. Leere Felder übernehmen Arves Vorgaben. Alle Systeme verwenden denselben Aufbau. Zielseiten müssen zum selben System gehören; Entwürfe werden erst nach ihrer Veröffentlichung verlinkt.
    */
@@ -259,98 +250,9 @@ export interface Page {
       primary?: (number | null) | Page;
     };
   };
-  title: string;
   /**
-   * Wird im Portal und über MCP angezeigt. Nur Herausgeber setzen „Geprüft“: Inhalt zuerst als Entwurf speichern, dann prüfen und erneut speichern.
+   * Text und Darstellungen bilden gemeinsam die Seite. Die Reihenfolge hier ist die Reihenfolge im Handbuch.
    */
-  editorialStatus?: ('draft' | 'clarify' | 'review' | 'checked') | null;
-  /**
-   * Bei „Zu klären“ erforderlich. Bei „Geprüft“ den geprüften Umfang beschreiben. Öffentlich sichtbar.
-   */
-  editorialNote?: string | null;
-  /**
-   * Optionales Team oder verantwortliche Rolle. Öffentlich sichtbar.
-   */
-  editorialOwner?: string | null;
-  system?: string | null;
-  designSystem?: (number | null) | DesignSystem;
-  parent?: (number | null) | Page;
-  pageType?: ('overview' | 'foundation' | 'layout' | 'pattern' | 'component' | 'guide') | null;
-  template?: {
-    foundation?: {
-      purpose?: string | null;
-      roles?: string | null;
-      source?: string | null;
-      accessibility?: string | null;
-    };
-    layout?: {
-      purpose?: string | null;
-      regions?: string | null;
-      grid?: string | null;
-      responsive?: string | null;
-      accessibility?: string | null;
-    };
-    pattern?: {
-      task?: string | null;
-      usage?: string | null;
-      flow?: string | null;
-      states?: string | null;
-      accessibility?: string | null;
-    };
-    component?: {
-      /**
-       * Für diesen Bereich ausarbeiten: Einsatz und Alternativen; Beispiel und sein Umfang. Die Button-Seite zeigt den Aufbau. Nicht zutreffende Punkte kurz begründen. Quellenregel, Empfehlung und Beispiel unterscheiden.
-       */
-      usage?: string | null;
-      /**
-       * Für diesen Bereich ausarbeiten: Aufbau und Teile; Varianten und Grössen. Die Button-Seite zeigt den Aufbau. Nicht zutreffende Punkte kurz begründen. Quellenregel, Empfehlung und Beispiel unterscheiden.
-       */
-      anatomy?: string | null;
-      /**
-       * Für diesen Bereich ausarbeiten: Zustände und Interaktion. Die Button-Seite zeigt den Aufbau. Nicht zutreffende Punkte kurz begründen. Quellenregel, Empfehlung und Beispiel unterscheiden.
-       */
-      states?: string | null;
-      /**
-       * Für diesen Bereich ausarbeiten: Beschriftung und gute Anwendung; Tastatur und Fokus; Semantik und besondere Einbindungen. Die Button-Seite zeigt den Aufbau. Nicht zutreffende Punkte kurz begründen. Quellenregel, Empfehlung und Beispiel unterscheiden.
-       */
-      accessibility?: string | null;
-      /**
-       * Für diesen Bereich ausarbeiten: Quellen und belegter Stand. Die Button-Seite zeigt den Aufbau. Nicht zutreffende Punkte kurz begründen. Quellenregel, Empfehlung und Beispiel unterscheiden.
-       */
-      verification?: string | null;
-    };
-  };
-  order?: number | null;
-  summary?: string | null;
-  /**
-   * Figma, Storybook oder andere Quellen. Erscheinen nach Veröffentlichung als Links im Seitenkopf und über MCP. Es werden keine externen Inhalte importiert.
-   */
-  externalLinks?:
-    | {
-        type: 'figma' | 'storybook' | 'repository' | 'documentation' | 'other';
-        /**
-         * Optional, z. B. „Figma · Mobile“. Ohne Angabe wird der Typ angezeigt.
-         */
-        label?: string | null;
-        url: string;
-        id?: string | null;
-      }[]
-    | null;
-  /**
-   * Kennung für die URL im Handbuch. Darf von der optionalen Contract-Kennung abweichen.
-   */
-  component?: string | null;
-  contract?: {
-    library?: string | null;
-    component?: string | null;
-    revision?: string | null;
-  };
-  demo?: {
-    key?: ('spartan-button' | 'spartan-input' | 'spartan-checkbox' | 'spartan-switch') | null;
-    label?: string | null;
-    variant?: ('default' | 'outline') | null;
-  };
-  slug: string;
   content?:
     | (
         | {
@@ -615,6 +517,110 @@ export interface Page {
           }
       )[]
     | null;
+  /**
+   * Diese Angaben werden im Handbuch ausgegeben. Nur ergänzen, was nicht bereits in den Inhaltsbausteinen erklärt wird.
+   */
+  template?: {
+    foundation?: {
+      purpose?: string | null;
+      roles?: string | null;
+      source?: string | null;
+      accessibility?: string | null;
+    };
+    layout?: {
+      purpose?: string | null;
+      regions?: string | null;
+      grid?: string | null;
+      responsive?: string | null;
+      accessibility?: string | null;
+    };
+    pattern?: {
+      task?: string | null;
+      usage?: string | null;
+      flow?: string | null;
+      states?: string | null;
+      accessibility?: string | null;
+    };
+    component?: {
+      /**
+       * Für diesen Bereich ausarbeiten: Einsatz und Alternativen; Beispiel und sein Umfang. Die Button-Seite zeigt den Aufbau. Nicht zutreffende Punkte kurz begründen. Quellenregel, Empfehlung und Beispiel unterscheiden.
+       */
+      usage?: string | null;
+      /**
+       * Für diesen Bereich ausarbeiten: Aufbau und Teile; Varianten und Grössen. Die Button-Seite zeigt den Aufbau. Nicht zutreffende Punkte kurz begründen. Quellenregel, Empfehlung und Beispiel unterscheiden.
+       */
+      anatomy?: string | null;
+      /**
+       * Für diesen Bereich ausarbeiten: Zustände und Interaktion. Die Button-Seite zeigt den Aufbau. Nicht zutreffende Punkte kurz begründen. Quellenregel, Empfehlung und Beispiel unterscheiden.
+       */
+      states?: string | null;
+      /**
+       * Für diesen Bereich ausarbeiten: Beschriftung und gute Anwendung; Tastatur und Fokus; Semantik und besondere Einbindungen. Die Button-Seite zeigt den Aufbau. Nicht zutreffende Punkte kurz begründen. Quellenregel, Empfehlung und Beispiel unterscheiden.
+       */
+      accessibility?: string | null;
+      /**
+       * Für diesen Bereich ausarbeiten: Quellen und belegter Stand. Die Button-Seite zeigt den Aufbau. Nicht zutreffende Punkte kurz begründen. Quellenregel, Empfehlung und Beispiel unterscheiden.
+       */
+      verification?: string | null;
+    };
+  };
+  /**
+   * Figma, Storybook oder andere Quellen. Erscheinen nach Veröffentlichung als Links im Seitenkopf und über MCP. Es werden keine externen Inhalte importiert.
+   */
+  externalLinks?:
+    | {
+        type: 'figma' | 'storybook' | 'repository' | 'documentation' | 'other';
+        /**
+         * Optional, z. B. „Figma · Mobile“. Ohne Angabe wird der Typ angezeigt.
+         */
+        label?: string | null;
+        url: string;
+        id?: string | null;
+      }[]
+    | null;
+  contract?: {
+    library?: string | null;
+    component?: string | null;
+    revision?: string | null;
+  };
+  demo?: {
+    key?: ('spartan-button' | 'spartan-input' | 'spartan-checkbox' | 'spartan-switch') | null;
+    label?: string | null;
+    variant?: ('default' | 'outline') | null;
+  };
+  /**
+   * Kennung für die URL im Handbuch. Darf von der optionalen Contract-Kennung abweichen.
+   */
+  component?: string | null;
+  slug: string;
+  order?: number | null;
+  designSystem?: (number | null) | DesignSystem;
+  parent?: (number | null) | Page;
+  pageType?: ('overview' | 'foundation' | 'layout' | 'pattern' | 'component' | 'guide') | null;
+  /**
+   * Wird im Portal und über MCP angezeigt. Nur Herausgeber setzen „Geprüft“: Inhalt zuerst als Entwurf speichern, dann prüfen und erneut speichern.
+   */
+  editorialStatus?: ('draft' | 'clarify' | 'review' | 'checked') | null;
+  /**
+   * Bei „Zu klären“ erforderlich. Bei „Geprüft“ den geprüften Umfang beschreiben. Öffentlich sichtbar.
+   */
+  editorialNote?: string | null;
+  /**
+   * Optionales Team oder verantwortliche Rolle. Öffentlich sichtbar.
+   */
+  editorialOwner?: string | null;
+  /**
+   * Änderungen zuerst als Entwurf speichern, dann zur Prüfung geben. Ein Herausgeber setzt „Geprüft“ und speichert den Entwurf, bevor er ihn veröffentlicht.
+   */
+  publication?: {
+    contentHash?: string | null;
+    reviewedHash?: string | null;
+    reviewedBy?: string | null;
+    reviewedAt?: string | null;
+    publishedBy?: string | null;
+    publishedAt?: string | null;
+  };
+  system?: string | null;
   updatedAt: string;
   createdAt: string;
   _status?: ('draft' | 'published') | null;
@@ -892,16 +898,8 @@ export interface DesignSystemsSelect<T extends boolean = true> {
  * via the `definition` "pages_select".
  */
 export interface PagesSelect<T extends boolean = true> {
-  publication?:
-    | T
-    | {
-        contentHash?: T;
-        reviewedHash?: T;
-        reviewedBy?: T;
-        reviewedAt?: T;
-        publishedBy?: T;
-        publishedAt?: T;
-      };
+  title?: T;
+  summary?: T;
   homeTemplate?:
     | T
     | {
@@ -953,79 +951,6 @@ export interface PagesSelect<T extends boolean = true> {
               primary?: T;
             };
       };
-  title?: T;
-  editorialStatus?: T;
-  editorialNote?: T;
-  editorialOwner?: T;
-  system?: T;
-  designSystem?: T;
-  parent?: T;
-  pageType?: T;
-  template?:
-    | T
-    | {
-        foundation?:
-          | T
-          | {
-              purpose?: T;
-              roles?: T;
-              source?: T;
-              accessibility?: T;
-            };
-        layout?:
-          | T
-          | {
-              purpose?: T;
-              regions?: T;
-              grid?: T;
-              responsive?: T;
-              accessibility?: T;
-            };
-        pattern?:
-          | T
-          | {
-              task?: T;
-              usage?: T;
-              flow?: T;
-              states?: T;
-              accessibility?: T;
-            };
-        component?:
-          | T
-          | {
-              usage?: T;
-              anatomy?: T;
-              states?: T;
-              accessibility?: T;
-              verification?: T;
-            };
-      };
-  order?: T;
-  summary?: T;
-  externalLinks?:
-    | T
-    | {
-        type?: T;
-        label?: T;
-        url?: T;
-        id?: T;
-      };
-  component?: T;
-  contract?:
-    | T
-    | {
-        library?: T;
-        component?: T;
-        revision?: T;
-      };
-  demo?:
-    | T
-    | {
-        key?: T;
-        label?: T;
-        variant?: T;
-      };
-  slug?: T;
   content?:
     | T
     | {
@@ -1291,6 +1216,87 @@ export interface PagesSelect<T extends boolean = true> {
               blockName?: T;
             };
       };
+  template?:
+    | T
+    | {
+        foundation?:
+          | T
+          | {
+              purpose?: T;
+              roles?: T;
+              source?: T;
+              accessibility?: T;
+            };
+        layout?:
+          | T
+          | {
+              purpose?: T;
+              regions?: T;
+              grid?: T;
+              responsive?: T;
+              accessibility?: T;
+            };
+        pattern?:
+          | T
+          | {
+              task?: T;
+              usage?: T;
+              flow?: T;
+              states?: T;
+              accessibility?: T;
+            };
+        component?:
+          | T
+          | {
+              usage?: T;
+              anatomy?: T;
+              states?: T;
+              accessibility?: T;
+              verification?: T;
+            };
+      };
+  externalLinks?:
+    | T
+    | {
+        type?: T;
+        label?: T;
+        url?: T;
+        id?: T;
+      };
+  contract?:
+    | T
+    | {
+        library?: T;
+        component?: T;
+        revision?: T;
+      };
+  demo?:
+    | T
+    | {
+        key?: T;
+        label?: T;
+        variant?: T;
+      };
+  component?: T;
+  slug?: T;
+  order?: T;
+  designSystem?: T;
+  parent?: T;
+  pageType?: T;
+  editorialStatus?: T;
+  editorialNote?: T;
+  editorialOwner?: T;
+  publication?:
+    | T
+    | {
+        contentHash?: T;
+        reviewedHash?: T;
+        reviewedBy?: T;
+        reviewedAt?: T;
+        publishedBy?: T;
+        publishedAt?: T;
+      };
+  system?: T;
   updatedAt?: T;
   createdAt?: T;
   _status?: T;

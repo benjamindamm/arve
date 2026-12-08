@@ -2,14 +2,14 @@
 
 Read a published Arve UX handbook from a static website through MCP. The website needs no application server. This package runs locally and contains no handbook or company data.
 
-Arve and this package now share one version and one `arve-vX.Y.Z` release. See the [release guide](../../docs/releases.md). Changing a manifest does not publish a release; see [GitHub Releases](https://github.com/benjamindamm/arve/releases) for published versions. The installation examples below intentionally refer to the unchanged historical MCP release `0.1.0`. New releases use the `arve-v` prefix.
+Arve and this package now share one version and one `arve-vX.Y.Z` release. See the [release guide](../../docs/releases.md). Changing a manifest does not publish a release; see [GitHub Releases](https://github.com/benjamindamm/arve/releases) for published versions. The examples below use the shared Arve release `0.3.0`.
 
 ## Install from GitHub
 
-Download the npm `.tgz` from [Arve MCP 0.1.0](https://github.com/benjamindamm/arve/releases/tag/mcp-v0.1.0), then install:
+Download the npm `.tgz` from [Arve 0.3.0](https://github.com/benjamindamm/arve/releases/tag/arve-v0.3.0), then install:
 
 ```sh
-npm install -g ./benjamindamm-arve-mcp-0.1.0.tgz
+npm install -g ./benjamindamm-arve-mcp-0.3.0.tgz
 ```
 
 Alternatively let your MCP client run the versioned release directly:
@@ -21,7 +21,7 @@ Alternatively let your MCP client run the versioned release directly:
       "command": "npx",
       "args": [
         "-y",
-        "--package=https://github.com/benjamindamm/arve/releases/download/mcp-v0.1.0/benjamindamm-arve-mcp-0.1.0.tgz",
+        "--package=https://github.com/benjamindamm/arve/releases/download/arve-v0.3.0/benjamindamm-arve-mcp-0.3.0.tgz",
         "arve-mcp",
         "--base-url",
         "https://benjamindamm.github.io/arve/"
@@ -42,7 +42,7 @@ The npm package is also published at `npm.pkg.github.com`, associated with `benj
 After authenticating to GitHub Packages with a `read:packages` token and configuring `@benjamindamm:registry=https://npm.pkg.github.com` in your npm settings:
 
 ```sh
-npm install -g @benjamindamm/arve-mcp@0.1.0
+npm install -g @benjamindamm/arve-mcp@0.3.0
 ```
 
 See [GitHub's npm registry documentation](https://docs.github.com/en/packages/working-with-a-github-packages-registry/working-with-the-npm-registry). Do not commit tokens to your repository.

@@ -1,8 +1,7 @@
 name: arve
 services:
   arve:
-    image: arve:local
-    build: .
+    image: ${ARVE_IMAGE:-docker.io/bndamm/arve:0.3.0}
     restart: unless-stopped
     init: true
     environment:

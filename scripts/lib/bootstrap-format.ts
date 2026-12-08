@@ -44,6 +44,14 @@ const richText=z.object({root:z.record(z.string(),z.unknown())}).strict().superR
 function fieldsSchema(fields:readonly any[]):z.ZodObject<any>{
   const shape:Record<string,z.ZodType>={}
   for(const field of fields){
+    if(field.type==='tabs'){
+      for(const tab of field.tabs){
+        const inner=fieldsSchema(tab.fields)
+        if(tab.name)shape[tab.name]=inner.nullish();else Object.assign(shape,inner.shape)
+      }
+      continue
+    }
+    if(['row','collapsible'].includes(field.type)){Object.assign(shape,fieldsSchema(field.fields).shape);continue}
     // Payload adds these managed fields when the live CMS initializes. They are
     // not portable content fields, including inside arrays and groups.
     if(!field.name||['ui','tabs','row','collapsible'].includes(field.type)||['publication','id','createdAt','updatedAt','deletedAt'].includes(field.name))continue

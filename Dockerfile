@@ -3,6 +3,8 @@ ARG NODE_VERSION=22.23.5
 FROM node:${NODE_VERSION}-bookworm-slim AS base
 WORKDIR /app
 ENV NEXT_TELEMETRY_DISABLED=1
+RUN apt-get update && apt-get upgrade -y --no-install-recommends \
+    && rm -rf /var/lib/apt/lists/*
 
 FROM base AS dependencies
 COPY package.json package-lock.json ./
@@ -17,6 +19,13 @@ RUN PAYLOAD_SECRET=arve-build-placeholder-not-a-runtime-secret \
 RUN npm prune --omit=dev --no-audit --no-fund && rm -rf .next/cache
 
 FROM base AS runtime
+ARG ARVE_VERSION=development
+ARG ARVE_REVISION=unknown
+LABEL org.opencontainers.image.title="Arve" \
+      org.opencontainers.image.description="UX-Handbuch für Teams und Agenten" \
+      org.opencontainers.image.source="https://github.com/benjamindamm/arve" \
+      org.opencontainers.image.version="${ARVE_VERSION}" \
+      org.opencontainers.image.revision="${ARVE_REVISION}"
 ENV NODE_ENV=production PORT=3010
 COPY --from=build --chown=node:node /app/node_modules ./node_modules
 COPY --from=build --chown=node:node /app/.next ./.next
@@ -30,6 +39,9 @@ COPY --from=build --chown=node:node /app/docker ./docker
 COPY --from=build --chown=node:node /app/package.json /app/package-lock.json /app/next.config.mjs /app/tsconfig.json ./
 COPY --chmod=755 docker/entrypoint.sh /usr/local/bin/arve-entrypoint
 RUN mkdir -p /app/media && chown node:node /app/media
+# Builds happen in CI. Do not ship the global package manager and its dependencies.
+RUN rm -rf /usr/local/lib/node_modules/npm /usr/local/lib/node_modules/corepack \
+    /usr/local/bin/npm /usr/local/bin/npx /usr/local/bin/corepack
 USER node
 EXPOSE 3010
 HEALTHCHECK --interval=30s --timeout=10s --start-period=180s --retries=3 \

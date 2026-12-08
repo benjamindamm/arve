@@ -34,10 +34,10 @@ Compose bindet das Verzeichnis schreibgeschützt unter `/bootstrap` ein. Der Ben
 Mit Node.js kann die Prüfung vor dem Image-Build erfolgen. Ist nur Docker verfügbar, das fertige Image zur Prüfung verwenden:
 
 ```sh
-docker build -t arve:local .
+docker pull docker.io/bndamm/arve:0.3.0
 docker run --rm --entrypoint node \
   --mount "type=bind,src=$(pwd)/bootstrap,dst=/bootstrap,readonly" \
-  arve:local --import tsx scripts/validate-bootstrap.ts /bootstrap/system.json
+  docker.io/bndamm/arve:0.3.0 --import tsx scripts/validate-bootstrap.ts /bootstrap/system.json
 docker compose --env-file .env.docker -f compose.production.yaml up -d --wait
 ```
 

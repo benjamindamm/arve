@@ -6,7 +6,7 @@ async function referencedImages(req:PayloadRequest){
  return [...ids]
 }
 export const Media:CollectionConfig={
- slug:'media',
+ slug:'media',labels:{singular:'Datei',plural:'Medien'},
  access:{
   read:async({req}):Promise<boolean|Where>=>{
    if(isAdministrator(req.user))return true

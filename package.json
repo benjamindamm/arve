@@ -1,6 +1,6 @@
 {
   "name": "design-system",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "private": true,
   "type": "module",
   "engines": {
@@ -55,6 +55,8 @@
     "db:component-release": "node --env-file-if-exists=.env --import tsx scripts/migrate-component-release.ts",
     "check:component-release": "node --env-file-if-exists=.env --import tsx scripts/component-release.integration.ts",
     "precheck:component-release": "npm run build:mcp-apps",
+    "check:docker-security": "node scripts/docker-security.mjs",
+    "check:docker": "node scripts/docker-smoke.mjs",
     "check:docker-config": "node --test docker/database-uri.test.mjs",
     "check:reference:start": "node --env-file-if-exists=.env --import tsx scripts/setup-reference.integration.ts",
     "bootstrap:validate": "node --env-file-if-exists=.env --import tsx scripts/validate-bootstrap.ts",
@@ -73,7 +75,10 @@
     "check:layout-specimens:db": "node --env-file-if-exists=.env --import tsx scripts/layout-specimen.integration.ts",
     "db:component-specimens": "node --env-file-if-exists=.env --import tsx scripts/migrate-component-specimens.ts",
     "check:component-specimens": "node --import tsx --test src/docs/component-specimen.test.ts",
-    "check:component-specimens:db": "node --env-file-if-exists=.env --import tsx scripts/component-specimen.integration.ts"
+    "check:component-specimens:db": "node --env-file-if-exists=.env --import tsx scripts/component-specimen.integration.ts",
+    "check:admin-editor": "node --import tsx --test src/admin/editor-fields.test.ts",
+    "check:page-tree": "node --import tsx --test src/admin/page-tree-model.test.ts",
+    "check:page-tree:db": "node --env-file-if-exists=.env --import tsx scripts/page-tree.integration.ts"
   },
   "dependencies": {
     "@angular/cdk": "21.2.14",
@@ -89,6 +94,7 @@
     "@payloadcms/drizzle": "3.93.0",
     "@payloadcms/next": "3.93.0",
     "@payloadcms/richtext-lexical": "3.93.0",
+    "@payloadcms/translations": "3.93.0",
     "@spartan-ng/brain": "1.9.0",
     "drizzle-orm": "0.45.2",
     "graphql": "^16.11.0",
@@ -108,8 +114,15 @@
     "@types/node": "^24.0.0",
     "@types/react": "^19.0.0",
     "@types/react-dom": "^19.0.0",
-    "esbuild": "0.25.12",
+    "esbuild": "0.28.2",
     "parse5": "8.1.1",
     "typescript": "~5.9.3"
+  },
+  "overrides": {
+    "esbuild": "$esbuild",
+    "cross-spawn": "7.1.1",
+    "dompurify": "3.5.1",
+    "happy-dom": "21.0.4",
+    "ws": "8.23.1"
   }
 }

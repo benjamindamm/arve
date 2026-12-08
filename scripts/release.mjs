@@ -60,7 +60,16 @@ export async function releaseCommand(args,root=process.cwd()){
  if(command==='prepare'){
   assert.equal(rest.length,1,'prepare requires exactly one version')
   const next=prepareRelease(state,rest[0])
-  for(const [file,value]of [['packages/arve-mcp/package.json',JSON.stringify(next.mcp,null,2)+'\n'],['package.json',JSON.stringify(next.manifest,null,2)+'\n'],['package-lock.json',JSON.stringify(next.lock,null,2)+'\n'],['CHANGELOG.md',next.changelog]])await writeFile(resolve(root,file),value)
+  const deployment=[]
+  for(const file of ['compose.production.yaml','.env.docker.example']){
+   try{
+    const before=await readFile(resolve(root,file),'utf8')
+    const oldImage='docker.io/bndamm/arve:'+state.manifest.version
+    assert(before.includes(oldImage),'Deployment image version differs: '+file)
+    deployment.push([file,before.replaceAll(oldImage,'docker.io/bndamm/arve:'+next.manifest.version)])
+   }catch(error){if(error.code!=='ENOENT')throw error}
+  }
+  for(const [file,value]of [['packages/arve-mcp/package.json',JSON.stringify(next.mcp,null,2)+'\n'],['package.json',JSON.stringify(next.manifest,null,2)+'\n'],['package-lock.json',JSON.stringify(next.lock,null,2)+'\n'],['CHANGELOG.md',next.changelog],...deployment])await writeFile(resolve(root,file),value)
   console.log(`Arve ${rest[0]} prepared. Review and commit the changes; nothing has been published.`)
  }else{
   let requested,notesPath

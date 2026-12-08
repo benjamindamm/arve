@@ -38,8 +38,8 @@ export const Implementations: CollectionConfig = {
     return data
   }] },
   fields: [
-    publicationField,
-    {name:'editorialStatus',label:'Redaktioneller Stand',type:'select',defaultValue:'draft',options:editorialStates.map(({value,label})=>({value,label})),admin:{position:'sidebar',description:'Für die Veröffentlichung: Inhalt als Entwurf speichern, als Herausgeber prüfen und „Geprüft“ erneut als Entwurf speichern.'}},
+    {...publicationField,fields:[{type:'collapsible',label:'Freigabenachweis',admin:{initCollapsed:true},fields:publicationField.fields}]},
+    {name:'editorialStatus',label:'Redaktioneller Stand',type:'select',defaultValue:'draft',options:editorialStates.map(({value,label})=>({value,label})),admin:{position:'sidebar',components:{Field:'/src/admin/editorial-status-field#EditorialStatusField'},description:'Für die Veröffentlichung: Inhalt als Entwurf speichern, als Herausgeber prüfen und „Geprüft“ erneut als Entwurf speichern.'}},
     { name: 'name', type: 'text', label: 'Name', required: true },
     { name: 'componentPage', type: 'relationship', label: 'Komponentenseite', relationTo: 'pages', required: true, index: true,
       filterOptions: { pageType: { equals: 'component' } } },

@@ -9,7 +9,7 @@ export function UIContractsGuide(){
     <ol>
       <li><strong>Paket importieren.</strong> Eine Person mit Zugriff auf das Arve-Projekt prüft und installiert den Export. Seiten werden dabei nicht verändert.</li>
       <li><strong>Bibliothek bereitstellen.</strong> Als Herausgeber im CMS unter „Erweiterungen → Contract-Bibliotheken“ das Design-System, die Bibliothek und eine Revision wählen.</li>
-      <li><strong>Seite zuordnen.</strong> Auf der Komponentenseite unter „UI Contracts · optional“ den passenden Contract wählen. Entwurf speichern, prüfen und veröffentlichen.</li>
+      <li><strong>Seite zuordnen.</strong> Auf der Komponentenseite im Tab „Quellen und Beispiele“ unter „UI Contracts · optional“ den passenden Contract wählen. Entwurf speichern, prüfen und veröffentlichen.</li>
     </ol>
     <p>Die Namen dürfen abweichen: Eine Seite „Schaltfläche“ kann auf den Contract „Button“ verweisen. Die Zuordnung wird ausdrücklich gewählt.</p>
     <h2>Dateien und Zuordnungen</h2>
@@ -18,7 +18,7 @@ export function UIContractsGuide(){
       <summary>Paketimport im Projektordner</summary>
       <p>Die erste Zeile prüft, die zweite installiert. Den Pfad durch den Ordner des vollständigen Exportpakets ersetzen.</p>
       <div className="guide-command"><pre><code>{importCommands}</code></pre><CopyTextButton value={importCommands} label="Importbefehle kopieren"/></div>
-      <p>Das ui-contracts-Repository muss danach nicht erreichbar sein. Die technische Einrichtung steht in der <a href="https://github.com/benjamindamm/arve#ui-contracts-anbinden">README</a>.</p>
+      <p>Das ui-contracts-Repository muss danach nicht erreichbar sein. Die technische Einrichtung steht in der <a href="https://github.com/benjamindamm/arve/blob/main/docs/contracts/connector-usage.md">Connector-Anleitung</a>.</p>
     </details>
   </>
 }

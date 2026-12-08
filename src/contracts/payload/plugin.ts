@@ -1,3 +1,4 @@
+import {insertEditorFields,copyEditorContainers} from '../../admin/editor-fields'
 import type {Config,Field,Plugin} from 'payload'
 import {ContractBindings,connectorOptions,validateContractReference} from './bindings'
 
@@ -13,7 +14,7 @@ export const uiContractsPlugin=({enabled=true}:{enabled?:boolean}={}):Plugin=>co
   ]},
  ]
  return {...config,
-  collections:[...(config.collections??[]).map(collection=>{if(!['pages','implementations'].includes(collection.slug))return collection;const fields=[...collection.fields];const at=fields.findIndex(field=>'name' in field&&['demo','verification'].includes(field.name??''));fields.splice(at<0?fields.length:at,0,...contractFields);return {...collection,fields,hooks:{...collection.hooks,beforeChange:[validateContractReference,...collection.hooks?.beforeChange??[]]}}}),ContractBindings],
+  collections:[...(config.collections??[]).map(collection=>{if(!['pages','implementations'].includes(collection.slug))return collection;const fields=copyEditorContainers(collection.fields);if(!insertEditorFields(fields,['demo','verification'],contractFields))fields.push(...contractFields);return {...collection,fields,hooks:{...collection.hooks,beforeChange:[validateContractReference,...collection.hooks?.beforeChange??[]]}}}),ContractBindings],
   endpoints:[...config.endpoints??[],connectorOptions],
  } satisfies Config
 }

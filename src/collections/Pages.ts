@@ -1,3 +1,6 @@
+import {validatePageHierarchy,lockPageHierarchy} from '../access/page-hierarchy'
+import {pageTreeEndpoints} from '../admin/page-tree-api'
+import {pageEditorFields} from '../admin/editor-fields'
 import {externalLinksField} from './external-links'
 import {homeTemplateField} from './home-template'
 import {restoreDraftEndpoint} from '../access/restore-draft'
@@ -11,20 +14,21 @@ import {colorPaletteBlock,contrastComparisonBlock} from './color-blocks'
 import {typographySpecimenBlock,spacingScaleBlock,spacingExampleBlock} from './type-spacing-blocks'
 import {componentSpecimenBlock} from './component-specimen'
 import {layoutSpecimenBlock} from './layout-specimen'
+import {demoRegistry} from '../docs/demo-registry'
 
 export const Pages: CollectionConfig = {
   slug: 'pages',
   labels: { singular: 'Seite', plural: 'Seiten' },
-  admin: { useAsTitle: 'title', defaultColumns: ['title', 'designSystem', 'editorialStatus', 'pageType', '_status'] },
-  endpoints:[restoreDraftEndpoint('pages')],
+  admin: {components:{beforeList:['/src/admin/page-tree-links#PageTreeListLink'],edit:{beforeDocumentControls:['/src/admin/page-tree-links#PageTreeDocumentLink']}}, useAsTitle: 'title', defaultColumns: ['title', 'designSystem', 'editorialStatus', 'pageType', '_status'] },
+  endpoints:[...pageTreeEndpoints,restoreDraftEndpoint('pages')],
   access: pageAccess,
   versions: { drafts: true, maxPerDoc: 0 },
-  hooks: { beforeOperation:[capturePublicationIntent],beforeChange:[enforcePublication],afterChange:[recordPublicationEvent] },
-  fields: [
+  hooks: { beforeOperation:[lockPageHierarchy,capturePublicationIntent],beforeChange:[enforcePublication,validatePageHierarchy],afterChange:[recordPublicationEvent] },
+  fields: pageEditorFields([
     publicationField,
     homeTemplateField,
     { name: 'title', label: 'Titel', type: 'text', required: true },
-    {name:'editorialStatus',label:'Redaktioneller Stand',type:'select',defaultValue:'draft',options:editorialStates.map(({value,label})=>({value,label})),admin:{position:'sidebar',description:'Wird im Portal und über MCP angezeigt. Nur Herausgeber setzen „Geprüft“: Inhalt zuerst als Entwurf speichern, dann prüfen und erneut speichern.'}},
+    {name:'editorialStatus',label:'Redaktioneller Stand',type:'select',defaultValue:'draft',options:editorialStates.map(({value,label})=>({value,label})),admin:{position:'sidebar',components:{Field:'/src/admin/editorial-status-field#EditorialStatusField'},description:'Wird im Portal und über MCP angezeigt. Nur Herausgeber setzen „Geprüft“: Inhalt zuerst als Entwurf speichern, dann prüfen und erneut speichern.'}},
     {name:'editorialNote',label:'Klärungsbedarf / Prüfumfang',type:'textarea',maxLength:2000,validate:(value:unknown,{siblingData}:any)=>siblingData?.editorialStatus==='clarify'&&!(typeof value==='string'&&value.trim())?'Was ist zu klären? Bitte eine kurze Notiz ergänzen.':true,admin:{position:'sidebar',description:'Bei „Zu klären“ erforderlich. Bei „Geprüft“ den geprüften Umfang beschreiben. Öffentlich sichtbar.'}},
     {name:'editorialOwner',label:'Redaktionell zuständig',type:'text',maxLength:200,admin:{position:'sidebar',description:'Optionales Team oder verantwortliche Rolle. Öffentlich sichtbar.'}},
     { name: 'system', type: 'text', index: true, admin: { hidden: true } },
@@ -56,9 +60,9 @@ export const Pages: CollectionConfig = {
     externalLinksField,
     { name: 'component', type: 'text', label: 'Handbuch-Kennung', admin: { condition: (_, siblings) => siblings.pageType === 'component', description:'Kennung für die URL im Handbuch. Darf von der optionalen Contract-Kennung abweichen.' } },
     { name: 'demo', type: 'group', label: 'Live-Beispiel', admin: { condition: (_, siblings) => siblings.pageType === 'component' }, fields: [
-      { name: 'key', type: 'select', options: ['spartan-button', 'spartan-input', 'spartan-checkbox', 'spartan-switch'] },
+      { name: 'key', label:'Ausführbares Beispiel', type: 'select', options: demoRegistry.map(({value,label})=>({value,label})), admin:{components:{Field:'/src/admin/demo-key-field#DemoKeyField'}} },
       { name: 'label', type: 'text', label: 'Beschriftung' },
-      { name: 'variant', type: 'select', options: ['default', 'outline'] },
+      { name: 'variant', label:'Variante', type: 'select', options: [{value:'default',label:'Standard'},{value:'outline',label:'Mit Kontur'}] },
     ] },
     { name: 'slug', type: 'text', required: true, unique: true },
     {
@@ -162,5 +166,5 @@ export const Pages: CollectionConfig = {
         },
       ],
     },
-  ],
+  ]),
 }
