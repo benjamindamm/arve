@@ -16,7 +16,20 @@ Eine Instanz verwaltet mehrere Design-Systeme mit eigenen Seitenbäumen, Inhalte
 - **Eine gemeinsame Quelle für Agenten:** Suche und gezielter Abruf veröffentlichter Regeln über MCP.
 - **Redaktion mit Verantwortung:** Entwürfe, Seitenhistorie und Rechte pro Design-System; Autoren bearbeiten, Herausgeber veröffentlichen.
 
-Die Inhalte liegen in PostgreSQL und werden in Payload CMS gepflegt. **UI Contracts sind eine optionale Erweiterung**, um präzise Komponentenbeschreibungen zu verknüpfen. Arve funktioniert auch ohne eigene Contracts.
+## Die Vision
+
+> Arve bietet Designern, UXlern, Business Analysten die Möglichkeit mal in fremden Teichen zu fischen. Es geht nicht darum einen Fachbereich zu automatisieren, sondern viel mehr darum die Wissens- und Bediengrenzen von Werkzeugen zwischen Team-Mitgliedern abzubauen.
+> - Ein Designer soll eine Implementierung selbst probieren können, ohne Code schreiben zu müssen.
+> - Ein Entwickler soll viel Klicks ein gestalterisches Werkzeug bedienen können, um seine Vorschläge sichtbar zu machen.
+> - Ein Business-Analyst testet vor Formulierung der finalen Anforderungen seinen gesamten Prozess in einem Prototyp.
+
+Agentisches Arbeiten kann uns Zeit sparen, die wir nutzbringend für ***Kommunikation, Abstimmung und Brainstorming*** nutzen können.
+
+## Der Aufbau
+
+Die Inhalte selbst werden in einem CMS (Payload CMS) gepflegt. 
+**[UI Contracts](https://github.com/benjamindamm/ui-contracts) sind eine optionale Erweiterung**, um präzise Komponentenbeschreibungen zu verknüpfen. 
+Arve funktioniert auch ohne eigene Contracts.
 
 ## Mit Docker starten
 
