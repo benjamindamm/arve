@@ -26,7 +26,7 @@ export async function upgradeTypeSpacing(client:pg.Client,{schema='public',apply
         await client.query(`CREATE TABLE IF NOT EXISTS ${ns}."${table}" (
           _order integer NOT NULL,_parent_id integer NOT NULL,_path text NOT NULL,
           id ${version?'serial':'varchar'} PRIMARY KEY,title varchar,description varchar${fields},source varchar,
-          ${version?'_uuid varchar,':''}block_name varchar,
+          ${version?'_uuid varchar,':''}block_name varchar,block_id varchar,
           CONSTRAINT "${table}_parent_id_fk" FOREIGN KEY (_parent_id) REFERENCES ${ns}."${parent}"(id) ON DELETE CASCADE)`)
         await client.query(`CREATE TABLE IF NOT EXISTS ${ns}."${rows}" (
           _order integer NOT NULL,_parent_id ${version?'integer':'varchar'} NOT NULL,

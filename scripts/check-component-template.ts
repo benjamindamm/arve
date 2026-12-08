@@ -30,7 +30,7 @@ const applicationSources=new Set([
   'src/docs/component-comparison-data.ts',
   'src/docs/component-comparisons.tsx',
   'src/docs/component-comparisons-contract.css',
-  `src/demos/${alignment.library}/${alignment.component}.ts`,
+  `src/demos/${alignment.library}/${alignment.component}.tsx`,
   `src/docs/page-reworks/${alignment.component}.tsx`,
   `src/docs/page-reworks/${alignment.component}.css`,
 ].map(file=>path.resolve(root,file)))
@@ -69,7 +69,7 @@ assert(alignment.claims.length>0)
 for(const section of coverage)assert(alignment.claims.some((claim:{blockName:string})=>claim.blockName===section.key),'No documented claim review: '+section.key)
 if(alignment.requiredBlocks)assert.deepEqual(alignment.requiredBlocks,coverage.map(section=>section.key),'Template definitions disagree')
 if(!process.argv.includes('--source-only')) {
-  const clean=(value:any):any=>Array.isArray(value)?value.map(clean):value&&typeof value==='object'?Object.fromEntries(Object.entries(value).filter(([key,value])=>key!=='id'&&value!=null).map(([key,value])=>[key,clean(value)])):value
+  const clean=(value:any):any=>Array.isArray(value)?value.map(clean):value&&typeof value==='object'?Object.fromEntries(Object.entries(value).filter(([key,value])=>key!=='id'&&key!=='blockId'&&value!=null).map(([key,value])=>[key,clean(value)])):value
   assert.deepEqual(clean(page.content),clean(release.content),'Snapshot is stale; capture the published CMS content')
   assert.equal(page.summary,release.summary)
 }

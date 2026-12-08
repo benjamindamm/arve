@@ -44,8 +44,8 @@
       "sha256": "07a2fe61b1904b37552452a9dcb8ee2bdeb3ba015f205f2a637a3aa5fdf6f0c3"
     },
     {
-      "path": "src/demos/shadcn/controls.ts",
-      "sha256": "56369e9939fe2393f9db0aa1fa32f6da18a35776b22597f0621e0fb12ef68edd"
+      "path": "src/demos/shadcn/controls.tsx",
+      "sha256": "13ab02ec0eefca24752dcd604fd89048b87f6f2d0dfaa8aae3febe438e8a87cb"
     },
     {
       "path": "docs/handbook/component-catalog/history/0c16bdc/handbook-snapshot.json",
@@ -75,11 +75,11 @@
       "id": "demo-scope",
       "blockName": "example",
       "kind": "demo",
-      "statement": "Die lokale Demo bindet eine einzelne Spartan-Checkbox, ihren zugänglichen Namen und disabled an; keine Gruppe, Speicherung oder indeterminate-Bindung.",
+      "statement": "Die lokale Demo bindet eine einzelne Checkbox, ihren zugänglichen Namen und disabled an; keine Gruppe, Speicherung oder indeterminate-Bindung.",
       "evidence": [
         {
-          "path": "src/demos/shadcn/controls.ts",
-          "snippet": "<brn-checkbox [aria-labelledby]=\"id\" [disabled]=\"disabled()\" />"
+          "path": "src/demos/shadcn/controls.tsx",
+          "snippet": "role={kind === 'spartan-checkbox' ? 'checkbox' : 'switch'}"
         }
       ]
     },
@@ -264,8 +264,8 @@
       "statement": "Der sichtbare Demo-Text ist ein span mit id, auf den aria-labelledby verweist; der Text hat keine eigene Klickbindung.",
       "evidence": [
         {
-          "path": "src/demos/shadcn/controls.ts",
-          "snippet": "<span [id]=\"id\">{{ label() }}</span>"
+          "path": "src/demos/shadcn/controls.tsx",
+          "snippet": "<span id={id}>{label}</span>"
         }
       ]
     },

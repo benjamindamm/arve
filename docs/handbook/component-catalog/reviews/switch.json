@@ -32,8 +32,8 @@
       "sha256": "a9e05e85786746f8e3671849c4d08c842ca4f72c5345beef8df482194b787aa5"
     },
     {
-      "path": "src/demos/shadcn/controls.ts",
-      "sha256": "56369e9939fe2393f9db0aa1fa32f6da18a35776b22597f0621e0fb12ef68edd"
+      "path": "src/demos/shadcn/controls.tsx",
+      "sha256": "13ab02ec0eefca24752dcd604fd89048b87f6f2d0dfaa8aae3febe438e8a87cb"
     }
   ],
   "claims": [
@@ -59,11 +59,11 @@
       "id": "demo-scope",
       "blockName": "example",
       "kind": "demo",
-      "statement": "Lokale Spartan-Demo bindet Switch, Name und Deaktivierung ohne Speicherung oder Grössenwahl ein.",
+      "statement": "Lokale React-/shadcn-Demo bindet Switch, Name und Deaktivierung ohne Speicherung oder Grössenwahl ein.",
       "evidence": [
         {
-          "path": "src/demos/shadcn/controls.ts",
-          "snippet": "<brn-switch [aria-labelledby]=\"id\" [disabled]=\"disabled()\" />"
+          "path": "src/demos/shadcn/controls.tsx",
+          "snippet": "role={kind === 'spartan-checkbox' ? 'checkbox' : 'switch'}"
         }
       ]
     },
