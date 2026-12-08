@@ -7,6 +7,7 @@ import { RichText } from '../rich-text'
 import type { Page } from '../../payload-types'
 import { blockAnchor } from '../content-outline'
 import './patterns.css'
+// REFERENZINHALT: feste redaktionelle Texte; nicht aus der Datenbank.
 
 type Block = NonNullable<Page['content']>[number]
 type Workflow = Extract<Block, { blockType: 'workflowStudy' }>

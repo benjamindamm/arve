@@ -42,6 +42,7 @@ Die Werte stehen in `.env.docker`. Diese Datei gehört nicht ins Repository oder
 | `ARVE_PORT` | Veröffentlichter Port der Compose-Anwendung | `3010` |
 | `ARVE_BIND_ADDRESS` | Veröffentlichte Host-Adresse | `127.0.0.1` |
 | `ARVE_BOOTSTRAP_REFERENCE` | `0` deaktiviert die automatische Referenzeinrichtung vollständig | `1` |
+| `ARVE_EXTENSION_PACKAGES` | Doppelpunktgetrennte, read-only gemountete Verzeichnisse für externe Beispielpakete | leer |
 
 Einzelwerte werden für die Verbindungsadresse korrekt kodiert, auch wenn das Passwort Sonderzeichen enthält. Eine selbst gesetzte `DATABASE_URI` muss bereits korrekt URL-kodiert sein und kann beispielsweise `?sslmode=require` enthalten. Ohne automatischen Erstaufbau muss die Datenbank vorher eingerichtet sein.
 
@@ -66,6 +67,50 @@ docker run -d --name arve --init --restart unless-stopped \
 In `.env.docker` die passende `DATABASE_URI` oder die fünf PostgreSQL-Einzelwerte setzen. `localhost` bezeichnet innerhalb des Containers den Container selbst. Für eine Datenbank auf dem Docker-Desktop-Host kann `host.docker.internal` verwendet werden; auf einem Server die dort erreichbare Adresse eintragen.
 
 Das Image enthält keine Datenbank und benötigt beim Build keinen Datenbankzugang. Node.js muss nur im Container verfügbar sein.
+
+## Beispielpakete bereitstellen
+
+Externe Beispielpakete sind **nicht** im Standard-Image. Sie werden als read-only Verzeichnis gemountet; das Image bleibt unverändert und benötigt keinen firmenspezifischen Build:
+
+```yaml
+services:
+  arve:
+    environment:
+      ARVE_EXTENSION_PACKAGES: /extension-packages
+    volumes:
+      - ./extension-packages:/extension-packages:ro
+```
+
+`ARVE_EXTENSION_PACKAGES` kann mehrere, doppelpunktgetrennte Verzeichnisse nennen. Jedes Verzeichnis enthält `<paket-id>/<version>/manifest.json`. Das Manifestformat und die Header-Regeln für die Beispiel-Origin stehen in [Externe Beispiele](../contracts/external-examples.md). Fehlt ein gepinntes Paket, bleibt die gespeicherte Textalternative sichtbar; es gibt keinen Latest-Fallback.
+
+Die mitgelieferte Referenz `dev.arve.shadcn-examples@1.0.0` (69 shadcn-Beispiele) läuft nur für Entwicklung und Abnahme als separater Container:
+
+```sh
+docker compose -f compose.examples.yaml up --build
+```
+
+Er dient unter `http://127.0.0.1:3022` und ist **nicht** Teil des Arve-Produktionsdeployments. Im Zielumfeld hostet der Betreiber seine eigene Beispiel-Origin per HTTPS; Manifest-URLs und `frame-ancestors` werden entsprechend ersetzt.
+
+URL-Embeds brauchen **keinen** Paket-Mount. Die erlaubten Origins werden im CMS unter **Erweiterungen → Erlaubte Beispiel-Origins** gepflegt; die Sperrliste bleibt separat.
+
+## Standard-Image prüfen
+
+Die folgende Prüfung wurde mit dem Standard-Image und einer frischen, isolierten Datenbank ausgeführt:
+
+```sh
+docker build -t arve:test .
+# Compose mit frischem Postgres, frischem Volume, read-only Paket-Mount und
+# ARVE_EXTENSION_PACKAGES=/extension-packages starten.
+```
+
+Ergebnis:
+
+- Das Image enthält **kein** `/app/extension-packages`; der separate Mount ist vorhanden und read-only.
+- Der Container läuft als Benutzer `node` (UID 1000); ein globales npm ist nicht enthalten.
+- Die frische Installation seedet die shadcn-Referenz (132 Seiten) und ist healthy.
+- `loadPackagesFromEnv()` liest das gemountete Referenzpaket; die Beispielbindung `com.acme.reference-examples@1.4.2/date-picker` wird als `enabled` aufgelöst.
+
+Nicht lokal prüfbar und im Zielumfeld bewusst zu klären: Erreichbarkeit der externen Beispiel-Origin, SSO/Intranet, Einwilligung und Datenschutz der Dritt-Origin. Der Live-Nachweis gegen eine echte HTTPS-Origin bleibt Aufgabe 3.6.
 
 ## Daten erhalten und aktualisieren
 

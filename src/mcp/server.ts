@@ -161,8 +161,9 @@ export function createHandbookServer(provider:HandbookProvider,baseUrl:string){
     if (snapshot) assertSnapshot(page, snapshot)
     if (revision && revision !== page.contract?.revision) throw new ReadError('REVISION_MISMATCH','Published component contract changed. Read the compact page again; historical CMS pages are not served.')
     if (view !== 'full') return success(compactComponent(page, baseUrl))
+    const {contractAssetSet, contractAssetSetId, libraryContractReference, ...publicPage} = page
     const result = {
-      ...page,
+      ...publicPage,
       designPreview: page.designPreview ? { ...page.designPreview, url: publicUrl(page.designPreview.url,baseUrl) } : null,
       pageUrl: publicUrl(page.path,baseUrl),
       contractArtifacts: page.contractArtifacts.map(file => ({ ...file, url: publicUrl(file.url,baseUrl) })),

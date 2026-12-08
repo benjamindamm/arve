@@ -152,18 +152,17 @@ p { line-height: 1.65; }
 .component-index { display: grid; gap: 8px; padding: 0; list-style: none; }
 .component-index a { display: block; border: 1px solid var(--border); border-radius: var(--radius); padding: 10px 14px; }
 .component-index a:hover { background: var(--muted); }
-.spartan-input-demo { display: grid; gap: 6px; }
-.spartan-input-demo input { font: inherit; padding: 8px 10px; border: 1px solid var(--border); border-radius: var(--radius); }
-.spartan-input-demo input:focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; }
-.spartan-toggle-demo { display: flex; gap: 10px; align-items: center; }
-.spartan-toggle-demo button { display: block; cursor: pointer; padding: 0; border: 1px solid var(--ring); background: var(--background); }
-.spartan-toggle-demo button[aria-checked="true"] { background: var(--primary); color: var(--primary-foreground); }
-.spartan-toggle-demo brn-checkbox button { width: 20px; height: 20px; border-radius: 4px; }
-.spartan-toggle-demo brn-checkbox button[aria-checked="true"]::after { content: '✓' / ''; }
-.spartan-toggle-demo brn-switch button { width: 38px; height: 22px; border-radius: 12px; }
-.spartan-toggle-demo brn-switch button::after { content: ''; display: block; width: 14px; height: 14px; margin: 3px; border-radius: 50%; background: var(--ring); }
-.spartan-toggle-demo brn-switch button[aria-checked="true"]::after { margin-inline-start: 19px; background: var(--primary-foreground); }
-.spartan-toggle-demo button:disabled, .spartan-input-demo input:disabled { opacity: .5; cursor: default; }
+.demo-input { display: grid; gap: 6px; }
+.demo-input input { font: inherit; padding: 8px 10px; border: 1px solid var(--border); border-radius: var(--radius); }
+.demo-input input:focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; }
+.demo-toggle { display: flex; gap: 10px; align-items: center; }
+.demo-toggle button { display: block; cursor: pointer; padding: 0; border: 1px solid var(--ring); background: var(--background); }
+.demo-toggle button[aria-checked="true"] { background: var(--primary); color: var(--primary-foreground); }
+.demo-toggle button[data-kind="checkbox"] { width: 20px; height: 20px; border-radius: 4px; }
+.demo-toggle button[data-kind="switch"] { position: relative; width: 38px; height: 22px; border-radius: 12px; }
+.demo-toggle button[data-kind="switch"]::after { content: ''; display: block; position: absolute; top: 3px; left: 3px; width: 14px; height: 14px; border-radius: 50%; background: var(--ring); transition: left .15s ease; }
+.demo-toggle button[data-kind="switch"][aria-checked="true"]::after { left: 19px; background: var(--primary-foreground); }
+.demo-toggle button:disabled, .demo-input input:disabled { opacity: .5; cursor: default; }
 .layout-example-list { margin-top: 36px; }
 .layout-example { padding-top: 28px; }
 .layout-example > a { text-decoration: underline; }

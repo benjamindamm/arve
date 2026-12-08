@@ -14,7 +14,7 @@ export function prepareInitialTemplate(source:Snapshot){
   return prepareSnapshot(source,source.system.slug,source.system.name,false)
 }
 function prepareSnapshot(source:Snapshot,slug:string,name:string,copy:boolean){
-  assert.equal(source.format, 1)
+  assert([1,2].includes(source.format), 'Unsupported format')
   assert(/^[a-z][a-z0-9-]{0,79}$/.test(slug), 'Invalid target slug')
   assert(name.trim(), 'Target name required')
   if(copy)assert.notEqual(slug, source.system.slug, 'Choose a new system slug')
@@ -82,12 +82,26 @@ export async function importTemplate(payload: any, template: Snapshot, apply = f
         mediaIDs.set(media.key,upload.id)
       }
       const pages = new Map<string,any>()
-      for (const { parent, homeTemplate, ...page } of template.pages) pages.set(page.slug, await payload.create({ collection: 'pages', data: { ...page, content: page.content?.map((block:any)=>block.blockType==='guideline' && block.image ? {...block,image:mediaIDs.get(block.image)} : block), designSystem: system.id }, draft: true, req }))
+      for (const { parent, homeTemplate, contractAssets, ...page } of template.pages) pages.set(page.slug, await payload.create({ collection: 'pages', data: { ...page, content: page.content?.map((block:any)=>block.blockType==='guideline' && block.image ? {...block,image:mediaIDs.get(block.image)} : block), designSystem: system.id }, draft: true, req }))
+      for (const page of template.pages) if (page.contractAssets) {
+        const set = page.contractAssets
+        const created = await payload.create({ collection: 'contract-asset-sets', data: {
+          page: pages.get(page.slug).id, component: set.component ?? page.component, label: set.label,
+          revision: set.revision, files: set.files, sources: set.sources, status: set.status,
+          fileCount: set.fileCount, totalBytes: set.totalBytes,
+        }, overrideAccess: true, req })
+        await payload.update({ collection: 'pages', id: pages.get(page.slug).id, data: { contractAssets: created.id }, draft: true, req })
+      }
       for (const page of template.pages) if (page.parent) await payload.update({ collection: 'pages', id: pages.get(page.slug).id, data: { parent: pages.get(page.parent).id }, draft: true, req })
       for(const page of template.pages)if(page.homeTemplate)await payload.update({collection:'pages',id:pages.get(page.slug).id,data:{homeTemplate:mapHomeTargets(page.homeTemplate,target=>{assert(pages.has(target),'Missing home template target');return pages.get(target).id})},draft:true,req})
       await payload.update({ collection: 'design-systems', id: system.id, data: { home: pages.get(home).id }, req })
       await bindImportedReferences(payload,system.id,[...template.pages,...template.implementations].map(item=>item.contract),req)
       for (const impl of template.implementations) await payload.create({ collection: 'implementations', data: { ...impl, componentPage: pages.get(impl.componentPage).id }, draft: true, req })
+      const moduleConfiguration=(template as any).moduleConfiguration
+      if(moduleConfiguration?.modules?.length){
+        const migrationReq={...(req as any),context:{...(req as any).context,arveModuleMigration:true}}
+        await payload.create({collection:'system-module-configurations',data:{designSystem:system.id,modules:moduleConfiguration.modules.map(({moduleId,moduleVersion,moduleApiVersion,enabled}:any)=>({moduleId,moduleVersion,moduleApiVersion,enabled}))},draft:true,req:migrationReq})
+      }
       await options?.onCreated?.(system,req)
     }
     if (apply) await payload.db.commitTransaction(tx); else await payload.db.rollbackTransaction(tx)

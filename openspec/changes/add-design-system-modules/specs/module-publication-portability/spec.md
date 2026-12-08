@@ -1,7 +1,7 @@
 ## ADDED Requirements
 
 ### Requirement: Shared published projection
-Portal, search, live MCP, static MCP and exports SHALL derive module state, revision, package bindings and semantic block data from a shared published model. Snapshots MUST change when published configuration or bindings change. Draft-only data MUST NOT leak into public projections.
+Portal, search, live MCP, static MCP and exports SHALL derive module state, revision, package bindings and semantic block data from a shared published model. Published configuration or binding changes SHALL change the system snapshot identity while page content hashes remain unchanged. Draft-only data MUST NOT leak into public projections.
 
 #### Scenario: Configuration published
 - **WHEN** a module configuration is newly published without editing page prose

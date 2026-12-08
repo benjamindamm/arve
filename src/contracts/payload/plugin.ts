@@ -1,6 +1,7 @@
 import {insertEditorFields,copyEditorContainers} from '../../admin/editor-fields'
 import type {Config,Field,Plugin} from 'payload'
 import {ContractBindings,connectorOptions,validateContractReference} from './bindings'
+import {ContractAssetSets,contractAssetOptions,contractAssetUpload,pageContractAssetFields,validatePageContractAssets} from './page-assets'
 
 /** Optional Payload module. The registry reader has no Payload dependency. */
 export const uiContractsPlugin=({enabled=true}:{enabled?:boolean}={}):Plugin=>config=>{
@@ -14,7 +15,7 @@ export const uiContractsPlugin=({enabled=true}:{enabled?:boolean}={}):Plugin=>co
   ]},
  ]
  return {...config,
-  collections:[...(config.collections??[]).map(collection=>{if(!['pages','implementations'].includes(collection.slug))return collection;const fields=copyEditorContainers(collection.fields);if(!insertEditorFields(fields,['demo','verification'],contractFields))fields.push(...contractFields);return {...collection,fields,hooks:{...collection.hooks,beforeChange:[validateContractReference,...collection.hooks?.beforeChange??[]]}}}),ContractBindings],
-  endpoints:[...config.endpoints??[],connectorOptions],
+  collections:[...(config.collections??[]).map(collection=>{if(!['pages','implementations'].includes(collection.slug))return collection;const fields=copyEditorContainers(collection.fields);if(!insertEditorFields(fields,['demo','verification'],contractFields))fields.push(...contractFields);if(collection.slug==='pages'&&!insertEditorFields(fields,['demo','verification'],pageContractAssetFields))fields.push(...pageContractAssetFields);return {...collection,fields,hooks:{...collection.hooks,beforeChange:[...(collection.slug==='pages'?[validatePageContractAssets]:[]),validateContractReference,...collection.hooks?.beforeChange??[]]}}}),ContractBindings,ContractAssetSets],
+  endpoints:[...config.endpoints??[],connectorOptions,contractAssetOptions,contractAssetUpload],
  } satisfies Config
 }

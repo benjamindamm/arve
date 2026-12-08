@@ -13,6 +13,8 @@ Eine Instanz verwaltet mehrere Design-Systeme mit eigenen Seitenbäumen, Inhalte
 ## Was Arve bietet
 
 - **Ein Handbuch für das Team:** Grundlagen, Layouts, UX-Patterns und Komponenten mit anschaulichen Beispielen.
+- **Zuschaltbare Module pro Design-System:** Farb-, Typografie-, Abstands-, Layout- und Komponentenproben sowie optionale UI Contracts; freigegeben wird die Auswahl pro System.
+- **Strukturprofile für neue Systeme:** versionierte Kapitel, Seitentypen und Autorenfragen; bestätigte Anwendung erzeugt nur fehlende Entwürfe, ohne Inhalte zu überschreiben.
 - **Eine gemeinsame Quelle für Agenten:** Suche und gezielter Abruf veröffentlichter Regeln über MCP.
 - **Redaktion mit Verantwortung:** Entwürfe, Seitenhistorie und Rechte pro Design-System; Autoren bearbeiten, Herausgeber veröffentlichen.
 

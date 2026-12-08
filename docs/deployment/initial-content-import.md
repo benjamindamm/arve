@@ -47,7 +47,7 @@ Für einen einzelnen Container ebenfalls die Datei oder ihr Verzeichnis schreibg
 
 ## Was das Format enthält
 
-`format: 1` verwendet Arves vorhandenen Snapshot-Aufbau:
+`format: 1` verwendet Arves vorhandenen Snapshot-Aufbau. `format: 2` ergänzt eine veröffentlichte Modulsektion:
 
 | Feld | Inhalt |
 | --- | --- |
@@ -55,8 +55,9 @@ Für einen einzelnen Container ebenfalls die Datei oder ihr Verzeichnis schreibg
 | `pages` | Mindestens eine Seite mit Titel und eindeutigem Slug; Inhalte und Vorlagen entsprechen den CMS-Feldern |
 | `implementations` | Optional; Verweise auf Komponentenseiten innerhalb der Datei |
 | `media` | Leer oder weggelassen; binäre Uploads sind in diesem Import nicht unterstützt |
+| `moduleConfiguration` | Nur `format: 2`: veröffentlichte Modulauswahl mit Revision und Bindungen; der Import legt sie als Entwurf an und veröffentlicht nichts automatisch |
 
-Eltern- und Startseitenbeziehungen verwenden **Slugs statt Datenbank-IDs**. Alle referenzierten Seiten müssen in der Datei stehen; Zyklen und doppelte Kennungen sind ungültig. Die Inhaltsblocktypen, Pflichtfelder und Auswahlwerte werden aus den CMS-Definitionen abgeleitet. Unbekannte Felder, ungültige Rich-Text-Strukturen und unsichere Linkprotokolle werden abgelehnt. Einfache externe Quellenlinks bleiben Links; ihre Inhalte werden nicht heruntergeladen.
+Eltern- und Startseitenbeziehungen verwenden **Slugs statt Datenbank-IDs**. Alle referenzierten Seiten müssen in der Datei stehen; Zyklen und doppelte Kennungen sind ungültig. Die Inhaltsblocktypen, Pflichtfelder und Auswahlwerte werden aus den CMS-Definitionen abgeleitet. Unbekannte Felder, ungültige Rich-Text-Strukturen und unsichere Linkprotokolle werden abgelehnt. Einfache externe Quellenlinks bleiben Links; ihre Inhalte werden nicht heruntergeladen. Modulbindungen, deren Module in der Zielinstallation fehlen, bleiben als nicht ausführbare Bindungen erhalten; bis zur ersten Veröffentlichung der Konfiguration gilt der Legacy-Modus.
 
 Optionale Contracts müssen bereits in der Installation vorhanden sein. Ohne Contract-Verweise ist keine Bibliothek erforderlich. Es werden weder Benutzerkonten noch Sitzungen, Freigaben oder Bearbeitungsverläufe importiert. Höchstgrenzen: 25 MiB pro Datei, 2.000 Seiten und 500 Inhaltsblöcke pro Seite.
 

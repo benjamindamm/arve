@@ -9,6 +9,7 @@ import {Implementations} from '../../src/collections/Implementations'
 import {mapHomeTargets} from '../../src/docs/system-home-template'
 import {validSourceUrl} from '../../src/docs/external-sources'
 import {getContract} from '../../src/contracts/catalog'
+import {assetRevision, normalizeAssetPath, sha256, type StoredAssetFile} from '../../src/contracts/page-assets'
 import {fontStackPattern} from '../../src/docs/type-spacing-data'
 import {layoutSpecimenIssue} from '../../src/docs/layout-specimen-data'
 import type {Snapshot} from './system-template'
@@ -66,6 +67,7 @@ function fieldsSchema(fields:readonly any[]):z.ZodObject<any>{
       case 'group':schema=fieldsSchema(field.fields);break
       case 'array':schema=z.array(fieldsSchema(field.fields)).min(field.minRows??0).max(field.maxRows??2000);break
       case 'richText':schema=richText;break
+      case 'json':schema=z.unknown().refine((value)=>{try{return Buffer.byteLength(JSON.stringify(value))<=32*1024}catch{return false}},'JSON props must be serializable and within 32 KB');break
       case 'blocks':schema=z.array(z.union(field.blocks.map((block:any)=>fieldsSchema(block.fields).extend({blockType:z.literal(block.slug),blockName:z.string().max(200).nullish()})) as [z.ZodType,z.ZodType,...z.ZodType[]])).max(500);break
       default:throw new Error(`Unsupported bootstrap field type: ${field.type}`)
     }
@@ -74,20 +76,36 @@ function fieldsSchema(fields:readonly any[]):z.ZodObject<any>{
   return z.object(shape).strict()
 }
 const contract=z.union([z.object({library:slug,component:slug,revision:hash}).strict(),z.object({}).strict()]).nullish()
+const assetFileSchema=z.object({path:z.string().min(1).max(1024),sha256:hash,size:z.number().int().nonnegative(),encoding:z.enum(['utf8','base64']),content:z.string(),mime:z.string().max(200)}).strict()
+const contractAssetsSchema=z.object({revision:hash,component:slug,label:z.string().max(200).optional(),status:z.enum(['complete','draft','unstructured']),sources:z.record(z.string(),z.string()).nullish(),files:z.array(assetFileSchema).min(1).max(100),fileCount:z.number().int().positive(),totalBytes:z.number().int().nonnegative()}).strict()
 const status=z.enum(['draft','published']).optional()
 const timestamps={createdAt:z.iso.datetime().optional(),updatedAt:z.iso.datetime().optional()}
-const pageSchema=fieldsSchema(Pages.fields).extend({slug,title:z.string().trim().min(1).max(512),contract,_status:status,...timestamps})
+const pageSchema=fieldsSchema(Pages.fields).extend({slug,title:z.string().trim().min(1).max(512),contract,contractAssets:contractAssetsSchema.nullish(),_status:status,...timestamps})
 const implementationSchema=fieldsSchema(Implementations.fields).extend({contract,_status:status,...timestamps})
+const moduleBindingSchema=z.object({moduleId:z.string().regex(/^[a-z0-9]+(?:\.[a-z0-9-]+)+$/,'Stable module id required.'),moduleVersion:z.string().regex(/^\d+\.\d+\.\d+(?:[-+][0-9A-Za-z.-]+)?$/,'Exact module version required.'),moduleApiVersion:z.number().int().positive(),enabled:z.boolean()}).strict()
+const moduleConfigurationSchema=z.object({published:z.boolean(),revision:hash.nullable(),modules:z.array(moduleBindingSchema).max(200)}).strict()
 export const bootstrapSchema=z.object({
-  format:z.literal(1),
+  format:z.union([z.literal(1),z.literal(2)]),
   system:fieldsSchema(DesignSystems.fields).extend({slug,home:slug}),
   pages:z.array(pageSchema).min(1).max(2000),
   implementations:z.array(implementationSchema).max(2000).default([]),
   media:z.array(z.never()).max(0).default([]),
+  moduleConfiguration:moduleConfigurationSchema.optional(),
   sourceCommit:z.string().regex(/^[a-f0-9]{40}$/).optional(),
   capturedAt:z.iso.datetime().optional(),
   contractRevision:hash.optional(),
-}).strict()
+}).strict().superRefine((data,ctx)=>{
+  const configuration=data.moduleConfiguration
+  if(data.format===2&&!configuration)ctx.addIssue({code:'custom',path:['moduleConfiguration'],message:'Format 2 requires a module configuration section.'})
+  if(!configuration)return
+  if(configuration.published&&!configuration.revision)ctx.addIssue({code:'custom',path:['moduleConfiguration','revision'],message:'Published module configurations require a revision.'})
+  if(!configuration.published&&configuration.revision)ctx.addIssue({code:'custom',path:['moduleConfiguration','revision'],message:'Legacy mode carries no revision.'})
+  const seen=new Set<string>()
+  for(const [index,binding] of configuration.modules.entries()){
+    if(seen.has(binding.moduleId))ctx.addIssue({code:'custom',path:['moduleConfiguration','modules',index,'moduleId'],message:'Duplicate module binding.'})
+    seen.add(binding.moduleId)
+  }
+})
 
 export function validateBootstrap(value:unknown):Snapshot {
   const result=bootstrapSchema.safeParse(value)
@@ -102,6 +120,27 @@ export function validateBootstrap(value:unknown):Snapshot {
     pages.set(page.slug,page)
     if(page.system!=null&&page.system!==data.system.slug)fail(`pages.${i}.system`,'Page belongs to another system.')
     for(const [j,link]of (page.externalLinks??[]).entries())if(!validSourceUrl(link.url))fail(`pages.${i}.externalLinks.${j}.url`,'Expected HTTP(S) URL without credentials.')
+    const assetSet=(page as any).contractAssets
+    if(assetSet){
+      if(assetSet.fileCount!==assetSet.files.length)fail(`pages.${i}.contractAssets.fileCount`,'File count does not match the files array.')
+      const seen=new Set<string>()
+      let total=0
+      const stored:StoredAssetFile[]=[]
+      for(const [j,file]of assetSet.files.entries()){
+        let normalized=''
+        try{normalized=normalizeAssetPath(file.path)}catch(error){fail(`pages.${i}.contractAssets.files.${j}.path`,error instanceof Error?error.message:'Invalid path.')}
+        if(normalized!==file.path)fail(`pages.${i}.contractAssets.files.${j}.path`,'Path is not normalized.')
+        if(seen.has(file.path))fail(`pages.${i}.contractAssets.files.${j}.path`,'Duplicate asset path.')
+        seen.add(file.path)
+        const bytes=file.encoding==='base64'?Buffer.from(file.content,'base64'):Buffer.from(file.content,'utf8')
+        if(bytes.length!==file.size)fail(`pages.${i}.contractAssets.files.${j}.size`,'Stored size differs from the content.')
+        if(sha256(bytes)!==file.sha256)fail(`pages.${i}.contractAssets.files.${j}.sha256`,'Asset checksum mismatch.')
+        total+=file.size;stored.push(file)
+      }
+      if(total!==assetSet.totalBytes)fail(`pages.${i}.contractAssets.totalBytes`,'Total size differs from the files.')
+      if(assetRevision(stored)!==assetSet.revision)fail(`pages.${i}.contractAssets.revision`,'Asset revision mismatch.')
+      for(const [domain,pathName]of Object.entries(assetSet.sources??{}))if(typeof pathName!=='string'||!seen.has(pathName))fail(`pages.${i}.contractAssets.sources.${domain}`,'Source path is not part of the asset set.')
+    }
   }
   if(!pages.has(data.system.home))fail('system.home','Unknown home page.')
   const components=new Set<string>()

@@ -15,7 +15,8 @@ function firstLink(block?: Block): string | undefined {
   return visit(block.body.root)
 }
 function Preview({ kind }: { kind: string }) {
-  return <div className={`fo-preview fo-preview-${kind}`} aria-hidden="true">
+  const mapped = kind === 'palette' ? 'colors' : kind
+  return <div className={`fo-preview fo-preview-${mapped}`} aria-hidden="true">
     {kind === 'colors' && <><span>Aa</span><span>Aa</span><span>Aa</span></>}
     {kind === 'typography' && <div><b>Eine klare Aufgabe</b><span>Erklärung im Lesetext</span><small>Hilfe zum Feld</small></div>}
     {kind === 'spacing' && <><div><b>Name</b><i/><small>So erscheint dein Name.</small></div><div><b>E-Mail</b><i/><small>Für unsere Antwort.</small></div></>}
@@ -24,25 +25,29 @@ function Preview({ kind }: { kind: string }) {
     {kind === 'motion' && <><span>A</span><i>→</i><span>A</span></>}
     {kind === 'themes' && <><div><span>✓ Ausgewählt</span><i/></div><div><span>✓ Ausgewählt</span><i/></div></>}
     {kind === 'interaction' && <><span className="fo-interaction-action">Weiter</span><span className="fo-interaction-focus">Tab ↹</span></>}
+    {kind === 'layout' && <div className="fo-layout"><span/><span/><span/></div>}
   </div>
 }
 
-/** CMS studies supply preview kinds and copy; adjacent rich-text blocks supply destinations. */
-export function FoundationsOverview({ content }: { content: Page['content'] }) {
+/** Explicit presentation cards; legacy content pairs studies with adjacent links as a fallback. */
+type ExplicitCard = {id: string; title: string; summary?: string | null; preview: string; href: string}
+export function FoundationsOverview({ content, cards: explicit }: { content: Page['content']; cards?: readonly ExplicitCard[] }) {
   const blocks = content ?? []
-  const cards = blocks.flatMap((block, index) => {
+  const legacyCards = blocks.flatMap((block, index) => {
     const href = firstLink(blocks[index + 1])
     return block.blockType === 'study' && block.kind !== 'overview' && href ? [{ block, href }] : []
   })
-  const rest = blocks.filter((block, index) => !(block.blockType === 'study' && block.kind !== 'overview' && firstLink(blocks[index + 1])) && !(index > 0 && blocks[index - 1].blockType === 'study' && (blocks[index - 1] as { kind?: string }).kind !== 'overview' && firstLink(block)))
-  const interaction = blocks.find(block => block.blockName === 'interaction-overview')
+  const rest = blocks.filter((block, index) => block.blockType !== 'presentationCard' && (explicit?.length ? true : !(block.blockType === 'study' && block.kind !== 'overview' && firstLink(blocks[index + 1])) && !(index > 0 && blocks[index - 1].blockType === 'study' && (blocks[index - 1] as { kind?: string }).kind !== 'overview' && firstLink(block))))
+  const interaction = explicit?.length ? undefined : blocks.find(block => block.blockName === 'interaction-overview')
   const interactionCopy = interaction?.blockType === 'text' ? interaction.body.root.children.slice(0, 2).map(node => (node.children as {text?:string}[] | undefined)?.map(child=>child.text??'').join('')??'') : []
   return <div className="foundations-overview">
-    <div className="fo-grid">{cards.map(({ block, href }) => <Link key={block.kind} href={href} className="fo-card">
-      <Preview kind={block.kind}/><div className="fo-card-copy"><h2>{block.title}<span aria-hidden="true">→</span></h2><p>{block.explanation}</p></div>
-    </Link>)}{interaction?.blockType === 'text' && firstLink(interaction) && <Link href={firstLink(interaction)!} className="fo-card"><Preview kind="interaction"/><div className="fo-card-copy"><h2>{interactionCopy[0]}<span aria-hidden="true">→</span></h2><p>{interactionCopy[1]}</p></div></Link>}</div>
+    <div className="fo-grid">{explicit?.length
+      ? explicit.map(card => <Link key={card.id} href={card.href} className="fo-card"><Preview kind={card.preview}/><div className="fo-card-copy"><h2>{card.title}<span aria-hidden="true">→</span></h2>{card.summary && <p>{card.summary}</p>}</div></Link>)
+      : <>{legacyCards.map(({ block, href }) => <Link key={block.kind} href={href} className="fo-card">
+        <Preview kind={block.kind}/><div className="fo-card-copy"><h2>{block.title}<span aria-hidden="true">→</span></h2><p>{block.explanation}</p></div>
+      </Link>)}{interaction?.blockType === 'text' && firstLink(interaction) && <Link href={firstLink(interaction)!} className="fo-card"><Preview kind="interaction"/><div className="fo-card-copy"><h2>{interactionCopy[0]}<span aria-hidden="true">→</span></h2><p>{interactionCopy[1]}</p></div></Link>}</>}</div>
     <p className="fo-caption">Die Vorschauen sind schematisch. Beispiele und vorhandene Werte findest du auf den Themenseiten.</p>
-    <details className="fo-study"><summary>Beispiel: Informationen ordnen und die nächste Aktion hervorheben</summary><Content blocks={rest.filter(block => block.blockType === 'study')}/></details>
+    <details className="fo-study"><summary>{explicit?.length ? 'Ausführliche Studien' : 'Beispiel: Informationen ordnen und die nächste Aktion hervorheben'}</summary><Content blocks={rest.filter(block => block.blockType === 'study')}/></details>
     <details className="fo-sources"><summary>Quelle und Geltungsbereich</summary><Content blocks={rest.filter(block => block.blockType !== 'study' && block.blockName !== 'interaction-overview')}/></details>
   </div>
 }

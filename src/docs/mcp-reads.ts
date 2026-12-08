@@ -7,6 +7,12 @@ import type {getComponentPage} from './component-pages'
 export * from './mcp-model'
 export async function componentFile(page:NonNullable<Awaited<ReturnType<typeof getComponentPage>>>,name:string,expectedHash?:string){
  return readFile(page,name,expectedHash,async(page,name)=>{
+  if(page.contractAssetSetId){
+   const {readContractAssetFile}=await import('../contracts/payload/page-asset-file')
+   const loaded=await readContractAssetFile(page.contractAssetSetId,name)
+   if(!loaded)throw new ReadError('FILE_UNAVAILABLE','Registered file is unavailable.')
+   return loaded.bytes
+  }
   const filename=page.contract&&contractArtifactPath(page.contract,name)
   if(!filename)throw new ReadError('FILE_UNAVAILABLE','Registered file is unavailable.')
   if(await realpath(filename)!==filename||!(await lstat(filename)).isFile())throw new ReadError('UNSAFE_FILE','Registered file is unsafe.')

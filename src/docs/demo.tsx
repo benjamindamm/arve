@@ -39,7 +39,7 @@ export function ComponentDemo({ demoKey = 'spartan-button', label = 'Rechnung he
       })
       .catch((error: unknown) => {
         if (!disposed) {
-          console.error('Angular-Demo konnte nicht gestartet werden', error)
+          console.error('Beispiel konnte nicht gestartet werden', error)
           setState('error')
         }
       })

@@ -11,7 +11,9 @@ test('page presentation retains all document keys and keeps text and probes in o
  const tabs=Pages.fields.find(f=>f.type==='tabs');assert(tabs?.type==='tabs')
  assert.deepEqual(tabs.tabs.map(t=>t.label),['Inhalt','Quellen und Beispiele','Einstellungen'])
  assert(named(tabs.tabs[0].fields).some(f=>f.name==='content'))
- const content=fields.find(f=>f.name==='content');assert.equal(content.blocks.length,13)
+ const content=fields.find(f=>f.name==='content');assert.equal(content.blocks.length,16)
+ assert(content.blocks.some((b:any)=>b.slug==='extensionExample'))
+ assert(content.blocks.some((b:any)=>b.slug==='externalEmbed'))
  assert.equal(content.blocks.find((b:any)=>b.slug==='componentSpecimen').admin.group,'Layouts und Komponenten')
 })
 test('optional connector fields land in sources, without duplicates or moved data paths',async()=>{

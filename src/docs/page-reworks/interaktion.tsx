@@ -6,6 +6,7 @@ import { Content } from '../content'
 import { RichText } from '../rich-text'
 import { blockAnchor } from '../content-outline'
 import './interaktion.css'
+// REFERENZINHALT: feste redaktionelle Texte; nicht aus der Datenbank.
 
 function StateComparison() {
   const [kind, setKind] = useState('button')

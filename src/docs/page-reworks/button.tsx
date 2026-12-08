@@ -1,11 +1,13 @@
 import type { Page } from '../../payload-types'
 import { RichText } from '../rich-text'
 import { ComponentDemo } from '../demo'
+import { Content } from '../content'
 import { blockAnchor } from '../content-outline'
 import { ComponentComparisons } from '../component-comparisons'
 import { HandbookOutline } from '../handbook-outline'
 import type { getContract } from '../../contracts/catalog'
 import './button.css'
+// REFERENZINHALT: feste redaktionelle Texte; nicht aus der Datenbank.
 
 type Block = NonNullable<Page['content']>[number]
 type Text = Extract<Block, { blockType: 'text' }>
@@ -19,6 +21,7 @@ function Specimen({ children, outline = false }: { children: React.ReactNode; ou
   return <span className={`button-specimen${outline ? ' button-specimen-outline' : ''}`}>{children}</span>
 }
 export default function ButtonPage({ content, demo, contract }: { content: Page['content']; demo?: Page['demo']; contract?: ReturnType<typeof getContract> }) {
+  const exampleBlock = (content ?? []).find(block => block.blockType === 'extensionExample')
   const blocks = (content ?? []).filter((block): block is Text => block.blockType === 'text')
   const find = (key: string) => blocks.find(block => block.blockName === key)
   const usage = find('usage'), example = find('example'), anatomy = find('anatomy'), variants = find('variants'), states = find('states'), labels = find('labels')
@@ -27,7 +30,7 @@ export default function ButtonPage({ content, demo, contract }: { content: Page[
     <HandbookOutline scopeSelector=".button-rework" initiallyCollapsed />
     <p className="button-illustration-note">Statische Vergleiche · Live-Beispiel separat bedienbar.</p>
     {example && <section id="live-beispiel" className="button-rework-example"><div id={blockAnchor(example)}>{heading(example)}</div>
-      <ComponentDemo demoKey={demo?.key ?? undefined} label={demo?.label ?? undefined} initialVariant={demo?.variant ?? undefined} />
+      {exampleBlock ? <Content blocks={[exampleBlock]} /> : <ComponentDemo demoKey={demo?.key ?? undefined} label={demo?.label ?? undefined} initialVariant={demo?.variant ?? undefined} />}
       <Body block={example} />
     </section>}
     {usage && <section id={blockAnchor(usage)}>{heading(usage)}

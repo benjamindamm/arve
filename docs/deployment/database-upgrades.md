@@ -14,8 +14,17 @@ Neue, leere Datenbanken erhalten das vollständige Schema beim Erststart. Besteh
 | Typografie- und Abstandsproben | `npm run db:type-spacing` | `npm run db:type-spacing -- --apply` |
 | Komponentenproben für Varianten und Zustände | `npm run db:component-specimens` | `npm run db:component-specimens -- --apply` |
 | Wiederverwendbare Layoutproben | `npm run db:layout-specimens` | `npm run db:layout-specimens -- --apply` |
+| Systemmodulkonfiguration | `npm run db:module-configurations` | `npm run db:module-configurations -- --apply` |
+| Portable Block-IDs | `npm run db:page-block-ids` | `npm run db:page-block-ids -- --apply` |
+| Profil-Kapitelzuordnung an Seiten | `npm run db:profile-chapter-key` | `npm run db:profile-chapter-key -- --apply` |
+| Gesperrte Beispiel-Origins | `npm run db:extension-origin-blocks` | `npm run db:extension-origin-blocks -- --apply` |
+| Paket-Beispielblock | `npm run db:extension-example` | `npm run db:extension-example -- --apply` |
+| Contract-Dateisätze (DB) | `npm run db:contract-asset-sets` | `npm run db:contract-asset-sets -- --apply` |
+| URL-Embeds und erlaubte Origins | `npm run db:external-embeds` | `npm run db:external-embeds -- --apply` |
 
 Nur fehlende Erweiterungen anwenden. Bei älteren Installationen zuerst die redaktionellen Statusfelder, danach Rechte und Freigaben ergänzen. Gibt es mehrere Benutzer und noch keinen Administrator, benötigt die Freigabe-Migration ausdrücklich `--administrator=ID`. Bestehende Inhalte und Veröffentlichungen bleiben erhalten; es werden keine historischen Freigaben erfunden.
+
+Die Modulmigration ergänzt ausschliesslich die Sammlung für systembezogene Modulkonfigurationen und das Audit-Enum; die Block-ID- und Profilmigrationen ergänzen Felder an bestehenden Seiten und Blocktabellen. Bestehende Systeme ohne veröffentlichte Konfiguration bleiben im Legacy-Modus (bisheriges Verhalten).
 
 ## Bedeutung der Felder
 

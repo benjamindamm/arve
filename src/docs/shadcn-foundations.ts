@@ -2,7 +2,7 @@ export const groups = [
   { slug: 'grundlagen', title: 'Grundlagen', summary: 'Farben, Schrift, Icons und Bewegung.', children: ['farben', 'typografie', 'abstaende', 'icons-bewegung'] },
   { slug: 'layout', title: 'Layouts', summary: 'Responsive Raster und vollständige Seitentypen.', children: [] },
   { slug: 'patterns', title: 'UX-Patterns', summary: 'Wiederkehrende Aufgaben und Abläufe gestalten.', children: ['formulare-validierung', 'suchen-filtern', 'laden-leer-fehler'] },
-  { slug: 'komponenten', title: 'Komponenten', summary: 'Spartan-Beispiele und technische Contracts.', children: [] },
+  { slug: 'komponenten', title: 'Komponenten', summary: 'Beispiele und technische Contracts.', children: [] },
   { slug: 'content-design', title: 'Content Design', summary: 'Verständliche Labels, Hilfetexte und Meldungen.', children: [] },
   { slug: 'barrierefreiheit', title: 'Barrierefreiheit', summary: 'Tastatur, Fokus, Kontrast und Statusmeldungen.', children: [] },
   { slug: 'mitwirken', title: 'Mitwirken und Releases', summary: 'Vorschläge, Reviews, Versionen und MCP.', children: ['release-stand', 'technische-anbindung'] },

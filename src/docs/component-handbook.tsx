@@ -20,7 +20,9 @@ function illustration(node:Node):Node|undefined {
 /** One shared layout; all headings, rules and example references come from the CMS. */
 export function ComponentHandbook({content,demo,component,contract}:{content:Page['content'];demo?:Page['demo'];component:string;contract:ReturnType<typeof getContract>}){
   const sourceBlocks=content??[]
-  const blocks=[...sourceBlocks.filter(block=>block.blockName==='example'),...sourceBlocks.filter(block=>block.blockName!=='example')]
+  // A published page may carry its example as content block instead of the legacy demo field.
+  const exampleBlock=sourceBlocks.find(block=>block.blockType==='extensionExample'||block.blockType==='externalEmbed')
+  const blocks=[...sourceBlocks.filter(block=>block.blockName==='example'),...sourceBlocks.filter(block=>block.blockName!=='example'&&block!==exampleBlock)]
   return <div className="component-handbook">
     {!blocks.some(block=>block.blockName==='example')&&<HandbookOutline initiallyCollapsed scopeSelector=".component-handbook" />}
     {blocks.map((block,index)=>{
@@ -40,7 +42,8 @@ export function ComponentHandbook({content,demo,component,contract}:{content:Pag
         {picture&&<figure className="component-handbook-example" style={{maxWidth:Math.max(560,Math.min(800,picture.fields?.editorialMinWidth??320))}}><div className="component-handbook-illustration" role="region" aria-label="Statisches Gestaltungsbeispiel, bei Bedarf scrollbar" tabIndex={0}>
           <img src={sitePath(picture.fields!.url!)} alt={flatten(picture)} style={{minWidth:Math.min(800,Math.max(280,picture.fields?.editorialMinWidth??320))}} />
         </div><figcaption>{captionIndex>=0?caption:'Statische Illustration'} <SiteAnchor href={picture.fields!.url!}>In Originalgrösse öffnen ↗</SiteAnchor></figcaption></figure>}
-        {block.blockName==='example'&&demo&&<div id="live-beispiel"><h3>Lokales Angular-Beispiel</h3><ComponentDemo demoKey={demo.key??undefined} label={demo.label??undefined} initialVariant={demo.variant??undefined}/></div>}
+        {block.blockName==='example'&&demo&&<div id="live-beispiel"><h3>Lokales Beispiel</h3><ComponentDemo demoKey={demo.key??undefined} label={demo.label??undefined} initialVariant={demo.variant??undefined}/></div>}
+        {block.blockName==='example'&&!demo&&exampleBlock&&<div className="component-handbook-reference-example"><h3>Referenzbeispiel</h3><Content blocks={[exampleBlock]}/></div>}
         <RichText data={rest}/>
       </>
       const section = ['keyboard','semantics','sources'].includes(block.blockName??'')

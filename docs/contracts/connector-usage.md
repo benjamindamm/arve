@@ -61,10 +61,67 @@ Die Migration ergänzt die Collection und übernimmt vorhandene ausdrückliche B
 
 Das Payload-Modul wird in `src/payload.config.ts` mit `uiContractsPlugin()` eingebunden. Sein Kernleser ist unabhängig von Payload. Ohne bereitgestellte Bibliotheken sind keine Contracts erforderlich. Für eine neue Installation ohne die Redaktionserweiterung kann die Plugin-Einbindung entfallen oder `uiContractsPlugin({enabled:false})` verwendet werden; Paket- und Seitendaten werden dadurch nicht gelöscht.
 
+## Contract-Dateien pro Komponente in der Datenbank
+
+Für eigene Komponenten ist kein vollständiges Exportpaket und kein Dateisystemordner nötig. Die Dateien hängen als unveränderlicher Satz an der Komponentenseite und liegen in PostgreSQL.
+
+1. Komponentenseite im CMS speichern und unter **Quellen und Beispiele → Contract-Dateien** öffnen.
+2. Die festen Felder der ui-contracts-Domänen ausfüllen: **Technisches Interface** (`interface.json`), **Visuelles Design · Tokens** (`tokens.json`), **Visuelles Design · Layout-CSS** (`layout.css`), **UX-Verhalten** (`behavior.scxml`) und **Accessibility** (`accessibility.html`, optional `accessibility.rules.json`). **Weitere Dateien** nehmen Vorschau, README, Stories und UX-Belege auf.
+3. Jedes Feld akzeptiert nur die genannten Dateinamen. `component.json` wird beim Speichern aus den vorhandenen Dateien erzeugt; Status `complete`, wenn alle fünf Pflichtdateien vorhanden sind, sonst `draft`. „Mit aktuellem Stand zusammenführen“ überschreibt gleiche Pfade und behält nicht hochgeladene Dateien; „Nur diese Dateien“ ersetzt den Satz.
+4. „Dateisatz anlegen“ erzeugt einen neuen, unveränderlichen Satz. Die Seite bleibt zunächst auf ihrem bisherigen Stand.
+5. „Auf dieser Seite verwenden“ setzt die Verknüpfung im Formular. Erst Speichern und Veröffentlichen machen sie wirksam.
+
+Für Bestandsfälle ohne feste Felder bleibt unter **Erweitert** der freie Ordner-Upload verfügbar; dabei wird `component.json` nicht erzeugt.
+
+Grenzen: höchstens 100 Dateien, 8 MB pro Datei und 16 MB pro Upload. Erlaubt sind statische Contract- und Dokumentationsformate (`json`, `md`, `css`, `scxml`, `html`, `txt`, `xml`, `svg`, `png`, `jpg`, `webp`, `avif`, `gif`, `woff`, `woff2`, `ttf`, `otf`, `fig`, `source`). Pfade sind relativ und werden gegen Traversal geprüft.
+
+Die Anzeige verwendet den bestehenden Abschnitt **Technischer Contract**. Eine vorhandene `component.json` projiziert Schnittstelle, CSS, Tokens, Verhalten, Accessibility, UX und Stories; ohne diese Struktur bleibt der Abschnitt eine Dateiliste. Eine zusätzlich verknüpfte Bibliothek wird als Hinweis genannt, ist aber nicht die Anzeigequelle.
+
+Das Referenzsystem shadcn bleibt dateibasiert. Es gibt keinen globalen Modus: `getComponentPage` entscheidet pro Seite, `contractAssets` (DB) vor `contract` (Bibliothek). shadcn-Seiten und Firmenseiten können gleichzeitig in derselben Instanz laufen.
+
+**Zugriff und Veröffentlichung:** Sätze sind admin-only und unveränderlich. Die Datei-Route liefert nur Dateien einer veröffentlichten Seite und prüft den gespeicherten SHA-256. Entwürfe und nicht verknüpfte Sätze bleiben privat.
+
+**Migration:** `npm run db:contract-asset-sets` (Vorschau) und `npm run db:contract-asset-sets -- --apply` ergänzen die Tabelle und die Seitenverknüpfung. Die Migration ist additiv; bestehende Seiten, IDs und Freigaben bleiben unverändert.
+
+**Export und MCP:** Der Systemexport v2 führt die verknüpften Sätze strukturiert mit und der Import legt sie wieder an. Für den MCP werden die Sätze als **Einzeldateien** unter `contracts/page/<revision>/<pfad>` projiziert; ein Git-Blob oder ein Archiv ist nicht lesbar. Live liest der MCP die Dateien über den DB-Loader. Der Systemexport ist auf 25 MiB JSON begrenzt; für grössere Bestände ist die Datenbanksicherung massgeblich.
+
+### Statische Ausgabe eines Systems mit Seitensätzen
+
+Zuerst den veröffentlichten Systemstand ohne Datenbankabhängigkeit erfassen:
+
+```sh
+npm run static:capture -- --slug <system> --out .runtime/<system>-snapshot.json
+```
+
+Dann den statischen Build mit diesem Snapshot ausführen:
+
+```sh
+ARVE_STATIC_SNAPSHOT=.runtime/<system>-snapshot.json npm run build:static
+```
+
+Der Capture-Befehl schreibt den Snapshot inklusive `contractAssets`; der anschliessende Build liest nur diese Datei. Die Seitensätze werden als `contracts/page/<revision>/…` ausgegeben. `ARVE_STATIC_SKILLS=0` überspringt den Skill-Export, wenn nur die Seiten und Contracts geprüft werden sollen. Der shadcn-Referenzbuild bleibt der Default ohne `ARVE_STATIC_SNAPSHOT`.
+
+### Referenzdateien für eine Testseite seeden
+
+Der erste Start seedet das shadcn-System bereits über `reference:setup`. Für eine ausdrücklich benannte Demo-/Testseite können einzelne Referenzdateien zusätzlich in einen DB-Satz übernommen werden:
+
+```sh
+ARVE_SEED_CONTRACT_ASSETS=1 npm run contracts:seed-reference-assets -- \
+  --page <seiten-id> --library shadcn \
+  --revision 30c4964806cddb026155c6d3126dbe8251b34c34f81640b07b0d59b916343c90 \
+  --component button --link
+```
+
+Der Seed liest nur den installierten Komponentenordner. Ohne `--link` bleibt die Seite unverändert; mit `--link` wird der Entwurf verknüpft. shadcn-Seiten, Bibliotheksdateien und Registry werden nicht verändert. Nur in einer isolierten Datenbank verwenden.
+
+**Externe Beispiele:** Paketaufnahme, Admin-Picker, Sandbox und die Header für die Beispiel-Origin (`frame-ancestors`) stehen in [external-examples.md](external-examples.md).
+
 ## Prüfungen und Umfang
 
 - `npm run check:connector`: Import-, Registry- und MCP-Lesetests.
 - `npm run check:connector:db`: zweite unabhängige Bibliothek, abweichende Namen, optionale Contracts, Systemrechte und unveränderte veröffentlichte Seiten; eigenes temporäres PostgreSQL-Schema.
+- `npm run check:contract-asset-sets:db`: Upload, Merge/Replace, Admin-only, Traversal und Veröffentlichungspin in einem eigenen temporären Schema.
 - `npm run check:static`: statische Ausgabe einschliesslich Contract-Dateien und interner Links nach dem Build.
+- `npm run check:mcp:static`: gepacktes MCP-Paket gegen die statische Ausgabe, inklusive Einzeldateien und Snapshot-Parität.
 
 Die Suche nach betroffenen Änderungen und die Übernahme von Updates in mehrere Entwürfe sind der nächste Schritt. Ebenso bleiben ausführbare React-, Angular- oder native Vorschauadapter eigene Integrationen. Ein importierter Contract installiert keine Komponentenbibliothek in der Anwendung.

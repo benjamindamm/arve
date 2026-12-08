@@ -4,6 +4,7 @@ import { blockAnchor } from '../content-outline'
 import './komponenten.css'
 import { ComponentCatalogue } from '../component-catalogue'
 import type { Entry } from '../published-documentation'
+// REFERENZINHALT: feste redaktionelle Texte; nicht aus der Datenbank.
 
 type Block = NonNullable<Page['content']>[number]
 function lines(block?: Block): string[] {
@@ -14,7 +15,7 @@ export default function ComponentsOverview({content,catalogueEntries=[]}: {conte
   const intro = find('comparison'), values = lines(intro)
   return <div className="components-overview">
     <ComponentCatalogue entries={catalogueEntries}/>
-    <details className="legacy-component-studies"><summary>Vier lokale Spartan-Beispiele und Gestaltungsstudien</summary>
+    <details className="legacy-component-studies"><summary>Vier lokale Beispiele und Gestaltungsstudien</summary>
     {intro && <section id={blockAnchor(intro)}><h2>{values[0]}</h2><p className="co-caption">{values[1]}</p>
       <div className="co-grid">{['button','input','checkbox','switch'].map(kind => {
         const block = find('preview-'+kind), text = lines(block)

@@ -54,7 +54,8 @@ export async function staticProvider(input:string):Promise<{provider:HandbookPro
   colorReviewHtml:()=>read(index.colorReview),
   documentationTree:async(system)=>{
    const ref=own(index.trees,system);if(!ref)return null
-   return {tree:await read(ref),searchDocuments:await read(own(index.search,system)),searchText:new Map()}
+   const modules=index.modules?own(index.modules,system):undefined
+   return {tree:await read(ref),searchDocuments:await read(own(index.search,system)),searchText:new Map(),moduleState:modules?await read(modules):{configurationPublished:false,revision:null,modules:[]}}
   },
   searchDocumentationDetailed:async(system,query,limit,offset=0)=>{const ref=own(index.search,system);return ref?searchDocuments(await read(ref),system,query,limit,offset):null},
   getDocumentationPage:async(system,section,example)=>{const ref=own(own(index.documentation,system),example?`${section}?example=${example}`:section);return ref?read(ref):null},

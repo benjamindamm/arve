@@ -1,25 +1,54 @@
 import config from '@payload-config'
 import { getPayload, type Where } from 'payload'
+import { publishedModuleState } from '../modules/publication-state'
 import type { DocumentationData } from './documentation-data'
+
+/** Live data adapter resolves example bindings; the renderer stays Payload- and filesystem-free. */
+async function resolveExamples(payload: any, pages: any[]) {
+  const blocks = pages.flatMap(page => page.content ?? [])
+  if (!blocks.some(block => block.blockType === 'extensionExample' || block.blockType === 'externalEmbed')) return pages
+  const blocked = (await payload.find({collection: 'extension-origin-blocks' as any, pagination: false, depth: 0, overrideAccess: true})).docs.map((doc: any) => doc.origin)
+  const allowed = (await payload.find({collection: 'extension-origins' as any, where: {enabled: {equals: true}}, pagination: false, depth: 0, overrideAccess: true})).docs.map((doc: any) => doc.origin)
+  let packages: any[] = []
+  if (blocks.some(block => block.blockType === 'extensionExample')) {
+    try {
+      const {loadPackagesFromEnv} = await import('../modules/package-intake')
+      packages = await loadPackagesFromEnv()
+    } catch {
+      packages = []
+    }
+  }
+  const {resolveExampleBlocks} = await import('../modules/example-resolution')
+  return resolveExampleBlocks(pages, {allowed, blocked, packages}) as any
+}
 
 export const payloadData: DocumentationData = {
   async systems() {
     return (await (await getPayload({ config })).find({ collection: 'design-systems', depth: 0, pagination: false, sort: 'name' })).docs
   },
   async pages(system) {
-    return (await (await getPayload({ config })).find({ collection: 'pages', draft: false, pagination: false, depth: 0, sort: ['order', 'title'],
+    const payload = await getPayload({ config })
+    const pages = (await payload.find({ collection: 'pages', draft: false, pagination: false, depth: 0, sort: ['order', 'title'],
       where: { and: [{ designSystem: { equals: system.id } }, { _status: { equals: 'published' } }] },
     })).docs
+    return resolveExamples(payload, pages) as any
   },
   async page(system, selector) {
+    const payload = await getPayload({ config })
     const selection: Where = 'component' in selector ? {component:{equals:selector.component}} : 'slugs' in selector ? {and:[{slug:{in:selector.slugs}},{component:{exists:false}}]} : {id:{equals:selector.id}}
-    return (await (await getPayload({ config })).find({collection:'pages',draft:false,limit:1,depth:1,
+    const page = (await payload.find({collection:'pages',draft:false,limit:1,depth:1,overrideAccess:true,
       where:{and:[{designSystem:{equals:system.id}},{_status:{equals:'published'}},selection]},
     })).docs[0]
+    if (!page) return undefined
+    const contractAssetSet = typeof page.contractAssets === 'object' && page.contractAssets ? page.contractAssets : undefined
+    return (await resolveExamples(payload, [{...page, contractAssetSet}]))[0]
   },
   async implementations(page) {
     return (await (await getPayload({ config })).find({ collection: 'implementations', draft: false, pagination: false, depth: 0, sort: ['platform', 'name'],
       where: { and: [{ componentPage: { equals: page.id } }, { _status: { equals: 'published' } }] },
     })).docs
+  },
+  async moduleState(system) {
+    return publishedModuleState(await getPayload({ config }), system.id)
   },
 }

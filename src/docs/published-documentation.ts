@@ -1,8 +1,5 @@
-import {componentSpecimenText,type ComponentSpecimenData} from './component-specimen-data'
 import {componentReleaseOf} from './component-release'
-import {colorBlockText} from './color-block-data'
-import {typeSpacingText} from './type-spacing-data'
-import {layoutSpecimenText} from './layout-specimen-data'
+import {arveRegistry} from '../modules/native'
 import {externalSourcesOf} from './external-sources'
 import {editorialOf,type Editorial} from './editorial'
 import type {Page,DesignSystem} from '../payload-types'
@@ -27,6 +24,7 @@ export type Entry = {
   path: string
   summary?: string
   pageType?: string
+  demo?: {key?: string|null; label?: string|null; variant?: string|null}
   children?: Entry[]
   kind: 'section' | 'layout-example' | 'component'
   guidance?: { scope: string; sourceBlock: string }
@@ -57,7 +55,9 @@ export async function documentationTree(system: string) {
   const designSystem = await readSystem(system)
   if (!designSystem) return null
 
-  const docs = await (await documentationData()).pages(designSystem)
+  const data = await documentationData()
+  const docs = await data.pages(designSystem)
+  const moduleState = await data.moduleState(designSystem)
   const searchText = new Map<string, string>()
   const searchDocuments: SearchDocument[] = []
   const visible = docs.filter((page) => !isLayoutRedirect(page) && (page.id !== relationId(designSystem.home) || page.pageType !== 'overview'))
@@ -84,6 +84,7 @@ export async function documentationTree(system: string) {
     const entry: Entry = {
       slug, path, title: page.title, summary: page.summary ?? undefined, editorial:editorialOf(page),
       pageType: page.pageType ?? undefined,
+      ...(page.demo && page.demo.key && arveRegistry.example(system, page.demo.key) ? {demo: {key: page.demo.key, label: page.demo.label ?? null, variant: page.demo.variant ?? null}} : {}),
       kind: page.component ? 'component' : page.content?.some(b=>b.blockName?.startsWith('guide-visual-demo-'))?'layout-example':'section',
       retrieval: page.component ? { tool: 'get_component_page', arguments: { system, component: page.component } } : { tool: 'get_documentation_page', arguments: { system, section: slug } },
       children: [],
@@ -124,7 +125,7 @@ export async function documentationTree(system: string) {
     else tree.push(entry)
   }
 
-  return { tree, searchText, searchDocuments }
+  return { tree, searchText, searchDocuments, moduleState }
 }
 
 function plainText(content: Parameters<typeof publicContent>[0]) {
@@ -135,16 +136,14 @@ function plainText(content: Parameters<typeof publicContent>[0]) {
     if ('children' in node && Array.isArray(node.children)) node.children.forEach(visit)
   }
   for (const block of content ?? []) {
-    if(block.blockType==='componentSpecimen')text.push(componentSpecimenText(block))
-    else if(block.blockType==='layoutSpecimen')text.push(layoutSpecimenText(block))
-    else if(block.blockType==='typographySpecimen'||block.blockType==='spacingScale'||block.blockType==='spacingExample')text.push(typeSpacingText(block))
-    else if (block.blockType === 'colorPalette'||block.blockType==='contrastComparison')text.push(colorBlockText(block))
+    const semantic=arveRegistry.semanticText(block as unknown as {blockType:string}&Record<string,unknown>)
+    if(semantic)text.push(semantic)
     else if (block.blockType === 'text') visit(block.body.root)
     else if (block.blockType === 'workflowStudy') {
       text.push(block.blockName ?? '', block.title, block.summary, block.caption, block.source, ...block.steps.flatMap(step => [step.title, step.description, step.next ?? '']))
     } else if (block.blockType === 'messageComparison') {
       text.push(block.title, ...block.items.flatMap(item => [item.context, item.before, item.after, item.reason]))
-    } else {
+    } else if (block.blockType === 'study' || block.blockType === 'componentStudy' || block.blockType === 'guideline') {
       text.push(block.explanation)
       if (block.blockType === 'study' || block.blockType === 'componentStudy') text.push(block.title, block.source ?? '', block.revision ?? '')
     }
@@ -182,7 +181,7 @@ export async function getDocumentationPage(system: string, section: string, exam
     editorial:editorialOf(page),
     componentRelease:componentReleaseOf(designSystem),
     externalLinks:externalSourcesOf(page),
-    summary: page.summary,
+    summary: page.summary ?? undefined,
     updatedAt: page.updatedAt,
     content: publicContent(page.content),
     templateSections: readTemplate(page.pageType, page.template),

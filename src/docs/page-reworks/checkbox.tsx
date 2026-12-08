@@ -15,11 +15,12 @@ export default function CheckboxPage({content,demo}:{content:Page['content'];dem
  const find=(key:string)=>blocks.find((b):b is Text=>b.blockType==='text'&&b.blockName===key)
  const example=find('example'); const states=find('states')
  const [title,caption,unchecked,checked,disabled,label,reason,note]=lines(states)
+ const exampleBlock=blocks.find(b=>b.blockType==='extensionExample')
  const originalIndex=blocks.findIndex(b=>b.blockName==='original')
  return <div className="checkbox-rework">
   <section id="live-beispiel">
    <h2>{lines(example)[0]}</h2>
-   <ComponentDemo demoKey={demo?.key??'spartan-checkbox'} label={demo?.label??undefined} initialVariant={demo?.variant??undefined}/>
+   {exampleBlock?<Content blocks={[exampleBlock]}/>:<ComponentDemo demoKey={demo?.key??'spartan-checkbox'} label={demo?.label??undefined} initialVariant={demo?.variant??undefined}/>}
    {lines(example).slice(1).map((s,i)=><p key={i}>{s}</p>)}
   </section>
   <section id={states&&blockAnchor(states)}>

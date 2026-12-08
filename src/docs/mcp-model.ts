@@ -1,8 +1,5 @@
-import {componentSpecimenText,type ComponentSpecimenData} from './component-specimen-data'
 import {publicUrl} from './public-url'
-import {colorBlockText,type ColorPaletteData,type ContrastComparisonData} from './color-block-data'
-import {typeSpacingText,type TypeSpacingData} from './type-spacing-data'
-import {layoutSpecimenText,type LayoutSpecimenData} from './layout-specimen-data'
+import {arveRegistry} from '../modules/native'
 /** MCP-only projections. Portal data and the full compatibility view remain unchanged. */
 import { createHash } from 'node:crypto'
 import path from 'node:path'
@@ -10,7 +7,10 @@ import type { getComponentPage } from './component-pages'
 
 type Component = NonNullable<Awaited<ReturnType<typeof getComponentPage>>>
 export const digest = (value: string | Buffer) => createHash('sha256').update(value).digest('hex')
-export const snapshotOf = (value: unknown) => digest(JSON.stringify(value))
+const snapshotIgnored = new Set(['contractAssetSet', 'contractAssetSetId', 'libraryContractReference'])
+export const snapshotOf = (value: unknown) => digest(JSON.stringify(value && typeof value === 'object' && !Array.isArray(value)
+  ? Object.fromEntries(Object.entries(value as Record<string, unknown>).filter(([key]) => !snapshotIgnored.has(key)))
+  : value))
 export class ReadError extends Error { constructor(public code: string, message: string) { super(message) } }
 export function assertSnapshot(value: unknown, expected: string) {
   if (snapshotOf(value) !== expected) throw new ReadError('SNAPSHOT_MISMATCH', 'Published content changed. Read the compact page again and use its new snapshot; historical CMS snapshots are not served.')
@@ -28,10 +28,7 @@ function plain(value: unknown): string {
   if (Array.isArray(value)) return value.map(plain).filter(Boolean).join('\n')
   if (!value || typeof value !== 'object') return ''
   const node = value as Record<string, unknown>
-  if(node.blockType==='colorPalette'||node.blockType==='contrastComparison')return colorBlockText(node as unknown as ColorPaletteData|ContrastComparisonData)
-  if(['typographySpecimen','spacingScale','spacingExample'].includes(String(node.blockType)))return typeSpacingText(node as unknown as TypeSpacingData)
-  if(node.blockType==='componentSpecimen')return componentSpecimenText(node as unknown as ComponentSpecimenData)
-  if(node.blockType==='layoutSpecimen')return layoutSpecimenText(node as unknown as LayoutSpecimenData)
+  if(typeof node.blockType==='string'){const semantic=arveRegistry.semanticText(node as unknown as {blockType:string}&Record<string,unknown>);if(semantic)return semantic}
   // Lexical structural fields carry no editorial wording. Keep all human strings from other blocks, including scope/limits/source.
   return Object.entries(node).filter(([key]) => !['id','type','version','format','indent','direction','mode','detail','blockType'].includes(key))
     .map(([key, child]) => { const text = plain(child); return text ? (['children','root','body','text'].includes(key) ? text : `${key}: ${text}`) : '' }).filter(Boolean).join('\n')

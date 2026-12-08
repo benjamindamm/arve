@@ -120,7 +120,7 @@ export const release={
    "Vor einer Umsetzung entscheiden",
    "Gleiche Quelle: Portal und MCP beziehen den veröffentlichten CMS-Seiteninhalt. Ein neuer Entwurf ist darin noch nicht enthalten. Den Abrufzeitpunkt und updatedAt festhalten.",
    "Gleicher Stand? Die Contractreferenz der Seite mit implementations[].contract vergleichen. Im gelesenen Buttonstand verweist die Seite auf 65133e67843c…; die Webimplementierung auf fe29eb804f0b…. Das ist kein Nachweis eines gemeinsamen Revisionsstands.",
-   "Aktuelles Beispiel aus dem Abruf vom 20. November 2026, keine allgemeine Plattformvorgabe: Der gelesene Webstand ist preview, Paket @spartan-ng/brain 1.9.0. Die Implementierung nennt lokale Klick- und Deaktivierungsprüfung; mobile Bedienung, assistive Technologien und Contract-Konformität bleiben offen. Eine Demo ersetzt diese Prüfungen nicht."),
+   "Aktuelles Beispiel aus dem Abruf vom 20. November 2026, keine allgemeine Plattformvorgabe: Der gelesene Webstand ist preview, Standard-shadcn-Bibliothek (React). Die Implementierung nennt lokale Klick- und Deaktivierungsprüfung; mobile Bedienung, assistive Technologien und Contract-Konformität bleiben offen. Eine Demo ersetzt diese Prüfungen nicht."),
   copy("technical-patterns",
    "Patterns gezielt suchen",
    "search_documentation({system: \"shadcn\", query: \"Filtern\", limit: 5}) durchsucht Titel und Text veröffentlichter Seiten. Das Werkzeug hat keinen eigenen Tag-Filter.",

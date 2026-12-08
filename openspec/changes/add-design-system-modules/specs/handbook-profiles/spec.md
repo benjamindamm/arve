@@ -8,7 +8,7 @@ A versioned profile SHALL define stable chapter keys, page types, authoring-skil
 - **THEN** the proposed structure contains questions and empty drafts rather than reference-system rules
 
 ### Requirement: Preview before applying
-Applying a profile SHALL require a preview identifying additions, existing mappings and unavailable contributions. Confirmation SHALL create only missing draft pages. Reapplying the same profile version MUST NOT create duplicate pages.
+Applying a profile SHALL require a preview identifying additions, existing mappings and unavailable contributions. Confirmation SHALL create only missing draft pages. Comparison and idempotency SHALL use an explicit stable chapter mapping recorded on each page, not names, slugs or page types. Reapplying the same profile version MUST NOT create duplicate pages.
 
 #### Scenario: Apply twice
 - **WHEN** the same profile version is confirmed twice for one system

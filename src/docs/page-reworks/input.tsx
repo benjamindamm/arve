@@ -15,11 +15,12 @@ export default function InputPage({content,demo}:{content:Page['content'];demo?:
  const find=(key:string)=>blocks.find((b):b is Text=>b.blockType==='text'&&b.blockName===key)
  const example=find('example'); const anatomy=find('anatomy'); const original=find('original')
  const [title,caption,label,value,help,error,emptyTitle,filledTitle,errorTitle,stateNote]=lines(anatomy)
+ const exampleBlock=blocks.find(b=>b.blockType==='extensionExample')
  const originalIndex=blocks.findIndex(b=>b.blockName==='original')
  return <div className="input-rework">
   <section id="live-beispiel">
    <h2>{lines(example)[0]}</h2>
-   <ComponentDemo demoKey={demo?.key??'spartan-input'} label={demo?.label??undefined} initialVariant={demo?.variant??undefined}/>
+   {exampleBlock?<Content blocks={[exampleBlock]}/>:<ComponentDemo demoKey={demo?.key??'spartan-input'} label={demo?.label??undefined} initialVariant={demo?.variant??undefined}/>}
    {lines(example).slice(1).map((s,i)=><p key={i}>{s}</p>)}
   </section>
   <section id={anatomy&&blockAnchor(anatomy)}>

@@ -14,11 +14,11 @@ import config from '../src/payload.config'
 
 import { shadcnReferenceRevision } from '../src/contracts/current-reference'
 export const revision = shadcnReferenceRevision
-const pageFields=['title','system','pageType','template','homeTemplate','order','summary','editorialStatus','editorialNote','editorialOwner','component','contract','demo','slug','content','_status','parent']
+const pageFields=['title','system','pageType','presentation','template','homeTemplate','order','summary','editorialStatus','editorialNote','editorialOwner','component','contract','demo','slug','content','_status','parent']
 const implementationFields=['name','platform','releaseStatus','packageName','packageVersion','owner','contexts','contract','verification','_status','componentPage']
 export function clean(x:any):any {
  if(Array.isArray(x))return x.map(clean)
- if(x&&typeof x==='object')return Object.fromEntries(Object.entries(x).filter(([k])=>!['id','createdAt','updatedAt'].includes(k)).sort(([a],[b])=>a.localeCompare(b)).map(([k,v])=>[k,clean(v)]).filter(([,v])=>v!=null&&!(typeof v==='object'&&Object.keys(v).length===0)))
+ if(x&&typeof x==='object')return Object.fromEntries(Object.entries(x).filter(([k])=>!['id','blockId','createdAt','updatedAt'].includes(k)).sort(([a],[b])=>a.localeCompare(b)).map(([k,v])=>[k,clean(v)]).filter(([,v])=>v!=null&&!(typeof v==='object'&&Object.keys(v).length===0)))
  return x
 }
 const pick=(d:any,keys:string[])=>clean(Object.fromEntries(keys.map(k=>[k,d[k]])))
@@ -29,7 +29,7 @@ export async function bootstrap(payload:any,snapshot:any,apply=false){
  assert.equal(snapshot.media.length,0,'Media imports require a separately reviewed implementation')
  const slugs=new Set(snapshot.pages.map((p:any)=>p.slug));assert.equal(slugs.size,snapshot.pages.length)
  assert(slugs.has(snapshot.system.home))
- for(const p of snapshot.pages){assert(p._status==='published');assert(!p.parent||slugs.has(p.parent));mapHomeTargets(p.homeTemplate,target=>{assert(slugs.has(target),'External home template target');return target});if(p.contract?.revision)assert.equal(p.contract.revision,revision);for(const b of p.content??[])assert(!(b.blockType==='guideline'&&b.image),'Unsupported media relation')}
+ for(const p of snapshot.pages){assert(p._status==='published');assert(!p.parent||slugs.has(p.parent));mapHomeTargets(p.homeTemplate,target=>{assert(slugs.has(target),'External home template target');return target});if(p.contract?.revision)assert.equal(p.contract.revision,revision);for(const b of p.content??[]){assert(!(b.blockType==='guideline'&&b.image),'Unsupported media relation');if(b.blockType==='presentationCard')assert(slugs.has(b.pageSlug),'Unknown presentation card target')}}
  for(const i of snapshot.implementations){assert(slugs.has(i.componentPage));assert.match(i.contract.revision,/^[a-f0-9]{64}$/)}
  const transactionID=await payload.db.beginTransaction();assert(transactionID,'Transactions required')
  const req={transactionID}

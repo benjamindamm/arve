@@ -10,6 +10,12 @@
 - **Layouts zeigen:** **Layoutprobe** mit eigenen Bereichen, Breiten und Umbruchregeln befüllen. Breite und schmale Anordnung sind beschriftete Schemata; optionale Bereiche können entfallen. [Autorenhinweise](../.agents/skills/arve-page-layouts-handbook/references/cms-layout-probes.md)
 - **Veröffentlichen:** Entwurf speichern, prüfen und freigeben. Portal und MCP zeigen weiterhin die veröffentlichte Fassung, bis die neue veröffentlicht ist.
 
+## Module und Strukturprofile
+
+**Module pro Design-System:** Unter **Modulkonfigurationen** eine Konfiguration für das System anlegen, die gewünschten Module als Bindungen aktivieren und als Herausgeber veröffentlichen. Solange kein veröffentlichter Stand existiert, gilt der Legacy-Modus mit bisherigem Verhalten. Deaktivieren stoppt neue Verwendungen; bestehende Inhalte bleiben lesbar. Löschen und Zurückziehen der Konfiguration sind gesperrt – eine neue Veröffentlichung ersetzt den Stand. UI Contracts ist als Modul optional; deaktiviert liefert der Connector keine neuen Optionen, bestehende Verknüpfungen bleiben lesbar.
+
+**Strukturprofile:** In der Systemansicht unter **Strukturprofil** ein versioniertes Profil wählen, die Vorschau prüfen (bestehende, neue und konfliktäre Kapitel sowie deaktivierte Module) und erst dann anwenden. Die Anwendung legt nur fehlende Kapitel als Entwürfe mit Autorenfragen an; bestehende Titel, URLs, Freigaben und Fachtexte bleiben unverändert. Erneutes Anwenden erzeugt keine Duplikate; neue Profilversionen ergänzen nur neue Kapitel.
+
 [Schema für bestehende Installationen aktualisieren](deployment/database-upgrades.md) · [Arve-Handbuch](https://benjamindamm.github.io/arve/handbuch/)
 
 ## Gemeinsame Startseitenvorlage

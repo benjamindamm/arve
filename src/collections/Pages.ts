@@ -7,14 +7,17 @@ import {restoreDraftEndpoint} from '../access/restore-draft'
 import {pageAccess} from '../access/permissions'
 import {publicationField,capturePublicationIntent,enforcePublication,recordPublicationEvent} from '../access/publication'
 import type { CollectionConfig, Field } from 'payload'
+import {pageTypeKeys, pageTypeLabels} from '../docs/page-types'
 import { pageTemplates } from '../docs/page-templates'
 import { componentTemplateHelp } from '../docs/component-standard'
 import {editorialStates} from '../docs/editorial'
-import {colorPaletteBlock,contrastComparisonBlock} from './color-blocks'
-import {typographySpecimenBlock,spacingScaleBlock,spacingExampleBlock} from './type-spacing-blocks'
-import {componentSpecimenBlock} from './component-specimen'
-import {layoutSpecimenBlock} from './layout-specimen'
-import {demoRegistry} from '../docs/demo-registry'
+import {arveRegistry} from '../modules/native'
+import {withPortableBlockIds} from '../modules/blocks'
+import {assignPortableBlockIds, enforceModuleBlocks} from '../modules/enforcement'
+import {validatePresentationBinding, validatePresentationCards} from '../modules/presentation-binding'
+import {validateExampleBlocks} from '../modules/extension-validation'
+import {validateExternalEmbedBlocks} from '../modules/embed-validation'
+
 
 export const Pages: CollectionConfig = {
   slug: 'pages',
@@ -23,7 +26,7 @@ export const Pages: CollectionConfig = {
   endpoints:[...pageTreeEndpoints,restoreDraftEndpoint('pages')],
   access: pageAccess,
   versions: { drafts: true, maxPerDoc: 0 },
-  hooks: { beforeOperation:[lockPageHierarchy,capturePublicationIntent],beforeChange:[enforcePublication,validatePageHierarchy],afterChange:[recordPublicationEvent] },
+  hooks: { beforeOperation:[lockPageHierarchy,capturePublicationIntent],beforeChange:[enforcePublication,assignPortableBlockIds,enforceModuleBlocks,validateExampleBlocks,validateExternalEmbedBlocks,validatePresentationBinding,validatePresentationCards,validatePageHierarchy],afterChange:[recordPublicationEvent] },
   fields: pageEditorFields([
     publicationField,
     homeTemplateField,
@@ -32,6 +35,7 @@ export const Pages: CollectionConfig = {
     {name:'editorialNote',label:'Klärungsbedarf / Prüfumfang',type:'textarea',maxLength:2000,validate:(value:unknown,{siblingData}:any)=>siblingData?.editorialStatus==='clarify'&&!(typeof value==='string'&&value.trim())?'Was ist zu klären? Bitte eine kurze Notiz ergänzen.':true,admin:{position:'sidebar',description:'Bei „Zu klären“ erforderlich. Bei „Geprüft“ den geprüften Umfang beschreiben. Öffentlich sichtbar.'}},
     {name:'editorialOwner',label:'Redaktionell zuständig',type:'text',maxLength:200,admin:{position:'sidebar',description:'Optionales Team oder verantwortliche Rolle. Öffentlich sichtbar.'}},
     { name: 'system', type: 'text', index: true, admin: { hidden: true } },
+    { name: 'profileChapterKey', type: 'text', maxLength: 100, admin: { hidden: true } },
     { name: 'designSystem', type: 'relationship', relationTo: 'design-systems', label: 'Design-System', index: true },
     { name: 'parent', type: 'relationship', relationTo: 'pages', label: 'Übergeordnete Seite',
       filterOptions: ({ siblingData, id }): import('payload').Where | boolean => {
@@ -41,10 +45,12 @@ export const Pages: CollectionConfig = {
         return { designSystem: { equals: designSystem } }
       } },
     { name: 'pageType', type: 'select', label: 'Seitentyp',
-      options: [
-        { value: 'overview', label: 'Übersicht' },
-        ...pageTemplates.map(({ key, label }) => ({ value: key, label })),
-        { value: 'guide', label: 'Leitfaden' },
+      options: pageTypeKeys.map(key => ({ value: key, label: pageTypeLabels[key] })) },
+    { name: 'presentation', type: 'group', label: 'Darstellung',
+      admin: { description: 'Optionale versionierte Seitendarstellung. Ohne Bindung gilt die bisherige Darstellung.' },
+      fields: [
+        { name: 'key', type: 'text', label: 'Darstellungs-ID' },
+        { name: 'version', type: 'text', label: 'Exakte Version' },
       ] },
     { name: 'template', type: 'group', label: 'Seitenvorlage',
       admin: { condition: (_, siblings) => pageTemplates.some(({ key }) => key === siblings.pageType) },
@@ -60,7 +66,7 @@ export const Pages: CollectionConfig = {
     externalLinksField,
     { name: 'component', type: 'text', label: 'Handbuch-Kennung', admin: { condition: (_, siblings) => siblings.pageType === 'component', description:'Kennung für die URL im Handbuch. Darf von der optionalen Contract-Kennung abweichen.' } },
     { name: 'demo', type: 'group', label: 'Live-Beispiel', admin: { condition: (_, siblings) => siblings.pageType === 'component' }, fields: [
-      { name: 'key', label:'Ausführbares Beispiel', type: 'select', options: demoRegistry.map(({value,label})=>({value,label})), admin:{components:{Field:'/src/admin/demo-key-field#DemoKeyField'}} },
+      { name: 'key', label:'Ausführbares Beispiel', type: 'select', options: arveRegistry.examples().map(({value,label})=>({value,label})), admin:{components:{Field:'/src/admin/demo-key-field#DemoKeyField'}} },
       { name: 'label', type: 'text', label: 'Beschriftung' },
       { name: 'variant', label:'Variante', type: 'select', options: [{value:'default',label:'Standard'},{value:'outline',label:'Mit Kontur'}] },
     ] },
@@ -69,14 +75,8 @@ export const Pages: CollectionConfig = {
       name: 'content',
       label: 'Inhalt',
       type: 'blocks',
-      blocks: [
-        colorPaletteBlock,
-        contrastComparisonBlock,
-        typographySpecimenBlock,
-        spacingScaleBlock,
-        spacingExampleBlock,
-        layoutSpecimenBlock,
-        componentSpecimenBlock,
+      blocks: withPortableBlockIds([
+        ...arveRegistry.contentBlocks(),
         {
           slug: 'study',
           labels: { singular: 'Gestaltungsstudie', plural: 'Gestaltungsstudien' },
@@ -164,7 +164,7 @@ export const Pages: CollectionConfig = {
             { name: 'explanation', label: 'Begründung', type: 'textarea', required: true },
           ],
         },
-      ],
+      ]),
     },
   ]),
 }

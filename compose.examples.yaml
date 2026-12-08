@@ -1,0 +1,12 @@
+# Reference only: serves the standard shadcn examples as a versioned package origin.
+# Arve itself does not depend on this container; customers bring their own example origins.
+name: arve-examples
+services:
+  shadcn-examples:
+    build: ./examples/shadcn-examples
+    init: true
+    environment:
+      ARVE_EXAMPLE_VERSION: 1.0.0
+      ARVE_EXAMPLE_FRAME_ANCESTOR: ${ARVE_EXAMPLE_FRAME_ANCESTOR:-http://127.0.0.1:3010}
+    ports:
+      - '127.0.0.1:${ARVE_EXAMPLE_PORT:-3022}:80'

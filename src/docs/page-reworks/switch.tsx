@@ -18,11 +18,12 @@ export default function SwitchPage({content,demo}:{content:Page['content'];demo?
  const find=(key:string)=>blocks.find((b):b is Text=>b.blockType==='text'&&b.blockName===key)
  const example=find('example'),states=find('states'),rules=find('rules'),saving=find('saving')
  const s=lines(states), flow=lines(saving)
+ const exampleBlock=blocks.find(b=>b.blockType==='extensionExample')
  const originalIndex=blocks.findIndex(b=>b.blockName==='original')
  return <div className="switch-rework">
   <section id="live-beispiel">
    {example&&<h2 id={blockAnchor(example)}>{lines(example)[0]}</h2>}
-   <ComponentDemo demoKey={demo?.key??undefined} label={demo?.label??undefined} initialVariant={demo?.variant??undefined}/>
+   {exampleBlock?<Content blocks={[exampleBlock]}/>:<ComponentDemo demoKey={demo?.key??undefined} label={demo?.label??undefined} initialVariant={demo?.variant??undefined}/>}
    {example&&<Body block={example}/>}
   </section>
   {states&&<section id={blockAnchor(states)}>

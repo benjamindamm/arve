@@ -10,6 +10,7 @@ import {pagePath,sectionSlug} from '../../../../../docs/systems'
 import {documentationData} from '../../../../../docs/documentation-data'
 import {canonicalHandbookHref} from '../../../../../docs/handbook-paths'
 import { loadPageRework } from '../../../../../docs/page-reworks/registry'
+import { arveRegistry } from '../../../../../modules/native'
 import { ColorPage } from '../../../../../docs/color-page'
 import { FoundationsOverview } from '../../../../../docs/foundations-overview'
 import { HandbookOutline } from '../../../../../docs/handbook-outline'
@@ -61,7 +62,8 @@ export default async function SectionPage({ params }: { params: Promise<{ system
   let section=canonicalHandbookHref('/systems/'+system+'/'+requested).slice(('/systems/'+system+'/').length)
   const [page, documentation, designSystem] = await Promise.all([readPublishedSection(system, section), documentationTree(system), readSystem(system)])
   if (!page || !documentation || !designSystem) notFound()
-  const path=pagePath(system,page,await (await documentationData()).pages(designSystem))
+  const pages=await (await documentationData()).pages(designSystem)
+  const path=pagePath(system,page,pages)
   if('/systems/'+system+'/'+requested!==path)return <LegacyDocumentationRedirect href={path}/>
   section=sectionSlug(system,page.slug)
   const linkedPaths = new Set<string>()
@@ -83,16 +85,24 @@ export default async function SectionPage({ params }: { params: Promise<{ system
   const shadcn = system === 'shadcn'
   const relatedEntries = shadcn ? (related[section] ?? []).map(e=>({...e,href:canonicalHandbookHref(e.href)})).filter(({ href }) => !linkedPaths.has(href)) : []
 
-  const foundationsOverview = shadcn && section === 'grundlagen'
-  const colorPage = shadcn && section === 'farben'
-  const patternCatalog = shadcn && section === 'patterns'
-  const componentCatalogue = shadcn && section === 'komponenten'
+  // A bound presentation wins over system/slug heuristics; unbound pages keep the legacy selection.
+  const binding = page.presentation?.key && page.presentation?.version ? arveRegistry.presentation(page.presentation.key, page.presentation.version) : undefined
+  const bound = binding?.renderer
+  const foundationsOverview = bound === 'foundations-overview' || (!bound && shadcn && section === 'grundlagen')
+  const colorPage = bound === 'color-page' || (!bound && shadcn && section === 'farben')
+  const patternCatalog = bound === 'pattern-catalog' || (!bound && shadcn && section === 'patterns')
+  const componentCatalogue = bound === 'component-catalogue' || (!bound && shadcn && section === 'komponenten')
   const catalogueEntries = componentCatalogue ? find(documentation.tree)?.children?.filter(entry=>entry.kind==='component') ?? [] : undefined
-  const guide=page.content?.some(b=>b.blockName==='layout-guide')
-  const pilot=page.content?.some(b=>b.blockName==='pilot-scope')
-  const dataVisualization=page.content?.some(b=>b.blockName==='data-viz-guide')
+  const guide=!bound&&page.content?.some(b=>b.blockName==='layout-guide')
+  const pilot=!bound&&page.content?.some(b=>b.blockName==='pilot-scope')
+  const dataVisualization=!bound&&page.content?.some(b=>b.blockName==='data-viz-guide')
   const rendererKey=({'label-value':'content-layout-label-value','section-header':'content-layout-card-header'} as Record<string,string>)[section]??section
-  const ReworkedPage = shadcn&&!guide&&!pilot ? await loadPageRework(rendererKey) : undefined
+  const ReworkedPage = !bound&&shadcn&&!guide&&!pilot ? await loadPageRework(rendererKey) : undefined
+  const presentationCards = (page.content ?? []).flatMap((block:any) => {
+    if (block.blockType !== 'presentationCard') return []
+    const target = pages.find(candidate => candidate.slug === block.pageSlug)
+    return target ? [{id: block.id ?? block.pageSlug, title: block.title, summary: block.summary, preview: block.preview ?? 'palette', href: pagePath(system, target, pages)}] : []
+  })
 
   return (
     <main id="inhalt" className="shell docs-layout" data-system-theme={designSystem.theme}>
@@ -102,7 +112,7 @@ export default async function SectionPage({ params }: { params: Promise<{ system
         <h1>{page.title}</h1>
         {page.summary && !patternCatalog && <p className="lead">{page.summary}</p>}
         {!patternCatalog && !componentCatalogue && !pilot && section!=='formulare-validierung' && <HandbookOutline scopeSelector={section==='formulare-validierung'?'.forms-current':undefined} key={path} initiallyCollapsed={section==='formulare-validierung'||dataVisualization||guide||pilot||shadcn && ['layout', 'page-types', 'page-layouts', 'content-layouts', 'beispiele', 'page-type-overview', 'main-sidebar', 'farben', 'themes-und-zustaende', 'typografie', 'abstaende', 'form-und-ebenen', 'icons', 'bewegung', 'interaktion'].includes(section)} />}
-        {dataVisualization?<DataVisualizationGuide content={page.content}/>:pilot?<LayoutPilot content={page.content}/>:guide?<LayoutGuide content={page.content}/>:ReworkedPage ? <ReworkedPage content={page.content} {...(patternCatalog ? { summary: page.summary } : {})} catalogueEntries={catalogueEntries} /> : foundationsOverview ? <FoundationsOverview content={page.content} /> : colorPage ? <ColorPage content={page.content} /> : <>
+        {dataVisualization?<DataVisualizationGuide content={page.content}/>:pilot?<LayoutPilot content={page.content}/>:guide?<LayoutGuide content={page.content}/>:ReworkedPage ? <ReworkedPage content={page.content} {...(patternCatalog ? { summary: page.summary } : {})} catalogueEntries={catalogueEntries} /> : foundationsOverview ? <FoundationsOverview content={page.content} cards={presentationCards} /> : colorPage ? <ColorPage content={page.content} /> : <>
         <TemplateContent sections={readTemplate(page.pageType, page.template)} />
         <DesignResourceLinks system={system} section={section} />
         {shadcn && <ContentLayoutExample section={section} />}

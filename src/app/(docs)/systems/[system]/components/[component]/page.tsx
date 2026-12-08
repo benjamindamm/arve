@@ -47,6 +47,8 @@ export default async function ComponentPage({ params }: {
   const platformLabels = { web: 'Web', ios: 'iOS', android: 'Android' } as const
   const useSharedHandbook = usesComponentStandard && !(system === 'shadcn' && component === 'button')
   const ReworkedPage = system === 'shadcn' && !useSharedHandbook ? await loadPageRework(component) : undefined
+  // An empty demo group must not count as a configured example.
+  const demo = page.demo?.key ? page.demo : undefined
 
   return (
     <main id="inhalt" className="shell docs-layout" data-system-theme={designSystem.theme}>
@@ -56,24 +58,24 @@ export default async function ComponentPage({ params }: {
         <HandbookContext system={system} name={designSystem.name} tree={documentation.tree} current={page.path} />
         <h1>{page.title}</h1>
         {page.summary && <p className="lead">{page.summary}</p>}
-        <p className="component-reference-label">Gestaltungsreferenz{page.demo ? ' · mit lokalem Beispiel zum Ausprobieren' : usesComponentStandard ? ' · mit statischem Beispiel' : ''}</p>
+        <p className="component-reference-label">Gestaltungsreferenz{demo ? ' · mit lokalem Beispiel zum Ausprobieren' : usesComponentStandard ? ' · mit statischem Beispiel' : ''}</p>
         <nav aria-label="Auf dieser Komponentenseite" className="component-jumps">
-          {usesComponentStandard ? <SiteAnchor href={useSharedHandbook ? '#komponenten-beispiel' : '#live-beispiel'}>Beispiel</SiteAnchor> : page.demo ? <SiteAnchor href="#live-beispiel">Beispiel</SiteAnchor> : page.designPreview ? <SiteAnchor href="#design-vorschau">Designvorschau</SiteAnchor> : null}
+          {usesComponentStandard ? <SiteAnchor href={useSharedHandbook ? '#komponenten-beispiel' : '#live-beispiel'}>Beispiel</SiteAnchor> : demo ? <SiteAnchor href="#live-beispiel">Beispiel</SiteAnchor> : page.designPreview ? <SiteAnchor href="#design-vorschau">Designvorschau</SiteAnchor> : null}
           {editorialContent.filter(block => block.blockName === 'variants' || block.blockName === 'states').map(block => <SiteAnchor key={block.blockName} href={'#' + blockAnchor(block as unknown as NonNullable<Page['content']>[number])}>{block.blockName === 'variants' ? 'Varianten' : 'Zustände'}</SiteAnchor>)}
           <SiteAnchor href="#weiterarbeiten">Weiterarbeiten</SiteAnchor>
           <SiteAnchor href="#nachweise">Nachweise</SiteAnchor>
         </nav>
-        {useSharedHandbook ? <ComponentHandbook component={component} contract={contract ?? undefined} content={editorialContent as unknown as Page['content']} demo={page.demo ?? undefined} /> : ReworkedPage ? <>{!usesComponentStandard && <p className="component-study-scope">Spartan · Angular-Referenz und vorhandene Gestaltungsstudie</p>}<ReworkedPage content={editorialContent as unknown as Page['content']} demo={page.demo ?? undefined} contract={contract ?? undefined} /></> : <>
+        {useSharedHandbook ? <ComponentHandbook component={component} contract={contract ?? undefined} content={editorialContent as unknown as Page['content']} demo={demo ?? undefined} /> : ReworkedPage ? <>{!usesComponentStandard && <p className="component-study-scope">Lokale Gestaltungsstudie</p>}<ReworkedPage content={editorialContent as unknown as Page['content']} demo={demo ?? undefined} contract={contract ?? undefined} /></> : <>
         <TemplateContent sections={page.templateSections} />
         <Content blocks={editorialContent} />
         </>}
-        {page.demo && !ReworkedPage && !useSharedHandbook && (
+        {demo && !ReworkedPage && !useSharedHandbook && (
           <section className="component-section" id="live-beispiel">
-            <h2>Spartan-Beispiel ausprobieren</h2>
+            <h2>Beispiel ausprobieren</h2>
             {(component === 'checkbox' || component === 'switch') && (
-              <p>Spartan verwendet hier einen Button mit ARIA-Rolle. Die gebundene Contract-Vorlage verwendet ein natives Checkbox-Eingabefeld.</p>
+              <p>Das lokale Beispiel verwendet hier einen Button mit ARIA-Rolle. Die gebundene Contract-Vorlage verwendet ein natives Checkbox-Eingabefeld.</p>
             )}
-            <ComponentDemo demoKey={page.demo.key ?? undefined} label={page.demo.label ?? undefined} initialVariant={page.demo.variant ?? undefined} />
+            <ComponentDemo demoKey={demo.key ?? undefined} label={demo.label ?? undefined} initialVariant={demo.variant ?? undefined} />
           </section>
         )}
         <ComponentNextSteps data={page.nextSteps}/>
@@ -82,9 +84,9 @@ export default async function ComponentPage({ params }: {
           <div className="component-availability" aria-label="Verfügbarer Stand">
             <span>Contract <strong>{contract?.status === 'complete' ? 'Quellenreferenz vollständig' : contract?.status === 'draft' ? 'Entwurf' : contract?.status ?? 'nicht verknüpft'}</strong></span>
             <span>{page.implementations.length ? page.implementations.map(entry => `${platformLabels[entry.platform]} · ${entry.releaseStatus}`).join(' / ') : 'Keine Implementierung veröffentlicht'}</span>
-            {page.demo && <span>Angular-Beispiel · Spartan</span>}
+            {demo && <span>Lokales Beispiel · shadcn</span>}
           </div>
-          {page.demo && !usesComponentStandard && <p className="component-demo-note">{page.implementations.length ? (page.implementations.every(entry => entry.releaseStatus === 'preview') ? 'Der veröffentlichte Stand ist eine Preview. Prüfumfang und Contractbezug stehen im Plattformstand.' : 'Das lokale Beispiel ist bedienbar. Veröffentlichte Implementierungen und ihre Prüfgrenzen stehen im Plattformstand.') : 'Das Live-Beispiel dient dem Ausprobieren; es ist kein veröffentlichter Implementierungsnachweis.'}</p>}
+          {demo && !usesComponentStandard && <p className="component-demo-note">{page.implementations.length ? (page.implementations.every(entry => entry.releaseStatus === 'preview') ? 'Der veröffentlichte Stand ist eine Preview. Prüfumfang und Contractbezug stehen im Plattformstand.' : 'Das lokale Beispiel ist bedienbar. Veröffentlichte Implementierungen und ihre Prüfgrenzen stehen im Plattformstand.') : 'Das Live-Beispiel dient dem Ausprobieren; es ist kein veröffentlichter Implementierungsnachweis.'}</p>}
           {scopeNote && <details className="component-reference-scope"><summary>Referenz und Prüfstand einordnen</summary><Content blocks={[scopeNote]} /></details>}
           {page.designPreview && <details className="component-design-preview">
             <summary>Designvorschau der Quellenreferenz</summary><figure id="design-vorschau"><div className="component-preview-image" tabIndex={0} role="region" aria-label="Quellenvorschau, bei Bedarf scrollbar"><img src={page.designPreview.url} alt={`Statische Designvorschau: ${page.title}`}/></div><figcaption>Statische Vorschau aus dem gewählten Export. <SiteAnchor href={page.designPreview.url} target="_blank" rel="noreferrer">In Originalgrösse öffnen ↗</SiteAnchor></figcaption></figure>
@@ -128,16 +130,19 @@ export default async function ComponentPage({ params }: {
           <h2>Technischer Contract</h2>
           {contract ? (
             <>
-              <p className="component-contract-meta">{contract.library} <span className="component-status">{contract.status}</span>{contract.status === 'draft' && ' · Entwurf, keine allgemeine Konformitäts- oder Produktionsfreigabe.'}</p>
-              {contract.status === 'complete' && <p className="component-contract-release">Abgeschlossene Quellenreferenz · release: false. Konkrete Implementierungen behalten ihren eigenen Prüfstand.</p>}
+              {contract.origin === 'page-assets' && page.libraryContractReference && <p className="component-revision-note">Diese Seite verwendet eigene Contract-Dateien aus der Datenbank. Die zusätzliche Bibliothekszuordnung wird nicht als Anzeigequelle verwendet.</p>}
+              <p className="component-contract-meta">{contract.origin === 'page-assets' ? 'Eigene Contract-Dateien' : contract.library} <span className="component-status">{contract.origin === 'page-assets' ? (contract.status === 'complete' ? 'Vollständig' : contract.status === 'draft' ? 'Entwurf' : 'Ohne Struktur') : contract.status}</span>{contract.status === 'draft' && contract.origin !== 'page-assets' && ' · Entwurf, keine allgemeine Konformitäts- oder Produktionsfreigabe.'}</p>
+              {contract.origin === 'page-assets' && contract.status === 'unstructured' && <p className="component-revision-note">Die Dateien enthalten keine auswertbare component.json. Der Abschnitt bleibt eine Dateiliste; es werden keine Domänen behauptet.</p>}
+              {contract.status === 'complete' && contract.origin !== 'page-assets' && <p className="component-contract-release">Abgeschlossene Quellenreferenz · release: false. Konkrete Implementierungen behalten ihren eigenen Prüfstand.</p>}
+              {contract.origin === 'page-assets' && <p className="component-contract-release">Eigene Dateien dieser Seite · keine Bibliotheksfreigabe. Konkrete Implementierungen behalten ihren eigenen Prüfstand.</p>}
               <p className="component-domain-list">{domains.filter(([domain]) => contract.files[contract.sources[domain]]).map(([, title]) => title).join(' · ')}</p>
               {page.implementations.some(entry => entry.contract?.revision && entry.contract.revision !== contract.revision) && <p className="component-revision-note">Seitencontract und Implementierung haben unterschiedliche Contractstände. <SiteAnchor href="#plattformstand">Bezug im Plattformstand vergleichen</SiteAnchor>.</p>}
               <details className="component-export-details">
-                <summary>Export-Revision und Downloads</summary>
-                <CopyValue label="Export-Revision dieser Seite" value={contract.revision} />
+                <summary>{contract.origin === 'page-assets' ? 'Dateistand und Downloads' : 'Export-Revision und Downloads'}</summary>
+                <CopyValue label={contract.origin === 'page-assets' ? 'Dateistand dieser Seite' : 'Export-Revision dieser Seite'} value={contract.revision} />
               {contract.artifacts && (
                 <details>
-                  <summary>Dateien im Bibliotheksimport</summary>
+                  <summary>{contract.origin === 'page-assets' ? 'Dateien dieser Seite' : 'Dateien im Bibliotheksimport'}</summary>
                   <ul>{page.contractArtifacts.map((file) => <li key={file.path}><SiteAnchor href={file.url} download><code>{file.path}</code></SiteAnchor></li>)}</ul>
                 </details>
               )}
@@ -147,8 +152,9 @@ export default async function ComponentPage({ params }: {
                 <p>Die CSS-Importkette und ihre lokalen Dateien gehören zu dieser Revision. Die Ordnerstruktur bleibt erhalten, damit relative Verweise aufgelöst werden können.</p>
                 <ul>{page.styleAssets.map(file=><li key={file.path}><SiteAnchor href={file.url} download><code>{file.path}</code></SiteAnchor>{file.kind==='font'?' · Schriftdatei':''}</li>)}</ul>
               </details>}
-              {domains.map(([domain, title, language]) => {
+              {contract.origin === 'page-assets' && !Object.keys(contract.sources).length ? <p>Keine Domänenbindungen in den Dateien; die Dateiliste oben bleibt verfügbar.</p> : domains.map(([domain, title, language]) => {
                 const source = contract.files[contract.sources[domain]]
+                if (contract.origin === 'page-assets' && !source) return null
                 if (!source && (domain === 'ux' || domain === 'stories')) return null
                 if (!source) return <p key={domain}>{title} · Im Export fehlt eine Bindung.</p>
                 const artifact=page.contractArtifacts.find(file=>file.path===source.path)

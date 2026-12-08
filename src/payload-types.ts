@@ -70,10 +70,14 @@ export interface Config {
     users: User;
     'publication-events': PublicationEvent;
     'design-systems': DesignSystem;
+    'system-module-configurations': SystemModuleConfiguration;
+    'extension-origin-blocks': ExtensionOriginBlock;
+    'extension-origins': ExtensionOrigin;
     pages: Page;
     implementations: Implementation;
     media: Media;
     'contract-bindings': ContractBinding;
+    'contract-asset-sets': ContractAssetSet;
     'payload-kv': PayloadKv;
     'payload-locked-documents': PayloadLockedDocument;
     'payload-preferences': PayloadPreference;
@@ -84,10 +88,14 @@ export interface Config {
     users: UsersSelect<false> | UsersSelect<true>;
     'publication-events': PublicationEventsSelect<false> | PublicationEventsSelect<true>;
     'design-systems': DesignSystemsSelect<false> | DesignSystemsSelect<true>;
+    'system-module-configurations': SystemModuleConfigurationsSelect<false> | SystemModuleConfigurationsSelect<true>;
+    'extension-origin-blocks': ExtensionOriginBlocksSelect<false> | ExtensionOriginBlocksSelect<true>;
+    'extension-origins': ExtensionOriginsSelect<false> | ExtensionOriginsSelect<true>;
     pages: PagesSelect<false> | PagesSelect<true>;
     implementations: ImplementationsSelect<false> | ImplementationsSelect<true>;
     media: MediaSelect<false> | MediaSelect<true>;
     'contract-bindings': ContractBindingsSelect<false> | ContractBindingsSelect<true>;
+    'contract-asset-sets': ContractAssetSetsSelect<false> | ContractAssetSetsSelect<true>;
     'payload-kv': PayloadKvSelect<false> | PayloadKvSelect<true>;
     'payload-locked-documents': PayloadLockedDocumentsSelect<false> | PayloadLockedDocumentsSelect<true>;
     'payload-preferences': PayloadPreferencesSelect<false> | PayloadPreferencesSelect<true>;
@@ -266,6 +274,7 @@ export interface Page {
               id?: string | null;
             }[];
             source?: string | null;
+            blockId?: string | null;
             id?: string | null;
             blockName?: string | null;
             blockType: 'colorPalette';
@@ -293,6 +302,7 @@ export interface Page {
               id?: string | null;
             }[];
             source?: string | null;
+            blockId?: string | null;
             id?: string | null;
             blockName?: string | null;
             blockType: 'contrastComparison';
@@ -319,6 +329,7 @@ export interface Page {
               id?: string | null;
             }[];
             source?: string | null;
+            blockId?: string | null;
             id?: string | null;
             blockName?: string | null;
             blockType: 'typographySpecimen';
@@ -334,6 +345,7 @@ export interface Page {
               id?: string | null;
             }[];
             source?: string | null;
+            blockId?: string | null;
             id?: string | null;
             blockName?: string | null;
             blockType: 'spacingScale';
@@ -353,6 +365,7 @@ export interface Page {
               id?: string | null;
             }[];
             source?: string | null;
+            blockId?: string | null;
             id?: string | null;
             blockName?: string | null;
             blockType: 'spacingExample';
@@ -383,6 +396,7 @@ export interface Page {
             }[];
             behavior?: string | null;
             source?: string | null;
+            blockId?: string | null;
             id?: string | null;
             blockName?: string | null;
             blockType: 'layoutSpecimen';
@@ -427,9 +441,76 @@ export interface Page {
               id?: string | null;
             }[];
             source?: string | null;
+            blockId?: string | null;
             id?: string | null;
             blockName?: string | null;
             blockType: 'componentSpecimen';
+          }
+        | {
+            packageId: string;
+            packageVersion: string;
+            entryId: string;
+            propsSchemaVersion: number;
+            /**
+             * Optionale Props als JSON. Der Server prüft sie gegen das Schema des gewählten Eintrags; unbekannte Felder und zu grosse Werte werden abgelehnt.
+             */
+            props?:
+              | {
+                  [k: string]: unknown;
+                }
+              | unknown[]
+              | string
+              | number
+              | boolean
+              | null;
+            /**
+             * Optional: stabile Kennung der gezeigten Handbuchkomponente.
+             */
+            component?: string | null;
+            alternativeTitle?: string | null;
+            /**
+             * Pflicht: lesbare Alternative, wenn das Beispiel deaktiviert, gesperrt oder nicht erreichbar ist.
+             */
+            alternativeText: string;
+            blockId?: string | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'extensionExample';
+          }
+        | {
+            /**
+             * HTTPS-URL auf einer unter „Erlaubte Beispiel-Origins“ freigegebenen Origin. Der Server prüft die Origin beim Speichern und Rendern.
+             */
+            url: string;
+            title: string;
+            height?: number | null;
+            /**
+             * Optional: stabile Kennung der gezeigten Handbuchkomponente.
+             */
+            component?: string | null;
+            alternativeTitle?: string | null;
+            /**
+             * Pflicht: lesbare Alternative, wenn die Origin gesperrt, nicht freigegeben oder nicht erreichbar ist.
+             */
+            alternativeText: string;
+            blockId?: string | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'externalEmbed';
+          }
+        | {
+            title: string;
+            summary?: string | null;
+            preview:
+              'palette' | 'typography' | 'spacing' | 'shape' | 'icons' | 'motion' | 'interaction' | 'layout' | 'themes';
+            /**
+             * Stabile URL-Kennung einer Seite im selben Design-System, z. B. shadcn-farben.
+             */
+            pageSlug: string;
+            blockId?: string | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'presentationCard';
           }
         | {
             kind: 'overview' | 'colors' | 'themes' | 'typography' | 'spacing' | 'shape' | 'icons' | 'motion';
@@ -440,6 +521,7 @@ export interface Page {
             explanation: string;
             source?: string | null;
             revision?: string | null;
+            blockId?: string | null;
             id?: string | null;
             blockName?: string | null;
             blockType: 'study';
@@ -453,6 +535,7 @@ export interface Page {
             explanation: string;
             source?: string | null;
             revision?: string | null;
+            blockId?: string | null;
             id?: string | null;
             blockName?: string | null;
             blockType: 'componentStudy';
@@ -470,6 +553,7 @@ export interface Page {
             }[];
             caption: string;
             source: string;
+            blockId?: string | null;
             id?: string | null;
             blockName?: string | null;
             blockType: 'workflowStudy';
@@ -483,6 +567,7 @@ export interface Page {
               reason: string;
               id?: string | null;
             }[];
+            blockId?: string | null;
             id?: string | null;
             blockName?: string | null;
             blockType: 'messageComparison';
@@ -503,6 +588,7 @@ export interface Page {
               };
               [k: string]: unknown;
             };
+            blockId?: string | null;
             id?: string | null;
             blockName?: string | null;
             blockType: 'text';
@@ -511,6 +597,7 @@ export interface Page {
             recommendation: 'do' | 'dont';
             image?: (number | null) | Media;
             explanation: string;
+            blockId?: string | null;
             id?: string | null;
             blockName?: string | null;
             blockType: 'guideline';
@@ -583,6 +670,7 @@ export interface Page {
     component?: string | null;
     revision?: string | null;
   };
+  contractAssets?: (number | null) | ContractAssetSet;
   demo?: {
     key?: ('spartan-button' | 'spartan-input' | 'spartan-checkbox' | 'spartan-switch') | null;
     label?: string | null;
@@ -621,6 +709,14 @@ export interface Page {
     publishedAt?: string | null;
   };
   system?: string | null;
+  profileChapterKey?: string | null;
+  /**
+   * Optionale versionierte Seitendarstellung. Ohne Bindung gilt die bisherige Darstellung.
+   */
+  presentation?: {
+    key?: string | null;
+    version?: string | null;
+  };
   updatedAt: string;
   createdAt: string;
   _status?: ('draft' | 'published') | null;
@@ -646,6 +742,54 @@ export interface Media {
   focalY?: number | null;
 }
 /**
+ * Datenbankgestützte Contract-Dateien pro Komponentenseite. Sätze sind unveränderlich und werden nur über die Komponentenseite hochgeladen.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "contract-asset-sets".
+ */
+export interface ContractAssetSet {
+  id: number;
+  /**
+   * Ursprungsseite des Uploads. Eine Seite kann denselben Satz nach dem Duplizieren weiterverwenden.
+   */
+  page?: (number | null) | Page;
+  component: string;
+  label?: string | null;
+  /**
+   * SHA-256 über Pfad, Datei-Hash und Grösse. Keine Bibliotheksrevision.
+   */
+  revision: string;
+  files:
+    | {
+        [k: string]: unknown;
+      }
+    | unknown[]
+    | string
+    | number
+    | boolean
+    | null;
+  sources?:
+    | {
+        [k: string]: unknown;
+      }
+    | unknown[]
+    | string
+    | number
+    | boolean
+    | null;
+  status: 'complete' | 'draft' | 'unstructured';
+  fileCount: number;
+  totalBytes: number;
+  note?: string | null;
+  /**
+   * Vorheriger Satz, wenn die Dateien zusammengeführt wurden.
+   */
+  basedOn?: (number | null) | ContractAssetSet;
+  uploadedBy?: (number | null) | User;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
  * Unveränderliche Einträge zu Bearbeitung, Freigabe und Veröffentlichung. Die Version und der Inhalts-Hash kennzeichnen die betroffene Fassung.
  *
  * This interface was referenced by `Config`'s JSON-Schema
@@ -654,7 +798,7 @@ export interface Media {
 export interface PublicationEvent {
   id: number;
   designSystem: number | DesignSystem;
-  documentType: 'pages' | 'implementations';
+  documentType: 'pages' | 'implementations' | 'system-module-configurations';
   documentID: number;
   documentTitle: string;
   versionID?: number | null;
@@ -662,6 +806,75 @@ export interface PublicationEvent {
   action: 'created' | 'edited' | 'review_requested' | 'approved' | 'published' | 'unpublished' | 'restored';
   actorID?: number | null;
   actor: string;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "system-module-configurations".
+ */
+export interface SystemModuleConfiguration {
+  id: number;
+  /**
+   * Änderungen zuerst als Entwurf speichern, dann zur Prüfung geben. Ein Herausgeber setzt „Geprüft“ und speichert den Entwurf, bevor er ihn veröffentlicht.
+   */
+  publication?: {
+    contentHash?: string | null;
+    reviewedHash?: string | null;
+    reviewedBy?: string | null;
+    reviewedAt?: string | null;
+    publishedBy?: string | null;
+    publishedAt?: string | null;
+  };
+  designSystem: number | DesignSystem;
+  modules?:
+    | {
+        moduleId: string;
+        moduleVersion: string;
+        moduleApiVersion: number;
+        enabled?: boolean | null;
+        id?: string | null;
+      }[]
+    | null;
+  /**
+   * Nur Herausgeber bearbeiten die Modulauswahl. Änderungen zuerst als Entwurf speichern, prüfen und veröffentlichen.
+   */
+  editorialStatus?: ('draft' | 'clarify' | 'review' | 'checked') | null;
+  editorialNote?: string | null;
+  updatedAt: string;
+  createdAt: string;
+  _status?: ('draft' | 'published') | null;
+}
+/**
+ * Sperrt eine Beispiel-Origin sofort. Inhalte und Freigaben bleiben erhalten.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "extension-origin-blocks".
+ */
+export interface ExtensionOriginBlock {
+  id: number;
+  origin: string;
+  reason: string;
+  blockedBy?: string | null;
+  blockedAt?: string | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * Exakte HTTPS-Origins, von denen Autoren externe Beispiele einbetten dürfen. Keine Wildcards, Pfade oder Zugangsdaten.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "extension-origins".
+ */
+export interface ExtensionOrigin {
+  id: number;
+  /**
+   * Zum Beispiel https://storybook.firma.ch. Nur die Origin, kein Pfad.
+   */
+  origin: string;
+  label?: string | null;
+  enabled?: boolean | null;
+  note?: string | null;
   updatedAt: string;
   createdAt: string;
 }
@@ -758,6 +971,18 @@ export interface PayloadLockedDocument {
         value: number | DesignSystem;
       } | null)
     | ({
+        relationTo: 'system-module-configurations';
+        value: number | SystemModuleConfiguration;
+      } | null)
+    | ({
+        relationTo: 'extension-origin-blocks';
+        value: number | ExtensionOriginBlock;
+      } | null)
+    | ({
+        relationTo: 'extension-origins';
+        value: number | ExtensionOrigin;
+      } | null)
+    | ({
         relationTo: 'pages';
         value: number | Page;
       } | null)
@@ -772,6 +997,10 @@ export interface PayloadLockedDocument {
     | ({
         relationTo: 'contract-bindings';
         value: number | ContractBinding;
+      } | null)
+    | ({
+        relationTo: 'contract-asset-sets';
+        value: number | ContractAssetSet;
       } | null);
   globalSlug?: string | null;
   user: {
@@ -895,6 +1124,61 @@ export interface DesignSystemsSelect<T extends boolean = true> {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "system-module-configurations_select".
+ */
+export interface SystemModuleConfigurationsSelect<T extends boolean = true> {
+  publication?:
+    | T
+    | {
+        contentHash?: T;
+        reviewedHash?: T;
+        reviewedBy?: T;
+        reviewedAt?: T;
+        publishedBy?: T;
+        publishedAt?: T;
+      };
+  designSystem?: T;
+  modules?:
+    | T
+    | {
+        moduleId?: T;
+        moduleVersion?: T;
+        moduleApiVersion?: T;
+        enabled?: T;
+        id?: T;
+      };
+  editorialStatus?: T;
+  editorialNote?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  _status?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "extension-origin-blocks_select".
+ */
+export interface ExtensionOriginBlocksSelect<T extends boolean = true> {
+  origin?: T;
+  reason?: T;
+  blockedBy?: T;
+  blockedAt?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "extension-origins_select".
+ */
+export interface ExtensionOriginsSelect<T extends boolean = true> {
+  origin?: T;
+  label?: T;
+  enabled?: T;
+  note?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "pages_select".
  */
 export interface PagesSelect<T extends boolean = true> {
@@ -969,6 +1253,7 @@ export interface PagesSelect<T extends boolean = true> {
                     id?: T;
                   };
               source?: T;
+              blockId?: T;
               id?: T;
               blockName?: T;
             };
@@ -993,6 +1278,7 @@ export interface PagesSelect<T extends boolean = true> {
                     id?: T;
                   };
               source?: T;
+              blockId?: T;
               id?: T;
               blockName?: T;
             };
@@ -1019,6 +1305,7 @@ export interface PagesSelect<T extends boolean = true> {
                     id?: T;
                   };
               source?: T;
+              blockId?: T;
               id?: T;
               blockName?: T;
             };
@@ -1037,6 +1324,7 @@ export interface PagesSelect<T extends boolean = true> {
                     id?: T;
                   };
               source?: T;
+              blockId?: T;
               id?: T;
               blockName?: T;
             };
@@ -1059,6 +1347,7 @@ export interface PagesSelect<T extends boolean = true> {
                     id?: T;
                   };
               source?: T;
+              blockId?: T;
               id?: T;
               blockName?: T;
             };
@@ -1089,6 +1378,7 @@ export interface PagesSelect<T extends boolean = true> {
                   };
               behavior?: T;
               source?: T;
+              blockId?: T;
               id?: T;
               blockName?: T;
             };
@@ -1138,6 +1428,46 @@ export interface PagesSelect<T extends boolean = true> {
                     id?: T;
                   };
               source?: T;
+              blockId?: T;
+              id?: T;
+              blockName?: T;
+            };
+        extensionExample?:
+          | T
+          | {
+              packageId?: T;
+              packageVersion?: T;
+              entryId?: T;
+              propsSchemaVersion?: T;
+              props?: T;
+              component?: T;
+              alternativeTitle?: T;
+              alternativeText?: T;
+              blockId?: T;
+              id?: T;
+              blockName?: T;
+            };
+        externalEmbed?:
+          | T
+          | {
+              url?: T;
+              title?: T;
+              height?: T;
+              component?: T;
+              alternativeTitle?: T;
+              alternativeText?: T;
+              blockId?: T;
+              id?: T;
+              blockName?: T;
+            };
+        presentationCard?:
+          | T
+          | {
+              title?: T;
+              summary?: T;
+              preview?: T;
+              pageSlug?: T;
+              blockId?: T;
               id?: T;
               blockName?: T;
             };
@@ -1149,6 +1479,7 @@ export interface PagesSelect<T extends boolean = true> {
               explanation?: T;
               source?: T;
               revision?: T;
+              blockId?: T;
               id?: T;
               blockName?: T;
             };
@@ -1160,6 +1491,7 @@ export interface PagesSelect<T extends boolean = true> {
               explanation?: T;
               source?: T;
               revision?: T;
+              blockId?: T;
               id?: T;
               blockName?: T;
             };
@@ -1180,6 +1512,7 @@ export interface PagesSelect<T extends boolean = true> {
                   };
               caption?: T;
               source?: T;
+              blockId?: T;
               id?: T;
               blockName?: T;
             };
@@ -1196,6 +1529,7 @@ export interface PagesSelect<T extends boolean = true> {
                     reason?: T;
                     id?: T;
                   };
+              blockId?: T;
               id?: T;
               blockName?: T;
             };
@@ -1203,6 +1537,7 @@ export interface PagesSelect<T extends boolean = true> {
           | T
           | {
               body?: T;
+              blockId?: T;
               id?: T;
               blockName?: T;
             };
@@ -1212,6 +1547,7 @@ export interface PagesSelect<T extends boolean = true> {
               recommendation?: T;
               image?: T;
               explanation?: T;
+              blockId?: T;
               id?: T;
               blockName?: T;
             };
@@ -1270,6 +1606,7 @@ export interface PagesSelect<T extends boolean = true> {
         component?: T;
         revision?: T;
       };
+  contractAssets?: T;
   demo?:
     | T
     | {
@@ -1297,6 +1634,13 @@ export interface PagesSelect<T extends boolean = true> {
         publishedAt?: T;
       };
   system?: T;
+  profileChapterKey?: T;
+  presentation?:
+    | T
+    | {
+        key?: T;
+        version?: T;
+      };
   updatedAt?: T;
   createdAt?: T;
   _status?: T;
@@ -1369,6 +1713,26 @@ export interface ContractBindingsSelect<T extends boolean = true> {
   designSystem?: T;
   library?: T;
   defaultRevision?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "contract-asset-sets_select".
+ */
+export interface ContractAssetSetsSelect<T extends boolean = true> {
+  page?: T;
+  component?: T;
+  label?: T;
+  revision?: T;
+  files?: T;
+  sources?: T;
+  status?: T;
+  fileCount?: T;
+  totalBytes?: T;
+  note?: T;
+  basedOn?: T;
+  uploadedBy?: T;
   updatedAt?: T;
   createdAt?: T;
 }

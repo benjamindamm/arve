@@ -21,7 +21,7 @@ export async function upgradeColorBlocks(client:pg.Client,{schema='public',apply
         await client.query(`CREATE TABLE IF NOT EXISTS ${ns}."${table}" (
           _order integer NOT NULL,_parent_id integer NOT NULL,_path text NOT NULL,
           id ${version?'serial':'varchar'} PRIMARY KEY,title varchar,description varchar,source varchar,
-          ${version?'_uuid varchar,':''}block_name varchar,
+          ${version?'_uuid varchar,':''}block_id varchar,block_name varchar,
           CONSTRAINT "${table}_parent_id_fk" FOREIGN KEY (_parent_id) REFERENCES ${ns}."${parent}"(id) ON DELETE CASCADE)`)
         if(kind==='contrast_comparison')await client.query(`ALTER TABLE ${ns}."${table}" ADD COLUMN IF NOT EXISTS initially_visible numeric DEFAULT 4`)
         const fields=child==='colors'?'name varchar,value varchar,token varchar,usage varchar':`label varchar,preview ${ns}."${previewType}" DEFAULT 'text',foreground_name varchar,foreground varchar,background_name varchar,background varchar,sample varchar,target numeric,context varchar`

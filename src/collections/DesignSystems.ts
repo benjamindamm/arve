@@ -18,6 +18,7 @@ export const DesignSystems: CollectionConfig = {
   }]},
   fields: [
     {name:'pageTree',type:'ui',admin:{components:{Field:'/src/admin/page-tree-links#PageTreeSystemLink'}}},
+    {name:'profilePanel',type:'ui',admin:{components:{Field:'/src/admin/profile-panel#ProfilePanel'}}},
     { name: 'name', type: 'text', required: true },
     { name: 'slug', label:'URL-Kennung', type: 'text', required: true, unique: true,
       validate: (value: string | null | undefined) => Boolean(value && systemSlug.test(value)) || 'Kleinbuchstaben, Ziffern und Bindestriche verwenden.' },

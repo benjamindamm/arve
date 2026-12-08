@@ -114,7 +114,7 @@ export const release={
   copy('release-current','Reales Beispiel: Zwei verschiedene Button-Bezüge',
    'Erfasster Stand am 20. November 2026, keine automatische Live-Statusanzeige.',
    'Komponentenseite Button: shadcn / button, Contractexport 65133e67843c757b78077bdc58bad7719cb3014209e45373d0c66d1964a11f26.',
-   'Implementierung Spartan Button: Web-Preview, Paket @spartan-ng/brain 1.9.0. Der Nachweis verweist bewusst weiterhin auf den historischen Contract fe29eb804f0b742433f143d6b6adbe4787aac0e183fed413f46b94313af9162d.',
+   'Implementierung shadcn Button: Web-Preview, Standard-shadcn-Bibliothek (React). Der Nachweis verweist bewusst weiterhin auf den historischen Contract fe29eb804f0b742433f143d6b6adbe4787aac0e183fed413f46b94313af9162d.',
    'Geprüft sind Klick und Deaktivierung im lokalen Browser. Mobile Bedienung, assistive Technologien und Contract-Konformität bleiben offen. Der ältere Bezug wird bewahrt; ein Nachweis für den neueren Contract müsste eigens erbracht werden.'),
   copy('release-checks','Bei jeder Änderung prüfen',
    'Umfang festhalten: Datum, betroffene Seiten oder Komponenten und Auswirkungen benennen. Bei inkompatiblen Änderungen Vorher, Nachher und die nötige Anpassung am Beispiel erklären.',

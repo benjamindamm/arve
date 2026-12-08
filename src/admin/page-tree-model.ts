@@ -1,6 +1,7 @@
 export type TreePage={id:number;title:string;slug:string;parent:number|null;order:number;pageType?:string|null;editorialStatus?:string|null;updatedAt:string;publication:'draft'|'changes'|'published'}
 export type TreeNode=TreePage&{children:TreeNode[];issue?:string}
-export const pageTypeNames:Record<string,string>={overview:'Übersicht',foundation:'Grundlagen',layout:'Layout',pattern:'UX-Pattern',component:'Komponente',guide:'Leitfaden'}
+import {pageTypeLabels} from '../docs/page-types'
+export const pageTypeNames:Record<string,string>=pageTypeLabels
 export function buildPageTree(pages:TreePage[]):TreeNode[]{
  const map=new Map(pages.map(p=>[p.id,{...p,children:[]} as TreeNode]))
  for(const node of map.values()){

@@ -2,6 +2,7 @@ import {APIError,type CollectionConfig,type CollectionBeforeChangeHook,type Endp
 import {componentSystem,hasSystemRole,isAdministrator,relationID,scope,systemIDs} from '../../access/permissions'
 import {installedExports} from '../connector/registry.mjs'
 import {getContract} from '../catalog'
+import {publishedModuleState} from '../../modules/publication-state'
 
 export const ContractBindings:CollectionConfig={
  slug:'contract-bindings',labels:{singular:'Contract-Bibliothek',plural:'Contract-Bibliotheken'},
@@ -14,8 +15,13 @@ export const ContractBindings:CollectionConfig={
  indexes:[{fields:['designSystem','library'],unique:true}],
  hooks:{beforeChange:[async({data,originalDoc,req})=>{
   const system=relationID(data.designSystem??originalDoc?.designSystem)
+  if(system===undefined)throw new APIError('Bitte ein Design-System zuordnen.',400)
   if(req.user&&!hasSystemRole(req.user,system,'publisher'))throw new APIError('Keine Berechtigung für diese Bibliothekszuordnung.',403)
   if(originalDoc?.id&&data.designSystem&&relationID(data.designSystem)!==relationID(originalDoc.designSystem))throw new APIError('Die Systemzuordnung darf nicht verändert werden.',400)
+  if(!(req.context as any)?.arveModuleMigration){
+   const states=await publishedModuleState(req.payload,system)
+   if(states.modules.find(module=>module.moduleId==='arve.ui-contracts')?.state!=='enabled')throw new APIError('UI Contracts ist für dieses System nicht aktiv.',403)
+  }
   const library=data.library??originalDoc?.library,revision=data.defaultRevision??originalDoc?.defaultRevision
   if(!installedExports().some((e:any)=>e.library===library&&e.revision===revision))throw new APIError('Bitte eine installierte Bibliothek und Revision wählen.',400)
   return data
@@ -30,6 +36,8 @@ export const ContractBindings:CollectionConfig={
 
 export const validateContractReference:CollectionBeforeChangeHook=async({data,originalDoc,req,collection})=>{
  if(!req.user)return data // Explicitly trusted imports/bootstrap retain their original pins.
+ const assetReference=Object.hasOwn(data,'contractAssets')?data.contractAssets:originalDoc?.contractAssets
+ if(assetReference)return data // Page-owned files take precedence; the library pin is not the displayed source.
  const ref={...originalDoc?.contract,...data.contract}
  if(!Object.values(ref).some(Boolean))return data // Contracts are optional, including component pages.
  const keys=['library','revision','component'] as const
@@ -40,7 +48,12 @@ export const validateContractReference:CollectionBeforeChangeHook=async({data,or
   return data // Disconnecting a library never invalidates an existing explicit pin.
  }
  const system=collection.slug==='pages'?relationID(data.designSystem??originalDoc?.designSystem):await componentSystem(req,data.componentPage??originalDoc?.componentPage)
+ if(system===undefined)throw new APIError('Bitte ein Design-System zuordnen.',400)
  if(!hasSystemRole(req.user,system,'author'))throw new APIError('Keine Schreibrechte für dieses Design-System.',403)
+ if(!(req.context as any)?.arveModuleMigration){
+  const states=await publishedModuleState(req.payload,system)
+  if(states.modules.find(module=>module.moduleId==='arve.ui-contracts')?.state!=='enabled')throw new APIError('UI Contracts ist für dieses System nicht aktiv.',403)
+ }
  const bindings=await req.payload.find({collection:'contract-bindings',where:{and:[{designSystem:{equals:system}},{library:{equals:ref.library}}]},limit:1,depth:0,overrideAccess:true,req})
  if(!bindings.docs.length)throw new APIError('Diese Contract-Bibliothek ist nicht mit dem Design-System verbunden.',400)
  if(!getContract(ref))throw new APIError('Die ausgewählte Komponente ist in dieser Bibliotheksrevision nicht vorhanden.',400)
@@ -56,6 +69,8 @@ export const connectorOptions:Endpoint={path:'/contract-connector/options',metho
  if(!system||!hasSystemRole(req.user,system,binding?'publisher':'author'))throw new APIError('Keine Berechtigung für dieses Design-System.',403)
  const bindings=await req.payload.find({collection:'contract-bindings',where:{designSystem:{equals:system}},pagination:false,depth:0,overrideAccess:true,req})
  const libraries=new Set(bindings.docs.map(b=>b.library))
- const all=installedExports(),exports=binding?all:all.filter((e:any)=>libraries.has(e.library))
- return Response.json({exports,bindings:bindings.docs.map(b=>({library:b.library,defaultRevision:b.defaultRevision})),optional:true},{headers:{'Cache-Control':'private, no-store'}})
+ const states=await publishedModuleState(req.payload,system)
+ const active=states.modules.find(module=>module.moduleId==='arve.ui-contracts')?.state==='enabled'
+ const all=installedExports(),exports=active?(binding?all:all.filter((e:any)=>libraries.has(e.library))):[]
+ return Response.json({exports,bindings:bindings.docs.map(b=>({library:b.library,defaultRevision:b.defaultRevision})),optional:true,inactive:!active},{headers:{'Cache-Control':'private, no-store'}})
 }}

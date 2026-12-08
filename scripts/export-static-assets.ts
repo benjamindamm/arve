@@ -2,12 +2,14 @@ import {arveVersion} from '../src/version'
 import { readFile, mkdir, writeFile, copyFile } from 'node:fs/promises'
 import path from 'node:path'
 import { createHash } from 'node:crypto'
-import snapshot from './content/handbook-snapshot.json'
 import {exportMcpData} from './export-mcp-data'
 import resources from '../docs/handbook/design-resources/manifest.json'
 import { getContract, contractArtifactPath } from '../src/contracts/catalog'
 import { GET as invoicePdf } from '../src/app/(docs)/systems/shadcn/beispiele/rechnungen/[id]/pdf/route'
 import { invoices } from '../src/docs/invoices/data'
+
+const snapshotFile = process.env.ARVE_STATIC_SNAPSHOT ?? path.resolve('scripts/content/handbook-snapshot.json')
+const snapshot = JSON.parse(await readFile(snapshotFile, 'utf8'))
 
 const output=path.resolve('.runtime/static-site/public'), hashes=new Map<string,string>()
 const hash=(bytes:Uint8Array)=>createHash('sha256').update(bytes).digest('hex')
@@ -21,7 +23,7 @@ async function emit(name:string, bytes:Uint8Array, expected?:string) {
   await writeFile(path.join(output,name),bytes)
 }
 for(const page of snapshot.pages) {
-  if(!page.component || !('contract' in page)||!page.contract)continue
+  if(!page.component || page.contractAssets || !page.contract?.library)continue
   const contract=getContract(page.contract)
   if(!contract)throw Error('Contract unavailable: '+page.slug)
   for(const [name,sha]of Object.entries(contract.artifacts??{})) {
@@ -40,7 +42,7 @@ for(const invoice of invoices) {
   if(!response.ok)throw Error('PDF export failed')
   await emit(`examples/invoices/${invoice.id}.pdf`,new Uint8Array(await response.arrayBuffer()))
 }
-await copyFile('scripts/content/handbook-snapshot.json',path.join(output,'handbook-snapshot.json'))
-const machine=await exportMcpData(output,emit)
-await writeFile(path.join(output,'publication.json'),JSON.stringify({format:1,kind:'static-handbook',software:{name:'Arve',version:arveVersion},capturedAt:snapshot.capturedAt,pages:snapshot.pages.length,components:snapshot.pages.filter(p=>p.component).length,mcp:false,machineReadable:machine,admin:false,assets:Object.fromEntries(hashes)},null,2)+'\n')
+await copyFile(snapshotFile,path.join(output,'handbook-snapshot.json'))
+const machine=await exportMcpData(output,emit,{skills:process.env.ARVE_STATIC_SKILLS!=='0'})
+await writeFile(path.join(output,'publication.json'),JSON.stringify({format:1,kind:'static-handbook',software:{name:'Arve',version:arveVersion},capturedAt:snapshot.capturedAt,pages:snapshot.pages.length,components:snapshot.pages.filter((p:any)=>p.component).length,mcp:false,machineReadable:machine,admin:false,assets:Object.fromEntries(hashes)},null,2)+'\n')
 console.log(JSON.stringify({status:'PASS',files:hashes.size,pages:snapshot.pages.length,output}))

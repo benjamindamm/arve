@@ -28,12 +28,27 @@ test('file reader rejects broken JSON, directories and oversized files before re
 })
 test('reject versions, unknown fields, missing required data and unsupported content before import',()=>{
   for(const mutate of [
-    (v:any)=>{v.format=2},(v:any)=>{v.databasePassword='do not accept credentials'},
+    (v:any)=>{v.databasePassword='do not accept credentials'},
     (v:any)=>{delete v.pages[0].title},(v:any)=>{v.pages[1].order='first'},
     (v:any)=>{v.pages[1].pageType='invented'},(v:any)=>{v.pages[1].content[0].kind='invented'},
     (v:any)=>{delete v.pages[1].content[0].explanation},(v:any)=>{v.pages[0].content=[{blockType:'unknown'}]},
     (v:any)=>{v.media=[{key:'secret.png'}]},(v:any)=>{v.pages[0].id=27},
     (v:any)=>{v.pages[0].homeTemplate.foundations.primary=123},
+  ])assert.throws(()=>validateBootstrap(changed(mutate)))
+})
+test('format 2 carries a bounded module configuration; format 1 stays readable',()=>{
+  const v2=changed(v=>{v.format=2;v.moduleConfiguration={published:false,revision:null,modules:[]}})
+  assert.equal(validateBootstrap(v2).format,2)
+  const published=changed(v=>{v.format=2;v.moduleConfiguration={published:true,revision:'a'.repeat(64),modules:[{moduleId:'arve.color-specimens',moduleVersion:'0.3.0',moduleApiVersion:1,enabled:true}]}})
+  assert.equal(validateBootstrap(published).moduleConfiguration.modules.length,1)
+  for(const mutate of [
+    (v:any)=>{v.format=2},
+    (v:any)=>{v.format=2;v.moduleConfiguration={published:true,revision:null,modules:[]}},
+    (v:any)=>{v.format=2;v.moduleConfiguration={published:false,revision:'a'.repeat(64),modules:[]}},
+    (v:any)=>{v.format=2;v.moduleConfiguration={published:false,revision:null,modules:[{moduleId:'Bad ID',moduleVersion:'0.3.0',moduleApiVersion:1,enabled:true}]}},
+    (v:any)=>{v.format=2;v.moduleConfiguration={published:false,revision:null,modules:[{moduleId:'arve.a',moduleVersion:'latest',moduleApiVersion:1,enabled:true}]}},
+    (v:any)=>{v.format=2;v.moduleConfiguration={published:false,revision:null,modules:[{moduleId:'arve.a',moduleVersion:'1.0.0',moduleApiVersion:1,enabled:true},{moduleId:'arve.a',moduleVersion:'1.0.0',moduleApiVersion:1,enabled:true}]}},
+    (v:any)=>{v.format=2;v.moduleConfiguration={published:false,revision:null,modules:[],unexpected:true}},
   ])assert.throws(()=>validateBootstrap(changed(mutate)))
 })
 test('reject dangling or cyclic relations, duplicate identities and unsafe source URLs',()=>{

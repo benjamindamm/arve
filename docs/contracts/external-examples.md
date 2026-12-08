@@ -1,0 +1,86 @@
+# Externe Beispiele: URL-Embed und Paketblock
+
+Es gibt zwei Wege:
+
+- **URL-Embed (Default):** eine bestehende HTTPS-Seite einbetten. Die Quelle braucht keinen Adapter; der Admin pflegt die erlaubten Origins.
+- **Paketblock (erweitert):** Manifest, exakte Version, begrenzte Props und Protokoll-Adapter. Für Teams, die diese tiefe Integration bewusst wollen.
+
+## URL-Embed (Default)
+
+Ein `externalEmbed`-Block speichert URL, Titel, Höhe und Textalternative. Die URL wird beim Speichern **und** Rendern geprüft: HTTPS, Origin in der admin-gepflegten Allowlist, nicht in der Sperrliste.
+
+Die Allowlist liegt unter **Erweiterungen → Erlaubte Beispiel-Origins**. Erlaubt sind exakte Origins wie `https://storybook.firma.ch`, keine Wildcards, Pfade oder Zugangsdaten. `http://localhost`/`http://127.0.0.1` sind nur für lokale Entwicklung gedacht. Die bestehende Sperrliste **Gesperrte Origins** bleibt als Not-Aus.
+
+Storybook lässt sich direkt über die vorhandene `iframe.html?id=…`-URL einbetten, sofern die Storybook-Origin Arve als Rahmen erlaubt. Es ist kein Storybook-Addon und kein Manifest nötig.
+
+Der Editor zeigt eine Vorschau und einen **beratenden Framing-Check** (`X-Frame-Options`, `frame-ancestors`). Der Check ersetzt keinen Browser-Test: Eine Quelle, die Framing verbietet, kann Arve nicht einbetten. Dann bleiben Textalternative und „In neuem Tab öffnen“ sichtbar.
+
+## Paketblock (erweitert)
+
+Ein Paket liegt unter `<paket-id>/<version>/manifest.json`, standardmässig unter `extension-packages/`. Zusätzliche, vom Deployment kontrollierte Verzeichnisse können über `ARVE_EXTENSION_PACKAGES` (doppelpunktgetrennt) gemountet werden.
+
+Das Manifest enthält:
+
+- stabile Paket-ID und exakte Version,
+- `arveApi.moduleApiVersion`,
+- Framework und optionale Bibliothek,
+- höchstens 100 Einträge mit stabiler ID, Titel, `propsSchemaVersion`, begrenztem Props-Schema und HTTPS-`renderUrl`.
+
+Die Aufnahme ist schreibgeschützt. Es gibt keine npm-Laufzeitinstallation, keine CMS-Codeuploads und keine Ausführung von Serverbeiträgen.
+
+## Paket im CMS auswählen
+
+Auf einer Seite mit dem Block **Externes Beispiel** Paket/Version und Eintrag über den Picker wählen. Der Picker schreibt die technische Bindung und die Schema-Version; Render-URLs werden nicht in den Inhalt übernommen. Props werden als JSON eingegeben und serverseitig gegen das gepinnte Schema geprüft. Die Textalternative ist Pflicht.
+
+Der Editor zeigt eine **Live-Vorschau** mit den Entwurfs-Props im selben isolierten Host wie das Portal. Die Bindung wird serverseitig gegen die registrierten Pakete aufgelöst; der Editor kann keine freie URL einschleusen. Bei gesperrter Origin, fehlendem Paket oder Ladefehler erscheint die gespeicherte Alternative. Die Vorschau ist nicht öffentlich und schreibt keine Daten.
+
+## Host und Sandbox
+
+Der Host rendert nur über die registrierte Render-URL, in einem separaten iframe mit `allow-scripts allow-same-origin`, ohne Popups, Top-Level-Navigation oder Downloads. `ready`, `init` und `height` werden mit Origin-, Source-, Instanz- und Schema-Prüfung verarbeitet. Der Frame wiederholt `ready`, bis `init` ankommt; ein schneller lokaler Ladevorgang darf den einmaligen Handshake nicht verlieren. Bei deaktiviertem Modul, gesperrter Origin, Timeout oder Fehler bleibt die gespeicherte Textalternative lesbar.
+
+## Referenzimplementierung
+
+`examples/shadcn-examples` ist ein separater React-Build mit der Standard-shadcn-Bibliothek: 69 Komponenten, ein Eintrag je Handbuchseite. Er spricht das Protokoll vollständig, prüft `init` nur vom Elternfenster, adressiert `height` an die aus `init` übernommene Host-Origin, wiederholt `ready`, bis der Host antwortet, und meldet die Inhaltshöhe nach jedem `init` erneut.
+
+```sh
+docker compose -f compose.examples.yaml up --build
+```
+
+Der Container dient unter `http://127.0.0.1:3022` (nur Referenz, nicht Teil des Arve-Produktionsdeployments). Das Manifest liegt unter `extension-packages/dev.arve.shadcn-examples/1.0.0/manifest.json` (69 Einträge, maximal 100 sind erlaubt) und wird beim Start der Anwendung read-only eingelesen. Alle Einträge teilen sich eine Render-Seite mit `?entry=<komponente>`; die exakte Version bleibt ein Pfadsegment. Lokale HTTP-Origins sind ausschliesslich für Entwicklung erlaubt; im Zielumfeld gilt HTTPS, und der Betreiber ersetzt Manifest-URLs und `frame-ancestors` durch die eigene Beispiel-Origin.
+
+## Beispiel-Origin absichern
+
+Die Beispiel-Origin muss die Arve-Origin als Rahmen erlauben. Das geht **nur über HTTP-Header**, nicht über ein Meta-Tag. Der Generator liest die registrierten Pakete plus die angegebenen URL-Origins und gibt die Header pro Beispiel-Origin sowie die Host-`frame-src`-Direktive aus:
+
+```sh
+npm run extension:csp -- --origin https://arve.example.com \
+  --allowed-origin https://storybook.firma.ch
+```
+
+Mehrere Arve-Origins sind wiederholbar oder über `ARVE_PUBLIC_ORIGINS` (Komma/Leerzeichen) möglich; URL-Origins über `--allowed-origin` oder `ARVE_ALLOWED_ORIGINS`. Die Ausgabe enthält:
+
+- `examples[].headers['Content-Security-Policy']` mit explizitem `frame-ancestors` (kein `*`),
+- `X-Content-Type-Options`, `Referrer-Policy` und eine restriktive `Permissions-Policy`,
+- `host.directive`/`host.value` als `frame-src`-Direktive für die Arve-Deployment-Policy.
+
+Die Header müssen auf der Beispiel-Origin gesetzt werden; Arve kann fremde Antwortheader nicht setzen. Die Host-`frame-src`-Direktive wird in die bestehende Arve-CSP eingefügt, nicht als vollständige Policy verwendet. Beispiel-Origins müssen HTTPS sein; `http://localhost` ist nur für lokale Entwicklung erlaubt.
+
+## Statische Ausgabe
+
+`npm run static:capture` löst beide Blocktypen beim Export auf und pinnt das Ergebnis im Snapshot (`embedState`, `exampleState`, `exampleRenderUrl`). Der statische Build liest nur den Snapshot: kein Datenbankzugriff, kein Live-Rückgriff. Eine Änderung an der Allowlist, Sperrliste oder den installierten Paketen wirkt deshalb live sofort, statisch erst nach **erneutem Capture und Build**. Der statische Build muss neu erzeugt werden, damit die Alternative erscheint.
+
+## Versionierung und Aufbewahrung
+
+- Ein URL-Embed pinnt die gespeicherte URL, nicht eine Paketversion. Änderungen an der Quelle ändern das Beispiel; die Textalternative bleibt.
+- Eine Paketversion ist unveränderlich. Änderungen erzeugen eine **neue** Version; bestehende Seiten bleiben auf ihrer exakten Version.
+- Es gibt keinen stillen Fallback auf „latest“ oder eine andere Version. Fehlt die gepinnte Version, bleibt die gespeicherte Textalternative sichtbar.
+- Beispiel-Assets und Hosting liegen beim Paketbetreiber. Für veröffentlichte Seiten muss die gepinnte Version mindestens so lange verfügbar bleiben wie die Seite; die Design-Vorgabe nennt zwölf Monate als Minimum.
+- `npm run check:extension-retention:db` prüft alle veröffentlichten `extensionExample`-Bindungen gegen die installierten Pakete. Fehlende oder inkompatible Bindungen werden mit Seite und Bindung gemeldet; der Befehl ist read-only.
+- Der Manifest-Hash belegt die Integrität der Paketdateien, **nicht** die Integrität des gerenderten iframes. Isolation und Header (`frame-ancestors`, CSP, Sandbox) sind die massgeblichen Schutzmechanismen.
+
+## Grenzen
+
+- Ein Manifest-Hash ist keine iframe-Integritätsprüfung.
+- Fehlende oder inkompatible Versionen führen zur Alternative, nie zu einer stillen anderen Version.
+- Aufbewahrung und Hosting der Beispiel-Assets liegen beim Paketbetreiber.
+- Overlays, native Plattformen und Authentifizierungsflüsse brauchen eine eigene Prüfung.

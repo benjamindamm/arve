@@ -42,3 +42,6 @@
  .fo-preview { height:96px; }
  .fo-card-copy { padding:14px 16px 16px; }
 }
+.fo-preview-layout > div { display:grid; grid-template-columns: 1fr 2fr; grid-template-rows: 18px 40px; gap:4px; width:140px; }
+.fo-preview-layout > div span { border:1px solid var(--border); border-radius:3px; background:var(--background); }
+.fo-preview-layout > div span:first-child { grid-column:1 / -1; background:var(--foreground); opacity:.85; }

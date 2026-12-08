@@ -26,6 +26,8 @@ Eine Grundlagenübersicht verwendet beispielsweise eine Liste aus Titel, kurzer 
 
 Bestehende Seiten ohne neue Bindung behalten zunächst ihre bisherige Darstellung. Eine Bestandsaufnahme prüft für jeden alten Renderer, ob Texte und Werte aus der DB stammen oder innerhalb des React-Codes feststehen. Nur wirklich allgemeine Darstellungen werden direkt wiederverwendbar. Referenzspezifische Studien bleiben als solche gekennzeichnet; eine neue Firma erbt daraus keine Regeln. Migrationen schlagen Bindungen vor und zeigen Unterschiede, veröffentlichen sie aber nicht automatisch.
 
+Der Pilot bindet `presentation {key, version}` am Seitenobjekt (der Feldname `key` vermeidet die reservierte Payload-ID) und speichert Karten als `presentationCard`-Blöcke mit Titel, Kurzbeschreibung, begrenzter Vorschau und stabiler Zielseiten-Kennung (`pageSlug`). Kartenziele werden beim Rendern gegen die Seiten desselben Systems aufgelöst; der Export bleibt damit unabhängig von Datenbank-IDs. Ohne Bindung oder bei fehlender Darstellung greift die bisherige Auswahl.
+
 Die Seitentyp-Definition wird intern zusammengeführt, nicht als abschaltbares Feature ausgelagert. Speichern, Navigation und Import müssen dieselben bekannten Schlüssel akzeptieren. Bestehende Datenpfade und Schlüssel bleiben unverändert. Zusätzliche native Renderer erfordern weiterhin einen Standard-Build; externe Beispiele verwenden den bereits geplanten generischen Host.
 
 ## Risks / Trade-offs

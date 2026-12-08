@@ -7,6 +7,7 @@ import { contractAssetUrl } from '../site-path'
 import { shadcnReferenceRevision } from '../../contracts/current-reference'
 import showcase from '../typography-showcase.json'
 import './typografie.css'
+// REFERENZINHALT: feste redaktionelle Texte; nicht aus der Datenbank.
 
 type Block = NonNullable<Page['content']>[number]
 const fontURL = (name: string) => contractAssetUrl('shadcn', 'input', 'shadcn', shadcnReferenceRevision, `assets/fonts/${name}`)

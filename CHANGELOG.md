@@ -4,6 +4,30 @@
 
 ## [Unreleased]
 
+## [0.4.0] - 2026-12-08
+
+### Hinzugefügt
+- Modulare Design-System-Basis: versionierte Systemkonfiguration pro Design-System, Registry für native Module, Rechte- und Freigabeprüfung, Exportformat v2 und portable Block-IDs. Bestehende Inhalte, Slugs und Freigaben bleiben erhalten.
+- Native Proben-Module für Farbe, Typografie, Abstände, Layout und Komponenten; UI-Contracts sind pro System optional zuschaltbar.
+- Strukturprofile: deklaratives Standardprofil, Vorschau und idempotente Anlage leerer Entwürfe; Admin-Panel „Strukturprofil“.
+- Externe Beispiele: versioniertes Paketmodell mit Manifest, begrenztem Props-Schema, Protokoll und isoliertem Host; URL-Embeds mit admin-gepflegter Origin-Allowlist; `extension:csp`-Generator für Beispiel-Origins.
+- Referenzpaket `dev.arve.shadcn-examples@1.0.0` mit 69 bedienbaren shadcn-Beispielen, eigenem Container und gemeinsamem Referenz-Stack (`compose.reference.yaml`).
+- Contract-Dateien pro Komponente in der Datenbank, mit festen Admin-Feldern für technisches Interface, Tokens/CSS, Verhalten und Accessibility; Export und MCP liefern Einzeldateien.
+- Versionierte Seitendarstellungen (Pilot Grundlagenübersicht) mit expliziten Darstellungskarten und Legacy-Fallback.
+
+### Verbessert
+- Referenzbeispiele auf die Standard-shadcn-Bibliothek umgestellt; Angular/Spartan aus Demos, Abhängigkeiten und Referenzinhalt entfernt.
+- Admin: Beispiel-Picker mit Vorschau, Profil-Panel, Contract-Upload mit Feldprüfung und Seitenbaum.
+- MCP und statische Ausgabe nutzen dieselbe veröffentlichte Auflösung für Module, Beispiele und Contract-Dateien; `static:capture` löst Beispiele beim Export auf.
+
+### Behoben
+- Beispiel-Overlays (Popover, Dialoge, Menüs, Toasts) reservieren im iframe ausreichend Platz; der Fehlerzustand bietet „Erneut versuchen“.
+- Statische Seiten-Contract-Assets verlinken korrekt auf `/contracts/page/<revision>/…`.
+
+### Hinweise zum Betrieb
+- Bestehende Datenbanken additiv migrieren: `db:module-configurations`, `db:page-block-ids`, `db:profile-chapter-key`, `db:extension-origin-blocks`, `db:extension-example`, `db:contract-asset-sets`, `db:external-embeds` und `db:presentation-pilot` (jeweils mit `--apply`).
+- Der Referenz-Stack ist lokal: `docker compose -f compose.reference.yaml up --build`. Produktions-Origins benötigen HTTPS; die Referenz-Manifeste nutzen die Entwicklungsausnahme für localhost.
+
 ## [0.3.0] - 2026-12-08
 
 - Versionierte Container-Images aus Docker Hub für Linux AMD64 und ARM64, mit geprüftem Erststart, JSON-Import, MCP und Erhalt von Inhalten beim Neustart. Deployment verwendet ein fertiges Image statt eines lokalen Builds.

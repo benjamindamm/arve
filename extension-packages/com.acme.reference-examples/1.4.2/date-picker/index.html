@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="de">
+<head><meta charset="utf-8"><title>Referenzbeispiel</title></head>
+<body>
+<div id="root">Referenzbeispiel</div>
+<script>
+  // Minimal protocol adapter. A real company build would ship its framework application here.
+  const protocol = 'arve-extension', version = 1
+  let instanceId = null, hostOrigin = null, initialized = false, timer = null
+  addEventListener('message', event => {
+    const message = event.data
+    if (!message || message.protocol !== protocol || message.version !== version) return
+    if (event.source !== parent) return
+    if (message.type === 'init') {
+      initialized = true
+      clearTimeout(timer)
+      hostOrigin = event.origin
+      instanceId = message.instanceId
+      document.getElementById('root').textContent = 'Date Picker: ' + (message.props && message.props.label ? message.props.label : '')
+      reportHeight()
+    }
+  })
+  addEventListener('resize', reportHeight)
+  function reportHeight() {
+    parent.postMessage({protocol, version, type: 'height', instanceId, height: Math.ceil(document.documentElement.scrollHeight)}, hostOrigin || '*')
+  }
+  // Repeat ready until init arrives: the host may attach its listener after this frame loaded.
+  function announce() {
+    if (initialized) return
+    parent.postMessage({protocol, version, type: 'ready'}, '*')
+    timer = setTimeout(announce, 500)
+  }
+  announce()
+</script>
+</body>
+</html>

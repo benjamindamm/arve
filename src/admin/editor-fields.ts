@@ -10,6 +10,8 @@ const blocks:Record<string,{group:string;description:string;image:string}>={
  spacingExample:{group:'Grundlagen',description:'Nähe, Innenabstände und Gruppierung erklären.',image:'spacing'},
  layoutSpecimen:{group:'Layouts und Komponenten',description:'Bereiche und ihre breite oder schmale Anordnung zeigen.',image:'layout'},
  componentSpecimen:{group:'Layouts und Komponenten',description:'Varianten oder Zustände mit eigenen Werten vergleichen.',image:'component'},
+ externalEmbed:{group:'Externe Beispiele',description:'Bestehende HTTPS-Seite als iframe einbetten. Benötigt keine Anpassung im Quellsystem.',image:'component'},
+ extensionExample:{group:'Externe Beispiele',description:'Erweitert: versioniertes Paket mit begrenzten Props und optionalem Protokoll.',image:'component'},
 }
 /** Only presentation changes: names, data paths, validation and access stay intact. */
 export function editorField(field:Field):Field{

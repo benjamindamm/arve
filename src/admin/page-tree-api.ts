@@ -1,3 +1,4 @@
+import {isPageType} from '../docs/page-types'
 import {APIError,initTransaction,commitTransaction,killTransaction,type Endpoint,type PayloadRequest} from 'payload'
 import {hasSystemRole,relationID} from '../access/permissions'
 import {transactionLock} from '../access/transaction-lock'
@@ -38,7 +39,7 @@ export async function writePagePlacement(req:PayloadRequest){
   let page
   if(pageID)page=await req.payload.update({collection:'pages',id:pageID,data:{parent,order,_status:'draft'},draft:true,depth:0,overrideAccess:false,req})
   else{
-   if(typeof body.title!=='string'||!body.title.trim()||body.title.length>512||typeof body.slug!=='string'||!/^[a-z][a-z0-9-]{0,159}$/.test(body.slug)||!['overview','foundation','layout','pattern','component','guide'].includes(body.pageType))throw new APIError('Titel, URL-Kennung und Seitentyp prüfen.',400)
+   if(typeof body.title!=='string'||!body.title.trim()||body.title.length>512||typeof body.slug!=='string'||!/^[a-z][a-z0-9-]{0,159}$/.test(body.slug)||!isPageType(body.pageType))throw new APIError('Titel, URL-Kennung und Seitentyp prüfen.',400)
    page=await req.payload.create({collection:'pages',data:{title:body.title.trim(),slug:body.slug,pageType:body.pageType,designSystem:system,parent,order,_status:'draft'},draft:true,depth:0,overrideAccess:false,req})
   }
   if(ownTransaction)await commitTransaction(req)

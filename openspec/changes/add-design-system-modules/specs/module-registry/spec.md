@@ -22,6 +22,10 @@ The registry MUST validate unique stable plugin IDs, existing block slugs, exact
 - **WHEN** a selected plugin requires an unavailable or incompatible dependency
 - **THEN** activation is rejected with a dependency report and no implicit installation or activation
 
+#### Scenario: Unsupported module API version
+- **WHEN** a native plugin declares a module API version the build does not support
+- **THEN** registration validation fails before serving the configuration instead of partially registering its contributions
+
 ### Requirement: Complete contributions and safe fallback
 Every newly publishable visual block SHALL provide semantic data or a stored accessible alternative. Unknown block types MUST produce an explicit safe fallback rather than use another block renderer. Installed schemas SHALL remain registered independently of per-system activation.
 
@@ -31,7 +35,11 @@ Every newly publishable visual block SHALL provide semantic data or a stored acc
 
 #### Scenario: Inactive schema
 - **WHEN** a plugin is disabled for every system
-- **THEN** its registered fields remain available to preserve existing content and history
+- **THEN** stored historical content using those blocks remains readable and their versions restorable without schema loss
+
+#### Scenario: Legacy demo resolves through the catalog
+- **WHEN** a stored page references a demo key from the reference system
+- **THEN** the adapter resolves it through the registered example catalog and the published snapshot carries its label, framework and availability state
 
 ### Requirement: Core and optional extensions
 Pages, hierarchy, text, sources, roles, publication, versioning, export and reading MCP SHALL remain core capabilities. UI Contracts MUST be optional and SHALL NOT require matching component names or a local checkout of its source repository.

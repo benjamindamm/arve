@@ -7,7 +7,7 @@ export const PublicationEvents:CollectionConfig={
  access:{read:({req})=>scope(req.user,'designSystem','author'),create:()=>false,update:()=>false,delete:()=>false},
  fields:[
   {name:'designSystem',type:'relationship',relationTo:'design-systems',required:true,label:'Design-System'},
-  {name:'documentType',type:'select',options:['pages','implementations'],required:true,label:'Dokumenttyp'},
+  {name:'documentType',type:'select',options:['pages','implementations','system-module-configurations'],required:true,label:'Dokumenttyp'},
   {name:'documentID',type:'number',required:true,label:'Dokument-ID'},
   {name:'documentTitle',type:'text',required:true,label:'Dokument'},
   {name:'versionID',type:'number',label:'Versions-ID'},

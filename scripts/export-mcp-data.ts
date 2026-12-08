@@ -11,7 +11,7 @@ import {registeredSkillPackages} from '../src/contracts/library-skills'
 
 const sha=(bytes:string|Uint8Array)=>createHash('sha256').update(bytes).digest('hex')
 /** Materialize exactly the published read model. Same snapshot adapter as static HTML. No credentials or CMS records. */
-export async function exportMcpData(output:string,emitAsset?:(name:string,bytes:Uint8Array)=>Promise<void>){
+export async function exportMcpData(output:string,emitAsset?:(name:string,bytes:Uint8Array)=>Promise<void>,options?:{systems?:string[];skills?:boolean}){
  const files:Record<string,{sha256:string;bytes:number;sitePath?:string}>={}
  const pending=new Map<string,Buffer>()
  const json=(value:unknown)=>Buffer.from(JSON.stringify(value))
@@ -19,25 +19,34 @@ export async function exportMcpData(output:string,emitAsset?:(name:string,bytes:
   const bytes=json(value),digest=sha(bytes),name=`objects/${digest}.json`
   pending.set(name,bytes);files[name]={sha256:digest,bytes:bytes.length};return name
  }
- const systems=await source.listSystems(),data=await documentationData()
- const index:any={systems:put(systems.map(system=>({slug:system.slug,name:system.name,componentRelease:componentReleaseOf(system)}))),documentation:{},components:{},trees:{},search:{},mappings:put(await Promise.all(systems.map(s=>data.pages(s))).then(rows=>rows.flatMap((pages,i)=>pages.filter(p=>p.component&&p.contract?.library).map(p=>({system:systems[i].slug,component:p.component,title:p.title,contractReference:p.contract,read:{tool:'get_component_page',arguments:{system:systems[i].slug,component:p.component}}}))).sort((a,b)=>a.system.localeCompare(b.system)||a.component!.localeCompare(b.component!)))),authoring:put(await source.authoringSkills()),libraries:{},skillResources:{},artifacts:{},colorReview:put(await source.colorReviewHtml())}
+ const allSystems=await source.listSystems(),data=await documentationData()
+ const systems=options?.systems?.length?allSystems.filter(system=>options.systems!.includes(system.slug)):allSystems
+ const index:any={systems:put(systems.map(system=>({slug:system.slug,name:system.name,componentRelease:componentReleaseOf(system)}))),documentation:{},components:{},trees:{},modules:{},search:{},mappings:put(await Promise.all(systems.map(s=>data.pages(s))).then(rows=>rows.flatMap((pages,i)=>pages.filter(p=>p.component&&p.contract?.library).map(p=>({system:systems[i].slug,component:p.component,title:p.title,contractReference:p.contract,read:{tool:'get_component_page',arguments:{system:systems[i].slug,component:p.component}}}))).sort((a,b)=>a.system.localeCompare(b.system)||a.component!.localeCompare(b.component!)))),authoring:put(await source.authoringSkills()),libraries:{},skillResources:{},artifacts:{},colorReview:put(await source.colorReviewHtml())}
  for(const system of systems){
   const tree=await source.documentationTree(system.slug)
   if(!tree)throw Error('Missing published tree')
-  index.trees[system.slug]=put(tree.tree);index.search[system.slug]=put(tree.searchDocuments)
+  index.trees[system.slug]=put(tree.tree);index.modules[system.slug]=put(tree.moduleState);index.search[system.slug]=put(tree.searchDocuments)
   const docs:Record<string,string>={},components:Record<string,string>={}
   for(const page of await data.pages(system)){
    if(page.component){
     const model=await source.getComponentPage(system.slug,page.component)
     if(!model)throw Error('Missing published component')
-    components[page.component]=put(model)
+    const {contractAssetSet,contractAssetSetId,libraryContractReference,...publicModel}=model as any
+    components[page.component]=put(publicModel)
     if(model.contract)for(const file of model.contractArtifacts){
      const artifactKey=JSON.stringify([model.contract.library,model.contract.revision,file.path])
      if(index.artifacts[artifactKey])continue
-     // All registered bytes, including binary previews, remain independently readable.
-     const {contractArtifactPath}=await import('../src/contracts/catalog')
-     const filename=contractArtifactPath(model.contract,file.path)
-     const bytes=model.contract.files[file.path]?Buffer.from(model.contract.files[file.path].content):filename?await readFile(filename):undefined
+     // Page-owned files are exported as individual artifacts; library artifacts keep the registry path.
+     const text=model.contract.files[file.path]
+     const asset=(contractAssetSet?.files??[]).find((item:any)=>item.path===file.path)
+     let bytes:Buffer|undefined
+     if(text)bytes=Buffer.from(text.content)
+     else if(asset)bytes=asset.encoding==='base64'?Buffer.from(asset.content,'base64'):Buffer.from(asset.content,'utf8')
+     else{
+      const {contractArtifactPath}=await import('../src/contracts/catalog')
+      const filename=contractArtifactPath(model.contract,file.path)
+      bytes=filename?await readFile(filename):undefined
+     }
      if(!bytes||sha(bytes)!==file.sha256)throw Error('Invalid published artifact: '+file.path)
      const name=`blobs/${file.sha256}`,sitePath=`contracts/${model.contract.library}/${model.contract.revision}/${file.path}`
      // Reuse the portal's immutable contract downloads instead of copying binary assets twice.
@@ -60,7 +69,8 @@ export async function exportMcpData(output:string,emitAsset?:(name:string,bytes:
   for(const example of layoutExamples){const model=await source.getDocumentationPage(system.slug,'layout',example.id);if(model)docs[`layout?example=${example.id}`]=put(model)}
   index.documentation[system.slug]=docs;index.components[system.slug]=components
  }
- // Export only allowlisted portable skill resources, not source repositories.
+ if(options?.skills!==false){
+  // Export only allowlisted portable skill resources, not source repositories.
  for(const library of [...new Set(registeredSkillPackages().map(p=>p.library))]){
   const inventory=await source.listLibrarySkills(library)
   const compact=[]
@@ -70,6 +80,7 @@ export async function exportMcpData(output:string,emitAsset?:(name:string,bytes:
    const key=JSON.stringify([library,item.revision,skill.id,resource.resourcePath])
    index.skillResources[key]=put(await source.getLibrarySkill(library,item.revision,skill.id,resource.resourcePath))
   }
+ }
  }
  const manifest={format:'arve-static-mcp/v1',index,files}
  const manifestBytes=json(manifest),release=sha(manifestBytes),prefix=`arve-data/releases/${release}`

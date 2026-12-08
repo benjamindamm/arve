@@ -6,14 +6,17 @@ import path from 'node:path'
 const root = process.cwd(), stage = path.join(root, '.runtime/static-site')
 const basePath = process.env.ARVE_BASE_PATH ?? '/arve'
 if (!/^(?:\/[a-zA-Z0-9_-]+)*$/.test(basePath)) throw Error('Invalid ARVE_BASE_PATH')
-const snapshot = JSON.parse(await readFile('scripts/content/handbook-snapshot.json','utf8'))
-if (snapshot.format !== 1 || !snapshot.pages.length || snapshot.pages.some(page=>page._status!=='published')) throw Error('Expected an explicit published handbook snapshot')
+const snapshotFile = process.env.ARVE_STATIC_SNAPSHOT ? path.resolve(process.env.ARVE_STATIC_SNAPSHOT) : path.resolve('scripts/content/handbook-snapshot.json')
+const snapshot = JSON.parse(await readFile(snapshotFile,'utf8'))
+if (![1,2].includes(snapshot.format) || !snapshot.pages.length || snapshot.pages.some(page=>page._status!=='published')) throw Error('Expected an explicit published handbook snapshot')
 await rm(stage,{recursive:true,force:true})
 await mkdir(stage,{recursive:true})
 await cp('src',path.join(stage,'src'),{recursive:true})
 await cp('.agents/skills',path.join(stage,'.agents/skills'),{recursive:true})
+// Package manifests only; the example origins stay external.
+await cp('extension-packages',path.join(stage,'extension-packages'),{recursive:true})
 await mkdir(path.join(stage,'scripts/content'),{recursive:true})
-await cp('scripts/content/handbook-snapshot.json',path.join(stage,'scripts/content/handbook-snapshot.json'))
+await cp(snapshotFile,path.join(stage,'scripts/content/handbook-snapshot.json'))
 // Type checking also follows the CMS collection definitions into the admin
 // export helpers. These dependencies are not public download/API routes.
 await mkdir(path.join(stage,'scripts/lib'),{recursive:true})

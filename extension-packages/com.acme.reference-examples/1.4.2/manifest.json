@@ -1,0 +1,40 @@
+{
+  "formatVersion": 1,
+  "id": "com.acme.reference-examples",
+  "version": "1.4.2",
+  "arveApi": {
+    "moduleApiVersion": 1
+  },
+  "framework": {
+    "name": "static-html",
+    "version": "1"
+  },
+  "library": {
+    "name": "reference-fixture",
+    "version": "1"
+  },
+  "entries": [
+    {
+      "id": "date-picker",
+      "title": "Date Picker",
+      "description": "Referenzbeispiel für ein extern bereitgestelltes Paket.",
+      "propsSchemaVersion": 1,
+      "propsSchema": {
+        "type": "object",
+        "properties": {
+          "label": {
+            "type": "string",
+            "maxLength": 80
+          },
+          "disabled": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "label"
+        ]
+      },
+      "renderUrl": "https://examples.acme.invalid/1.4.2/date-picker/index.html"
+    }
+  ]
+}
