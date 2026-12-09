@@ -10,7 +10,7 @@ const c=new pg.Client({connectionString:uri});await c.connect();let p:any
 try{
  p=await connect(uri,schema,true)
  const system=await p.create({collection:'design-systems',data:{slug:'layout-checks',name:'Layout checks'}})
- const page=await p.create({collection:'pages',data:{designSystem:system.id,slug:'layout-checks-home',title:'Existing',content:[],_status:'published'}})
+ const page=await p.create({collection:'pages',data:{designSystem:system.id,slug:'layout-checks-home',title:'Existing',pageType:'layout',content:[],_status:'published'}})
  await p.update({collection:'design-systems',id:system.id,data:{home:page.id}})
  const before=await p.findByID({collection:'pages',id:page.id,depth:0}),history=await p.findVersions({collection:'pages',pagination:false,depth:0})
  for(const table of ['pages_blocks_layout_specimen','_pages_v_blocks_layout_specimen']){
@@ -33,7 +33,7 @@ try{
  assert(versions.some((v:any)=>v.version.content?.[0]?.breakpointRem===58));assert(versions.some((v:any)=>v.version.content?.[0]?.breakpointRem===60))
  const exported=await exportSystem(p,system.id,'latest')
  const copy=prepareTemplate(exported,'layout-copy','Own copy');await importTemplate(p,copy,true)
- const copied=(await p.find({collection:'pages',where:{slug:{equals:copy.pages[0].slug}},draft:true,depth:0})).docs[0]
+ const copied=(await p.find({collection:'pages',where:{slug:{equals:copy.systems[0].pages[0].slug}},draft:true,depth:0})).docs[0]
  assert.equal(copied.content[0].breakpointRem,60);assert.equal(copied.content[0].regions[1].actionLabel,'Continue')
  await assert.rejects(()=>p.update({collection:'pages',id:page.id,draft:false,data:{content:[{...block,breakpointRem:57}],_status:'published'}}))
  const noBody=structuredClone(block);noBody.regions[1].content=''

@@ -6,7 +6,7 @@ import {blockAnchor} from './content-outline'
 import {LayoutVisual} from './layout-visuals'
 import {LayoutExample} from './layout-examples'
 import './layout-guide.css'
-export function LayoutGuide({content}:{content:Page['content']}){
+export function LayoutGuide({content,system}:{content:Page['content'];system?:string}){
  return <div className="layout-guide">{content?.map((block,i)=>{
   if(block.blockName==='layout-guide')return null
   if(block.blockType!=='text')return <Content key={i} blocks={[block]}/>
@@ -17,6 +17,6 @@ export function LayoutGuide({content}:{content:Page['content']}){
    return <section key={i} id={blockAnchor(block)}><RichText data={{...block.body,root:{...block.body.root,children:block.body.root.children.slice(0,1)}}}/><ul className="lg-links">{links.map(link=><li key={link.href}><SiteAnchor href={link.href}>{link.label}<span aria-hidden="true">→</span></SiteAnchor></li>)}</ul></section>
   }
   const kind=block.blockName?.startsWith('guide-visual-')?block.blockName.slice(13):undefined
-  return <section key={i} id={blockAnchor(block)}><RichText data={block.body}/>{kind?.startsWith('demo-')?<LayoutExample id={kind.slice(5)} embedded/>:kind?<LayoutVisual kind={kind}/>:null}</section>
+  return <section key={i} id={blockAnchor(block)}><RichText data={block.body}/>{kind?.startsWith('demo-')?<LayoutExample id={kind.slice(5)} embedded system={system}/>:kind?<LayoutVisual kind={kind}/>:null}</section>
  })}</div>
 }

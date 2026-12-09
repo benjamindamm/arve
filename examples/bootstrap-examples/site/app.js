@@ -25,8 +25,7 @@
 
   function requiredOverlayHeight() {
     let required = 0
-    const openModal = document.querySelector('.modal.show')
-    if (openModal) required = Math.max(required, overlayBounds.modal)
+    if (document.querySelector('.modal.show, .offcanvas.show')) required = Math.max(required, overlayBounds.modal)
     if (toastContainer && toastContainer.childElementCount > 0) required = Math.max(required, overlayBounds.toast)
     return required
   }
@@ -60,11 +59,25 @@
   }
 
   function bindEntryScripts(id) {
-    if (id !== 'toast') return
-    document.getElementById('demo-toast-button')?.addEventListener('click', () => {
-      const toast = document.getElementById('demo-toast')
-      if (toast && window.bootstrap) bootstrap.Toast.getOrCreateInstance(toast).show()
-    })
+    if (!window.bootstrap) return
+    if (id === 'toast') {
+      document.getElementById('demo-toast-button')?.addEventListener('click', () => {
+        const toast = document.getElementById('demo-toast')
+        if (toast) bootstrap.Toast.getOrCreateInstance(toast).show()
+      })
+    }
+    if (id === 'tooltips') for (const element of root.querySelectorAll('[data-bs-toggle="tooltip"]')) bootstrap.Tooltip.getOrCreateInstance(element)
+    if (id === 'popovers') for (const element of root.querySelectorAll('[data-bs-toggle="popover"]')) bootstrap.Popover.getOrCreateInstance(element)
+    if (id === 'carousel') for (const element of root.querySelectorAll('.carousel')) bootstrap.Carousel.getOrCreateInstance(element, {interval: 5000, pause: 'hover'})
+    if (id === 'scrollspy') for (const element of root.querySelectorAll('[data-bs-spy="scroll"]')) bootstrap.ScrollSpy.getOrCreateInstance(element)
+    if (id === 'range') {
+      const range = document.getElementById('demo-range'), output = document.getElementById('demo-range-value')
+      if (range && output) {
+        const update = () => { output.value = range.value; output.textContent = range.value }
+        range.addEventListener('input', update)
+        update()
+      }
+    }
   }
 
   async function render() {

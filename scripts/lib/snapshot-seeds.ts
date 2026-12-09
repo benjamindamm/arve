@@ -1,8 +1,15 @@
-/** Normalized views over the committed handbook snapshot; format 1 carried exactly one system. */
+import {normalizeSnapshot} from '../../src/docs/snapshot-format'
+
+/** Normalized views over the committed handbook snapshot; formats 1 and 2 become format 3. */
 export function snapshotSeeds(snapshot: any) {
-  return snapshot.format === 2
-    ? snapshot.systems
-    : [{system: snapshot.system, pages: snapshot.pages, implementations: snapshot.implementations, contractRevision: snapshot.contractRevision}]
+  return normalizeSnapshot(snapshot).systems
+}
+
+/** Published read model: drafts never reach static files, MCP or the portal. */
+export function publishedSeeds(snapshot: any) {
+  return snapshotSeeds(snapshot)
+    .map((seed: any) => ({...seed, pages: seed.pages.filter((page: any) => page._status === 'published')}))
+    .filter((seed: any) => seed.pages.length > 0)
 }
 
 export function shadcnSeed(snapshot: any) {

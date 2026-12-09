@@ -2,22 +2,493 @@
   "formatVersion": 1,
   "id": "dev.arve.bootstrap-examples",
   "version": "1.0.0",
-  "arveApi": {"moduleApiVersion": 1},
-  "framework": {"name": "bootstrap", "version": "5.3.9"},
+  "arveApi": {
+    "moduleApiVersion": 1
+  },
+  "framework": {
+    "name": "bootstrap",
+    "version": "5.3.9"
+  },
   "entries": [
-    {"id": "button", "title": "Button", "description": "Bootstrap-Schaltflächen in Varianten, Grössen und Zuständen.", "propsSchemaVersion": 1, "propsSchema": {"type": "object", "properties": {"label": {"type": "string", "maxLength": 120}}}, "renderUrl": "http://127.0.0.1:3023/1.0.0/index.html?entry=button"},
-    {"id": "form-control", "title": "Form Control", "description": "Eingabefelder, Hilfe und Fehlerzustand.", "propsSchemaVersion": 1, "propsSchema": {"type": "object", "properties": {"label": {"type": "string", "maxLength": 120}}}, "renderUrl": "http://127.0.0.1:3023/1.0.0/index.html?entry=form-control"},
-    {"id": "select", "title": "Select", "description": "Auswahlliste in Standard- und grosser Grösse.", "propsSchemaVersion": 1, "propsSchema": {"type": "object", "properties": {"label": {"type": "string", "maxLength": 120}}}, "renderUrl": "http://127.0.0.1:3023/1.0.0/index.html?entry=select"},
-    {"id": "checks-radios", "title": "Checks und Radios", "description": "Checkbox, Switch und Optionsgruppe.", "propsSchemaVersion": 1, "propsSchema": {"type": "object", "properties": {"label": {"type": "string", "maxLength": 120}}}, "renderUrl": "http://127.0.0.1:3023/1.0.0/index.html?entry=checks-radios"},
-    {"id": "card", "title": "Card", "description": "Karte mit Kopf, Inhalt und Fuss.", "propsSchemaVersion": 1, "propsSchema": {"type": "object", "properties": {"label": {"type": "string", "maxLength": 120}}}, "renderUrl": "http://127.0.0.1:3023/1.0.0/index.html?entry=card"},
-    {"id": "alert", "title": "Alert", "description": "Hinweise in vier Bedeutungen, mit schliessbarem Fehler.", "propsSchemaVersion": 1, "propsSchema": {"type": "object", "properties": {"label": {"type": "string", "maxLength": 120}}}, "renderUrl": "http://127.0.0.1:3023/1.0.0/index.html?entry=alert"},
-    {"id": "badge", "title": "Badge", "description": "Status- und Zählmarken in Text und Schaltfläche.", "propsSchemaVersion": 1, "propsSchema": {"type": "object", "properties": {"label": {"type": "string", "maxLength": 120}}}, "renderUrl": "http://127.0.0.1:3023/1.0.0/index.html?entry=badge"},
-    {"id": "navbar", "title": "Navbar", "description": "Responsive Navigation mit Suche und Umschalter.", "propsSchemaVersion": 1, "propsSchema": {"type": "object", "properties": {"label": {"type": "string", "maxLength": 120}}}, "renderUrl": "http://127.0.0.1:3023/1.0.0/index.html?entry=navbar"},
-    {"id": "modal", "title": "Modal", "description": "Dialog mit Kopf, Inhalt und zwei Aktionen.", "propsSchemaVersion": 1, "propsSchema": {"type": "object", "properties": {"label": {"type": "string", "maxLength": 120}}}, "renderUrl": "http://127.0.0.1:3023/1.0.0/index.html?entry=modal"},
-    {"id": "table", "title": "Table", "description": "Responsive Tabelle mit Status und Beträgen.", "propsSchemaVersion": 1, "propsSchema": {"type": "object", "properties": {"label": {"type": "string", "maxLength": 120}}}, "renderUrl": "http://127.0.0.1:3023/1.0.0/index.html?entry=table"},
-    {"id": "accordion", "title": "Accordion", "description": "Aufklappbare Abschnitte mit einer offenen Antwort.", "propsSchemaVersion": 1, "propsSchema": {"type": "object", "properties": {"label": {"type": "string", "maxLength": 120}}}, "renderUrl": "http://127.0.0.1:3023/1.0.0/index.html?entry=accordion"},
-    {"id": "toast", "title": "Toast", "description": "Kurze Bestätigung nach einer Aktion.", "propsSchemaVersion": 1, "propsSchema": {"type": "object", "properties": {"label": {"type": "string", "maxLength": 120}}}, "renderUrl": "http://127.0.0.1:3023/1.0.0/index.html?entry=toast"},
-    {"id": "pagination", "title": "Pagination", "description": "Seitennavigation mit aktivem und deaktiviertem Zustand.", "propsSchemaVersion": 1, "propsSchema": {"type": "object", "properties": {"label": {"type": "string", "maxLength": 120}}}, "renderUrl": "http://127.0.0.1:3023/1.0.0/index.html?entry=pagination"},
-    {"id": "breadcrumb", "title": "Breadcrumb", "description": "Pfadnavigation mit aktueller Seite.", "propsSchemaVersion": 1, "propsSchema": {"type": "object", "properties": {"label": {"type": "string", "maxLength": 120}}}, "renderUrl": "http://127.0.0.1:3023/1.0.0/index.html?entry=breadcrumb"}
+    {
+      "id": "button",
+      "title": "Button",
+      "description": "Bootstrap-Schaltflächen in Varianten, Grössen und Zuständen.",
+      "propsSchemaVersion": 1,
+      "propsSchema": {
+        "type": "object",
+        "properties": {
+          "label": {
+            "type": "string",
+            "maxLength": 120
+          }
+        }
+      },
+      "renderUrl": "http://127.0.0.1:3023/1.0.0/index.html?entry=button"
+    },
+    {
+      "id": "form-control",
+      "title": "Form Control",
+      "description": "Eingabefelder, Hilfe und Fehlerzustand.",
+      "propsSchemaVersion": 1,
+      "propsSchema": {
+        "type": "object",
+        "properties": {
+          "label": {
+            "type": "string",
+            "maxLength": 120
+          }
+        }
+      },
+      "renderUrl": "http://127.0.0.1:3023/1.0.0/index.html?entry=form-control"
+    },
+    {
+      "id": "select",
+      "title": "Select",
+      "description": "Auswahlliste in Standard- und grosser Grösse.",
+      "propsSchemaVersion": 1,
+      "propsSchema": {
+        "type": "object",
+        "properties": {
+          "label": {
+            "type": "string",
+            "maxLength": 120
+          }
+        }
+      },
+      "renderUrl": "http://127.0.0.1:3023/1.0.0/index.html?entry=select"
+    },
+    {
+      "id": "checks-radios",
+      "title": "Checks und Radios",
+      "description": "Checkbox, Switch und Optionsgruppe.",
+      "propsSchemaVersion": 1,
+      "propsSchema": {
+        "type": "object",
+        "properties": {
+          "label": {
+            "type": "string",
+            "maxLength": 120
+          }
+        }
+      },
+      "renderUrl": "http://127.0.0.1:3023/1.0.0/index.html?entry=checks-radios"
+    },
+    {
+      "id": "card",
+      "title": "Card",
+      "description": "Karte mit Kopf, Inhalt und Fuss.",
+      "propsSchemaVersion": 1,
+      "propsSchema": {
+        "type": "object",
+        "properties": {
+          "label": {
+            "type": "string",
+            "maxLength": 120
+          }
+        }
+      },
+      "renderUrl": "http://127.0.0.1:3023/1.0.0/index.html?entry=card"
+    },
+    {
+      "id": "alert",
+      "title": "Alert",
+      "description": "Hinweise in vier Bedeutungen, mit schliessbarem Fehler.",
+      "propsSchemaVersion": 1,
+      "propsSchema": {
+        "type": "object",
+        "properties": {
+          "label": {
+            "type": "string",
+            "maxLength": 120
+          }
+        }
+      },
+      "renderUrl": "http://127.0.0.1:3023/1.0.0/index.html?entry=alert"
+    },
+    {
+      "id": "badge",
+      "title": "Badge",
+      "description": "Status- und Zählmarken in Text und Schaltfläche.",
+      "propsSchemaVersion": 1,
+      "propsSchema": {
+        "type": "object",
+        "properties": {
+          "label": {
+            "type": "string",
+            "maxLength": 120
+          }
+        }
+      },
+      "renderUrl": "http://127.0.0.1:3023/1.0.0/index.html?entry=badge"
+    },
+    {
+      "id": "navbar",
+      "title": "Navbar",
+      "description": "Responsive Navigation mit Suche und Umschalter.",
+      "propsSchemaVersion": 1,
+      "propsSchema": {
+        "type": "object",
+        "properties": {
+          "label": {
+            "type": "string",
+            "maxLength": 120
+          }
+        }
+      },
+      "renderUrl": "http://127.0.0.1:3023/1.0.0/index.html?entry=navbar"
+    },
+    {
+      "id": "modal",
+      "title": "Modal",
+      "description": "Dialog mit Kopf, Inhalt und zwei Aktionen.",
+      "propsSchemaVersion": 1,
+      "propsSchema": {
+        "type": "object",
+        "properties": {
+          "label": {
+            "type": "string",
+            "maxLength": 120
+          }
+        }
+      },
+      "renderUrl": "http://127.0.0.1:3023/1.0.0/index.html?entry=modal"
+    },
+    {
+      "id": "table",
+      "title": "Table",
+      "description": "Responsive Tabelle mit Status und Beträgen.",
+      "propsSchemaVersion": 1,
+      "propsSchema": {
+        "type": "object",
+        "properties": {
+          "label": {
+            "type": "string",
+            "maxLength": 120
+          }
+        }
+      },
+      "renderUrl": "http://127.0.0.1:3023/1.0.0/index.html?entry=table"
+    },
+    {
+      "id": "accordion",
+      "title": "Accordion",
+      "description": "Aufklappbare Abschnitte mit einer offenen Antwort.",
+      "propsSchemaVersion": 1,
+      "propsSchema": {
+        "type": "object",
+        "properties": {
+          "label": {
+            "type": "string",
+            "maxLength": 120
+          }
+        }
+      },
+      "renderUrl": "http://127.0.0.1:3023/1.0.0/index.html?entry=accordion"
+    },
+    {
+      "id": "toast",
+      "title": "Toast",
+      "description": "Kurze Bestätigung nach einer Aktion.",
+      "propsSchemaVersion": 1,
+      "propsSchema": {
+        "type": "object",
+        "properties": {
+          "label": {
+            "type": "string",
+            "maxLength": 120
+          }
+        }
+      },
+      "renderUrl": "http://127.0.0.1:3023/1.0.0/index.html?entry=toast"
+    },
+    {
+      "id": "pagination",
+      "title": "Pagination",
+      "description": "Seitennavigation mit aktivem und deaktiviertem Zustand.",
+      "propsSchemaVersion": 1,
+      "propsSchema": {
+        "type": "object",
+        "properties": {
+          "label": {
+            "type": "string",
+            "maxLength": 120
+          }
+        }
+      },
+      "renderUrl": "http://127.0.0.1:3023/1.0.0/index.html?entry=pagination"
+    },
+    {
+      "id": "breadcrumb",
+      "title": "Breadcrumb",
+      "description": "Pfadnavigation mit aktueller Seite.",
+      "propsSchemaVersion": 1,
+      "propsSchema": {
+        "type": "object",
+        "properties": {
+          "label": {
+            "type": "string",
+            "maxLength": 120
+          }
+        }
+      },
+      "renderUrl": "http://127.0.0.1:3023/1.0.0/index.html?entry=breadcrumb"
+    },
+    {
+      "id": "button-group",
+      "title": "Button Group",
+      "description": "Zusammengehörige Aktionen in einer Leiste.",
+      "propsSchemaVersion": 1,
+      "propsSchema": {
+        "type": "object",
+        "properties": {
+          "label": {
+            "type": "string",
+            "maxLength": 120
+          }
+        }
+      },
+      "renderUrl": "http://127.0.0.1:3023/1.0.0/index.html?entry=button-group"
+    },
+    {
+      "id": "carousel",
+      "title": "Carousel",
+      "description": "Drei Folien mit Steuerung und automatischem Wechsel.",
+      "propsSchemaVersion": 1,
+      "propsSchema": {
+        "type": "object",
+        "properties": {
+          "label": {
+            "type": "string",
+            "maxLength": 120
+          }
+        }
+      },
+      "renderUrl": "http://127.0.0.1:3023/1.0.0/index.html?entry=carousel"
+    },
+    {
+      "id": "collapse",
+      "title": "Collapse",
+      "description": "Einzelnen Bereich ein- und ausblenden.",
+      "propsSchemaVersion": 1,
+      "propsSchema": {
+        "type": "object",
+        "properties": {
+          "label": {
+            "type": "string",
+            "maxLength": 120
+          }
+        }
+      },
+      "renderUrl": "http://127.0.0.1:3023/1.0.0/index.html?entry=collapse"
+    },
+    {
+      "id": "dropdowns",
+      "title": "Dropdowns",
+      "description": "Aktionsmenü mit Trenner und gesperrtem Eintrag.",
+      "propsSchemaVersion": 1,
+      "propsSchema": {
+        "type": "object",
+        "properties": {
+          "label": {
+            "type": "string",
+            "maxLength": 120
+          }
+        }
+      },
+      "renderUrl": "http://127.0.0.1:3023/1.0.0/index.html?entry=dropdowns"
+    },
+    {
+      "id": "list-group",
+      "title": "List Group",
+      "description": "Liste mit aktivem, normalem und deaktiviertem Eintrag.",
+      "propsSchemaVersion": 1,
+      "propsSchema": {
+        "type": "object",
+        "properties": {
+          "label": {
+            "type": "string",
+            "maxLength": 120
+          }
+        }
+      },
+      "renderUrl": "http://127.0.0.1:3023/1.0.0/index.html?entry=list-group"
+    },
+    {
+      "id": "navs-tabs",
+      "title": "Navs und Tabs",
+      "description": "Drei Reiter mit Inhaltsbereichen.",
+      "propsSchemaVersion": 1,
+      "propsSchema": {
+        "type": "object",
+        "properties": {
+          "label": {
+            "type": "string",
+            "maxLength": 120
+          }
+        }
+      },
+      "renderUrl": "http://127.0.0.1:3023/1.0.0/index.html?entry=navs-tabs"
+    },
+    {
+      "id": "offcanvas",
+      "title": "Offcanvas",
+      "description": "Seitliche Navigation mit Backdrop.",
+      "propsSchemaVersion": 1,
+      "propsSchema": {
+        "type": "object",
+        "properties": {
+          "label": {
+            "type": "string",
+            "maxLength": 120
+          }
+        }
+      },
+      "renderUrl": "http://127.0.0.1:3023/1.0.0/index.html?entry=offcanvas"
+    },
+    {
+      "id": "placeholders",
+      "title": "Placeholders",
+      "description": "Ladeplatzhalter für eine Karte.",
+      "propsSchemaVersion": 1,
+      "propsSchema": {
+        "type": "object",
+        "properties": {
+          "label": {
+            "type": "string",
+            "maxLength": 120
+          }
+        }
+      },
+      "renderUrl": "http://127.0.0.1:3023/1.0.0/index.html?entry=placeholders"
+    },
+    {
+      "id": "popovers",
+      "title": "Popovers",
+      "description": "Kurzinfo an einer Schaltfläche.",
+      "propsSchemaVersion": 1,
+      "propsSchema": {
+        "type": "object",
+        "properties": {
+          "label": {
+            "type": "string",
+            "maxLength": 120
+          }
+        }
+      },
+      "renderUrl": "http://127.0.0.1:3023/1.0.0/index.html?entry=popovers"
+    },
+    {
+      "id": "progress",
+      "title": "Progress",
+      "description": "Fortschritt und gestapelte Anteile.",
+      "propsSchemaVersion": 1,
+      "propsSchema": {
+        "type": "object",
+        "properties": {
+          "label": {
+            "type": "string",
+            "maxLength": 120
+          }
+        }
+      },
+      "renderUrl": "http://127.0.0.1:3023/1.0.0/index.html?entry=progress"
+    },
+    {
+      "id": "scrollspy",
+      "title": "Scrollspy",
+      "description": "Navigation, die den sichtbaren Abschnitt markiert.",
+      "propsSchemaVersion": 1,
+      "propsSchema": {
+        "type": "object",
+        "properties": {
+          "label": {
+            "type": "string",
+            "maxLength": 120
+          }
+        }
+      },
+      "renderUrl": "http://127.0.0.1:3023/1.0.0/index.html?entry=scrollspy"
+    },
+    {
+      "id": "spinners",
+      "title": "Spinners",
+      "description": "Ladeanzeige mit Text.",
+      "propsSchemaVersion": 1,
+      "propsSchema": {
+        "type": "object",
+        "properties": {
+          "label": {
+            "type": "string",
+            "maxLength": 120
+          }
+        }
+      },
+      "renderUrl": "http://127.0.0.1:3023/1.0.0/index.html?entry=spinners"
+    },
+    {
+      "id": "tooltips",
+      "title": "Tooltips",
+      "description": "Kurzhinweise an zwei Schaltflächen.",
+      "propsSchemaVersion": 1,
+      "propsSchema": {
+        "type": "object",
+        "properties": {
+          "label": {
+            "type": "string",
+            "maxLength": 120
+          }
+        }
+      },
+      "renderUrl": "http://127.0.0.1:3023/1.0.0/index.html?entry=tooltips"
+    },
+    {
+      "id": "range",
+      "title": "Range",
+      "description": "Schieberegler mit sichtbarem Wert.",
+      "propsSchemaVersion": 1,
+      "propsSchema": {
+        "type": "object",
+        "properties": {
+          "label": {
+            "type": "string",
+            "maxLength": 120
+          }
+        }
+      },
+      "renderUrl": "http://127.0.0.1:3023/1.0.0/index.html?entry=range"
+    },
+    {
+      "id": "input-group",
+      "title": "Input Group",
+      "description": "Eingabe mit Präfix und angehängter Aktion.",
+      "propsSchemaVersion": 1,
+      "propsSchema": {
+        "type": "object",
+        "properties": {
+          "label": {
+            "type": "string",
+            "maxLength": 120
+          }
+        }
+      },
+      "renderUrl": "http://127.0.0.1:3023/1.0.0/index.html?entry=input-group"
+    },
+    {
+      "id": "floating-labels",
+      "title": "Floating Labels",
+      "description": "Schwebende Beschriftung im Formular.",
+      "propsSchemaVersion": 1,
+      "propsSchema": {
+        "type": "object",
+        "properties": {
+          "label": {
+            "type": "string",
+            "maxLength": 120
+          }
+        }
+      },
+      "renderUrl": "http://127.0.0.1:3023/1.0.0/index.html?entry=floating-labels"
+    }
   ]
 }

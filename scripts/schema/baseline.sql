@@ -7141,3 +7141,237 @@ BEGIN
 END $$;
 
 CREATE INDEX IF NOT EXISTS payload_locked_documents_rels_seed_tombstones_id_idx ON public.payload_locked_documents_rels (seed_tombstones_id);
+
+-- Canonical page template fields (included from 20261209-canonical-template-fields.sql).
+ALTER TABLE public.pages ADD COLUMN IF NOT EXISTS "template_overview_purpose" character varying;
+ALTER TABLE public.pages ADD COLUMN IF NOT EXISTS "template_overview_start" character varying;
+ALTER TABLE public.pages ADD COLUMN IF NOT EXISTS "template_overview_examples" character varying;
+ALTER TABLE public.pages ADD COLUMN IF NOT EXISTS "template_overview_boundaries" character varying;
+ALTER TABLE public.pages ADD COLUMN IF NOT EXISTS "template_overview_sources" character varying;
+ALTER TABLE public.pages ADD COLUMN IF NOT EXISTS "template_overview_notes" character varying;
+
+ALTER TABLE public.pages ADD COLUMN IF NOT EXISTS "template_foundation_notes" character varying;
+
+ALTER TABLE public.pages ADD COLUMN IF NOT EXISTS "template_guide_task" character varying;
+ALTER TABLE public.pages ADD COLUMN IF NOT EXISTS "template_guide_example" character varying;
+ALTER TABLE public.pages ADD COLUMN IF NOT EXISTS "template_guide_rules" character varying;
+ALTER TABLE public.pages ADD COLUMN IF NOT EXISTS "template_guide_states" character varying;
+ALTER TABLE public.pages ADD COLUMN IF NOT EXISTS "template_guide_sources" character varying;
+ALTER TABLE public.pages ADD COLUMN IF NOT EXISTS "template_guide_notes" character varying;
+
+ALTER TABLE public.pages ADD COLUMN IF NOT EXISTS "template_layout_notes" character varying;
+ALTER TABLE public.pages ADD COLUMN IF NOT EXISTS "template_pattern_notes" character varying;
+ALTER TABLE public.pages ADD COLUMN IF NOT EXISTS "template_component_notes" character varying;
+
+ALTER TABLE public._pages_v ADD COLUMN IF NOT EXISTS "version_template_overview_purpose" character varying;
+ALTER TABLE public._pages_v ADD COLUMN IF NOT EXISTS "version_template_overview_start" character varying;
+ALTER TABLE public._pages_v ADD COLUMN IF NOT EXISTS "version_template_overview_examples" character varying;
+ALTER TABLE public._pages_v ADD COLUMN IF NOT EXISTS "version_template_overview_boundaries" character varying;
+ALTER TABLE public._pages_v ADD COLUMN IF NOT EXISTS "version_template_overview_sources" character varying;
+ALTER TABLE public._pages_v ADD COLUMN IF NOT EXISTS "version_template_overview_notes" character varying;
+
+ALTER TABLE public._pages_v ADD COLUMN IF NOT EXISTS "version_template_foundation_notes" character varying;
+
+ALTER TABLE public._pages_v ADD COLUMN IF NOT EXISTS "version_template_guide_task" character varying;
+ALTER TABLE public._pages_v ADD COLUMN IF NOT EXISTS "version_template_guide_example" character varying;
+ALTER TABLE public._pages_v ADD COLUMN IF NOT EXISTS "version_template_guide_rules" character varying;
+ALTER TABLE public._pages_v ADD COLUMN IF NOT EXISTS "version_template_guide_states" character varying;
+ALTER TABLE public._pages_v ADD COLUMN IF NOT EXISTS "version_template_guide_sources" character varying;
+ALTER TABLE public._pages_v ADD COLUMN IF NOT EXISTS "version_template_guide_notes" character varying;
+
+ALTER TABLE public._pages_v ADD COLUMN IF NOT EXISTS "version_template_layout_notes" character varying;
+ALTER TABLE public._pages_v ADD COLUMN IF NOT EXISTS "version_template_pattern_notes" character varying;
+ALTER TABLE public._pages_v ADD COLUMN IF NOT EXISTS "version_template_component_notes" character varying;
+
+-- Page structure roles and authoring skill fields (included from 20261209-page-structure-roles.sql).
+ALTER TABLE public.pages ADD COLUMN IF NOT EXISTS "structure_role" character varying;
+ALTER TABLE public.pages ADD COLUMN IF NOT EXISTS "chapter_role" character varying;
+ALTER TABLE public.pages ADD COLUMN IF NOT EXISTS "path_mode" character varying;
+ALTER TABLE public.pages ADD COLUMN IF NOT EXISTS "authoring_skill_mode" character varying;
+ALTER TABLE public.pages ADD COLUMN IF NOT EXISTS "authoring_skill" character varying;
+
+ALTER TABLE public._pages_v ADD COLUMN IF NOT EXISTS "version_structure_role" character varying;
+ALTER TABLE public._pages_v ADD COLUMN IF NOT EXISTS "version_chapter_role" character varying;
+ALTER TABLE public._pages_v ADD COLUMN IF NOT EXISTS "version_path_mode" character varying;
+ALTER TABLE public._pages_v ADD COLUMN IF NOT EXISTS "version_authoring_skill_mode" character varying;
+ALTER TABLE public._pages_v ADD COLUMN IF NOT EXISTS "version_authoring_skill" character varying;
+
+-- Canonical component sections and universal notes.
+ALTER TABLE public.pages ADD COLUMN IF NOT EXISTS "template_overview_purpose" character varying;
+ALTER TABLE public.pages ADD COLUMN IF NOT EXISTS "template_overview_start" character varying;
+ALTER TABLE public.pages ADD COLUMN IF NOT EXISTS "template_overview_examples" character varying;
+ALTER TABLE public.pages ADD COLUMN IF NOT EXISTS "template_overview_boundaries" character varying;
+ALTER TABLE public.pages ADD COLUMN IF NOT EXISTS "template_overview_sources" character varying;
+ALTER TABLE public.pages ADD COLUMN IF NOT EXISTS "template_overview_notes" character varying;
+
+ALTER TABLE public.pages ADD COLUMN IF NOT EXISTS "template_foundation_notes" character varying;
+
+ALTER TABLE public.pages ADD COLUMN IF NOT EXISTS "template_guide_task" character varying;
+ALTER TABLE public.pages ADD COLUMN IF NOT EXISTS "template_guide_example" character varying;
+ALTER TABLE public.pages ADD COLUMN IF NOT EXISTS "template_guide_rules" character varying;
+ALTER TABLE public.pages ADD COLUMN IF NOT EXISTS "template_guide_states" character varying;
+ALTER TABLE public.pages ADD COLUMN IF NOT EXISTS "template_guide_sources" character varying;
+ALTER TABLE public.pages ADD COLUMN IF NOT EXISTS "template_guide_notes" character varying;
+
+ALTER TABLE public.pages ADD COLUMN IF NOT EXISTS "template_layout_notes" character varying;
+ALTER TABLE public.pages ADD COLUMN IF NOT EXISTS "template_pattern_notes" character varying;
+ALTER TABLE public.pages ADD COLUMN IF NOT EXISTS "template_component_notes" character varying;
+
+ALTER TABLE public._pages_v ADD COLUMN IF NOT EXISTS "version_template_overview_purpose" character varying;
+ALTER TABLE public._pages_v ADD COLUMN IF NOT EXISTS "version_template_overview_start" character varying;
+ALTER TABLE public._pages_v ADD COLUMN IF NOT EXISTS "version_template_overview_examples" character varying;
+ALTER TABLE public._pages_v ADD COLUMN IF NOT EXISTS "version_template_overview_boundaries" character varying;
+ALTER TABLE public._pages_v ADD COLUMN IF NOT EXISTS "version_template_overview_sources" character varying;
+ALTER TABLE public._pages_v ADD COLUMN IF NOT EXISTS "version_template_overview_notes" character varying;
+
+ALTER TABLE public._pages_v ADD COLUMN IF NOT EXISTS "version_template_foundation_notes" character varying;
+
+ALTER TABLE public._pages_v ADD COLUMN IF NOT EXISTS "version_template_guide_task" character varying;
+ALTER TABLE public._pages_v ADD COLUMN IF NOT EXISTS "version_template_guide_example" character varying;
+ALTER TABLE public._pages_v ADD COLUMN IF NOT EXISTS "version_template_guide_rules" character varying;
+ALTER TABLE public._pages_v ADD COLUMN IF NOT EXISTS "version_template_guide_states" character varying;
+ALTER TABLE public._pages_v ADD COLUMN IF NOT EXISTS "version_template_guide_sources" character varying;
+ALTER TABLE public._pages_v ADD COLUMN IF NOT EXISTS "version_template_guide_notes" character varying;
+
+ALTER TABLE public._pages_v ADD COLUMN IF NOT EXISTS "version_template_layout_notes" character varying;
+ALTER TABLE public._pages_v ADD COLUMN IF NOT EXISTS "version_template_pattern_notes" character varying;
+ALTER TABLE public._pages_v ADD COLUMN IF NOT EXISTS "version_template_component_notes" character varying;
+ALTER TABLE public.pages ADD COLUMN IF NOT EXISTS "template_component_example" character varying;
+ALTER TABLE public.pages ADD COLUMN IF NOT EXISTS "template_component_variants" character varying;
+ALTER TABLE public.pages ADD COLUMN IF NOT EXISTS "template_component_labels" character varying;
+ALTER TABLE public.pages ADD COLUMN IF NOT EXISTS "template_component_keyboard" character varying;
+ALTER TABLE public.pages ADD COLUMN IF NOT EXISTS "template_component_semantics" character varying;
+ALTER TABLE public.pages ADD COLUMN IF NOT EXISTS "template_component_sources" character varying;
+ALTER TABLE public.pages ADD COLUMN IF NOT EXISTS "template_notes" character varying;
+ALTER TABLE public._pages_v ADD COLUMN IF NOT EXISTS "version_template_component_example" character varying;
+ALTER TABLE public._pages_v ADD COLUMN IF NOT EXISTS "version_template_component_variants" character varying;
+ALTER TABLE public._pages_v ADD COLUMN IF NOT EXISTS "version_template_component_labels" character varying;
+ALTER TABLE public._pages_v ADD COLUMN IF NOT EXISTS "version_template_component_keyboard" character varying;
+ALTER TABLE public._pages_v ADD COLUMN IF NOT EXISTS "version_template_component_semantics" character varying;
+ALTER TABLE public._pages_v ADD COLUMN IF NOT EXISTS "version_template_component_sources" character varying;
+ALTER TABLE public._pages_v ADD COLUMN IF NOT EXISTS "version_template_notes" character varying;
+
+-- Data-driven component catalogue.
+CREATE TABLE IF NOT EXISTS public.catalogue_categories (
+  id serial PRIMARY KEY,
+  key character varying NOT NULL,
+  title character varying NOT NULL,
+  hint character varying,
+  "order" integer NOT NULL DEFAULT 0,
+  updated_at timestamp with time zone NOT NULL DEFAULT now(),
+  created_at timestamp with time zone NOT NULL DEFAULT now()
+);
+CREATE UNIQUE INDEX IF NOT EXISTS catalogue_categories_key_idx ON public.catalogue_categories (key);
+CREATE INDEX IF NOT EXISTS catalogue_categories_updated_at_idx ON public.catalogue_categories (updated_at);
+CREATE INDEX IF NOT EXISTS catalogue_categories_created_at_idx ON public.catalogue_categories (created_at);
+
+ALTER TABLE public.pages ADD COLUMN IF NOT EXISTS "catalogue_category_id" integer;
+ALTER TABLE public.pages ADD COLUMN IF NOT EXISTS "catalogue_description" character varying;
+ALTER TABLE public.pages ADD COLUMN IF NOT EXISTS "catalogue_keywords" character varying;
+ALTER TABLE public.pages ADD COLUMN IF NOT EXISTS "catalogue_shape" character varying;
+ALTER TABLE public._pages_v ADD COLUMN IF NOT EXISTS "version_catalogue_category_id" integer;
+ALTER TABLE public._pages_v ADD COLUMN IF NOT EXISTS "version_catalogue_description" character varying;
+ALTER TABLE public._pages_v ADD COLUMN IF NOT EXISTS "version_catalogue_keywords" character varying;
+ALTER TABLE public._pages_v ADD COLUMN IF NOT EXISTS "version_catalogue_shape" character varying;
+
+ALTER TABLE public.payload_locked_documents_rels ADD COLUMN IF NOT EXISTS catalogue_categories_id integer;
+DO $$
+BEGIN
+  IF NOT EXISTS (
+    SELECT 1 FROM pg_constraint c JOIN pg_namespace n ON n.oid = c.connamespace
+    WHERE n.nspname = 'public' AND c.conname = 'payload_locked_documents_rels_catalogue_categories_fk'
+  ) THEN
+    ALTER TABLE public.payload_locked_documents_rels
+      ADD CONSTRAINT payload_locked_documents_rels_catalogue_categories_fk
+      FOREIGN KEY (catalogue_categories_id) REFERENCES public.catalogue_categories(id) ON DELETE CASCADE;
+  END IF;
+END $$;
+CREATE INDEX IF NOT EXISTS payload_locked_documents_rels_catalogue_categories_id_idx ON public.payload_locked_documents_rels (catalogue_categories_id);
+
+DO $$
+BEGIN
+  IF NOT EXISTS (SELECT 1 FROM pg_constraint WHERE conname = 'pages_catalogue_category_id_catalogue_categories_id_fk') THEN
+    ALTER TABLE public.pages ADD CONSTRAINT pages_catalogue_category_id_catalogue_categories_id_fk FOREIGN KEY (catalogue_category_id) REFERENCES public.catalogue_categories(id) ON DELETE SET NULL;
+  END IF;
+  IF NOT EXISTS (SELECT 1 FROM pg_constraint WHERE conname = '_pages_v_version_catalogue_category_id_catalogue_categories_id_fk') THEN
+    ALTER TABLE public._pages_v ADD CONSTRAINT _pages_v_version_catalogue_category_id_catalogue_categories_id_fk FOREIGN KEY (version_catalogue_category_id) REFERENCES public.catalogue_categories(id) ON DELETE SET NULL;
+  END IF;
+END $$;
+CREATE INDEX IF NOT EXISTS pages_catalogue_category_idx ON public.pages (catalogue_category_id);
+CREATE INDEX IF NOT EXISTS _pages_v_version_catalogue_category_idx ON public._pages_v (version_catalogue_category_id);
+
+-- Global Arve guidance references.
+ALTER TABLE public.design_systems ADD COLUMN IF NOT EXISTS "guidance" jsonb;
+
+-- Database-backed authoring skills.
+CREATE TABLE IF NOT EXISTS public.authoring_skills (
+  id serial PRIMARY KEY,
+  skill_id character varying NOT NULL,
+  title character varying NOT NULL,
+  description character varying,
+  scope character varying NOT NULL DEFAULT 'global',
+  design_system_id integer,
+  base_skill_id character varying,
+  updated_at timestamp with time zone NOT NULL DEFAULT now(),
+  created_at timestamp with time zone NOT NULL DEFAULT now()
+);
+CREATE UNIQUE INDEX IF NOT EXISTS authoring_skills_skill_id_idx ON public.authoring_skills (skill_id);
+CREATE INDEX IF NOT EXISTS authoring_skills_design_system_idx ON public.authoring_skills (design_system_id);
+CREATE TABLE IF NOT EXISTS public.authoring_skills_files (
+  id character varying PRIMARY KEY,
+  _order integer NOT NULL,
+  _parent_id integer NOT NULL REFERENCES public.authoring_skills(id) ON DELETE CASCADE,
+  path character varying NOT NULL,
+  content text NOT NULL,
+  sha256 character varying NOT NULL
+);
+CREATE INDEX IF NOT EXISTS authoring_skills_files_parent_idx ON public.authoring_skills_files (_parent_id);
+-- authoring skill file ids are string ids (Payload array rows)
+ALTER TABLE public.payload_locked_documents_rels ADD COLUMN IF NOT EXISTS authoring_skills_id integer;
+DO $$
+BEGIN
+  IF NOT EXISTS (SELECT 1 FROM pg_constraint WHERE conname = 'payload_locked_documents_rels_authoring_skills_fk') THEN
+    ALTER TABLE public.payload_locked_documents_rels ADD CONSTRAINT payload_locked_documents_rels_authoring_skills_fk FOREIGN KEY (authoring_skills_id) REFERENCES public.authoring_skills(id) ON DELETE CASCADE;
+  END IF;
+END $$;
+CREATE INDEX IF NOT EXISTS payload_locked_documents_rels_authoring_skills_id_idx ON public.payload_locked_documents_rels (authoring_skills_id);
+
+-- section_key columns for canonical block binding
+ALTER TABLE public."_pages_v_blocks_color_palette" ADD COLUMN IF NOT EXISTS "section_key" character varying;
+ALTER TABLE public."_pages_v_blocks_component_specimen" ADD COLUMN IF NOT EXISTS "section_key" character varying;
+ALTER TABLE public."_pages_v_blocks_component_study" ADD COLUMN IF NOT EXISTS "section_key" character varying;
+ALTER TABLE public."_pages_v_blocks_contrast_comparison" ADD COLUMN IF NOT EXISTS "section_key" character varying;
+ALTER TABLE public."_pages_v_blocks_extension_example" ADD COLUMN IF NOT EXISTS "section_key" character varying;
+ALTER TABLE public."_pages_v_blocks_external_embed" ADD COLUMN IF NOT EXISTS "section_key" character varying;
+ALTER TABLE public."_pages_v_blocks_guideline" ADD COLUMN IF NOT EXISTS "section_key" character varying;
+ALTER TABLE public."_pages_v_blocks_layout_specimen" ADD COLUMN IF NOT EXISTS "section_key" character varying;
+ALTER TABLE public."_pages_v_blocks_message_comparison" ADD COLUMN IF NOT EXISTS "section_key" character varying;
+ALTER TABLE public."_pages_v_blocks_presentation_card" ADD COLUMN IF NOT EXISTS "section_key" character varying;
+ALTER TABLE public."_pages_v_blocks_spacing_example" ADD COLUMN IF NOT EXISTS "section_key" character varying;
+ALTER TABLE public."_pages_v_blocks_spacing_scale" ADD COLUMN IF NOT EXISTS "section_key" character varying;
+ALTER TABLE public."_pages_v_blocks_study" ADD COLUMN IF NOT EXISTS "section_key" character varying;
+ALTER TABLE public."_pages_v_blocks_text" ADD COLUMN IF NOT EXISTS "section_key" character varying;
+ALTER TABLE public."_pages_v_blocks_typography_specimen" ADD COLUMN IF NOT EXISTS "section_key" character varying;
+ALTER TABLE public."_pages_v_blocks_workflow_study" ADD COLUMN IF NOT EXISTS "section_key" character varying;
+ALTER TABLE public."pages_blocks_color_palette" ADD COLUMN IF NOT EXISTS "section_key" character varying;
+ALTER TABLE public."pages_blocks_component_specimen" ADD COLUMN IF NOT EXISTS "section_key" character varying;
+ALTER TABLE public."pages_blocks_component_study" ADD COLUMN IF NOT EXISTS "section_key" character varying;
+ALTER TABLE public."pages_blocks_contrast_comparison" ADD COLUMN IF NOT EXISTS "section_key" character varying;
+ALTER TABLE public."pages_blocks_extension_example" ADD COLUMN IF NOT EXISTS "section_key" character varying;
+ALTER TABLE public."pages_blocks_external_embed" ADD COLUMN IF NOT EXISTS "section_key" character varying;
+ALTER TABLE public."pages_blocks_guideline" ADD COLUMN IF NOT EXISTS "section_key" character varying;
+ALTER TABLE public."pages_blocks_layout_specimen" ADD COLUMN IF NOT EXISTS "section_key" character varying;
+ALTER TABLE public."pages_blocks_message_comparison" ADD COLUMN IF NOT EXISTS "section_key" character varying;
+ALTER TABLE public."pages_blocks_presentation_card" ADD COLUMN IF NOT EXISTS "section_key" character varying;
+ALTER TABLE public."pages_blocks_spacing_example" ADD COLUMN IF NOT EXISTS "section_key" character varying;
+ALTER TABLE public."pages_blocks_spacing_scale" ADD COLUMN IF NOT EXISTS "section_key" character varying;
+ALTER TABLE public."pages_blocks_study" ADD COLUMN IF NOT EXISTS "section_key" character varying;
+ALTER TABLE public."pages_blocks_text" ADD COLUMN IF NOT EXISTS "section_key" character varying;
+ALTER TABLE public."pages_blocks_typography_specimen" ADD COLUMN IF NOT EXISTS "section_key" character varying;
+ALTER TABLE public."pages_blocks_workflow_study" ADD COLUMN IF NOT EXISTS "section_key" character varying;
+
+-- authoring skill status and revision
+ALTER TABLE public.authoring_skills ADD COLUMN IF NOT EXISTS "status" character varying DEFAULT 'draft';
+ALTER TABLE public.authoring_skills ADD COLUMN IF NOT EXISTS "revision" character varying;
+UPDATE public.authoring_skills SET "status" = 'published' WHERE "status" IS NULL;
+CREATE INDEX IF NOT EXISTS authoring_skills_status_idx ON public.authoring_skills ("status");

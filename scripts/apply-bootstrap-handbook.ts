@@ -7,6 +7,7 @@ import {markdownToLexical} from './content/markdown-lexical'
 import {bootstrapFoundations} from './content/bootstrap-foundations'
 import {bootstrapComponents} from './content/bootstrap-components'
 import {bootstrapHubs, bootstrapOverview, bootstrapPatterns} from './content/bootstrap-patterns'
+import {bootstrapComponentsExtra} from './content/bootstrap-components-extra'
 import type {ContentPage} from './content/page-content'
 
 const system = {
@@ -14,11 +15,15 @@ const system = {
   slug: 'bootstrap',
   description: 'Zweite Referenz ohne UI Contracts: Bootstrap 5.3.9 mit gebündelten Beispielen.',
   theme: 'blue' as const,
+  componentRelease: {
+    version: '5.3.9',
+    libraries: [{library: 'Bootstrap', platform: 'Web · CSS + Vanilla JS', version: '5.3.9'}],
+  },
 }
 const packageId = 'dev.arve.bootstrap-examples'
 const packageVersion = '1.0.0'
 
-const pages: ContentPage[] = [bootstrapOverview, ...bootstrapFoundations, ...bootstrapHubs, ...bootstrapComponents, ...bootstrapPatterns]
+const pages: ContentPage[] = [bootstrapOverview, ...bootstrapFoundations, ...bootstrapHubs, ...bootstrapComponents, ...bootstrapComponentsExtra, ...bootstrapPatterns]
 const parentOf = (page: ContentPage) => {
   if (page.slug === bootstrapOverview.slug) return undefined
   if (bootstrapHubs.some(hub => hub.slug === page.slug)) return bootstrapOverview.slug
@@ -28,7 +33,7 @@ const parentOf = (page: ContentPage) => {
   return bootstrapOverview.slug
 }
 const orderOf = (page: ContentPage) => {
-  const groups = [bootstrapOverview, ...bootstrapHubs, ...bootstrapFoundations, ...bootstrapComponents, ...bootstrapPatterns]
+  const groups = [bootstrapOverview, ...bootstrapHubs, ...bootstrapFoundations, ...bootstrapComponents, ...bootstrapComponentsExtra, ...bootstrapPatterns]
   return groups.indexOf(page) + 1
 }
 
@@ -101,7 +106,8 @@ try {
   const req = {transactionID}
   try {
     let systemID = existing?.id
-    if (!systemID) systemID = (await payload.create({collection: 'design-systems', data: {name: system.name, slug: system.slug, description: system.description, theme: system.theme}, req})).id
+    if (!systemID) systemID = (await payload.create({collection: 'design-systems', data: {name: system.name, slug: system.slug, description: system.description, theme: system.theme, componentRelease: system.componentRelease}, req})).id
+    else await payload.update({collection: 'design-systems', id: systemID, data: {componentRelease: system.componentRelease}, req})
     for (const page of missing) {
       const created = await payload.create({collection: 'pages', data: {...pageData(page), designSystem: systemID}, draft: false, req})
       ids.set(page.slug, created.id)

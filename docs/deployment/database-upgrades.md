@@ -24,6 +24,10 @@ Neue, leere Datenbanken erhalten das vollständige Schema beim Erststart. Besteh
 | Versionierte Seitendarstellungen | `npm run db:presentation-pilot` | `npm run db:presentation-pilot -- --apply` |
 | Suchmetadaten | `npm run db:search-metadata` | `npm run db:search-metadata -- --apply` |
 | Löschmarken für Referenzsysteme | `npm run db:seed-tombstones` | `npm run db:seed-tombstones -- --apply` |
+| Kanonische Seitenvorlagen (`overview`, `guide`, Freitext) | `npm run db:canonical-template-fields` | `npm run db:canonical-template-fields -- --apply` |
+| Strukturrollen und Autoren-Skill-Felder | `npm run db:page-structure-roles` | `npm run db:page-structure-roles -- --apply` |
+| Kapitelrollen, Startseiten und URL-Bildung | `npm run db:page-hierarchy` | `npm run db:page-hierarchy -- --apply` |
+| Katalogkategorien und Katalogfelder | `npm run db:catalogue-categories` | `npm run db:catalogue-categories -- --apply` |
 
 Nur fehlende Erweiterungen anwenden. Bei älteren Installationen zuerst die redaktionellen Statusfelder, danach Rechte und Freigaben ergänzen. Gibt es mehrere Benutzer und noch keinen Administrator, benötigt die Freigabe-Migration ausdrücklich `--administrator=ID`. Bestehende Inhalte und Veröffentlichungen bleiben erhalten; es werden keine historischen Freigaben erfunden.
 

@@ -10,7 +10,7 @@ test('page types, labels and templates share one definition', () => {
     assert(pageTypeKeys.includes(template.key), 'template outside page types: ' + template.key)
     assert.equal(pageTypeLabels[template.key], template.label)
   }
-  assert.deepEqual(pageTemplates.map(template => template.key), ['foundation', 'layout', 'pattern', 'component'])
+  assert.deepEqual(pageTemplates.map(template => template.key), ['overview', 'foundation', 'guide', 'layout', 'pattern', 'component'])
   assert.equal(isPageType('component'), true)
   assert.equal(isPageType('unknown'), false)
   assert.equal(isPageType(null), false)

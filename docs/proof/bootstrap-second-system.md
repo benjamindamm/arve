@@ -7,10 +7,10 @@ Ziel: belegen, dass Arve mehrere echte Design-Systeme führen kann — mit getre
 | Baustein | shadcn | Bootstrap |
 | --- | --- | --- |
 | Systemkennung | `shadcn` | `bootstrap` |
-| Seiten | 132 | 34 |
+| Seiten | 132 | 50 |
 | UI Contracts | Contract-Dateien, Revision `30c496…` | **keine** |
 | Implementierungen | 1 | 0 |
-| Beispiele | `dev.arve.shadcn-examples@1.0.0`, 69 Einträge | `dev.arve.bootstrap-examples@1.0.0`, 14 Einträge |
+| Beispiele | `dev.arve.shadcn-examples@1.0.0`, 69 Einträge | `dev.arve.bootstrap-examples@1.0.0`, 30 Einträge |
 | Beispielorigin | Port 3022 | Port 3023, Bootstrap 5.3.9 offline gebündelt |
 
 Bootstrap ist keine Kopie von shadcn: eigene Seitenstruktur, eigene Texte, eigene Suchsynonyme, eigenes Beispielmarkup. Beide Systeme entstehen aus demselben Seed-Format 2.
@@ -37,7 +37,7 @@ Bootstrap-Seiten tragen weder `contract` noch `contractAssets`; es gibt keine Co
 
 ### 4. Beispiele
 
-`check:extension-retention:db` meldet keine fehlenden Paketbindungen. Die 14 Bootstrap-Beispiele sprechen das Protokoll (`ready`/`init`/`height`), laden ausschliesslich lokale Assets und setzen eine restriktive CSP mit `frame-ancestors`.
+`check:extension-retention:db` meldet keine fehlenden Paketbindungen. Die 30 Bootstrap-Beispiele sprechen das Protokoll (`ready`/`init`/`height`), laden ausschliesslich lokale Assets und setzen eine restriktive CSP mit `frame-ancestors`.
 
 ### 5. Löschen und Wiederherstellen
 
@@ -60,12 +60,12 @@ Der statische Export liest den Snapshot ohne Datenbank. `check:static` prüft be
 
 Ausgeführte Ergebnisse:
 
-- `check:static`: **PASS** — 317 HTML-Dateien, 166 Handbuchseiten, 83 Komponenten, 2 Systeme, 75'176 interne Links, 3'145 Assets.
-- `check:mcp:static`: **PASS** — 1'124 Vergleiche, 2 Systeme, installiertes Paket `@benjamindamm/arve-mcp`, keine Datenbank zur Laufzeit.
+- `check:static`: **PASS** — 333 HTML-Dateien, 182 Handbuchseiten, 99 Komponenten, 2 Systeme, 79'192 interne Links, 3'161 Assets.
+- `check:mcp:static`: **PASS** — 1'236 Vergleiche, 2 Systeme, installiertes Paket `@benjamindamm/arve-mcp`, keine Datenbank zur Laufzeit.
 
 ## Grenzen
 
-- Die Bootstrap-Texte sind eine redaktionelle Referenz, keine WCAG-Abnahme und keine vollständige Dokumentation aller Bootstrap-Komponenten.
+- Die Bootstrap-Texte sind eine redaktionelle Referenz, keine WCAG-Abnahme. Alle Dokumentationskomponenten von Bootstrap 5.3 sind abgedeckt; Formular-Untervarianten sind zusammengefasst, nicht jede Utility einzeln.
 - Die Beispielorigin ist lokal; im Zielbetrieb braucht sie HTTPS mit passendem `frame-ancestors`.
 - Suchmetadaten sind bewusst schlank (Synonyme); es gibt keine Bootstrap-spezifischen Pattern-Relationen.
 - Ein Löschen ist endgültig; eigene Inhalte kommen nur über ein Backup zurück.

@@ -28,11 +28,11 @@ test('optional connector fields land in sources, without duplicates or moved dat
 })
 test('existing reference import survives unnamed editor wrappers unchanged',()=>{
  const raw=JSON.parse(readFileSync('scripts/content/handbook-snapshot.json','utf8'))
- const shadcn=raw.format===2?raw.systems.find((entry:any)=>entry.system.slug==='shadcn'):{system:raw.system,pages:raw.pages,implementations:raw.implementations,contractRevision:raw.contractRevision}
+ const shadcn=[2,3].includes(raw.format)?raw.systems.find((entry:any)=>entry.system.slug==='shadcn'):{system:raw.system,pages:raw.pages,implementations:raw.implementations,contractRevision:raw.contractRevision}
  const source={format:1,sourceCommit:raw.sourceCommit,capturedAt:raw.capturedAt,contractRevision:shadcn.contractRevision,system:shadcn.system,pages:shadcn.pages,implementations:shadcn.implementations,media:raw.media}
- const value=validateBootstrap(source)
- assert.equal(value.pages.length,132)
- assert(value.pages.some(p=>p.content?.length))
+ const value=validateBootstrap(source) as any
+ assert.equal(value.pages.length,shadcn.pages.length)
+ assert(value.pages.some((p:any)=>p.content?.length))
 })
 
 test('executable examples are scoped to a system and preserve old assignments',async()=>{

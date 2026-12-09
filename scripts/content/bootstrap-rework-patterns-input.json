@@ -1,0 +1,101 @@
+{
+  "system": "bootstrap",
+  "pages": [
+    {
+      "slug": "bootstrap-feedback",
+      "title": "Feedback und Rückmeldung",
+      "pageType": "pattern",
+      "structureRole": "page",
+      "summary": "Erfolg, Fehler und laufende Aktionen an der richtigen Stelle.",
+      "skill": "arve-pattern-handbook",
+      "template": {
+        "notes": "flow\n\nAblauf Aktion startet, Schaltfläche zeigt den laufenden Zustand. Ergebnis erscheint: Erfolg, Teilerfolg oder Fehler. Bei Erfolg kurze Bestätigung; bei Fehler konkrete Korrektur. Wichtige Ergebnisse bleiben sichtbar, auch wenn ein Toast verschwindet.\n\naccessibility\n\nBarrierefreiheit Bestätigungen mit role=\"status\" , Fehler mit role=\"alert\" . Farbe wird durch Symbol und Text ergänzt. Der Fokus bleibt am Ort der Aktion, ausser ein Fehler verlangt die Korrektur.",
+        "overview": {},
+        "foundation": {},
+        "guide": {},
+        "layout": {},
+        "pattern": {
+          "task": "Aufgabe Nach einer Aktion weiss die Person, was geschehen ist, ob es geklappt hat und was als Nächstes zu tun ist. Die Rückmeldung erscheint nahe der auslösenden Stelle.",
+          "usage": "",
+          "flow": "",
+          "states": "Zustände Erfolg: alert-success oder Toast plus aktualisierte Ansicht. Warnung: alert-warning mit Handlungsoption. Fehler: alert-danger oder Feldmeldung, nicht automatisch ausgeblendet. Laufend: gesperrte Aktion mit Text.",
+          "accessibility": ""
+        },
+        "component": {}
+      },
+      "blocks": []
+    },
+    {
+      "slug": "bootstrap-formulare-validierung",
+      "title": "Formulare und Validierung",
+      "pageType": "pattern",
+      "structureRole": "page",
+      "summary": "Felder, Gruppen, Fehler und der Weg zum Abschluss.",
+      "skill": "arve-pattern-handbook",
+      "template": {
+        "notes": "flow\n\nAblauf Zweck und Umfang nennen. Felder in sinnvolle Gruppen ordnen, jede Gruppe mit Überschrift. Pflichtfelder und Formatregeln vor dem Feld erklären. Beim Absenden prüfen und Fehler am Feld anzeigen. Bei Erfolg den nächsten Schritt bestätigen.\n\naccessibility\n\nBarrierefreiheit Sichtbare Labels, aria-describedby für Hilfe und Fehler, aria-invalid für fehlerhafte Felder. Die Fehlerzusammenfassung erhält den Fokus, wenn sie erscheint. Enter im letzten Feld löst nicht ungewollt eine destruktive Aktion aus.",
+        "overview": {},
+        "foundation": {},
+        "guide": {},
+        "layout": {},
+        "pattern": {
+          "task": "Aufgabe Eine Person erfasst Daten, erkennt Pflichtangaben und korrigiert Fehler ohne Verlust bereits eingegebener Werte. Das Formular nennt vor dem Absenden, was passiert.",
+          "usage": "",
+          "flow": "",
+          "states": "Zustände Fehler erscheinen nach dem Absenden oder beim Verlassen des Feldes. Die Meldung nennt Feld, Problem und Korrektur. Eine Zusammenfassung am Formularkopf verlinkt die betroffenen Felder, wenn mehrere Fehler gleichzeitig bestehen. Während des Sendens ist die primäre Schaltfläche gesperrt und zeigt den laufenden Zustand. Netzwerkfehler behalten die Eingaben.",
+          "accessibility": ""
+        },
+        "component": {}
+      },
+      "blocks": []
+    },
+    {
+      "slug": "bootstrap-navigation",
+      "title": "Navigation",
+      "pageType": "pattern",
+      "structureRole": "page",
+      "summary": "Haupt- und Nebenwege, aktueller Ort und Rückkehr.",
+      "skill": "arve-pattern-handbook",
+      "template": {
+        "notes": "flow\n\nAblauf Hauptnavigation mit höchstens einer Ebene gleichzeitig sichtbar. Aktueller Bereich markiert und mit aria-current ausgezeichnet. Breadcrumb für tiefe Hierarchien. Auf kleinen Bildschirmen klappbare Navigation mit erhaltenem Zustand.\n\naccessibility\n\nBarrierefreiheit Landmarks ( nav ) mit Namen, konsistente Reihenfolge, Tastaturbedienung. Der Toggler beschreibt seinen Zustand. Escape schliesst temporäre Menüs, wenn sie den Inhalt überlagern.",
+        "overview": {},
+        "foundation": {},
+        "guide": {},
+        "layout": {},
+        "pattern": {
+          "task": "Aufgabe Eine Person erkennt, wo sie sich befindet, welche Bereiche es gibt und wie sie zurückkommt. Die Navigation bleibt auf allen Seiten gleich.",
+          "usage": "",
+          "flow": "",
+          "states": "Zustände Aktiver Link, Fokus, geöffnetes Menü und deaktivierter Bereich sind unterscheidbar. Ein geöffnetes Menü verdeckt keine Inhalte dauerhaft. Nach dem Wechsel ist der neue Ort sofort erkennbar.",
+          "accessibility": ""
+        },
+        "component": {}
+      },
+      "blocks": []
+    },
+    {
+      "slug": "bootstrap-suchen-filtern",
+      "title": "Suchen und Filtern",
+      "pageType": "pattern",
+      "structureRole": "page",
+      "summary": "Suchfeld, Filter und verständliche Ergebnisse ohne Treffer.",
+      "skill": "arve-pattern-handbook",
+      "template": {
+        "notes": "flow\n\nAblauf Suchfeld mit sichtbarem Label und klarer Reichweite (Titel, Inhalt, Nummer). Bei Bedarf sekundäre Filter, standardmässig eingeklappt. Ergebnisse zeigen Anzahl und aktive Filter. Kein Treffer: Suchbegriff nennen und Filter zurücksetzen anbieten.\n\naccessibility\n\nBarrierefreiheit Das Suchfeld ist typisiert ( search ) und beschriftet. Ergebnisänderungen werden höflich angekündigt, ohne den Fokus zu verschieben. Filter sind per Tastatur erreichbar, aktive Filter haben einen entfernbaren Namen.",
+        "overview": {},
+        "foundation": {},
+        "guide": {},
+        "layout": {},
+        "pattern": {
+          "task": "Aufgabe Eine Person findet einen Eintrag in einer grösseren Menge und erkennt, welche Filter aktiv sind. Suche und Filter wirken zusammen, ohne die Übersicht zu verlieren.",
+          "usage": "",
+          "flow": "",
+          "states": "Zustände Die Suche startet nach kurzer Eingabepause oder explizit; sie springt nicht bei jedem Zeichen. Ladezustand und Ergebnisanzahl sind sichtbar. Ein entfernter Filter aktualisiert die Ergebnisse ohne Seitenwechsel.",
+          "accessibility": ""
+        },
+        "component": {}
+      },
+      "blocks": []
+    }
+  ]
+}

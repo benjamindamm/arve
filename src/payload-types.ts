@@ -77,6 +77,8 @@ export interface Config {
     implementations: Implementation;
     media: Media;
     'seed-tombstones': SeedTombstone;
+    'catalogue-categories': CatalogueCategory;
+    'authoring-skills': AuthoringSkill;
     'contract-bindings': ContractBinding;
     'contract-asset-sets': ContractAssetSet;
     'payload-kv': PayloadKv;
@@ -96,6 +98,8 @@ export interface Config {
     implementations: ImplementationsSelect<false> | ImplementationsSelect<true>;
     media: MediaSelect<false> | MediaSelect<true>;
     'seed-tombstones': SeedTombstonesSelect<false> | SeedTombstonesSelect<true>;
+    'catalogue-categories': CatalogueCategoriesSelect<false> | CatalogueCategoriesSelect<true>;
+    'authoring-skills': AuthoringSkillsSelect<false> | AuthoringSkillsSelect<true>;
     'contract-bindings': ContractBindingsSelect<false> | ContractBindingsSelect<true>;
     'contract-asset-sets': ContractAssetSetsSelect<false> | ContractAssetSetsSelect<true>;
     'payload-kv': PayloadKvSelect<false> | PayloadKvSelect<true>;
@@ -209,6 +213,18 @@ export interface DesignSystem {
   };
   theme?: ('neutral' | 'blue') | null;
   home?: (number | null) | Page;
+  /**
+   * Geordnete Auswahl globaler Arve-Leitfäden für die zweite Sidebar-Sektion. Leer lassen, wenn keine nötig sind.
+   */
+  guidance?:
+    | {
+        [k: string]: unknown;
+      }
+    | unknown[]
+    | string
+    | number
+    | boolean
+    | null;
   updatedAt: string;
   createdAt: string;
 }
@@ -277,6 +293,10 @@ export interface Page {
             }[];
             source?: string | null;
             blockId?: string | null;
+            /**
+             * Optional: Abschnitt der kanonischen Seitenstruktur, zu dem dieser Block gehört.
+             */
+            sectionKey?: string | null;
             id?: string | null;
             blockName?: string | null;
             blockType: 'colorPalette';
@@ -305,6 +325,10 @@ export interface Page {
             }[];
             source?: string | null;
             blockId?: string | null;
+            /**
+             * Optional: Abschnitt der kanonischen Seitenstruktur, zu dem dieser Block gehört.
+             */
+            sectionKey?: string | null;
             id?: string | null;
             blockName?: string | null;
             blockType: 'contrastComparison';
@@ -332,6 +356,10 @@ export interface Page {
             }[];
             source?: string | null;
             blockId?: string | null;
+            /**
+             * Optional: Abschnitt der kanonischen Seitenstruktur, zu dem dieser Block gehört.
+             */
+            sectionKey?: string | null;
             id?: string | null;
             blockName?: string | null;
             blockType: 'typographySpecimen';
@@ -348,6 +376,10 @@ export interface Page {
             }[];
             source?: string | null;
             blockId?: string | null;
+            /**
+             * Optional: Abschnitt der kanonischen Seitenstruktur, zu dem dieser Block gehört.
+             */
+            sectionKey?: string | null;
             id?: string | null;
             blockName?: string | null;
             blockType: 'spacingScale';
@@ -368,6 +400,10 @@ export interface Page {
             }[];
             source?: string | null;
             blockId?: string | null;
+            /**
+             * Optional: Abschnitt der kanonischen Seitenstruktur, zu dem dieser Block gehört.
+             */
+            sectionKey?: string | null;
             id?: string | null;
             blockName?: string | null;
             blockType: 'spacingExample';
@@ -399,6 +435,10 @@ export interface Page {
             behavior?: string | null;
             source?: string | null;
             blockId?: string | null;
+            /**
+             * Optional: Abschnitt der kanonischen Seitenstruktur, zu dem dieser Block gehört.
+             */
+            sectionKey?: string | null;
             id?: string | null;
             blockName?: string | null;
             blockType: 'layoutSpecimen';
@@ -444,6 +484,10 @@ export interface Page {
             }[];
             source?: string | null;
             blockId?: string | null;
+            /**
+             * Optional: Abschnitt der kanonischen Seitenstruktur, zu dem dieser Block gehört.
+             */
+            sectionKey?: string | null;
             id?: string | null;
             blockName?: string | null;
             blockType: 'componentSpecimen';
@@ -475,6 +519,10 @@ export interface Page {
              */
             alternativeText: string;
             blockId?: string | null;
+            /**
+             * Optional: Abschnitt der kanonischen Seitenstruktur, zu dem dieser Block gehört.
+             */
+            sectionKey?: string | null;
             id?: string | null;
             blockName?: string | null;
             blockType: 'extensionExample';
@@ -496,6 +544,10 @@ export interface Page {
              */
             alternativeText: string;
             blockId?: string | null;
+            /**
+             * Optional: Abschnitt der kanonischen Seitenstruktur, zu dem dieser Block gehört.
+             */
+            sectionKey?: string | null;
             id?: string | null;
             blockName?: string | null;
             blockType: 'externalEmbed';
@@ -510,6 +562,10 @@ export interface Page {
              */
             pageSlug: string;
             blockId?: string | null;
+            /**
+             * Optional: Abschnitt der kanonischen Seitenstruktur, zu dem dieser Block gehört.
+             */
+            sectionKey?: string | null;
             id?: string | null;
             blockName?: string | null;
             blockType: 'presentationCard';
@@ -524,6 +580,10 @@ export interface Page {
             source?: string | null;
             revision?: string | null;
             blockId?: string | null;
+            /**
+             * Optional: Abschnitt der kanonischen Seitenstruktur, zu dem dieser Block gehört.
+             */
+            sectionKey?: string | null;
             id?: string | null;
             blockName?: string | null;
             blockType: 'study';
@@ -538,6 +598,10 @@ export interface Page {
             source?: string | null;
             revision?: string | null;
             blockId?: string | null;
+            /**
+             * Optional: Abschnitt der kanonischen Seitenstruktur, zu dem dieser Block gehört.
+             */
+            sectionKey?: string | null;
             id?: string | null;
             blockName?: string | null;
             blockType: 'componentStudy';
@@ -556,6 +620,10 @@ export interface Page {
             caption: string;
             source: string;
             blockId?: string | null;
+            /**
+             * Optional: Abschnitt der kanonischen Seitenstruktur, zu dem dieser Block gehört.
+             */
+            sectionKey?: string | null;
             id?: string | null;
             blockName?: string | null;
             blockType: 'workflowStudy';
@@ -570,6 +638,10 @@ export interface Page {
               id?: string | null;
             }[];
             blockId?: string | null;
+            /**
+             * Optional: Abschnitt der kanonischen Seitenstruktur, zu dem dieser Block gehört.
+             */
+            sectionKey?: string | null;
             id?: string | null;
             blockName?: string | null;
             blockType: 'messageComparison';
@@ -591,6 +663,10 @@ export interface Page {
               [k: string]: unknown;
             };
             blockId?: string | null;
+            /**
+             * Optional: Abschnitt der kanonischen Seitenstruktur, zu dem dieser Block gehört.
+             */
+            sectionKey?: string | null;
             id?: string | null;
             blockName?: string | null;
             blockType: 'text';
@@ -600,6 +676,10 @@ export interface Page {
             image?: (number | null) | Media;
             explanation: string;
             blockId?: string | null;
+            /**
+             * Optional: Abschnitt der kanonischen Seitenstruktur, zu dem dieser Block gehört.
+             */
+            sectionKey?: string | null;
             id?: string | null;
             blockName?: string | null;
             blockType: 'guideline';
@@ -610,11 +690,29 @@ export interface Page {
    * Diese Angaben werden im Handbuch ausgegeben. Nur ergänzen, was nicht bereits in den Inhaltsbausteinen erklärt wird.
    */
   template?: {
+    /**
+     * Universeller Freitext für Besonderheiten. Gilt für jeden Seitentyp und jedes System; darf leer bleiben.
+     */
+    notes?: string | null;
+    overview?: {
+      purpose?: string | null;
+      start?: string | null;
+      examples?: string | null;
+      boundaries?: string | null;
+      sources?: string | null;
+    };
     foundation?: {
       purpose?: string | null;
       roles?: string | null;
       source?: string | null;
       accessibility?: string | null;
+    };
+    guide?: {
+      task?: string | null;
+      example?: string | null;
+      rules?: string | null;
+      states?: string | null;
+      sources?: string | null;
     };
     layout?: {
       purpose?: string | null;
@@ -635,22 +733,20 @@ export interface Page {
        * Für diesen Bereich ausarbeiten: Einsatz und Alternativen; Beispiel und sein Umfang. Die Button-Seite zeigt den Aufbau. Nicht zutreffende Punkte kurz begründen. Quellenregel, Empfehlung und Beispiel unterscheiden.
        */
       usage?: string | null;
+      example?: string | null;
       /**
        * Für diesen Bereich ausarbeiten: Aufbau und Teile; Varianten und Grössen. Die Button-Seite zeigt den Aufbau. Nicht zutreffende Punkte kurz begründen. Quellenregel, Empfehlung und Beispiel unterscheiden.
        */
       anatomy?: string | null;
+      variants?: string | null;
       /**
        * Für diesen Bereich ausarbeiten: Zustände und Interaktion. Die Button-Seite zeigt den Aufbau. Nicht zutreffende Punkte kurz begründen. Quellenregel, Empfehlung und Beispiel unterscheiden.
        */
       states?: string | null;
-      /**
-       * Für diesen Bereich ausarbeiten: Beschriftung und gute Anwendung; Tastatur und Fokus; Semantik und besondere Einbindungen. Die Button-Seite zeigt den Aufbau. Nicht zutreffende Punkte kurz begründen. Quellenregel, Empfehlung und Beispiel unterscheiden.
-       */
-      accessibility?: string | null;
-      /**
-       * Für diesen Bereich ausarbeiten: Quellen und belegter Stand. Die Button-Seite zeigt den Aufbau. Nicht zutreffende Punkte kurz begründen. Quellenregel, Empfehlung und Beispiel unterscheiden.
-       */
-      verification?: string | null;
+      labels?: string | null;
+      keyboard?: string | null;
+      semantics?: string | null;
+      sources?: string | null;
     };
   };
   /**
@@ -686,7 +782,7 @@ export interface Page {
   order?: number | null;
   designSystem?: (number | null) | DesignSystem;
   parent?: (number | null) | Page;
-  pageType?: ('overview' | 'foundation' | 'layout' | 'pattern' | 'component' | 'guide') | null;
+  pageType: 'overview' | 'foundation' | 'layout' | 'pattern' | 'component' | 'guide';
   /**
    * Wird im Portal und über MCP angezeigt. Nur Herausgeber setzen „Geprüft“: Inhalt zuerst als Entwurf speichern, dann prüfen und erneut speichern.
    */
@@ -713,6 +809,26 @@ export interface Page {
   system?: string | null;
   profileChapterKey?: string | null;
   /**
+   * Bestimmt die Position im Seitenbaum. Startseite ohne Parent; Kapitel unter der Startseite; Seiten unter dem passenden Kapitel.
+   */
+  structureRole?: ('home' | 'chapter' | 'subchapter' | 'page') | null;
+  /**
+   * Fachliche Rolle des Kapitels. Titel und Sprache bleiben redaktionell.
+   */
+  chapterRole?: ('foundation' | 'component' | 'pattern' | 'layout' | 'guide' | 'other') | null;
+  /**
+   * Steuert die URL ohne Systemkennung. Bestehende URLs nur mit Weiterleitung ändern.
+   */
+  pathMode?: ('ancestry' | 'chapter' | 'flat') | null;
+  /**
+   * Die Bindung ist freiwillig. Geerbt, überschrieben oder bewusst gelöst.
+   */
+  authoringSkillMode?: ('inherit' | 'override' | 'detached') | null;
+  /**
+   * Installierte Skill-ID, zum Beispiel arve-component-handbook.
+   */
+  authoringSkill?: string | null;
+  /**
    * Optionale versionierte Seitendarstellung. Ohne Bindung gilt die bisherige Darstellung.
    */
   presentation?: {
@@ -731,6 +847,33 @@ export interface Page {
     | number
     | boolean
     | null;
+  /**
+   * Nur für Komponentenseiten. Ohne Kategorie erscheint die Komponente unter „Weitere Komponenten“.
+   */
+  catalogue?: {
+    category?: (number | null) | CatalogueCategory;
+    description?: string | null;
+    /**
+     * Kommagetrennt; hilft bei der Suche im Katalog.
+     */
+    keywords?: string | null;
+    shape?:
+      | (
+          | 'button'
+          | 'select'
+          | 'check'
+          | 'calendar'
+          | 'field'
+          | 'table'
+          | 'chart'
+          | 'content'
+          | 'feedback'
+          | 'dialog'
+          | 'menu'
+          | 'message'
+        )
+      | null;
+  };
   updatedAt: string;
   createdAt: string;
   _status?: ('draft' | 'published') | null;
@@ -800,6 +943,19 @@ export interface ContractAssetSet {
    */
   basedOn?: (number | null) | ContractAssetSet;
   uploadedBy?: (number | null) | User;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "catalogue-categories".
+ */
+export interface CatalogueCategory {
+  id: number;
+  key: string;
+  title: string;
+  hint?: string | null;
+  order: number;
   updatedAt: string;
   createdAt: string;
 }
@@ -957,6 +1113,46 @@ export interface SeedTombstone {
   createdAt: string;
 }
 /**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "authoring-skills".
+ */
+export interface AuthoringSkill {
+  id: number;
+  /**
+   * Namespace-ID, z. B. custom.meine-checkliste. Built-in-IDs bleiben unverändert.
+   */
+  skillId: string;
+  title: string;
+  description?: string | null;
+  /**
+   * Nur veröffentlichte Skills erscheinen in Portal, MCP und Statik.
+   */
+  status: 'draft' | 'published';
+  scope: 'global' | 'system';
+  designSystem?: (number | null) | DesignSystem;
+  /**
+   * Optional: ID des mitgelieferten oder kopierten Skills, aus dem diese Fassung entstand.
+   */
+  baseSkillId?: string | null;
+  /**
+   * Inhalts-Hash aller Dateien; wird beim Speichern gesetzt.
+   */
+  revision?: string | null;
+  files?:
+    | {
+        path: string;
+        content: string;
+        /**
+         * Wird beim Speichern aus dem Inhalt berechnet.
+         */
+        sha256?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
  * Optional: Installierte Bibliothek für ein Handbuch bereitstellen. Erst eine ausdrückliche Auswahl auf einer Seite stellt die Verknüpfung her. Änderungen am Standard verändern keine bestehenden Seiten.
  *
  * This interface was referenced by `Config`'s JSON-Schema
@@ -1033,6 +1229,14 @@ export interface PayloadLockedDocument {
     | ({
         relationTo: 'seed-tombstones';
         value: number | SeedTombstone;
+      } | null)
+    | ({
+        relationTo: 'catalogue-categories';
+        value: number | CatalogueCategory;
+      } | null)
+    | ({
+        relationTo: 'authoring-skills';
+        value: number | AuthoringSkill;
       } | null)
     | ({
         relationTo: 'contract-bindings';
@@ -1159,6 +1363,7 @@ export interface DesignSystemsSelect<T extends boolean = true> {
       };
   theme?: T;
   home?: T;
+  guidance?: T;
   updatedAt?: T;
   createdAt?: T;
 }
@@ -1294,6 +1499,7 @@ export interface PagesSelect<T extends boolean = true> {
                   };
               source?: T;
               blockId?: T;
+              sectionKey?: T;
               id?: T;
               blockName?: T;
             };
@@ -1319,6 +1525,7 @@ export interface PagesSelect<T extends boolean = true> {
                   };
               source?: T;
               blockId?: T;
+              sectionKey?: T;
               id?: T;
               blockName?: T;
             };
@@ -1346,6 +1553,7 @@ export interface PagesSelect<T extends boolean = true> {
                   };
               source?: T;
               blockId?: T;
+              sectionKey?: T;
               id?: T;
               blockName?: T;
             };
@@ -1365,6 +1573,7 @@ export interface PagesSelect<T extends boolean = true> {
                   };
               source?: T;
               blockId?: T;
+              sectionKey?: T;
               id?: T;
               blockName?: T;
             };
@@ -1388,6 +1597,7 @@ export interface PagesSelect<T extends boolean = true> {
                   };
               source?: T;
               blockId?: T;
+              sectionKey?: T;
               id?: T;
               blockName?: T;
             };
@@ -1419,6 +1629,7 @@ export interface PagesSelect<T extends boolean = true> {
               behavior?: T;
               source?: T;
               blockId?: T;
+              sectionKey?: T;
               id?: T;
               blockName?: T;
             };
@@ -1469,6 +1680,7 @@ export interface PagesSelect<T extends boolean = true> {
                   };
               source?: T;
               blockId?: T;
+              sectionKey?: T;
               id?: T;
               blockName?: T;
             };
@@ -1484,6 +1696,7 @@ export interface PagesSelect<T extends boolean = true> {
               alternativeTitle?: T;
               alternativeText?: T;
               blockId?: T;
+              sectionKey?: T;
               id?: T;
               blockName?: T;
             };
@@ -1497,6 +1710,7 @@ export interface PagesSelect<T extends boolean = true> {
               alternativeTitle?: T;
               alternativeText?: T;
               blockId?: T;
+              sectionKey?: T;
               id?: T;
               blockName?: T;
             };
@@ -1508,6 +1722,7 @@ export interface PagesSelect<T extends boolean = true> {
               preview?: T;
               pageSlug?: T;
               blockId?: T;
+              sectionKey?: T;
               id?: T;
               blockName?: T;
             };
@@ -1520,6 +1735,7 @@ export interface PagesSelect<T extends boolean = true> {
               source?: T;
               revision?: T;
               blockId?: T;
+              sectionKey?: T;
               id?: T;
               blockName?: T;
             };
@@ -1532,6 +1748,7 @@ export interface PagesSelect<T extends boolean = true> {
               source?: T;
               revision?: T;
               blockId?: T;
+              sectionKey?: T;
               id?: T;
               blockName?: T;
             };
@@ -1553,6 +1770,7 @@ export interface PagesSelect<T extends boolean = true> {
               caption?: T;
               source?: T;
               blockId?: T;
+              sectionKey?: T;
               id?: T;
               blockName?: T;
             };
@@ -1570,6 +1788,7 @@ export interface PagesSelect<T extends boolean = true> {
                     id?: T;
                   };
               blockId?: T;
+              sectionKey?: T;
               id?: T;
               blockName?: T;
             };
@@ -1578,6 +1797,7 @@ export interface PagesSelect<T extends boolean = true> {
           | {
               body?: T;
               blockId?: T;
+              sectionKey?: T;
               id?: T;
               blockName?: T;
             };
@@ -1588,6 +1808,7 @@ export interface PagesSelect<T extends boolean = true> {
               image?: T;
               explanation?: T;
               blockId?: T;
+              sectionKey?: T;
               id?: T;
               blockName?: T;
             };
@@ -1595,6 +1816,16 @@ export interface PagesSelect<T extends boolean = true> {
   template?:
     | T
     | {
+        notes?: T;
+        overview?:
+          | T
+          | {
+              purpose?: T;
+              start?: T;
+              examples?: T;
+              boundaries?: T;
+              sources?: T;
+            };
         foundation?:
           | T
           | {
@@ -1602,6 +1833,15 @@ export interface PagesSelect<T extends boolean = true> {
               roles?: T;
               source?: T;
               accessibility?: T;
+            };
+        guide?:
+          | T
+          | {
+              task?: T;
+              example?: T;
+              rules?: T;
+              states?: T;
+              sources?: T;
             };
         layout?:
           | T
@@ -1625,10 +1865,14 @@ export interface PagesSelect<T extends boolean = true> {
           | T
           | {
               usage?: T;
+              example?: T;
               anatomy?: T;
+              variants?: T;
               states?: T;
-              accessibility?: T;
-              verification?: T;
+              labels?: T;
+              keyboard?: T;
+              semantics?: T;
+              sources?: T;
             };
       };
   externalLinks?:
@@ -1675,6 +1919,11 @@ export interface PagesSelect<T extends boolean = true> {
       };
   system?: T;
   profileChapterKey?: T;
+  structureRole?: T;
+  chapterRole?: T;
+  pathMode?: T;
+  authoringSkillMode?: T;
+  authoringSkill?: T;
   presentation?:
     | T
     | {
@@ -1682,6 +1931,14 @@ export interface PagesSelect<T extends boolean = true> {
         version?: T;
       };
   searchMetadata?: T;
+  catalogue?:
+    | T
+    | {
+        category?: T;
+        description?: T;
+        keywords?: T;
+        shape?: T;
+      };
   updatedAt?: T;
   createdAt?: T;
   _status?: T;
@@ -1756,6 +2013,42 @@ export interface SeedTombstonesSelect<T extends boolean = true> {
   deletedAt?: T;
   deletedBy?: T;
   counts?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "catalogue-categories_select".
+ */
+export interface CatalogueCategoriesSelect<T extends boolean = true> {
+  key?: T;
+  title?: T;
+  hint?: T;
+  order?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "authoring-skills_select".
+ */
+export interface AuthoringSkillsSelect<T extends boolean = true> {
+  skillId?: T;
+  title?: T;
+  description?: T;
+  status?: T;
+  scope?: T;
+  designSystem?: T;
+  baseSkillId?: T;
+  revision?: T;
+  files?:
+    | T
+    | {
+        path?: T;
+        content?: T;
+        sha256?: T;
+        id?: T;
+      };
   updatedAt?: T;
   createdAt?: T;
 }

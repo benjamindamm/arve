@@ -1,5 +1,6 @@
 import {pagePath} from '../src/docs/systems.ts'
 import {snapshotData} from '../src/docs/snapshot-data.ts'
+import {normalizeSnapshot} from '../src/docs/snapshot-format.ts'
 import { cp, mkdir, readFile, rm, symlink, writeFile } from 'node:fs/promises'
 import path from 'node:path'
 
@@ -7,9 +8,9 @@ const root = process.cwd(), stage = path.join(root, '.runtime/static-site')
 const basePath = process.env.ARVE_BASE_PATH ?? '/arve'
 if (!/^(?:\/[a-zA-Z0-9_-]+)*$/.test(basePath)) throw Error('Invalid ARVE_BASE_PATH')
 const snapshotFile = process.env.ARVE_STATIC_SNAPSHOT ? path.resolve(process.env.ARVE_STATIC_SNAPSHOT) : path.resolve('scripts/content/handbook-snapshot.json')
-const snapshot = JSON.parse(await readFile(snapshotFile,'utf8'))
-const seeds = snapshot.format === 2 ? snapshot.systems : [{pages: snapshot.pages}]
-if (![1,2].includes(snapshot.format) || !seeds.length || seeds.some(seed => !seed.pages.length || seed.pages.some(page => page._status !== 'published'))) throw Error('Expected an explicit published handbook snapshot')
+const snapshot = normalizeSnapshot(JSON.parse(await readFile(snapshotFile,'utf8')))
+const publishedPages = snapshot.systems.flatMap(seed => seed.pages).filter(page => page._status === 'published')
+if (!publishedPages.length) throw Error('Expected an explicit published handbook snapshot')
 await rm(stage,{recursive:true,force:true})
 await mkdir(stage,{recursive:true})
 await cp('src',path.join(stage,'src'),{recursive:true})
@@ -37,7 +38,7 @@ await rm(path.join(stage,'src/app/(payload)'),{recursive:true})
 await rm(path.join(stage,'src/app/mcp'),{recursive:true})
 await rm(path.join(stage,'src/app/(docs)/docs'),{recursive:true})
 // Dynamic download endpoints become immutable files in public/.
-for(const suffix of ['systems/[system]/components/[component]/files','systems/[system]/components/[component]/assets','systems/[system]/resources','systems/shadcn/beispiele/rechnungen/[id]/pdf']) await rm(path.join(stage,'src/app/(docs)',suffix),{recursive:true})
+for(const suffix of ['systems/[system]/components/[component]/files','systems/[system]/components/[component]/assets','systems/[system]/resources','systems/[system]/beispiele/rechnungen/[id]/pdf']) await rm(path.join(stage,'src/app/(docs)',suffix),{recursive:true})
 const home = path.join(stage,'src/app/(docs)/page.tsx')
 const homeSource = await readFile(home,'utf8')
 if(!homeSource.includes("export const dynamic = 'force-dynamic'"))throw Error('Review static home route configuration')
@@ -69,7 +70,8 @@ const params = [
   ['systems/[system]/page.tsx',entries.map(({system})=>({system:system.slug}))],
   ['systems/[system]/[...section]/page.tsx',sectionParams],
   ['systems/[system]/components/[component]/page.tsx',componentParams],
-  ['systems/shadcn/beispiele/rechnungen/[id]/page.tsx',['RE-1048','RE-1047','RE-1046','RE-1045','RE-1044'].map(id=>({id}))],
+  ['systems/[system]/beispiele/rechnungen/page.tsx',entries.filter(({pages})=>pages.some(page=>JSON.stringify(page.content??[]).includes('/beispiele/rechnungen'))).map(({system})=>({system:system.slug}))],
+  ['systems/[system]/beispiele/rechnungen/[id]/page.tsx',entries.filter(({pages})=>pages.some(page=>JSON.stringify(page.content??[]).includes('/beispiele/rechnungen'))).flatMap(({system})=>['RE-1048','RE-1047','RE-1046','RE-1045','RE-1044'].map(id=>({system:system.slug,id})))],
 ]
 for(const [relative,values]of params) {
   const file=path.join(stage,'src/app/(docs)',relative)

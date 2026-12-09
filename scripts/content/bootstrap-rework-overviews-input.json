@@ -1,0 +1,128 @@
+{
+  "system": "bootstrap",
+  "pages": [
+    {
+      "slug": "bootstrap-grundlagen",
+      "title": "Grundlagen",
+      "pageType": "foundation",
+      "structureRole": "chapter",
+      "chapterRole": "foundation",
+      "summary": "Bootstrap 5.3.9 als zweites Referenzsystem: Herkunft, Geltungsbereich und Prüfumfang.",
+      "skill": null,
+      "template": {
+        "notes": "role\n\nRolle im Handbuch Bootstrap liefert fertige Klassen und JavaScript-Verhalten. Die Redaktion entscheidet, welche Varianten zulässig sind, wie Fehler und leere Zustände aussehen und welche Texte eine Aktion begleiten. Weil keine Contract-Dateien hinterlegt sind, beschreiben die Seiten Bedeutung und Verhalten direkt. Es gibt keine technische Schnittstellenbeschreibung und keine Revisionsbindung an eine Contract-Bibliothek.\n\naccessibility\n\nBarrierefreiheit Bootstrap liefert Semantik für viele Komponenten, aber keine Konformitätsgarantie. Fokusführung, Beschriftung und Fehlermeldungen bleiben Aufgaben der Anwendung. Jede Komponentenseite nennt die wichtigsten Tastatur- und ARIA-Punkte. Prüfungen erfolgen mit Tastatur, Zoom und Hilfsmitteln; automatische Kontrastprüfungen ersetzen keine Bedienprüfung.\n\nverification\n\nPrüfumfang Der Bestand ist über den Referenz-Seed reproduzierbar: 30 Komponentenbeispiele liegen als versioniertes Paket vor, alle Seiten werden über Suche, Portal und MCP ausgeliefert. Ein Systemwechsel zeigt, dass Contract-Dateien optional sind.",
+        "overview": {},
+        "foundation": {
+          "purpose": "Bootstrap ist ein CSS- und JavaScript-Framework für responsive Weboberflächen. Arve dokumentiert 5.3.9 als zweites Design-System neben shadcn und verwendet dabei bewusst keine UI Contracts . Die Dokumentation beschreibt die Standardbibliothek, nicht einen eigenen Theme-Build. Anpassungen über Sass-Variablen sind möglich, solange die hier beschriebenen Bedeutungen erhalten bleiben.\n\nGeltungsbereich Verbindlich sind Komponenten, Utilities und Verhalten der Version 5.3.9. Beispiele laufen offline aus einem gebündelten Paket; es gibt keinen CDN-Zwang und keine Laufzeitinstallation aus dem Netz. Icons stammen aus dem getrennten Projekt Bootstrap Icons und werden nur bei ausdrücklicher Verwendung erwartet. Nicht Teil dieses Systems sind eigene React-, Angular- oder Vue-Portierungen.",
+          "roles": "",
+          "source": "Version und Quellen Referenzversion: Bootstrap 5.3.9, Lizenz MIT. Dokumentation: getbootstrap.com/docs/5.3 . Quellstand: github.com/twbs/bootstrap beim Tag v5.3.9 . Icons: Bootstrap Icons 1.13.2, ebenfalls MIT.",
+          "accessibility": ""
+        },
+        "guide": {},
+        "layout": {},
+        "pattern": {},
+        "component": {}
+      },
+      "blocks": []
+    },
+    {
+      "slug": "bootstrap-komponenten",
+      "title": "Komponenten",
+      "pageType": "overview",
+      "structureRole": "chapter",
+      "chapterRole": "component",
+      "summary": "30 dokumentierte Bootstrap-Komponenten mit gebündelten Beispielen.",
+      "skill": null,
+      "template": {
+        "notes": "list\n\nÜbersicht Button Form Control Select Checks und Radios Card Alert Badge Navbar Modal Table Accordion Toast Pagination Breadcrumb Button Group Carousel Collapse Dropdowns List Group Navs und Tabs Offcanvas Placeholders Popovers Progress Scrollspy Spinners Tooltips Range Input Group Floating Labels",
+        "overview": {
+          "purpose": "Komponenten Jede Seite beschreibt Einsatz, Aufbau, Zustände und Barrierefreiheit. Das Beispiel stammt aus dem Paket dev.arve.bootstrap-examples@1.0.0 ; es ist keine allgemeine Freigabe für jeden Kontext.",
+          "start": "",
+          "examples": "",
+          "boundaries": "",
+          "sources": ""
+        },
+        "foundation": {},
+        "guide": {},
+        "layout": {},
+        "pattern": {},
+        "component": {}
+      },
+      "blocks": []
+    },
+    {
+      "slug": "bootstrap-layouts",
+      "title": "Seitenlayouts",
+      "pageType": "overview",
+      "structureRole": "chapter",
+      "chapterRole": "layout",
+      "summary": "Raster, Seitenrahmen und typische Anordnungen.",
+      "skill": null,
+      "template": {
+        "notes": "list\n\nÜbersicht Container und Grid Seitenlayout Dashboard Formular-Layout",
+        "overview": {
+          "purpose": "Seitenlayouts Layoutseiten beschreiben Bereiche, Breiten und Umbruch. Sie sind keine fertigen Screens und keine Vorgabe für jede Anwendung.",
+          "start": "",
+          "examples": "",
+          "boundaries": "",
+          "sources": ""
+        },
+        "foundation": {},
+        "guide": {},
+        "layout": {},
+        "pattern": {},
+        "component": {}
+      },
+      "blocks": []
+    },
+    {
+      "slug": "bootstrap-patterns",
+      "title": "UX-Patterns",
+      "pageType": "overview",
+      "structureRole": "chapter",
+      "chapterRole": "pattern",
+      "summary": "Wiederkehrende Aufgaben mit Bootstrap-Komponenten.",
+      "skill": null,
+      "template": {
+        "notes": "list\n\nÜbersicht Formulare und Validierung Suchen und Filtern Feedback und Rückmeldung Navigation",
+        "overview": {
+          "purpose": "UX-Patterns Patterns verbinden mehrere Komponenten zu einer Aufgabe. Sie beschreiben den Ablauf, typische Zustände und die Prüfpunkte, nicht eine fertige Implementierung.",
+          "start": "",
+          "examples": "",
+          "boundaries": "",
+          "sources": ""
+        },
+        "foundation": {},
+        "guide": {},
+        "layout": {},
+        "pattern": {},
+        "component": {}
+      },
+      "blocks": []
+    },
+    {
+      "slug": "bootstrap-uebersicht",
+      "title": "Bootstrap",
+      "pageType": "overview",
+      "structureRole": "home",
+      "summary": "Zweites Referenzsystem: Bootstrap 5.3.9 ohne UI Contracts, mit gebündelten Beispielen.",
+      "skill": null,
+      "template": {
+        "notes": "boundaries\n\nGrenzen Die Dokumentation ist eine Referenz, keine Freigabe für jeden Einsatz. Eigene Themes, fremde Komponenten und projektspezifische Regeln brauchen eine eigene Prüfung. Bootstrap-Icons sind ein separates Paket.",
+        "overview": {
+          "purpose": "Bootstrap als zweites System Dieses Handbuch dokumentiert Bootstrap 5.3.9 parallel zu shadcn. Es zeigt, dass Arve mehrere Design-Systeme mit eigenen Inhalten, Beispielen und Löschwegen führen kann. Bewusst ohne UI Contracts : Es gibt keine Contract-Dateien und keine Revisionsbindung. Die Seiten beschreiben Bedeutung und Verhalten direkt.\n\nEinstieg Grundlagen – Herkunft, Version und Geltungsbereich. Farben , Typografie und Abstände . Komponenten – 30 dokumentierte Bausteine mit Beispielen. Formulare und Validierung als durchgehendes Pattern.",
+          "start": "",
+          "examples": "Beispiele Die Beispiele laufen aus dem Paket dev.arve.bootstrap-examples@1.0.0 und werden offline ausgeliefert. Jede Komponentenseite bindet genau einen Eintrag; ohne erreichbare Beispielorigin bleibt die Textalternative sichtbar.",
+          "boundaries": "",
+          "sources": ""
+        },
+        "foundation": {},
+        "guide": {},
+        "layout": {},
+        "pattern": {},
+        "component": {}
+      },
+      "blocks": []
+    }
+  ]
+}

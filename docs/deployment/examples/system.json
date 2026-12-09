@@ -1,39 +1,62 @@
 {
-  "format": 1,
-  "system": {
-    "slug": "mein-system",
-    "name": "Mein Design-System",
-    "description": "Eigene Inhalte als Ausgangspunkt für die Redaktion.",
-    "theme": "neutral",
-    "home": "mein-system-start"
-  },
-  "pages": [
+  "format": 3,
+  "capturedAt": "2026-12-09T14:28:47.205Z",
+  "systems": [
     {
-      "slug": "mein-system-start",
-      "title": "Handbuch",
-      "pageType": "overview",
-      "order": 0,
-      "summary": "Grundlagen für unser Design-System.",
-      "homeTemplate": {"foundations": {"primary": "mein-system-farben"}},
-      "content": []
-    },
-    {
-      "slug": "mein-system-farben",
-      "title": "Farbe",
-      "pageType": "foundation",
-      "parent": "mein-system-start",
-      "order": 10,
-      "summary": "Hier werden die eigenen Farbrollen ausgearbeitet.",
-      "template": {"foundation": {"purpose": "Farben nach ihrer Aufgabe einsetzen."}},
-      "externalLinks": [{"type": "documentation", "label": "Eigene Quelle", "url": "https://example.org/designs"}],
-      "content": [{
-        "blockType": "study",
-        "kind": "colors",
-        "title": "Farbrollen festlegen",
-        "explanation": "Vor der Veröffentlichung die eigenen Farbrollen und ihre Kontraste ergänzen."
-      }]
+      "system": {
+        "slug": "mein-system",
+        "name": "Mein Design-System",
+        "description": "Eigene Inhalte als Ausgangspunkt für die Redaktion.",
+        "theme": "neutral",
+        "home": "mein-system-start"
+      },
+      "pages": [
+        {
+          "slug": "mein-system-start",
+          "title": "Handbuch",
+          "pageType": "overview",
+          "order": 0,
+          "summary": "Grundlagen für unser Design-System.",
+          "homeTemplate": {
+            "foundations": {
+              "primary": "mein-system-farben"
+            }
+          },
+          "content": []
+        },
+        {
+          "slug": "mein-system-farben",
+          "title": "Farbe",
+          "pageType": "foundation",
+          "parent": "mein-system-start",
+          "order": 10,
+          "summary": "Hier werden die eigenen Farbrollen ausgearbeitet.",
+          "template": {
+            "foundation": {
+              "purpose": "Farben nach ihrer Aufgabe einsetzen."
+            }
+          },
+          "externalLinks": [
+            {
+              "type": "documentation",
+              "label": "Eigene Quelle",
+              "url": "https://example.org/designs"
+            }
+          ],
+          "content": [
+            {
+              "blockType": "study",
+              "kind": "colors",
+              "title": "Farbrollen festlegen",
+              "explanation": "Vor der Veröffentlichung die eigenen Farbrollen und ihre Kontraste ergänzen."
+            }
+          ]
+        }
+      ],
+      "implementations": []
     }
   ],
-  "implementations": [],
+  "catalogueCategories": [],
+  "authoringSkills": [],
   "media": []
 }

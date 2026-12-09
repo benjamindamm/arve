@@ -1,7 +1,10 @@
 import type { DesignSystem, Page, Implementation } from '../payload-types'
 import type { PublishedModuleState } from '../modules/publication-state'
 
+export type CatalogueCategory = {id: number; key: string; title: string; hint?: string | null; order: number}
+
 export interface DocumentationData {
+  catalogueCategories(): Promise<CatalogueCategory[]>
   systems(): Promise<DesignSystem[]>
   pages(system: DesignSystem): Promise<Page[]>
   page(system: DesignSystem, selector: {component:string} | {slugs:string[]} | {id:number}): Promise<Page | undefined>

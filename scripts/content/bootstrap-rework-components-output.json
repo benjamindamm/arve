@@ -1,0 +1,515 @@
+{
+  "system": "bootstrap",
+  "pages": [
+    {
+      "slug": "bootstrap-accordion",
+      "template": {
+        "component": {
+          "usage": "Ein Accordion ordnet gleichrangige Abschnitte, die nicht alle gleichzeitig gebraucht werden, etwa Antworten auf häufige Fragen oder Einstellungen. Inhalte, die immer gelten, gehören nicht in ein zugeklapptes Panel, weil sie sonst leicht übersehen werden.",
+          "example": "Das Beispiel zeigt zwei Abschnitte mit genau einer offenen Antwort.",
+          "anatomy": "Jeder Abschnitt besteht aus einer Schaltfläche im Kopf und einem aufklappbaren Bereich. Die Schaltfläche enthält die vollständige Überschrift, nicht nur ein Symbol.",
+          "variants": "Eine rahmenlose Ausführung entfernt die äusseren Rahmen für eine ruhigere Einbettung. Eine Ausführung hält immer nur einen Abschnitt offen, weil sich die Abschnitte gegenseitig schliessen.",
+          "states": "Die Schaltfläche beschreibt, ob ihr Bereich offen ist, und ist eindeutig mit ihm verknüpft. Beim Öffnen bleibt der Fokus auf der Schaltfläche. Der Inhalt bleibt ohne JavaScript lesbar, wenn er zu Beginn sichtbar ist oder eine Alternative angeboten wird.",
+          "labels": "",
+          "keyboard": "Enter und Leertaste schalten den Abschnitt. Innerhalb des geöffneten Bereichs gelten die normalen Fokusregeln; der Bereich ist kein Dialog.",
+          "semantics": "Die Überschriftenebene bleibt über alle Abschnitte konsistent, damit die Struktur auch ohne Darstellung verständlich bleibt.",
+          "sources": ""
+        },
+        "notes": ""
+      }
+    },
+    {
+      "slug": "bootstrap-alert",
+      "template": {
+        "component": {
+          "usage": "Alerts kommunizieren einen Zustand, der für die aktuelle Aufgabe wichtig ist, und stehen im Inhaltsfluss statt schwebend. Ein Alert ersetzt weder die Feldvalidierung noch einen Dialog.",
+          "example": "Das Beispiel zeigt Information, Warnung, einen schliessbaren Fehler und eine Erfolgsmeldung.",
+          "anatomy": "Ein Alert trägt eine kurze Aussage und eine seiner Bedeutung entsprechende Darstellung; die Variante folgt dem Zweck, nicht der gewünschten Farbe. Die schliessbare Ausführung ergänzt eine Schliessen-Schaltfläche.",
+          "variants": "Vier Varianten decken ergänzende Information, Aufmerksamkeit, Fehler und bestätigte Ergebnisse ab.",
+          "states": "Ein Fehler bleibt sichtbar, bis er behoben oder bewusst geschlossen wird. Schliessbare Alerts behalten ihren Inhalt in der Textalternative, wenn sie erneut erscheinen können. Erfolgsmeldungen dürfen verschwinden, Fehler nicht automatisch ausblenden.",
+          "labels": "",
+          "keyboard": "",
+          "semantics": "Statische Hinweise werden unaufdringlich angekündigt, Fehler mit Handlungsbedarf dringlicher. Farbe wird immer durch Symbol oder Text ergänzt; die Schliessen-Schaltfläche hat einen zugänglichen Namen.",
+          "sources": ""
+        },
+        "notes": ""
+      }
+    },
+    {
+      "slug": "bootstrap-badge",
+      "template": {
+        "component": {
+          "usage": "Badges markieren Status oder Zähler. Sie sind kurz, statisch und nicht interaktiv; für ausführlichere Status gehört ein lesbarer Text in die Nähe.",
+          "example": "Das Beispiel zeigt Statusmarken in einer Überschrift und in einer Schaltfläche.",
+          "anatomy": "Die Marke sitzt direkt am Text, den sie ergänzt. In Überschriften skaliert sie mit der Schrift; für eine ruhigere Darstellung wird eine kleinere Schriftgrösse gesetzt. Zähler in Schaltflächen dürfen die Beschriftung nicht verdrängen.",
+          "variants": "Eine gefüllte Darstellung setzt Fläche und passende Textfarbe, eine pillenförmige betont die Markenform.",
+          "states": "Statusfarben brauchen eine feste Bedeutung im System, etwa offen, geprüft oder abgelehnt. Ein Badge ist weder Link noch Filter; wirkt es bedienbar, muss es bedienbar sein.",
+          "labels": "Bei Zählern nennt der umgebende Text, was gezählt wird.",
+          "keyboard": "",
+          "semantics": "Der Text der Marke wird vorgelesen; rein dekorative Marken werden für Assistenztechnik ausgeblendet.",
+          "sources": ""
+        },
+        "notes": ""
+      }
+    },
+    {
+      "slug": "bootstrap-breadcrumb",
+      "template": {
+        "component": {
+          "usage": "Ein Breadcrumb zeigt den Pfad in einer Hierarchie und ermöglicht den Sprung zu übergeordneten Ebenen. Er ersetzt weder die Hauptnavigation noch die Zurück-Aktion des Browsers.",
+          "example": "Das Beispiel zeigt den Pfad Übersicht → Dokumente → Jahresbericht.",
+          "anatomy": "Der Pfad besteht aus einer Folge von Einträgen; die aktuelle Seite ist markiert und kein Link. Trennzeichen sind dekorativ und werden nicht vorgelesen. Die Reihenfolge entspricht der Hierarchie, nicht der Besuchshistorie.",
+          "variants": "",
+          "states": "Auf schmalen Ansichten darf der Pfad gekürzt werden, die übergeordneten Ebenen bleiben erreichbar. Lange Seitentitel werden gekürzt; der vollständige Titel bleibt über den Link oder die Seite erreichbar.",
+          "labels": "",
+          "keyboard": "Die Links sind per Tab erreichbar; das letzte Element ist kein Link.",
+          "semantics": "Der Breadcrumb ist ein benannter Navigationsbereich, und die aktuelle Seite ist eindeutig markiert.",
+          "sources": ""
+        },
+        "notes": ""
+      }
+    },
+    {
+      "slug": "bootstrap-button",
+      "template": {
+        "component": {
+          "usage": "Buttons lösen eine Aktion aus; für Navigation wird ein Link verwendet. Pro Abschnitt gibt es eine primäre Aktion, sekundäre und tertiäre Aktionen treten zurück.",
+          "example": "Das Beispiel zeigt Varianten, Grössen und den deaktivierten Zustand.",
+          "anatomy": "",
+          "variants": "Die primäre Variante trägt die eine Hauptaktion, die sekundäre eine gleichrangige Alternative. Eine konturierte Variante wirkt zurückhaltend auf ruhigen Flächen, eine linkartige sieht wie ein Link aus, verhält sich aber wie eine Schaltfläche. Kleine und grosse Ausführungen ändern Innenabstand und Schriftgrösse; die Standardgrösse bleibt der Regelfall, und ein Formular verwendet höchstens eine primär gefüllte Schaltfläche.",
+          "states": "Ein deaktivierter Button wirkt abgeschwächt und nimmt keine Klicks an; der Grund steht in der Nähe. Laufende Aktionen zeigen Text wie „Wird gespeichert …“ und verhindern Mehrfachklicks. Umschaltbare Schaltflächen machen ihren Zustand für Assistenztechnik erkennbar; die Darstellung allein reicht nicht.",
+          "labels": "Die Beschriftung nennt die Folge, nicht das Werkzeug: „Bestellung aufgeben“ statt „Absenden“. Icons erhalten eine Textalternative oder sind als dekorativ ausgezeichnet.",
+          "keyboard": "Buttons sind per Tab erreichbar und reagieren auf Enter und Leertaste. Der Fokusring bleibt sichtbar.",
+          "semantics": "",
+          "sources": ""
+        },
+        "notes": ""
+      }
+    },
+    {
+      "slug": "bootstrap-button-group",
+      "template": {
+        "component": {
+          "usage": "Eine Button Group fasst gleichrangige Aktionen zusammen oder bildet eine Umschaltgruppe. Einzelne, unabhängige Aktionen bleiben besser getrennte Buttons.",
+          "example": "Das Beispiel zeigt eine Gruppe gleicher Aktionen und eine Werkzeugleiste.",
+          "anatomy": "Die Schaltflächen sind ohne doppelte Innenränder verbunden. Eine Werkzeugleiste kombiniert mehrere Gruppen mit Abstand.",
+          "variants": "Eine kleinere und eine grössere Ausführung ändern die Grösse der verbundenen Schaltflächen.",
+          "states": "Umschaltbare Gruppen kennzeichnen den gedrückten Zustand für Assistenztechnik. Ist genau eine Option aktiv, sind Radios oder Tabs die passendere Semantik. Deaktivierte Gruppen nennen den Grund in der Nähe.",
+          "labels": "",
+          "keyboard": "Jede Schaltfläche bleibt per Tab erreichbar und hat eine eigene Beschriftung.",
+          "semantics": "Die Gruppe ist kein Menü; die visuelle Verbindung ersetzt keine semantische Gruppe.",
+          "sources": ""
+        },
+        "notes": ""
+      }
+    },
+    {
+      "slug": "bootstrap-card",
+      "template": {
+        "component": {
+          "usage": "Eine Card bündelt zusammengehörige Information, die auch ohne Card als Gruppe erkennbar wäre. Sie ist kein Standardbehälter für jeden Abschnitt; freier Raum und Ausrichtung reichen oft.",
+          "example": "Das Beispiel zeigt Kopf, Inhalt, Aktion und Fuss.",
+          "anatomy": "Kopf, Inhalt und Fuss bilden die Bereiche; der Fuss ist optional. Der Titel ist eine Überschrift passender Ebene. Eine Card enthält höchstens eine primäre Aktion, Bilder haben eine feste Proportion und einen Alternativtext, Listen kommen ohne zusätzlichen Rahmen aus.",
+          "variants": "",
+          "states": "Auswählbare Cards brauchen einen klaren Auswahlzustand und Tastaturbedienung; die ganze Fläche als Klickziel ist bequem, aber nur mit korrekter Rolle. Ladezustände zeigen die Struktur, nicht nur einen Spinner.",
+          "labels": "",
+          "keyboard": "Klickbare Cards sind per Tastatur bedienbar; verschachtelte interaktive Elemente bleiben getrennt erreichbar.",
+          "semantics": "Die Card ist kein semantisches Landmark; Überschriften ordnen den Inhalt ein. Klickbare Cards enthalten einen echten Link oder Button.",
+          "sources": ""
+        },
+        "notes": ""
+      }
+    },
+    {
+      "slug": "bootstrap-carousel",
+      "template": {
+        "component": {
+          "usage": "Ein Carousel zeigt mehrere gleichrangige Inhalte nacheinander. Es ist kein Ort für kritische Information, die ohne Interaktion verstanden werden muss.",
+          "example": "Das Beispiel zeigt drei Folien mit Zurück und Weiter sowie Punkten.",
+          "anatomy": "Die Folien liegen in einem gemeinsamen Bereich. Steuerelemente sind benannt, die Punkte benennen ihr Ziel. Automatisches Wechseln kann beim Laden starten.",
+          "variants": "",
+          "states": "Automatisches Wechseln pausiert bei Fokus und Hover. Bei reduzierter Bewegung bleibt eine statische Darstellung. Die aktuelle Folie ist für Assistenztechnik erkennbar.",
+          "labels": "",
+          "keyboard": "Pfeiltasten wechseln die Folie, wenn das Carousel fokussiert ist. Bei automatischem Lauf ist ein Pause-Knopf Pflicht; Inhalte ausserhalb der aktiven Folie bleiben nicht fokussierbar.",
+          "semantics": "",
+          "sources": ""
+        },
+        "notes": ""
+      }
+    },
+    {
+      "slug": "bootstrap-checks-radios",
+      "template": {
+        "component": {
+          "usage": "Checkboxen wählen null bis viele Optionen, Radios genau eine aus einer Gruppe. Ein Switch schaltet eine Einstellung sofort um und ist keine Alternative für eine Bestätigung vor dem Speichern.",
+          "example": "Das Beispiel zeigt eine Checkbox, einen Switch und eine Optionsgruppe.",
+          "anatomy": "Jede Option besteht aus einer Eingabe und einem verknüpften Label. Kurze Optionen stehen nebeneinander, eine Optionsgruppe ist als Gruppe zusammengefasst und benannt. Der Switch braucht eine eigene Rolle, sonst bleibt seine Bedeutung unklar.",
+          "variants": "",
+          "states": "Ausgewählt, nicht verfügbar und der unbestimmte Zustand sind sichtbar zu unterscheiden. Ein deaktivierter Switch braucht eine Begründung, wenn die Einstellung relevant bleibt. Die Auswahl wird nicht nur über Farbe kommuniziert; Kontrollkästchen und Text ändern sich mit.",
+          "labels": "Jedes Label ist anklickbar und mit seiner Option verknüpft. Fehlermeldungen betreffen die ganze Gruppe, nicht nur die erste Option.",
+          "keyboard": "Leertaste schaltet die fokussierte Option.",
+          "semantics": "Die Optionsgruppe ist als zusammengehörige Gruppe benannt.",
+          "sources": ""
+        },
+        "notes": ""
+      }
+    },
+    {
+      "slug": "bootstrap-collapse",
+      "template": {
+        "component": {
+          "usage": "Collapse zeigt oder verbirgt einen zusammenhängenden Bereich. Für mehrere gleichrangige Abschnitte ist ein Accordion übersichtlicher.",
+          "example": "Das Beispiel zeigt eine Schaltfläche, die einen Textbereich öffnet.",
+          "anatomy": "Die auslösende Schaltfläche beschreibt den Zustand des Bereichs und ist mit ihm verknüpft. Mehrere Auslöser können denselben Bereich steuern, wenn die Beziehung eindeutig bleibt.",
+          "variants": "",
+          "states": "Der Zustand bleibt ohne JavaScript lesbar, wenn der Inhalt zu Beginn sichtbar ist oder eine Alternative existiert. Beim Öffnen bleibt der Fokus auf dem Auslöser.",
+          "labels": "Die Schaltfläche enthält den vollständigen Text.",
+          "keyboard": "Enter und Leertaste schalten den Bereich.",
+          "semantics": "Der Bereich ist kein Dialog; Überschriften strukturieren seinen Inhalt.",
+          "sources": ""
+        },
+        "notes": ""
+      }
+    },
+    {
+      "slug": "bootstrap-dropdowns",
+      "template": {
+        "component": {
+          "usage": "Ein Dropdown bündelt mehrere Aktionen hinter einem Auslöser. Werden alle Optionen oft gebraucht, ist eine sichtbare Liste besser.",
+          "example": "Das Beispiel zeigt ein Aktionsmenü mit Trenner und deaktiviertem Eintrag.",
+          "anatomy": "Auslöser und Menü sind eindeutig verbunden. Einträge sind Links oder Schaltflächen, keine beliebigen Flächen; Trenner gruppieren Einträge, nicht verfügbare Einträge sind markiert.",
+          "variants": "",
+          "states": "Das Menü öffnet per Klick oder Tastatur und schliesst bei Esc und nach einer Auswahl. Der Fokus kehrt zum Auslöser zurück. Ein offenes Menü verdeckt keine kritischen Inhalte dauerhaft.",
+          "labels": "Menüpunkte tragen klare Verben und keine mehrdeutigen Icons.",
+          "keyboard": "Pfeiltasten bewegen den Fokus, Enter löst den Eintrag aus.",
+          "semantics": "Der Auslöser beschreibt, dass er ein Menü öffnet, und ob es gerade offen ist.",
+          "sources": ""
+        },
+        "notes": ""
+      }
+    },
+    {
+      "slug": "bootstrap-floating-labels",
+      "template": {
+        "component": {
+          "usage": "Floating Labels sparen Platz in kompakten Formularen. Sie ersetzen weder Hilfe noch Fehlertexte und eignen sich schlecht für lange Beschriftungen.",
+          "example": "Das Beispiel zeigt ein gefülltes und ein leeres Feld mit schwebender Beschriftung.",
+          "anatomy": "Das Feld wird von einem nachfolgenden Label begleitet. Der Platzhalter ist nötig, damit die Beschriftung schweben kann, und darf keine zusätzliche Information tragen.",
+          "variants": "",
+          "states": "Beschriftung und Wert überlappen nie. Fehler- und Hilfetexte stehen unter dem Feld. Bei automatischem Ausfüllen bleibt die Beschriftung sichtbar, und bei reduzierter Bewegung ist die Bewegung abgeschaltet.",
+          "labels": "Das Label bleibt mit dem Feld verknüpft und wird vorgelesen. Lange Beschriftungen werden nicht abgeschnitten.",
+          "keyboard": "",
+          "semantics": "",
+          "sources": ""
+        },
+        "notes": ""
+      }
+    },
+    {
+      "slug": "bootstrap-form-control",
+      "template": {
+        "component": {
+          "usage": "Das Form Control deckt Text-, E-Mail-, Passwort-, Zahlen- und Datumsfelder sowie mehrzeilige Texte ab. Jedes Feld braucht eine sichtbare Beschriftung; der Platzhalter ist kein Ersatz.",
+          "example": "Das Beispiel zeigt ein Feld mit Hilfe, ein mehrzeiliges Feld und ein Feld im Fehlerzustand.",
+          "anatomy": "Das Feld hat einen Innenabstand, eine feste Schriftgrösse und Zeilenhöhe, einen schmalen Rand und einen kleinen Radius. Der Fokus hebt den Rand farbig hervor und ergänzt einen Fokusring. Der Hilfetext steht unter dem Feld und ist mit ihm verknüpft; mehrzeilige Felder haben eine feste Zeilenzahl und wachsen nicht automatisch.",
+          "variants": "Einzeilig für kurze Werte, mehrzeilig für längere Texte. Fehler und Bestätigung sind eigene Darstellungen mit Meldung direkt am Feld.",
+          "states": "Nicht verfügbar ist nicht bearbeitbar, hat eine abgesetzte Fläche und keinen Fokus; nur lesbar bleibt lesbar und fokussierbar, ist aber nicht änderbar. Fehler erscheinen nach dem Absenden oder beim Verlassen des Feldes, nicht bei jedem Tastendruck, und nennen die Korrektur. Eine Bestätigung wird nur eingesetzt, wenn sie einen Nutzen hat.",
+          "labels": "Die sichtbare Beschriftung bleibt mit dem Feld verknüpft. Pflichtfelder werden im Text erklärt und ausgezeichnet; Autofill-Hinweise helfen beim Ausfüllen. Die Reihenfolge im Aufbau folgt der Lesereihenfolge, Fehler werden über einen Live-Bereich oder eine Zusammenfassung angekündigt.",
+          "keyboard": "",
+          "semantics": "",
+          "sources": ""
+        },
+        "notes": ""
+      }
+    },
+    {
+      "slug": "bootstrap-input-group",
+      "template": {
+        "component": {
+          "usage": "Eine Input Group verbindet ein Feld mit einer festen Ergänzung, etwa Währung, Einheit oder einer Aktion. Für erklärende Hilfe ist ein Hilfetext besser als ein Präfix.",
+          "example": "Das Beispiel zeigt ein Feld mit Präfix und eines mit angehängter Schaltfläche.",
+          "anatomy": "Zusatz und Feld bilden eine Einheit. Die Reihenfolge im Aufbau entspricht der sichtbaren Reihenfolge; mehrere Felder in einer Gruppe bleiben klar beschriftet.",
+          "variants": "",
+          "states": "Fehler und Hilfe betreffen das Feld, nicht den Zusatz. Die Gruppe bleibt bei Zoom und schmaler Ansicht bedienbar; Zusätze umbrechen nicht willkürlich.",
+          "labels": "Der Zusatz ist kein Ersatz für das Label, und die angehängte Schaltfläche hat einen eigenen Namen. Präfixe, die nur der Darstellung dienen, werden nicht als Teil des Werts vorgelesen.",
+          "keyboard": "",
+          "semantics": "",
+          "sources": ""
+        },
+        "notes": ""
+      }
+    },
+    {
+      "slug": "bootstrap-list-group",
+      "template": {
+        "component": {
+          "usage": "Eine List Group zeigt zusammengehörige Einträge, optional mit Aktion, Status oder Badge. Für einfache Aufzählungen genügt eine Liste ohne Rahmen.",
+          "example": "Das Beispiel zeigt aktive, normale und deaktivierte Einträge mit Badge.",
+          "anatomy": "Die Einträge folgen einander in einer gemeinsamen Fläche. Aktionen sind Links oder Schaltflächen; Badges sitzen am Zeilenende, Zusatztext bleibt lesbar.",
+          "variants": "",
+          "states": "Der aktive Eintrag ist nicht nur farblich markiert, deaktivierte Einträge bleiben semantisch erkennbar. Die Reihenfolge folgt der Aufgabe, nicht der Aktualisierung.",
+          "labels": "Status wird durch Text ergänzt, nicht nur durch Farbe.",
+          "keyboard": "",
+          "semantics": "Je nach Inhalt ist die Liste geordnet, ungeordnet oder eine Gruppe von Links; klickbare Zeilen enthalten einen echten Link.",
+          "sources": ""
+        },
+        "notes": ""
+      }
+    },
+    {
+      "slug": "bootstrap-modal",
+      "template": {
+        "component": {
+          "usage": "Ein Modal unterbricht den Ablauf für eine Entscheidung, die nicht aufgeschoben werden kann. Für lange Formulare ist eine eigene Seite besser, für ergänzende Information ein Disclosure oder eine Detailansicht.",
+          "example": "Das Beispiel zeigt einen Bestätigungsdialog mit Abbrechen und Veröffentlichen.",
+          "anatomy": "Kopf, Inhalt und Fuss bilden den Dialog; Titel und erklärender Text sind mit ihm verknüpft. Die primäre Aktion steht rechts, die abbrechende Aktion links davon.",
+          "variants": "Grössere Ausführungen bieten mehr Platz, eine Vollbildvariante füllt den sichtbaren Bereich.",
+          "states": "Beim Öffnen wandert der Fokus in den Dialog und bleibt dort. Esc schliesst, sofern der Vorgang abgebrochen werden darf; eine Sperre gegen Klick auf den Hintergrund ersetzt keine Begründung. Nach dem Schliessen kehrt der Fokus zum Auslöser zurück, lange Inhalte scrollen im Dialogkörper statt im Hintergrund.",
+          "labels": "Ein Dialog ohne sichtbaren Titel ist unzulässig; die Schliessen-Schaltfläche hat einen Namen.",
+          "keyboard": "",
+          "semantics": "Der Dialog ist als modaler Dialog ausgezeichnet, der Hintergrund ist für Assistenztechnik nicht erreichbar.",
+          "sources": ""
+        },
+        "notes": ""
+      }
+    },
+    {
+      "slug": "bootstrap-navbar",
+      "template": {
+        "component": {
+          "usage": "Die Navbar trägt die Hauptnavigation einer Anwendung. Sie erscheint auf jeder Seite gleich und zeigt den aktuellen Bereich; sekundäre Navigation gehört nicht in dieselbe Leiste.",
+          "example": "Das Beispiel zeigt Marke, Umschalter, drei Navigationspunkte und eine Suche.",
+          "anatomy": "Ein Umbruchpunkt legt fest, wann die Navigation zusammenklappt. Der Umschalter steuert den eingeklappten Bereich und beschreibt dessen Zustand; der aktive Link ist markiert. Die Suche ist ein Formular mit Beschriftung und kein dekoratives Feld.",
+          "variants": "",
+          "states": "Unterhalb des Umbruchpunkts klappt die Navigation zusammen, der Umschalter bleibt sichtbar und bedienbar. Die geöffnete Navigation verdeckt keine Inhalte dauerhaft. Esc schliesst sie nicht automatisch; erscheint sie als Overlay, muss die Anwendung das ergänzen.",
+          "labels": "Der Umschalter hat einen Namen.",
+          "keyboard": "Der Umschalter ist per Tastatur erreichbar, der Fokus bleibt nach dem Öffnen erreichbar. Die Reihenfolge im Aufbau entspricht der sichtbaren Reihenfolge.",
+          "semantics": "Die Navigation ist ein benannter Navigationsbereich, sobald mehrere vorhanden sind; der aktive Link ist für Assistenztechnik erkennbar.",
+          "sources": ""
+        },
+        "notes": ""
+      }
+    },
+    {
+      "slug": "bootstrap-navs-tabs",
+      "template": {
+        "component": {
+          "usage": "Tabs wechseln zwischen gleichrangigen Ansichten innerhalb einer Seite. Sie ersetzen keine Hauptnavigation und sind keine Schritte eines Assistenten.",
+          "example": "Das Beispiel zeigt drei Reiter mit je einem Inhaltsbereich.",
+          "anatomy": "Jeder Reiter ist mit seinem Inhaltsbereich verbunden und beschreibt, ob er ausgewählt ist. Der aktive Reiter ist sichtbar markiert.",
+          "variants": "",
+          "states": "Genau ein Reiter ist aktiv. Beim Wechsel bleibt der Fokus auf dem Reiter, der neue Bereich wird nicht automatisch fokussiert. Deaktivierte Reiter erklären, warum sie nicht verfügbar sind.",
+          "labels": "",
+          "keyboard": "Pfeiltasten wechseln zwischen den Reitern, Home und End springen an die Ränder, Tab verlässt die Gruppe zum Inhalt. Ohne JavaScript müssen Reiter als Links funktionieren.",
+          "semantics": "Reiter und Bereich sind als zusammengehörig ausgezeichnet, der aktive Reiter ist für Assistenztechnik erkennbar.",
+          "sources": ""
+        },
+        "notes": ""
+      }
+    },
+    {
+      "slug": "bootstrap-offcanvas",
+      "template": {
+        "component": {
+          "usage": "Offcanvas eignet sich für Navigation oder Filter auf kleinen Bildschirmen. Für eine Entscheidung, die den Ablauf unterbricht, ist ein Modal klarer.",
+          "example": "Das Beispiel zeigt ein Offcanvas von links mit Navigationseinträgen.",
+          "anatomy": "Die Fläche enthält Kopf, Inhalt und optional einen Schliessen-Knopf. Ein Backdrop trennt sie vom Rest der Seite.",
+          "variants": "Die Fläche blendet von links, rechts, oben oder unten ein.",
+          "states": "Beim Öffnen wandert der Fokus in die Fläche und bleibt dort. Esc und der Schliessen-Knopf beenden sie, danach kehrt der Fokus zurück. Die Seite dahinter scrollt nicht mit.",
+          "labels": "Die Fläche hat einen Titel.",
+          "keyboard": "",
+          "semantics": "Die Fläche ist ein Dialog mit Titel, der Hintergrund ist für Assistenztechnik nicht erreichbar. Enge Filter bleiben auch bei 200 % Zoom bedienbar.",
+          "sources": ""
+        },
+        "notes": ""
+      }
+    },
+    {
+      "slug": "bootstrap-pagination",
+      "template": {
+        "component": {
+          "usage": "Pagination teilt lange Listen in überschaubare Seiten und zeigt die aktuelle Position und den Weg zurück. Bei wenigen Einträgen ist Nachladen oder eine vollständige Liste besser.",
+          "example": "Das Beispiel zeigt Zurück, drei Seiten und Weiter.",
+          "anatomy": "Die Seitenzahlen folgen einander, die aktuelle Seite ist markiert und kein Ziel. Nicht verfügbare Schritte sind deaktiviert; die Anzahl der Seiten ist sichtbar oder über eine Zusammenfassung erklärt. Zurück und Weiter sind beschriftet, nicht nur durch Pfeile dargestellt.",
+          "variants": "",
+          "states": "Auf der ersten Seite ist Zurück deaktiviert, auf der letzten Weiter. Ein Seitenwechsel erhält Filter und eine sinnvolle Scrollposition; Ladezustände blockieren nicht die gesamte Navigation.",
+          "labels": "Jeder Link nennt sein Ziel, etwa „Seite 2“. Die aktuelle Seite ist nicht nur farblich markiert.",
+          "keyboard": "Der Tastaturfokus bleibt nach dem Wechsel nachvollziehbar.",
+          "semantics": "Die Pagination ist ein benannter Navigationsbereich.",
+          "sources": ""
+        },
+        "notes": ""
+      }
+    },
+    {
+      "slug": "bootstrap-placeholders",
+      "template": {
+        "component": {
+          "usage": "Placeholders überbrücken kurze Ladezeiten und zeigen die erwartete Struktur. Sie ersetzen weder den Fortschritt langer Vorgänge noch eine Fehlermeldung.",
+          "example": "Das Beispiel zeigt eine Karte mit Platzhalterzeilen und eine Ladeanzeige.",
+          "anatomy": "Die Platzhalterfläche ist animiert; ihre Breite entspricht ungefähr dem späteren Inhalt.",
+          "variants": "Zwei Bewegungsarten stehen zur Wahl: ruhiges Pulsieren oder eine laufende Welle.",
+          "states": "Nach dem Laden verschwinden die Platzhalter ohne Layoutsprung. Bei reduzierter Bewegung bleibt eine ruhige Fläche. Ein Timeout führt zu einer Fehlermeldung mit Wiederholung.",
+          "labels": "",
+          "keyboard": "Der Fokus springt beim Laden nicht.",
+          "semantics": "Der Ladezustand wird per Text angekündigt, nicht nur visuell; die Platzhalter selbst sind dekorativ und für Assistenztechnik ausgeblendet.",
+          "sources": ""
+        },
+        "notes": ""
+      }
+    },
+    {
+      "slug": "bootstrap-popovers",
+      "template": {
+        "component": {
+          "usage": "Ein Popover zeigt ergänzende Information oder eine kleine Auswahl. Für reinen Hinweistext ist ein Tooltip leichter, für eine Entscheidung ein Modal.",
+          "example": "Das Beispiel zeigt ein Popover mit Titel und Text an einer Schaltfläche.",
+          "anatomy": "Der Auslöser trägt einen Titel, der Inhalt bleibt kurz und lesbar; Interaktionen im Popover bleiben einfach.",
+          "variants": "",
+          "states": "Das Popover schliesst bei Esc oder Klick ausserhalb. Der Fokus bleibt beim Auslöser, sofern der Inhalt nicht interaktiv ist. Bei Platzmangel wird es innerhalb des sichtbaren Bereichs positioniert.",
+          "labels": "",
+          "keyboard": "Der Auslöser ist per Tastatur erreichbar; der Inhalt wird bei Fokus geöffnet oder angekündigt.",
+          "semantics": "Rein informative Popovers dürfen nicht die einzige Quelle wichtiger Information sein.",
+          "sources": ""
+        },
+        "notes": ""
+      }
+    },
+    {
+      "slug": "bootstrap-progress",
+      "template": {
+        "component": {
+          "usage": "Progress zeigt den Fortschritt eines Vorgangs mit bekanntem Umfang. Bei unbekannter Dauer ist ein Spinner oder eine unbestimmte Anzeige passender.",
+          "example": "Das Beispiel zeigt einen beschrifteten Fortschritt und eine gestapelte Variante.",
+          "anatomy": "Der Balken kennt Wert, Minimum und Maximum. Die sichtbare Beschriftung nennt den Wert oder den Schritt.",
+          "variants": "Neben dem einfachen Balken gibt es eine gestapelte Darstellung.",
+          "states": "Der Wert aktualisiert sich ohne Layoutsprung. Bei Abschluss erscheint ein Ergebnis, nicht nur 100 %. Fehler brechen den Fortschritt sichtbar ab und bieten eine Wiederholung.",
+          "labels": "",
+          "keyboard": "",
+          "semantics": "Der Fortschritt ist als Fortschrittsanzeige mit Wert ausgezeichnet. Häufige Updates werden nicht bei jedem Prozentpunkt vorgelesen; ein Statustext beschreibt den aktuellen Schritt.",
+          "sources": ""
+        },
+        "notes": ""
+      }
+    },
+    {
+      "slug": "bootstrap-range",
+      "template": {
+        "component": {
+          "usage": "Ein Range eignet sich für eine grobe, kontinuierliche Auswahl. Für exakte Werte ist ein Zahlenfeld besser, für wenige Stufen Radios oder ein Select.",
+          "example": "Das Beispiel zeigt einen Bereich von 0 bis 100 mit sichtbarem Wert.",
+          "anatomy": "Der Regler hat Minimum, Maximum, Schrittweite und einen Wert. Die Beschriftung nennt Zweck und Einheit; der aktuelle Wert steht sichtbar daneben.",
+          "variants": "",
+          "states": "Der Wert aktualisiert sich beim Ziehen und per Tastatur. Deaktivierte Regler bleiben lesbar. Fehlerhafte Bereiche werden im Text erklärt, nicht nur farblich.",
+          "labels": "",
+          "keyboard": "Pfeiltasten ändern den Wert, Home und End springen an die Grenzen. Der Fokusring bleibt sichtbar.",
+          "semantics": "Der Wert kann zusätzlich in verständlicher Form mit Einheit verfügbar gemacht werden.",
+          "sources": ""
+        },
+        "notes": ""
+      }
+    },
+    {
+      "slug": "bootstrap-scrollspy",
+      "template": {
+        "component": {
+          "usage": "Scrollspy markiert beim Scrollen den aktuellen Abschnitt in einer Inhaltsnavigation. Sinnvoll bei langen Dokumenten mit klaren Abschnitten, nicht bei kurzen Seiten.",
+          "example": "Das Beispiel zeigt eine Navigation neben einem scrollbaren Textbereich.",
+          "anatomy": "Die Navigation verlinkt echte Abschnitte. Sprungziele halten Abstand zur oberen Kante frei; beobachteter Bereich und Navigation sind eindeutig verbunden.",
+          "variants": "",
+          "states": "Der aktive Link ist markiert. Ohne JavaScript bleiben die Links als Sprungmarken nutzbar. Die Auswahl springt nicht bei jedem Pixel.",
+          "labels": "",
+          "keyboard": "Tastaturfokus und Scrollposition bleiben nach einem Sprung nachvollziehbar.",
+          "semantics": "Die Navigation ist ein benannter Navigationsbereich; der aktive Abschnitt ist nicht nur farblich markiert.",
+          "sources": ""
+        },
+        "notes": ""
+      }
+    },
+    {
+      "slug": "bootstrap-select",
+      "template": {
+        "component": {
+          "usage": "Ein Select ist sinnvoll bei einer überschaubaren, festen Optionsmenge. Bei vielen Optionen oder Suche ist ein Kombinationsfeld besser, bei wenigen gleichrangigen Optionen können Radios klarer sein.",
+          "example": "Das Beispiel zeigt Standardgrösse, grosse Auswahl und den deaktivierten Zustand.",
+          "anatomy": "Die Auswahl bringt Pfeil und Innenabstände mit. Die erste Option ist entweder eine echte Auswahl oder eine Aufforderung wie „Bitte wählen“, nicht beides. Eine Mehrfachauswahl ist ohne zusätzliche Bedienhilfe oft schwer zu handhaben.",
+          "variants": "Eine kleinere und eine grössere Ausführung ändern die Grösse.",
+          "states": "Der leere Zustand bleibt sichtbar und wird nicht durch die erste Option vorweggenommen. Die gesamte Liste oder einzelne Optionen können deaktiviert sein. Validierung folgt dem Textfeld: Fehlertext statt reiner Rotfärbung.",
+          "labels": "Die Beschriftung ist mit der Auswahl verknüpft, die gewählte Option wird angesagt.",
+          "keyboard": "Die native Auswahl bleibt erhalten; eigene Nachbauten müssen Tastatur, Screenreader und mobile Auswahl nachbilden.",
+          "semantics": "",
+          "sources": ""
+        },
+        "notes": ""
+      }
+    },
+    {
+      "slug": "bootstrap-spinners",
+      "template": {
+        "component": {
+          "usage": "Ein Spinner zeigt einen kurzen, unbestimmten Ladevorgang. Bei bekanntem Fortschritt ist eine Progress-Anzeige besser; bei längeren Vorgängen braucht es zusätzlich Text.",
+          "example": "Das Beispiel zeigt einen Spinner neben Text und einen kleinen Spinner in einer Schaltfläche.",
+          "anatomy": "Eine animierte Form zeigt den laufenden Vorgang; ein Text für Assistenztechnik ist vorhanden. Die Grösse lässt sich anpassen.",
+          "variants": "Zwei Bewegungsformen stehen zur Wahl: drehend oder wachsend. Kleinere Ausführungen passen in Schaltflächen.",
+          "states": "Der Spinner erscheint nur, wenn tatsächlich geladen wird, und verschwindet nach Erfolg oder Fehler. Bei reduzierter Bewegung bleibt die Animation ruhig oder statisch, der Text bleibt.",
+          "labels": "",
+          "keyboard": "Der Fokus bleibt am auslösenden Element.",
+          "semantics": "Der Ladezustand wird als Text angekündigt; ein Spinner allein ist keine Aussage.",
+          "sources": ""
+        },
+        "notes": ""
+      }
+    },
+    {
+      "slug": "bootstrap-table",
+      "template": {
+        "component": {
+          "usage": "Tabellen eignen sich für vergleichbare Datensätze mit mehreren Merkmalen. Für einfache Listen genügen Listen; für Kartenansichten auf kleinen Bildschirmen braucht es eine bewusste Alternative.",
+          "example": "Das Beispiel zeigt eine responsive Tabelle mit Statusmarken und Beträgen.",
+          "anatomy": "Kopf- und Körperbereich strukturieren die Tabelle, eine Beschriftung benennt sie. Zebrastreifen erleichtern das Zeilenlesen, Hover hebt die Zeile unter dem Zeiger hervor, Zahlen stehen rechtsbündig. Die Kopfzeile bleibt bei langen Tabellen erreichbar.",
+          "variants": "Zebrastreifen und Zeilenhervorhebung sind optionale Darstellungen; eine responsive Fassung erlaubt horizontales Scrollen innerhalb der Tabelle.",
+          "states": "Horizontales Scrollen ist besser als abgeschnittene Spalten, aber keine mobile Lösung: Bei vielen Spalten braucht es eine reduzierte Ansicht oder eine Detailseite. Leere Tabellen erklären die Lage und nennen den nächsten Schritt.",
+          "labels": "",
+          "keyboard": "Sortierung ist per Tastatur auslösbar.",
+          "semantics": "Echte Tabellen nutzen Kopfzellen mit Geltungsbereich, klickbare Zeilen enthalten einen echten Link. Sortierung wird für Assistenztechnik angekündigt.",
+          "sources": ""
+        },
+        "notes": ""
+      }
+    },
+    {
+      "slug": "bootstrap-toast",
+      "template": {
+        "component": {
+          "usage": "Ein Toast bestätigt eine abgeschlossene Aktion, ohne den Ablauf zu unterbrechen. Er ist kein Ersatz für eine Fehlermeldung im Formular und nicht der einzige Ort für ein wichtiges Ergebnis.",
+          "example": "Das Beispiel zeigt eine Bestätigung nach dem Klick auf die Schaltfläche.",
+          "anatomy": "Der Toast enthält eine kurze Aussage und optional eine Schliessen-Schaltfläche; mehrere Meldungen werden gestapelt. Bestätigungen blenden nach kurzer Zeit aus, Fehler bleiben stehen. Die Position ist konsistent, üblicherweise unten rechts oder auf kleinen Bildschirmen unten mittig.",
+          "variants": "",
+          "states": "Ein Toast verschwindet nach etwa fünf Sekunden, kann aber geschlossen werden. Bei reduzierter Bewegung erscheint er ohne Animation. Mehrere Toasts überdecken keine Bedienelemente dauerhaft.",
+          "labels": "",
+          "keyboard": "Der Fokus wird nicht in den Toast verschoben.",
+          "semantics": "Bestätigungen werden unaufdringlich angekündigt, die dringende Rolle bleibt Fehlern vorbehalten. Der Text ist ohne Farbe verständlich.",
+          "sources": ""
+        },
+        "notes": ""
+      }
+    },
+    {
+      "slug": "bootstrap-tooltips",
+      "template": {
+        "component": {
+          "usage": "Ein Tooltip erklärt ein Symbol oder eine knappe Beschriftung. Er ist keine Quelle für notwendige Information und kein Ort für längere Texte.",
+          "example": "Das Beispiel zeigt Tooltips an zwei Schaltflächen.",
+          "anatomy": "Der Text liegt am Auslöser. Auf Touchgeräten ist ein Tooltip oft nicht erreichbar; dort braucht es eine sichtbare Alternative.",
+          "variants": "",
+          "states": "Der Tooltip erscheint bei Fokus und Hover und verschwindet bei Esc. Er verdeckt den Auslöser nicht und bleibt im sichtbaren Bereich. Bei reduzierter Bewegung erscheint er ohne Animation.",
+          "labels": "",
+          "keyboard": "Der Auslöser ist per Tastatur erreichbar und hat einen zugänglichen Namen.",
+          "semantics": "Der Tooltip-Text wird nicht doppelt vorgelesen; Pflichtinformationen gehören in einen sichtbaren Text.",
+          "sources": ""
+        },
+        "notes": ""
+      }
+    }
+  ]
+}

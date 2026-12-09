@@ -3,6 +3,8 @@ import Link from 'next/link'
 import { HandbookNavigation } from './handbook-navigation'
 import type {Editorial} from './editorial'
 import type { Entry } from './published-documentation'
+import {guidancePath,type GlobalGuidanceEntry} from './global-guidance'
+import { ScrollArea } from './scroll-area'
 
 function containsCurrent(entry: Entry, current?: string): boolean {
   return entry.path === current || !!entry.children?.some(child => containsCurrent(child, current))
@@ -11,7 +13,7 @@ function containsCurrent(entry: Entry, current?: string): boolean {
 function Branch({ entries, current }: { entries: Entry[]; current?: string }) {
   return (
     <ul className="docs-tree">
-      {entries.filter(entry => !['/systems/shadcn/icons-bewegung', '/systems/shadcn/felder-und-fehlermeldungen', '/systems/shadcn/systemzustaende'].includes(entry.path)).map((entry) => (
+      {entries.map((entry) => (
         <li key={entry.path}>
           {entry.children?.length ? <details open={containsCurrent(entry, current)} key={current}>
             <summary>{entry.editorial&&<EditorialBadge compact editorial={entry.editorial}/>}{entry.title}</summary>
@@ -24,7 +26,24 @@ function Branch({ entries, current }: { entries: Entry[]; current?: string }) {
   )
 }
 
-export function DocumentationNav({ system, tree, current }: { system: string; tree: Entry[]; current?: string }) {
+function findWithParent(entries: Entry[], current?: string, parent?: Entry): {entry: Entry; parent?: Entry} | undefined {
+  for (const entry of entries) {
+    if (entry.path === current) return {entry, parent}
+    const found = findWithParent(entry.children ?? [], current, entry)
+    if (found) return found
+  }
+  return undefined
+}
+
+function quickEntries(tree: Entry[], current?: string): Entry[] {
+  const found = findWithParent(tree, current)
+  if (!found) return tree
+  if (found.entry.children?.length) return found.entry.children
+  if (found.parent?.children?.length) return found.parent.children
+  return tree
+}
+
+export function DocumentationNav({ system, tree, current, guidance=[] }: { system: string; tree: Entry[]; current?: string; guidance?: Pick<GlobalGuidanceEntry,'id'|'slug'|'title'>[] }) {
   const home = '/systems/' + encodeURIComponent(system)
   const links = <><Link href={home} aria-current={home === current ? 'page' : undefined}>Übersicht</Link>
     <Branch entries={tree} current={current} /></>
@@ -33,13 +52,20 @@ export function DocumentationNav({ system, tree, current }: { system: string; tr
     entries.forEach(entry => { chapters.push({ path: entry.path, title: entry.title, context, summary: entry.summary, editorial: entry.editorial }); collect(entry.children ?? [], context === 'Handbuch' ? entry.title : context + ' / ' + entry.title) })
   }
   collect(tree)
+  const quick = quickEntries(tree, current)
   return (
     <aside className="documentation-sidebar">
     <p className="handbook-nav-title">Handbuch</p>
     <HandbookNavigation chapters={chapters} current={current}>{links}</HandbookNavigation>
-    <nav className="docs-nav docs-desktop-menu" aria-label="Dokumentation">
-      {links}
-    </nav>
+    <ScrollArea className="docs-desktop-menu">
+      <nav className="docs-nav" aria-label="Schnellzugriff">
+        <ul className="docs-tree docs-quick">{quick.map(entry=><li key={entry.path}><Link href={entry.path} aria-current={entry.path===current?'page':undefined}>{entry.editorial&&<EditorialBadge compact editorial={entry.editorial}/>}{entry.title}</Link></li>)}</ul>
+      </nav>
+    </ScrollArea>
+    {!!guidance.length&&<details className="docs-nav docs-guidance">
+      <summary>Arbeitshilfen aus Arve</summary>
+      <ul>{guidance.map(entry=><li key={entry.id}><Link href={guidancePath(entry)} aria-current={guidancePath(entry)===current?'page':undefined}>{entry.title}</Link></li>)}</ul>
+    </details>}
     </aside>
   )
 }

@@ -1,0 +1,307 @@
+{
+  "format": 2,
+  "chapters": [
+    {
+      "key": "method",
+      "title": "Methoden und Auswahl",
+      "summary": "Aufgaben klären, Darstellungen wählen und Abläufe gestalten."
+    },
+    {
+      "key": "accessibility",
+      "title": "Barrierefreiheit und Inhalte",
+      "summary": "Verständliche Texte, Felder und inklusive Gestaltung."
+    },
+    {
+      "key": "operations",
+      "title": "Betrieb und Technik",
+      "summary": "Releases, Frameworks, MCP und die Pflege der Quellen."
+    },
+    {
+      "key": "contribute",
+      "title": "Mitwirken",
+      "summary": "Beiträge vorbereiten, prüfen und übergeben."
+    }
+  ],
+  "entries": [
+    {
+      "id": "arve.auswahl-und-suche",
+      "slug": "auswahl-und-suche",
+      "title": "Auswahl und Suche",
+      "summary": "Wähle eine passende Darstellung für vorgegebene Werte: direkt sichtbar, kompakt oder durchsuchbar.",
+      "pageScope": "global",
+      "pageType": "guide",
+      "authoringSkillMode": "detached",
+      "chapter": "method",
+      "template": {
+        "guide": {
+          "task": "Intro\n\nEine Aufgabe, drei Auswahlformen\n\nIn diesem Beispiel wird genau ein Standort gewählt. Die drei Vorschauen funktionieren unabhängig voneinander und verwenden dieselben Beispieldaten. Die drei Einträge dienen dem Vergleich; ihre Anzahl ist kein Grenzwert für die Wahl einer Komponente.",
+          "example": "Demo\n\nStandort\n\nBern\n\nBasel\n\nZürich\n\nOptionen durchsuchen\n\nKeine passenden Optionen. Suchtext ändern oder leeren.\n\nAktuelle Auswahl\n\nNoch keine Auswahl\n\nIn Vorschau bestätigen\n\nIn Vorschau bestätigt\n\nNoch nicht bestätigt\n\nBitte wählen\n\nDie lokale Vorschau verwendet HTML-Steuerelemente. Sie ist keine shadcn-Combobox und speichert nichts. Der Suchtext grenzt die Optionen ein; er wird nie als Standort übernommen.\n\nDie Auswahl bleibt erhalten, auch wenn sie nicht zum Suchtext passt. Erst mit der Schaltfläche unter der jeweiligen Liste wird die neue Auswahl in dieser Vorschau bestätigt.",
+          "rules": "Visible\n\nSichtbare Optionsgruppe\n\nWenn wenige Optionen gut vergleichbar sind und die Alternativen beim Entscheiden sichtbar bleiben sollen.\n\nSelect\n\nEinfache Auswahlliste\n\nWenn genau ein Wert aus einer überschaubaren, vertrauten Liste gewählt werden soll und wenig Platz zur Verfügung steht.\n\nSearch\n\nDurchsuchbare Liste\n\nWenn jemand in einer langen Liste gezielt nach einem bekannten Namen sucht. Die kurze Vorschau zeigt, wie sich Optionen eingrenzen und auswählen lassen.\n\nRules\n\nDrei Entscheidungen vor dem Entwurf\n\nEin Wert oder mehrere? Mit der Radio-Gruppe und der hier gezeigten Auswahlliste lässt sich genau ein Standort wählen. Verwende für mehrere unabhängige Werte eine Checkbox-Gruppe oder eine ausdrücklich für Mehrfachwahl gestaltete Liste. Es muss erkennbar sein, welche Werte ausgewählt sind und wie sie sich entfernen lassen. Ein Switch schaltet eine einzelne Einstellung unmittelbar um.\n\nWelche Werte sind erlaubt? Wenn nur eine bekannte Option zulässig ist, ist der Suchtext noch kein gültiger Wert. Lege für das Produkt fest, ob ein leerer Wert erlaubt oder eine Angabe erforderlich ist. Bestimme ausserdem die stabile Kennung und die sichtbare Bezeichnung jeder Option. Freitext einzugeben oder neue Einträge anzulegen muss jeweils ausdrücklich als eigene Handlung angeboten werden.\n\nWann wird die Auswahl übernommen? Im Beispiel ändert die Wahl zunächst nur den lokalen Entwurf. Die zusätzliche Schaltfläche bestätigt ihn innerhalb der Vorschau. Lege für das Produkt fest, ob die Wahl sofort wirkt oder erst mit einer Formularaktion gespeichert wird. Beim Schliessen einer Liste muss klar sein, ob die Auswahl bereits übernommen wurde oder noch bestätigt werden muss.\n\nNext\n\nEine Option direkt vergleichen → Radio Group\n\nVorgegebene Werte kompakt anbieten → Select\n\nSystemeigene Auswahlliste verwenden → Native Select\n\nOptionen durch Eingabe eingrenzen → Combobox\n\nInhalte suchen und Ergebnislisten filtern → Suchen und Filtern\n\nAuswahl mit weiteren Angaben übermitteln → Formulare und Validierung\n\nMehrere unabhängige Werte → Checkbox\n\nEine Einstellung unmittelbar umschalten → Switch\n\nFreitext erfassen → Input",
+          "states": "States\n\nMit diesen Fällen prüfen\n\nWenn die Suche nichts findet, bleibt die Auswahl erhalten. Biete an, den Suchtext zu ändern oder zu leeren, und zeige den aktuellen Wert separat. Unterscheide in der Rückmeldung, ob die Optionsquelle leer ist, die Optionen noch geladen werden oder das Laden fehlgeschlagen ist.\n\nIst der bisherige Wert nicht mehr verfügbar? Zeige ihn weiterhin erkennbar an und erkläre die Ursache, soweit sie bekannt ist. Verlange eine neue Wahl, wenn die Aufgabe das erfordert. Setze nicht stillschweigend den ersten Eintrag ein. Prüfe am tatsächlichen Produkt auch die Rückkehr zur Auswahl und den Fall, dass sich Berechtigungen geändert haben.\n\nPrüfe die Bedienung mit der Tastatur: das Feld erreichen, Optionen durchgehen und wählen, gegebenenfalls schliessen oder abbrechen und bestätigen. Eine Option kann den Fokus haben, ohne ausgewählt zu sein. Das Verhalten von Enter und Escape sowie beim Verlassen muss zum gewählten Steuerelement passen. Die Vorschau bildet keine Combobox-Tastatursteuerung ab.",
+          "sources": "Evidence\n\nQuellen, Grenzen und bisheriger Stand\n\nDie Suche auf dieser Seite hilft, einen vorgegebenen Feldwert auszuwählen. Die Seite Suchen und Filtern behandelt die Suche in Inhalten und das Filtern von Ergebnislisten. Die drei hier gezeigten Formen dienen als Gestaltungshilfe; feste Mengengrenzen lassen sich daraus nicht ableiten.\n\nWAI APG unterscheidet zwischen zulässigen und vorgeschlagenen Werten und beschreibt das Verhalten bei Auswahl und Autovervollständigung. Die zusätzliche Bestätigung wurde für diese lokale Vorschau gewählt; sie legt keine allgemeine Regel für die Übernahme einer Auswahl fest. Der damalige Seitenstand bezog sich auf Button, Input, Checkbox und Switch. Inzwischen sind auch die Quellencontracts für Radio Group, Select, Native Select und Combobox importiert; die passenden Beschreibungen sind oben verlinkt. Das belegt keine Prüfung deiner Implementierung.\n\nDie vorhandenen Komponentenreferenzen bleiben unverändert. Diese HTML-Vorschau ersetzt weder deren Implementierungen noch eine Prüfung mit assistiver Technik. Die bisherigen drei CMS-Blöcke folgen unverändert als historische Vertiefung; sie beschreiben den damaligen Stand und erweitern den heutigen Prüfungsumfang nicht.\n\nSources\n\nPatternkatalog · UX-003 Zeitraum oder Konten auswählen und UX-009 Mehrere Einträge auswählen; dortige Beobachtungsgrenzen beachten\n\nWAI APG · Combobox, gelesen am 20.11.2026\n\nshadcn/ui · Combobox Referenz"
+        },
+        "notes": ""
+      }
+    },
+    {
+      "id": "arve.barrierefreiheit",
+      "slug": "barrierefreiheit",
+      "title": "Barrierefreiheit und inklusive Gestaltung",
+      "summary": "Prüfe ein Formular mit Tastatur, Screenreader und Vergrösserung. Vier Aufgaben zeigen, worauf es bei Labels, Fokus, Fehlern und Ergebnissen ankommt.",
+      "pageScope": "global",
+      "pageType": "guide",
+      "authoringSkillMode": "detached",
+      "chapter": "accessibility",
+      "template": {
+        "guide": {
+          "task": "",
+          "example": "Beispiel\n\nEinen Fehler verstehen und korrigieren\n\nDiese schematische Darstellung zeigt einen Fehlerzustand. Sie ist kein ausführbares Formular und belegt kein Prüfergebnis.\n\nProjekt erstellen\n\nProjektname (Pflichtfeld)\n\nZum Beispiel: Kundenportal\n\nEinen Projektnamen eingeben.\n\nProjekt erstellen\n\nDas Label bleibt sichtbar\n\nHilfe und Korrektur stehen beim Feld. Der Fehler wird auch durch Text erklärt.\n\nDer Fokus bleibt unterscheidbar\n\nDie blaue Kontur veranschaulicht den Tastaturfokus zusätzlich zum Fehlerzustand.\n\nVom Beispiel zur Prüfung\n\nDie Darstellung zeigt die beabsichtigte Gestaltung. Führe die folgenden Aufgaben an einer konkreten Webumsetzung aus.",
+          "rules": "Prüfschritte\n\nVier Prüfaufgaben für den vollständigen Weg\n\nAufgabe\n\nErwartbares Ergebnis\n\nTastatur und Fokus\n\nGehe mit Tab und Umschalt+Tab durch das Formular und sende mit leerem Pflichtfeld ab. Prüfe den Fall mit einem Fehler und an einem geeigneten Mehrfeldformular auch den Fall mit mehreren Fehlern.\n\nDer Fokus ist sichtbar und nicht verdeckt; die Reihenfolge ist nachvollziehbar. Der vorgeschlagene Ablauf setzt den Fokus bei einem Fehler auf das Feld und bei mehreren auf die Übersicht. Deren Feldlinks setzen bei Tastaturaktivierung den Fokus auf die zugehörige Eingabe.\n\nLabels und Fehler\n\nGehe mit einem Screenreader zum Feld «Projektname». Prüfe Name, Rolle, Pflichtstatus, Wert und Hilfe. Korrigiere den Fehler und sende erneut ab.\n\nDas sichtbare Label ist im zugänglichen Namen enthalten. Hilfe und Fehler sind zugeordnet, der Fehlerstatus ist wahrnehmbar. Nach erfolgreicher erneuter Prüfung verschwinden veralteter Fehlertext und Fehlerstatus; gültige Angaben bleiben erhalten.\n\nZustände und Ergebnis\n\nErzeuge in einer geeigneten Testumgebung eine laufende Übermittlung, einen bestätigten Erfolg, eine fachliche Ablehnung und eine unklare Antwort. Prüfe die Übergänge mit einem Screenreader.\n\nStatusmeldungen ohne Kontextwechsel sind verständlich, ohne den Fokus zu übernehmen. Erfolg erscheint erst nach bestätigter Annahme. Bei unklarem Ergebnis wird zuerst der Status geklärt. Eine verlässliche Statusabfrage und der Schutz vor doppelter Anlage müssen eigens nachgewiesen werden.\n\nReflow, Zoom und Kontrast\n\nPrüfe separat 200 Prozent Textvergrösserung und 320 CSS-Pixel Inhaltsbreite, etwa 1280 CSS-Pixel bei 400 Prozent Browserzoom. Prüfe auch bei geringer Fensterhöhe. Zeige Fehler und Fokus gleichzeitig in jedem vorgesehenen Theme.\n\nLabel, Hilfe, Fehler und Aktion bleiben lesbar und bedienbar; lange Meldungen umbrechen. Das vertikale Formular erfordert kein Scrollen in zwei Richtungen. Fixierte Bereiche verdecken den Fokus nicht. Miss die tatsächlichen Text- und relevanten Nichttext-Kontraste.\n\nRegeln\n\nWorauf es beim Gestalten ankommt\n\nLabels benennen die Felder, Hinweise ergänzen die Angaben und Fehlermeldungen erklären die konkrete Korrektur. Platzhalter ersetzen kein Label.\n\nZeige Fokus, Fehler und laufende Übermittlung als unterscheidbare Zustände. Verwende neben Farbe weitere Merkmale, um ihre Bedeutung zu vermitteln.\n\nBei Abbruch, Rückweg und Korrektur müssen Angaben so erhalten bleiben, wie es angekündigt wurde. Ein sichtbarer Wert belegt keine Speicherung.",
+          "states": "Grenzen\n\nWas diese Seite belegt\n\nDiese Seite beschreibt Prüfaufgaben und erwartbare Ergebnisse. Sie bestätigt keine allgemeine Konformität oder Produktfreigabe.\n\nEin schmaler Screenshot belegt weder Textvergrösserung noch vollständigen Reflow. Die schematische Darstellung belegt keine Tastatur-, Screenreader-, Touch- oder Serverfunktion.\n\nPrüfe die Abläufe in der vorgesehenen Umsetzung und Testumgebung. Halte erwartete und beobachtete Ergebnisse getrennt fest. Nicht geprüfte Abläufe bleiben offen; die genauen Angaben zur Dokumentation stehen in der Vertiefung.\n\nPrüfaufträge, Quellen und offene Nachweise\n\nDie folgenden Prüfaufträge erläutern Bedingungen, erwartete Ergebnisse und Quellen im Detail. Die Erläuterungen wurden sprachlich überarbeitet; der dokumentierte Prüfstand vom 18. November 2026 bleibt erhalten.",
+          "sources": ""
+        },
+        "notes": ""
+      }
+    },
+    {
+      "id": "arve.content-design",
+      "slug": "content-design",
+      "title": "Content Design",
+      "summary": "Werte klar benennen, Korrekturen zeigen und nur bestätigte Ergebnisse melden.",
+      "pageScope": "global",
+      "pageType": "guide",
+      "authoringSkillMode": "detached",
+      "chapter": "accessibility",
+      "template": {
+        "guide": {
+          "task": "",
+          "example": "Example\n\nProjekt erstellen: so werden Texte konkret\n\nZu unbestimmt\n\nKonkret für diesen Schritt\n\nHier eingeben\n\nBitte korrekt ausfüllen.\n\nWeiter\n\nProjektname (erforderlich)\n\nJahresbericht\n\n1 bis 80 Zeichen. Leerzeichen am Anfang und Ende werden entfernt.\n\nProjekt erstellen\n\nDas Label benennt die Eingabe, die Hilfe erklärt die Anforderungen. Der Button sagt, was als Nächstes geschieht.\n\nDieses statische Textbeispiel erstellt kein Projekt. Das Pflichtfeld und die Grenze von 80 Zeichen gelten für den lokalen Piloten.",
+          "rules": "Rules\n\nVier Regeln beim Schreiben\n\nBegriffe einheitlich verwenden. «Projektname», «Projekt erstellen», «Projekt erstellt»: Feld, Aktion und Ergebnis bleiben erkennbar verbunden.\n\nAnforderungen vor der Eingabe erklären. Das Label bleibt sichtbar. Hilfe und Fehler nennen dieselbe Grenze; ein Platzhalter ersetzt kein Label.\n\nDie nächste Handlung benennen. «Angaben prüfen» führt zur Prüfung; «Projekt erstellen» zur Übermittlung. «Weiter» lässt das Ziel offen.\n\nKorrekturen erklären. Nenne die fehlende Angabe oder die konkrete Änderung. Bei einer Verbindungsstörung muss die Eingabe nicht geändert werden.\n\nMessage Labels\n\nTextvergleich\n\nUnklar oder unbelegt\n\nPassend unter dieser Bedingung",
+          "states": "",
+          "sources": "Evidence\n\nDetails zu Eingaben, Rückmeldungen und Quellen\n\nHier sind die Regeln und Grenzen der Beispiele genauer erklärt: was im lokalen Piloten festgelegt wurde, was wir redaktionell empfehlen und was die WAI erläutert. Ausstehende Prüfungen sind jeweils benannt.\n\nDie Beispiele sind redaktionelle Vorschläge und ersetzen keine Produktfreigabe. Eine Markenstimme wird hier nicht festgelegt. Die Beispiele belegen keine Funktionen der Demo."
+        },
+        "notes": "Check\n\nVor der Übergabe prüfen\n\nKann eine andere Person aus der Fehlermeldung ableiten, was zu korrigieren ist? Erkennt sie bei unbekanntem Ergebnis, dass noch unklar ist, ob das Projekt erstellt wurde?\n\nLange Labels und Meldungen umbrechen lassen. Übersetzungen als vollständige Nachrichten mit Zustand, Feldbezug, variablen Werten und erlaubter Folgeaktion übergeben.\n\nBei unbekanntem Ergebnis gibt es im Piloten keinen bedienbaren Button «Status prüfen» oder «Erneut versuchen»: Die notwendige Integrationsschnittstelle fehlt. Nachweise für Annahme, Ablehnung und Statusklärung sowie die Prüfung der Verständlichkeit und der Test mit assistiver Technik stehen aus."
+      }
+    },
+    {
+      "id": "arve.destruktive-aktionen",
+      "slug": "destruktive-aktionen",
+      "title": "Destruktive Aktionen bestätigen",
+      "summary": "Mach vor einer Bestätigung klar, was betroffen ist, was sich ändert und ob sich die Aktion rückgängig machen lässt.",
+      "pageScope": "global",
+      "pageType": "guide",
+      "authoringSkillMode": "detached",
+      "chapter": "method",
+      "template": {
+        "guide": {
+          "task": "",
+          "example": "Demo\n\nEine Projektvorlage entfernen\n\nLokale Demo mit Beispieldaten · keine echten Projekte, keine Speicherung.\n\nProjektvorlage «Sommerfest»\n\nDie Vorlage verschwindet aus dieser Demo-Liste. Wenn du die Seite neu lädst, wird die Demo zurückgesetzt.\n\nEntfernen in Demo prüfen\n\nProjektvorlage «Sommerfest» aus der Demo entfernen?\n\nDie Vorlage wird nur aus der lokalen Demo-Liste entfernt. Echte Projekte und Daten bleiben unberührt. Wenn du die Seite neu lädst, ist die Vorlage wieder vorhanden.\n\nAbbrechen\n\nVorlage aus Demo entfernen\n\nVorlage in der Demo vorhanden.\n\nAbgebrochen. Die Vorlage bleibt in der Demo.\n\nVorlage aus der Demo entfernt.\n\nDemo neu starten",
+          "rules": "Rules\n\nWann braucht es eine Bestätigung?\n\nLass die Aktion bestätigen, wenn ein Fehlklick spürbare Folgen hätte und sie sich nicht einfach rückgängig machen lässt, etwa beim Löschen gemeinsamer Daten oder beim Entziehen eines Zugriffs. Erkläre vorher, welches Objekt und welche weiteren Personen betroffen sind.\n\nUnterbrich nicht jede kleine Änderung mit einer Nachfrage. Bei Einstellungen, die sich leicht zurücksetzen lassen, genügt meist eine klare unmittelbare Rückmeldung. Biete «Rückgängig» nur an, wenn es tatsächlich funktioniert, und erkläre die Grenzen.\n\nDie Aktion muss schon vor dem Bestätigungsdialog verständlich sein. Kläre zuerst Ziel und Umfang; nenne bei mehreren Objekten deren Anzahl. Lass dann die konkrete Handlung bestätigen. «Vorlage entfernen» hilft bei der Entscheidung, «OK» nicht.\n\nAnatomy\n\nDas gehört in den Bestätigungsdialog\n\nNenne im Titel den Namen des betroffenen Objekts oder die Anzahl der Objekte. Erkläre, was verschwindet oder sich ändert und ob sich die Aktion rückgängig machen lässt. Beschreibe nur den tatsächlich verfügbaren Weg und seine Grenzen. Verwende «endgültig» nur, wenn es zutrifft.\n\nDie Aktion zum Abbrechen bleibt klar sichtbar und erhält im Beispiel zuerst den Fokus. Tab und Umschalt+Tab bewegen den Fokus nur innerhalb des modalen Dialogs; Escape bricht ab. Nach dem Schliessen kehrt der Fokus zum Auslöser zurück. Falls dieser im Produkt danach entfällt, brauchst du ein sinnvolles nächstes Fokusziel.\n\nMelde das Ergebnis der Aktion, sobald es feststeht. Verhindere während der Verarbeitung, dass sie mehrfach ausgelöst wird. Zeige bei einem Fehler keinen Erfolg an. Die lokale Demo zeigt nur den Abbruch und das erfolgreiche Entfernen aus der lokalen Liste. Sie führt keine echte Serveraktion aus.",
+          "states": "",
+          "sources": "Evidence\n\nQuellen und Grenzen der Vorschau\n\nshadcn/ui ist die Referenzimplementierung. Die Alert-Dialog-Referenz beschreibt einen modalen Dialog, der den Ablauf unterbricht. Er enthält einen Titel, eine Beschreibung sowie Aktionen zum Abbrechen und Fortfahren. Im Beispiel geht es um eine unwiderrufliche Kontolöschung. Daraus lässt sich keine allgemeine Eigenschaft anderer Produkte ableiten.\n\nWAI APG beschreibt modale Dialoge mit zugänglichem Namen, die Fokusführung, Escape und die Rückkehr des Fokus nach dem Schliessen. Lässt sich ein letzter Schritt nur schwer rückgängig machen, kann der erste Fokus laut APG auf der am wenigsten destruktiven Aktion liegen. Die drei Entscheidungsregeln oben sind eine redaktionelle Gestaltungshilfe.\n\nDie Vorschau verwendet einen nativen HTML-Dialog mit showModal(). Er ist über den Titel und eine kurze Beschreibung der Folgen beschriftet. Die Vorschau bindet keine shadcn-Komponente ein. Sie belegt weder einen neuen Komponenten-Contract noch eine allgemeine Freigabe für assistive Technik.\n\nPrüfe im tatsächlichen Produktablauf, was die Aktion umfasst, welche Berechtigungen nötig sind, ob sich Daten wiederherstellen lassen und wie die Oberfläche während der Verarbeitung und bei Fehlern reagiert. Prüfe auch, wohin der Fokus nach einer Entfernung geht. Die drei ergänzenden Hinweise unten wurden sprachlich überarbeitet.\n\nSources\n\nshadcn/ui · Alert Dialog, gelesen am 20.11.2026\n\nWAI APG · Alert Dialog, gelesen am 20.11.2026\n\nWAI APG · Modal Dialog, gelesen am 20.11.2026"
+        },
+        "notes": "Next\n\nHandlungstexte formulieren → Content Design\n\nErgebnis und Fehler mitteilen → Laden, leer und Fehler\n\nHandlungen gestalten → Button"
+      }
+    },
+    {
+      "id": "arve.felder-und-fehlermeldungen",
+      "slug": "felder-und-fehlermeldungen",
+      "title": "Felder und Fehlermeldungen",
+      "summary": "Felder anordnen, Formularverhalten gestalten, den Input wählen oder eine Meldung formulieren: direkt zur passenden Fachseite.",
+      "pageScope": "global",
+      "pageType": "guide",
+      "authoringSkillMode": "detached",
+      "chapter": "accessibility",
+      "template": {
+        "guide": {
+          "task": "Field Wayfinder\n\nForm Layout · Felder, Hilfe, Fehler und Aktionen anordnen\n\nFormulare und Validierung · Prüfzeitpunkte, Korrekturen und Rückmeldungen beim Speichern gestalten\n\nInput · Aufbau und Zustände des Eingabefelds ansehen\n\nContent Design · Labels, Hilfe und Fehlermeldungen formulieren",
+          "example": "",
+          "rules": "",
+          "states": "",
+          "sources": ""
+        },
+        "notes": ""
+      }
+    },
+    {
+      "id": "arve.frameworks",
+      "slug": "frameworks",
+      "title": "Frameworks und Plattformen",
+      "summary": "Eine gemeinsame Designreferenz für React, Angular und native Plattformen. Bibliotheksreferenzen und konkrete Implementierungsnachweise bleiben unterscheidbar.",
+      "pageScope": "global",
+      "pageType": "guide",
+      "authoringSkillMode": "detached",
+      "chapter": "operations",
+      "template": {
+        "guide": {
+          "task": "Scope\n\nEin Designsystem, mehrere Umsetzungen\n\nDie gemeinsame Designreferenz lässt sich in unterschiedlichen Frameworks umsetzen. Original, Framework-Referenzen und tatsächlich eingebundene Komponenten werden getrennt beschrieben.\n\nEine Plattform kann mehrere Bibliotheken haben. Ein Quellenlink ist kein Implementierungsnachweis. Für eine konkrete Komponente gelten ihre Paketversion, ihr Contractbezug und ihr benannter Prüfumfang.",
+          "example": "",
+          "rules": "",
+          "states": "",
+          "sources": ""
+        },
+        "notes": "React\n\nshadcn/ui\n\nFramework: React\n\nPlattformen: Web\n\nBezug: Originalimplementierung\n\nPrüfstand: Die importierten Quellencontracts beschreiben diese React-Referenz. Ein Quellenabschluss ist keine allgemeine Freigabe einer konkreten Anwendung.\n\nQuellen geprüft am: 21.11.2026\n\nProjekt und Quelle öffnen\n\nSwiftui Flx\n\nSwiftUI-Flx\n\nFramework: SwiftUI\n\nPlattformen: iOS, macOS\n\nBezug: Community-Referenz\n\nPrüfstand: Native SwiftUI-Komponenten und Themen nach dem shadcn-Prinzip. Als externe Referenz erfasst; Komponentenabdeckung und Übereinstimmung mit unseren Contracts sind nicht geprüft.\n\nQuellen geprüft am: 21.11.2026\n\nProjekt und Quelle öffnen\n\nShadkit\n\nShadKit\n\nFramework: SwiftUI\n\nPlattformen: iOS, macOS\n\nBezug: Community-Referenz\n\nPrüfstand: SwiftUI-Port von shadcn/ui und AI Elements. Als externe Referenz erfasst; keine native Implementierung in Arve eingebunden oder gegen unsere Contracts geprüft.\n\nQuellen geprüft am: 21.11.2026\n\nProjekt und Quelle öffnen\n\nSwiftcn\n\nSwiftCN\n\nFramework: SwiftUI\n\nPlattformen: iOS, macOS\n\nBezug: Community-Referenz\n\nPrüfstand: Verbindet native SwiftUI-Bedienelemente mit Tailwind-artigen Stilen und shadcn-Komponenten. Die Beschreibung stammt vom Projekt; ein Contractabgleich in Arve steht aus.\n\nQuellen geprüft am: 21.11.2026\n\nProjekt und Quelle öffnen\n\nRikkaui\n\nRikkaUI\n\nFramework: Jetpack Compose / Compose Multiplatform\n\nPlattformen: Android, iOS, Desktop, Web\n\nBezug: Community-Referenz\n\nPrüfstand: An shadcn orientierte Compose-Bibliothek. Die genannten Plattformen sind Angaben des Projekts; ihre Unterstützung und die Gestaltung sind in Arve nicht überprüft.\n\nQuellen geprüft am: 21.11.2026\n\nProjekt und Quelle öffnen\n\nKomoui\n\nKomoUI\n\nFramework: Compose Multiplatform\n\nPlattformen: Android, iOS\n\nBezug: Community-Referenz\n\nPrüfstand: An shadcn orientierte Komponenten mit Material-3-Grundlage. Als zusätzliche native Referenz erfasst; daraus wird keine identische Gestaltung oder Contractkonformität abgeleitet.\n\nQuellen geprüft am: 21.11.2026\n\nProjekt und Quelle öffnen"
+      }
+    },
+    {
+      "id": "arve.komponenten-auswahl",
+      "slug": "komponenten-auswahl",
+      "title": "Komponenten auswählen",
+      "summary": "Wähle die Komponente danach, was die Person tun soll: einen Vorgang starten, Text eingeben, Optionen auswählen oder eine Einstellung ändern.",
+      "pageScope": "global",
+      "pageType": "guide",
+      "authoringSkillMode": "detached",
+      "chapter": "method",
+      "template": {
+        "guide": {
+          "task": "Abschnitt\n\nWas soll die Person tun?\n\nDie vier Wege zeigen, welche Komponente zur jeweiligen Aufgabe passt.\n\nAufgabe → Eingabe oder Wirkung → Komponente\n\nDie Beispiele sind schematisch. Sie speichern nichts und zeigen keine zusätzlichen Fähigkeiten der Komponenten.",
+          "example": "",
+          "rules": "Button\n\nEinen Vorgang auslösen\n\nEine Handlung starten\n\nButton\n\nDie Person speichert Änderungen oder startet einen Exportauftrag. Der Button löst die Handlung aus.\n\nÄnderungen speichern\n\nButton ansehen\n\nInput\n\nEinen kurzen Wert selbst formulieren\n\nEinzeiliger freier Text\n\nInput\n\nDie Person kennt den Wert und kann ihn selbst eingeben. Muss sie aus gültigen Vorgaben wählen, führt der Weg zu Auswahl und Suche.\n\nProjektname\n\nJahresbericht\n\nInput ansehen\n\nCheckbox\n\nOptionen vor dem Abschliessen auswählen\n\nUnabhängige Ja/Nein-Werte\n\nCheckbox\n\nEine oder mehrere Optionen dürfen gelten. Die Auswahl bleibt von der späteren Handlung getrennt; erst «Exportieren» schliesst diesen Beispielablauf ab.\n\nTabellen einschliessen\n\nDiagramme einschliessen\n\nCheckbox ansehen\n\nSwitch\n\nEine Einstellung direkt ändern\n\nEin oder aus\n\nSwitch\n\nDie Einstellung soll direkt wirken. Zeige, ob die Änderung übernommen wurde. Das Label bleibt beim Umschalten gleich.\n\nBenachrichtigungen\n\nEin\n\nSwitch ansehen\n\nAbschnitt\n\nDrei Fragen vor der Festlegung\n\nHandlung oder Ziel? Speichern startet einen Vorgang; ein Link öffnet eine vorhandene Seite oder Ressource. Entscheide nach Verhalten, auch beim Download.\n\nFreier oder vorgegebener Wert? Input erfasst kurzen freien Text. Bei der Suche in gültigen Optionen darf die Oberfläche eingegebenen Freitext nicht unbemerkt als gültige Auswahl übernehmen.\n\nAuswahl oder direkte Einstellung? Checkboxen erlauben eine einzelne unabhängige Auswahl ebenso wie mehrere. Für direkt wirksame Einstellungen empfehlen wir hier Switches. Diese lokale Konvention ist keine allgemeine ARIA-Vorschrift. In beiden Fällen muss klar sein, wann die Änderung übernommen wird.",
+          "states": "Abschnitt\n\nKeiner dieser Wege passt?\n\nUm ein Ziel zu öffnen, verwende einen Link. Soll die Person genau eine feste Option wählen, eine Liste durchsuchen oder längeren Text eingeben, braucht sie eine andere Eingabe. Für Radio Group, Select und Combobox liegen inzwischen Quellencontracts vor. Wähle nach Aufgabe und benötigter Bedienung; die Verfügbarkeit der Quellen ist keine Freigabe deiner Implementierung.\n\nAuswahl und Suche: feste Werte und Listen\n\nRadio Group: eine Option direkt wählen\n\nSelect: vorgegebene Werte kompakt anbieten\n\nCombobox: Optionen durch Eingabe eingrenzen\n\nAbschnitt\n\nBeobachtungen aus Aufgabenkontexten\n\nUX-003 · Zeitraum oder Konten auswählen: Die Person wählt aus gültigen Optionen, statt beliebigen Freitext einzugeben. Beobachtet wurden das Öffnen und Eingrenzen der Auswahl sowie die Auswahl in einzelnen Varianten. Damit sind weder die Suche noch die Barrierefreiheit allgemein freigegeben.\n\nUX-009 · Zeilen vor einer gemeinsamen Folgeaktion markieren: Die Person kann unabhängig einzelne Zeilen auswählen; die gemeinsame Handlung wird getrennt davon angeboten. Welche Auswahl bei einem Filterwechsel erhalten bleibt, unterscheidet sich zwischen den untersuchten Varianten. Nicht belegt sind ein gemischter Zustand der Checkbox im Tabellenkopf und ein vollständig durchgeführter Ablauf der gemeinsamen Folgeaktion.\n\nDie Beobachtungen sind im Patternkatalog als Kandidaten erfasst; sie geben keine Komponenten frei. Auch die Empfehlungen auf dieser Seite erweitern den Umfang der verfügbaren Contracts nicht.",
+          "sources": "Die vier Wege sind Gestaltungsempfehlungen aus den Auswahlfragen dieses Handbuchs. Die Beispiele sind schematisch; sie belegen weder eine vollständige Umsetzung noch dauerhafte Speicherung. Für Rollen, Fokus und Tastatur gilt WAI-ARIA Authoring Practices; die konkrete Umsetzung prüft jedes Design-System in seinem eigenen Contract."
+        },
+        "notes": "Abschnitt\n\nAufgabenkontexte im Patternkatalog\n\nDie Originalbeobachtungen und ihre Grenzen lassen sich über die Kennungen UX-003 und UX-009 im Katalog nachlesen.\n\nUX-Patterns: UX-003 / UX-009 suchen"
+      }
+    },
+    {
+      "id": "arve.gestaltungs-pilot",
+      "slug": "gestaltungs-pilot",
+      "title": "Mit dem Handbuch gestalten",
+      "summary": "Aufgaben, Zustände und Rückwege zusammen gestalten; ein lokaler Web-Projektpilot zeigt die Anwendung mit editierbaren Vorlagen.",
+      "pageScope": "global",
+      "pageType": "guide",
+      "authoringSkillMode": "detached",
+      "chapter": "method",
+      "template": {
+        "guide": {
+          "task": "Abschnitt\n\nAllgemeine UX-Regeln · einen Arbeitsweg zusammen gestalten\n\nBeginne mit der Aufgabe: Was möchte die Person erreichen, welche Angaben braucht sie und woran erkennt sie das Ergebnis? Gestalte die zusammengehörigen Schritte mit ihren Zuständen und Rückwegen.\n\nErhalte beim Wechsel den Bezug zum bearbeiteten Inhalt und den bisherigen Arbeitskontext. Erkläre vor dem Verlassen, welche ungespeicherten Angaben verloren gehen. Ein Verlassen der Ansicht bestätigt nicht, dass ein laufender Auftrag abgebrochen wurde.\n\nUnterscheide laufende Übermittlung, bestätigte Annahme, ausdrückliche Ablehnung und unbekanntes Ergebnis. Fehlende Bestätigung ist kein sicherer Misserfolg. Bei unbekanntem Ergebnis bleibt die Unsicherheit sichtbar; vor erneutem Senden oder Verwerfen muss der Status geklärt werden.\n\nDiese Ziele beschreiben das Nutzungserlebnis auch für native Anwendungen. Welche Ansichten, Bedienelemente und Rückwege passen, ist am jeweiligen Produkt und auf der Zielplattform zu gestalten und zu prüfen. Der folgende Webpilot belegt keine native Umsetzung.\n\nAbschnitt\n\nEin Arbeitsweg, gemeinsame Entscheidungen\n\nReferenzstand 0.1 · 18.11.2026. Für diesen Projektablauf wurden eigene Gestaltungsentscheidungen getroffen. Sie gelten für dieses Beispiel und sind keine allgemeinen shadcn-Regeln oder eine Freigabe für ein Firmensystem. Die unabhängige Gestaltungsprüfung steht aus.\n\nDas Beispiel ist für Weboberflächen auf dem Desktop und in schmalen Ansichten ausgelegt, mit Sprache de-CH und hellem Erscheinungsbild. Die vorhandenen Rechnungs- und Komponentenbeispiele bleiben eigenständige Studien. Der Projektablauf dient als Gestaltungsvorlage; eine ausführbare Anwendung gibt es noch nicht.",
+          "example": "Abschnitt\n\nFestlegungen für das Projektbeispiel · lokaler Webablauf\n\nDer Projektpilot veranschaulicht die Ziele mit Suche, Detail und Formular. Diese Aufgabenfolge, das Datenmodell, die Gestaltungsmittel und die Downloads sind Entscheidungen für dieses Beispiel. Die verlinkten Fachseiten trennen die Ziele von den Pilotfestlegungen.\n\n1 · Finden\n\nSuche: Alpen\n\nStatus: Aktiv\n\nAlpen · P-101 · Aktiv\n\nProjekt öffnen →\n\n2 · Detail\n\nAlpen\n\nProjekt-ID: P-101\n\nStatus: Aktiv\n\nNamen bearbeiten →\n\n3 · Bearbeiten\n\nProjektname\n\nAlpen\n\nAbbrechen · Namen speichern\n\nEin neues Projekt wird aus der Übersicht erstellt: einen Namen eingeben; ID und Status vergibt das System.\n\nZurück geht es zur Übersicht mit derselben Suche und demselben Statusfilter. Das Schema zeigt den Ablauf einer künftigen Projektanwendung.",
+          "rules": "Abschnitt\n\nBeispielentscheidungen · Datenmodell des Web-Projektpiloten\n\nIm lokalen Web-Projektpiloten hat ein Projekt genau drei fachliche Angaben: eine unveränderliche ID, einen erforderlichen Projektnamen und den Status Aktiv oder Archiviert. Das System vergibt ID und Status. Für den Namen sind 1–80 wahrgenommene Zeichen zulässig (Unicode-Graphemcluster); Leerzeichen am Anfang und Ende werden vor dem Zählen entfernt. Mehrere Projekte dürfen denselben Namen haben; die ID unterscheidet sie.\n\nNeue Projekte erhalten den Status Aktiv. Bearbeitet wird nur der Name. Archivierte Projekte lassen sich ansehen; eine Aktion zum Archivieren gehört nicht zum Pilot. Die Abläufe setzen voraus, dass Projekte nacheinander bearbeitet werden, ohne gleichzeitige Änderungen durch mehrere Personen.\n\nFür die Suche liegen alle Projekte lokal vor, höchstens 50. Suche und Statusfilter wirken sofort. Die URL-Parameter q und status bleiben beim Öffnen der Detailansicht und beim Bearbeiten erhalten. Für grössere Bestände, Suche auf dem Server, Rollen und Massenaktionen sind weitere Entscheidungen nötig.\n\nAbschnitt\n\nLokale Webreferenz · Farbe und Typografie\n\nFür diesen Pilot wählen wir lokal: Fläche #FFFFFF, Text und primäre Aktion #171717, Text auf primärer Aktion #FAFAFA, sekundäre Fläche #F5F5F5. Inter ist die Referenzschrift; falls sie im Designwerkzeug fehlt, muss sie vor der Übergabe verfügbar gemacht werden. Diese Auswahl ist kein vollständiges, freigegebenes Markentoken-System.\n\nRollen: Seitentitel 32/40 px, Abschnittstitel 24/32 px, Lesetext 16/24 px, Label und Hilfetext 14/20 px. Titel und Labels mit Gewicht 600, Lesetext mit 400. Bei Textvergrösserung wachsen Container; feste Höhen dürfen keinen Text abschneiden.\n\nFehler: #B91C1C auf Weiss, immer mit verständlichem Text. Eingabebegrenzung #737373 auf Weiss. Fokus: sichtbarer 2-px-Ring #171717 mit 2 px Abstand auf Weiss. Zustände nie nur durch Farbe unterscheiden. Diese Paare sind lokale Entwurfsentscheidungen; Kontrast und Fokus müssen im fertigen Entwurf und bei der Umsetzung geprüft werden.\n\nAbschnitt\n\nLokale Webreferenz · Raum und Anordnung\n\nFür diesen Web-Projektpiloten sind die Abstände 4, 8, 12, 16, 24, 32 und 48 px. Zwischen Label und Feld liegen 8 px, ebenso zwischen Feld und Hilfe oder Fehlermeldung. Zwischen Feldern oder zusammengehörigen Bereichen liegen 24 px, zwischen grossen Seitenabschnitten 48 px. Dokumentation und längere Texte bleiben bei höchstens 65 Zeichen pro Zeile.\n\nDie lokale Webreferenz legt fest: Inhaltsbreite maximal 1120 px; Seitenränder breit 32 px, schmal 16 px. Formular maximal 640 px; die kurze Detailansicht bleibt einspaltig. Unter 640 px verfügbarer Inhaltsbreite stehen Suchfelder und Aktionsgruppen untereinander. Lange Namen umbrechen. Listen zeigen schmal dieselben Angaben in gestapelten Einträgen.\n\nButtons und Eingabefelder sind im Entwurf mindestens 44 px hoch, dürfen mit ihrem Inhalt wachsen und haben 8 px Radius. Diese einheitlichen Werte wurden für den Pilot gewählt. Die Standardwerte der shadcn-Komponenten und die unterschiedlichen Radien der importierten Komponenten können davon abweichen. Einzelne Informationen erhalten keine zusätzliche Card; Aktionsleisten haften nicht am Bildschirmrand.",
+          "states": "Abschnitt\n\nWas für eine Anwendung noch fehlt\n\nDie Downloads sind statische, editierbare Gestaltungsvorlagen. Sie enthalten keine reale Suche oder Speicheranbindung. FIGs enthalten flache Frames und Texte, keine Varianten- oder Auto-Layout-Bibliothek.\n\nNoch ausstehend sind die Prüfung im Designwerkzeug, die unabhängige Teamprobe und Tests der umgesetzten Anwendung mit Tastatur, Zoom und assistiven Werkzeugen. Ist das Speicherergebnis unbekannt, muss die Anwendung den tatsächlichen Status klären können.",
+          "sources": "Abschnitt\n\nHerkunft und ausstehende Prüfungen\n\nDie Vorlage baut auf dem Handbuch und der importierten shadcn-Contractbibliothek auf. Die Vorgaben für Typografie, Abstände, Radien und Layout wurden am 18.11.2026 für diesen Pilot ergänzt. Die versionierten Contractdateien bleiben unverändert. Ob sich diese Gestaltungsentscheidungen auf einer Plattform bewähren, ist damit noch nicht nachgewiesen.\n\nFür die weitere Arbeit braucht es Design für die visuellen Vorgaben, UX und Fachbereich für Begriffe, Bedingungen und Rückwege sowie Entwicklung für Umsetzbarkeit und technische Prüfungen. Diese Aufgaben sind noch keinem konkreten Team zugewiesen; eine Freigabe liegt nicht vor.\n\nAls Nächstes sind die Designressourcen im Designwerkzeug zu verwenden und zu prüfen, die breiten und schmalen Entwürfe auszuarbeiten und die unabhängige Teamprobe durchzuführen. Für eine Anwendung fehlen ausserdem die reale Speicheranbindung, die Statusklärung bei unbekanntem Ergebnis und Tests mit Tastatur, Zoom und assistiven Werkzeugen. Ein unbekanntes Speicherergebnis darf weder als Erfolg noch als sicher ungespeichert erscheinen.\n\nAbschnitt\n\nWeiterführende Regeln\n\nGrundlagen · Gestaltungswissen und Quellen\n\nContent Design · verständliche Meldungen\n\nKomponenten · verfügbare Bausteine und Contractstände"
+        },
+        "notes": "Abschnitt\n\nDen Web-Projektpiloten mit den Vorlagen ausarbeiten\n\n1. Für diesen Beispielablauf: Lade die breite und die schmale Ablaufvorlage herunter. Importiere das SVG im Designwerkzeug oder öffne die native FIG in OpenPencil. Inter muss im Zielwerkzeug verfügbar sein.\n\n2. Verwende im Projektpiloten dasselbe Projekt in Suche, Detailansicht und Formular. Ergänze die Zustandsvorlagen. Berücksichtige dabei die Suchkriterien bei der Rückkehr, archivierte Projekte und den Fall, dass das Speicherergebnis unbekannt ist.\n\n3. Gib den Entwurf einer zweiten Person ohne mündliche Ergänzung. Halte fest, welche Entscheidungen und Ressourcen fehlen. Diese unabhängige Teamprobe steht noch aus.\n\nAbschnitt\n\nDie drei Aufgaben des Web-Projektpiloten\n\nProjekte finden · Suche, Filter und Rückkehr\n\nProjekt verstehen · Detail und Aktionen\n\nProjekt erstellen oder bearbeiten · Formular und Validierung"
+      }
+    },
+    {
+      "id": "arve.mitwirken",
+      "slug": "mitwirken",
+      "title": "Mitwirken",
+      "summary": "Zeige an einem konkreten Beispiel, was du verbessern möchtest und wie sich der Vorschlag prüfen lässt.",
+      "pageScope": "global",
+      "pageType": "guide",
+      "authoringSkillMode": "detached",
+      "chapter": "contribute",
+      "template": {
+        "guide": {
+          "task": "Handoff\n\nDen Beitrag weitergeben\n\nNutze das Muster als Vorlage für eine gemeinsame Besprechung oder einen Seitenentwurf. Ein verbindlicher Einreichungskanal und eine zuständige Kontaktstelle sind hier noch nicht festgelegt. Kläre deshalb im Team, wohin der konkrete Beitrag geht, und halte das fest.",
+          "example": "Example\n\nSo kann ein Vorschlag aussehen\n\nMusterbeitrag · noch keine beschlossene Regel\n\nProblem und Kontext\n\nBeim Speichern eines bearbeiteten Projekts ist unklar, ob der erste Klick angekommen ist.\n\nBetroffene Stellen\n\nFormulare und Validierung, Systemzustände und Button. Zuerst die dort beschriebenen Regeln vergleichen.\n\nGewünschtes Ergebnis\n\nWährend einer laufenden Speicheranfrage soll ein weiterer Klick keine zweite Anfrage auslösen. Verhalten bei Fehler oder unbekanntem Ergebnis bleibt zu klären.\n\nBeobachtung und Vorschlag\n\nAusgangsansicht und Ablauf beilegen. Kennzeichnen, was selbst beobachtet wurde und was sich ändern soll: Der Schutz vor doppelten Anfragen ist hier ein Vorschlag.\n\nNächste Prüfung\n\nAm konkreten Ablauf Gestaltung, Verhalten und Barrierefreiheit prüfen. Umgebung, Ergebnis und offene Fälle festhalten. Das Beispiel sagt nicht aus, dass bereits eine Speicherfunktion vorhanden ist.",
+          "rules": "Criteria\n\nDrei Kriterien vor der Übernahme\n\nKonkreter Anlass: Betroffene Seite und Beispiel sind benannt; die gewünschte Veränderung ist sichtbar oder als Ablauf beschrieben.\n\nBegründete Aussage: Quelle und Stand stützen die genannte Regel. Eigene Beobachtungen und offene Entscheidungen sind erkennbar.\n\nNachvollziehbare Prüfung: Geänderte Fassung, Prüfumfang, Ergebnis und offene Punkte sind festgehalten. Es ist geklärt, wer die Seite pflegt. Eine Demo oder Veröffentlichung allein genügt dafür nicht.",
+          "states": "",
+          "sources": "Links\n\nReleases und Migrationen\n\n – Auswirkungen und getrennte Versionsstände nachvollziehen.\n\nTechnische Anbindung und MCP\n\n – veröffentlichte Inhalte gezielt lesen.\n\nVon der Quelle zum Release\n\n – Quellenänderungen, Exporte und lokale Übernahme prüfen.\n\nEvidence\n\nQuellen, Grenzen und weitere Hinweise\n\nDie vier Schritte sind eine redaktionelle Anleitung. Das Pages-Schema bietet Drafts und Versionen, erzwingt aber keine fachliche Prüfung im Team und richtet keinen Genehmigungsablauf ein.\n\nHandbuchversion, Contractrevision und Paketversion werden getrennt geführt. Ein technischer Contract wird über einen unveränderlichen Exportstand eingebunden; die Veröffentlichung eines Texts erzeugt keine neue Contract- oder Paketversion. Details führen die verlinkten Unterseiten.\n\nDas Handbuch und die MCP-Werkzeuge lesen veröffentlichte Seiten. Über die MCP-Route lassen sich keine Inhalte schreiben oder veröffentlichen. Vergleiche nach einer Änderung die öffentliche Seite mit dem tatsächlich veröffentlichten MCP-Stand.\n\nDie Angaben zur technischen Umsetzung beruhen auf der Lektüre dieser lokalen Quellen: src/collections/Pages.ts; src/docs/component-pages.ts; src/docs/published-documentation.ts; src/app/mcp/route.ts; scripts/import-contract-library.mjs. Dabei wurde kein neuer Export erstellt und keine fachliche Freigabe nachgewiesen.\n\nDie folgenden Hinweise zu Vorschlag und Review erläutern den Ausgangstext in redigierter Form. Er wurde am 20. November 2026 über get_documentation_page gelesen; sein Ausgangsstand ist 2026-11-13T12:43:02.654Z. Der historische Wortlaut bleibt in Git erhalten."
+        },
+        "notes": ""
+      }
+    },
+    {
+      "id": "arve.release-stand",
+      "slug": "release-stand",
+      "title": "Releases und Migrationen",
+      "summary": "Seitenfassung, Contractrevision und Komponentenpaket getrennt prüfen: Eine neue Beschreibung belegt keine neue Implementierung.",
+      "pageScope": "global",
+      "pageType": "guide",
+      "authoringSkillMode": "detached",
+      "chapter": "operations",
+      "template": {
+        "guide": {
+          "task": "Stands\n\nDrei Versionsstände vergleichen\n\nHandbuchseite · Was wird erklärt?\n\nPayload führt Entwürfe und Seitenversionen. Die öffentliche Seite und MCP lesen den veröffentlichten Inhalt; updatedAt benennt dessen Änderungszeitpunkt. Eine Veröffentlichung bestätigt die Sichtbarkeit, nicht die technische Übereinstimmung.\n\nContractexport · Welche Vorgabe gilt?\n\nDie Komponentenseite verweist mit Bibliothek, Komponenten-ID und Exportrevision auf einen festen Contractstand. Die Revision ist ein SHA-256-Hash des Exports, keine Paketversion. Ein neuer Export wird unter einer neuen Revision abgelegt; bestehende Revisionen werden nicht überschrieben.\n\nKomponentenpaket · Was ist umgesetzt und geprüft?\n\nDer Implementierungseintrag nennt unter anderem Paketversion, Plattform, Status, eigenen Contractbezug und Prüfgrenzen. Nur dieser konkrete Umfang ist belegt. Eine neuere Contractreferenz der Handbuchseite aktualisiert den älteren Implementierungsnachweis nicht.",
+          "example": "",
+          "rules": "",
+          "states": "",
+          "sources": "Quellen und Prüfgrenzen\n\nGeprüft wurden Seiten-, Export- und Paketstände an einem konkreten Komponentenbeispiel. Mobile Bedienung, assistive Technologien und Contract-Konformität bleiben offen. Seitenfassung, Exportrevision und Paketversion einzeln festhalten; historische Nachweise nicht überschreiben.\n\nBezüge vergleichen: Ändert sich nur die Erklärung, auch der Contract oder zusätzlich das Paket? Die drei Stände getrennt prüfen.\n\nGelesene lokale Quellen: src/collections/Pages.ts (versions.drafts), src/collections/Implementations.ts (Paket, Contractbezug und Prüfstand), src/docs/component-pages.ts und src/docs/published-documentation.ts."
+        },
+        "notes": ""
+      }
+    },
+    {
+      "id": "arve.systemzustaende",
+      "slug": "systemzustaende",
+      "title": "Systemzustände gestalten",
+      "summary": "Die Zustandsbeispiele und Regeln stehen unter «Laden, leer und Fehler».",
+      "pageScope": "global",
+      "pageType": "guide",
+      "authoringSkillMode": "detached",
+      "chapter": "method",
+      "template": {
+        "guide": {
+          "task": "Guide\n\nLaden, leer und Fehler\n\n · Laden, «Noch keine Daten», «Keine Suchtreffer», Fehler, Nichtverfügbarkeit und «Speicherung nicht bestätigt» unterscheiden.",
+          "example": "",
+          "rules": "Form\n\nFormulare und Validierung\n\n · Umgang mit unbestätigter Speicherung nach dem Senden und Verhalten beim Verlassen des Formulars.\n\nRows\n\nTabellen und Listen\n\n · Status einzelner Einträge im Zusammenhang mit Spalten und Zeilenaktionen gestalten.\n\nHistory\n\nEmpty-Komponente und Quelle\n\nDie Hinweise zur Empty-Komponente ergänzen die ausführlichen Zustandsbeispiele unter «Laden, leer und Fehler».",
+          "states": "",
+          "sources": ""
+        },
+        "notes": ""
+      }
+    },
+    {
+      "id": "arve.tabellen-und-listen",
+      "slug": "tabellen-und-listen",
+      "title": "Tabellen und Listen",
+      "summary": "Wähle eine Tabelle zum Vergleichen oder eine Liste für einzelne Projekte. Gestalte Auswahl, Sortierung und Aktionen so, dass ihr Umfang klar ist.",
+      "pageScope": "global",
+      "pageType": "guide",
+      "authoringSkillMode": "detached",
+      "chapter": "method",
+      "template": {
+        "guide": {
+          "task": "",
+          "example": "Example\n\nProjekte vergleichen\n\nBeispieldaten · Auswahl, Sortierung und Vorschau gelten nur auf dieser Seite und werden beim Neuladen zurückgesetzt.\n\nProjekt\n\nStatus\n\nAufwand (Tage)\n\nAktionen\n\nAlle 4 Projekte auswählen\n\nProjekt auswählen:\n\nAktionen für\n\nProjektinfo anzeigen\n\nAuswahl leeren\n\nAuswahl ansehen\n\nvon 4 Projekten ausgewählt · Umfang: alle 4 sichtbaren Projekte\n\nProjektinfo\n\nLokale Vorschau · keine Änderung am Projekt.\n\nAufsteigend\n\nAbsteigend\n\nSortierung:\n\nNach Projektname sortieren\n\nNach Aufwand sortieren\n\nAuf schmalen Ansichten horizontal scrollen. Alle Vergleichswerte bleiben erhalten.\n\nAusgewählte Projekte\n\nNoch kein Projekt ausgewählt.\n\nExample\n\nTabelle oder Liste?\n\nTabelle: wenn du mehrere Projekte anhand derselben Merkmale vergleichst, etwa Status und Aufwand im Beispiel oben.\n\nListe: wenn du ein einzelnes Projekt finden und sehen möchtest, was als Nächstes zu tun ist. Das statische Beispiel unten zeigt dafür den Namen, den Kontext und die nächste Aufgabe.\n\nAtlas\n\nIn Arbeit · nächste Aufgabe: Entwurf abstimmen\n\nCampus\n\nIn Prüfung · nächste Aufgabe: Rückmeldung lesen\n\nProjektdetail als Muster ansehen",
+          "rules": "Data\n\nBeispieldaten\n\nP-101|Atlas|In Arbeit|12\n\nP-102|Birke|Geplant|5\n\nP-103|Campus|In Prüfung|8\n\nP-104|Delta|In Arbeit|5\n\nRules\n\nDrei Regeln für Tabellen und Listen\n\n1 · Wähle die Form nach der Aufgabe. In einer Tabelle lassen sich dieselben Merkmale mehrerer Projekte vergleichen. Eine Liste stellt das einzelne Projekt und seine nächste Aufgabe in den Vordergrund. Viele Einträge allein sind kein Grund für eine Tabelle.\n\n2 · Zeige, welche Einträge ausgewählt werden. Die Checkbox im Tabellenkopf und der Zähler beziehen sich hier auf alle vier sichtbaren Projekte. Ist nur ein Teil ausgewählt, zeigt die Checkbox einen Strich. Beim Sortieren bleibt die Auswahl über die Projekt-ID erhalten. Aktionen für mehrere ausgewählte Einträge stehen ausserhalb der Zeilen.\n\n3 · Trenne Sortierung und Aktionen für einzelne Zeilen. Der Button zum Sortieren, die Sortierrichtung und die Reihenfolge sind sichtbar. Bei gleichem Aufwand entscheidet die Projekt-ID über die Reihenfolge. Die lokale Projektinfo gehört genau zu dem Projekt, für das sie geöffnet wurde.\n\nRelated\n\nQuellen und Prüfgrenzen\n\nSuchen und Filtern · Kriterien, Treffer und Rückkehr\n\nSystemzustände gestalten · Laden, leer und Fehler",
+          "states": "States\n\nZustände konkret gestalten\n\nTeilweise ausgewählt\n\nWähle oben ein Projekt: Die Checkbox im Tabellenkopf zeigt einen Strich, und der Zähler nennt die Anzahl ausgewählter Projekte. „Auswahl ansehen“ wird verfügbar. Ohne Auswahl bleibt die Vorschau deaktiviert.\n\nKeine Projekte vorhanden\n\nNoch keine Projekte. Ersetze die leere Tabelle durch eine verständliche Meldung. Blende die Checkbox im Tabellenkopf und die Sortieraktionen aus, wenn es keine Einträge gibt.\n\nLaden fehlgeschlagen\n\nProjekte konnten nicht geladen werden. Erhalte bei einer fehlgeschlagenen Aktualisierung die bestehenden Zeilen und die Auswahl. Zeige den Fehler am Ergebnisbereich. Die Texte hier sind Gestaltungsbeispiele; eine Datenanbindung wird nicht simuliert.\n\nResponsive\n\nSchmale Ansicht und grössere Mengen\n\nDie Vergleichstabelle bleibt eine einzige Tabelle und scrollt innerhalb ihres beschrifteten Bereichs horizontal. Projektname, Status, Aufwand und Aktionen werden nicht versteckt. Der Scrollbereich ist per Tastatur erreichbar. Die Liste darunter stapelt ihre Einträge. Es gibt keine zweite, versteckte Mobilversion mit doppelten Bedienelementen.\n\nDas Beispiel zeigt alle vier Projekte. Blättern zwischen Ergebnisseiten und Nachladen sind nicht eingebaut. Lege bei grösseren Mengen ausdrücklich fest, wie viele Einträge sichtbar sind, wie viele es insgesamt gibt, sofern bekannt, und für welche Einträge die Auswahl gilt. „Alle sichtbaren“ und „alle Treffer“ sind unterschiedliche Aktionen. Das Produkt muss festlegen, was beim Filtern oder beim Wechsel der Ergebnisseite mit der Auswahl geschieht.\n\nSortierung und Auswahl bleiben nur bis zum Neuladen dieser Seite erhalten. Sie werden hier weder in der URL gespeichert noch bei der Rückkehr aus einer Detailansicht wiederhergestellt oder auf andere Geräte übertragen.\n\nLimits\n\nPrüfgrenzen und ergänzender Vertrag\n\nDie Forschungsbeobachtungen UX-009/010/011/026 sind mögliche Muster mit begrenzten Nachweisen. Sie belegen nicht allgemein, wie eine Aktion für mehrere ausgewählte Einträge abgeschlossen wird. Auch die Anzeige einer teilweisen Auswahl im Tabellenkopf und die fachlich korrekte Umsortierung sind in der beobachteten Oberfläche nicht belastbar nachgewiesen. Ebenso fehlen Nachweise für eine serverseitige Aufteilung auf Ergebnisseiten und für die Gesamtzahl der Einträge.\n\nDie Anzeige einer teilweisen Auswahl im Tabellenkopf und die eindeutig festgelegte Sortierreihenfolge wurden bewusst für dieses lokale Beispiel gestaltet. Sie werden damit nicht nachträglich als Eigenschaften der ursprünglich beobachteten Oberfläche dargestellt. Die lokale Vorschau führt keine Aktion im Backend aus.\n\nDie Tabelle nutzt native HTML-Elemente und React-Zustand; sie ist ein lokales Gestaltungsmuster mit shadcn als Referenz. Daraus folgt keine Komponentenfreigabe und kein Screenreader- oder allgemeiner Barrierefreiheitsnachweis.\n\nArchive Label\n\nBisherige Referenzhinweise",
+          "sources": "Sources\n\nQuellen und Prüfgrenzen\n\nshadcn/ui · Data Table; am 20.11.2026 gelesen: Sortierung, Auswahl und Zeilenaktionen als Referenzimplementierung\n\nPatternkatalog · UX-009 Auswahl, UX-010 Sortierung, UX-011 Zeilenaktionen, UX-026 weitere Einträge\n\nOriginal 10\n\nDas Data-Table-Beispiel kombiniert eine Tabelle mit Funktionen wie Sortierung, Filterung und Seitennavigation.\n\nshadcn/ui · Data Table\n\nOriginal 13\n\nRechnungsliste ausprobieren"
+        },
+        "notes": ""
+      }
+    },
+    {
+      "id": "arve.technische-anbindung",
+      "slug": "technische-anbindung",
+      "title": "Technische Anbindung und MCP",
+      "summary": "Vom veröffentlichten Seitenbaum zur passenden Seite, zu Originaldateien und zum belegten Plattformstand.",
+      "pageScope": "global",
+      "pageType": "guide",
+      "authoringSkillMode": "detached",
+      "chapter": "operations",
+      "template": {
+        "guide": {
+          "task": "",
+          "example": "Example\n\nBeispiel: einen Button für eine Weboberfläche einordnen\n\nFrage an den Agenten: «Lies die veröffentlichte Buttonseite. Zeige Contractrevision, Originaldateien und Webstand; benenne offene Prüfungen.»\n\nDas Ergebnis verbindet Gestaltung und Umsetzung: Seiteninhalt und Demo helfen bei der Auswahl; Contract und Plattformstand begrenzen, was technisch belegt ist.",
+          "rules": "Flow\n\nDrei Lesezugriffe führen zum belegten Stand\n\nSeitenbaum finden\n\nlist_documentation_tree({system: \"<system>\"})\n\nDie Einträge liefern slug, kind, path, pageUrl und children. Für die Aufgabe passende Seite auswählen.\n\nVeröffentlichte Seite lesen\n\nget_documentation_page({system: \"<system>\", section: \"technische-anbindung\"})\n\ncontent, summary, updatedAt und templateSections lesen. Komponenten werden über get_component_page abgerufen.\n\nContract und Plattform vergleichen\n\nget_component_page({system: \"<system>\", component: \"button\"})\n\ncontractReference fixiert die Revision; contract.sources benennt die Domänendateien. contractArtifacts enthält Pfad, SHA-256 und Download-URL. implementations führt Paket, Plattform, Release- und Prüfstand separat.\n\nRules\n\nVor einer Umsetzung entscheiden\n\nGleiche Quelle: Portal und MCP beziehen den veröffentlichten CMS-Seiteninhalt. Ein neuer Entwurf ist darin noch nicht enthalten. Den Abrufzeitpunkt und updatedAt festhalten.\n\nGleicher Stand? Die Contractreferenz der Seite mit implementations[].contract vergleichen. Im gelesenen Buttonstand verweist die Seite auf 65133e67843c…; die Webimplementierung auf fe29eb804f0b…. Das ist kein Nachweis eines gemeinsamen Revisionsstands.\n\nAktuelles Beispiel aus dem Abruf vom , keine allgemeine Plattformvorgabe: Der gelesene Webstand ist preview, die jeweilige Bibliothek (React). Die Implementierung nennt lokale Klick- und Deaktivierungsprüfung; mobile Bedienung, assistive Technologien und Contract-Konformität bleiben offen. Eine Demo ersetzt diese Prüfungen nicht.\n\nPatterns\n\nPatterns gezielt suchen\n\nsearch_documentation({system: \"<system>\", query: \"Filtern\", limit: 5}) durchsucht Titel und Text veröffentlichter Seiten. Das Werkzeug hat keinen eigenen Tag-Filter.\n\nget_documentation_page({system: \"<system>\", section: \"patterns\"}) ergänzt patterns mit id, title, task, status, category, tags, steps und observations. Beispiel aus dem gelesenen Stand: UX-001 mit Tags context und filters. Die Einträge sind als candidate ausgewiesen; eine ID ist kein Freigabenachweis.\n\nEin Agent kann die zurückgegebenen Tags in seinem Client filtern und danach die passende Fachseite lesen. Fehlende Tags bleiben leer; aus einem Tag wird keine Regel abgeleitet.\n\nFiles\n\nOriginaldateien vollständig weitergeben\n\nFür den ausgewählten Komponentenstand alle Einträge in contractArtifacts verwenden, statt nur Codeausschnitte zu kopieren. Der gelesene Button liefert 21 Dateien einschließlich interface.json (CEM), tokens.json (DTCG), layout.css, behavior.scxml, accessibility.html und accessibility.rules.json sowie Kontext- und Prüfdateien. Jede URL lädt die vollständige Originaldatei; der SHA-256 bezeichnet deren Inhalt.\n\nDer portable UI-Contracts-Export ist ein separates Paket mit Manifest, Abhängigkeiten, Bibliotheksdateien und skills/ui-contracts/SKILL.md. Der Import erhält das vollständige Paket einschließlich Skills unverändert unter seiner Revision. Die Komponenten-Downloadliste ist kein Download des gesamten portablen Pakets.\n\nSkills beschreiben Arbeitsweisen für einen Agenten. Das Bündeln installiert oder startet keinen Agenten und führt keine Änderung selbstständig aus. MCP liest Dokumentation; Export, Import, Umsetzung und Veröffentlichung sind eigene Arbeitsschritte.\n\nSdk\n\nLesendes SDK-Beispiel\n\nVoraussetzung: laufendes lokales Portal auf Port 3010 und @modelcontextprotocol/sdk 1.32.2. JavaScript mit ES-Modulen; alle drei Aufrufe lesen nur.\n\nimport { Client } from '@modelcontextprotocol/sdk/client/index.js';\nimport { StreamableHTTPClientTransport } from '@modelcontextprotocol/sdk/client/streamableHttp.js';\nconst client = new Client({ name: 'handbook-reader', version: '1' });\nawait client.connect(new StreamableHTTPClientTransport(\n  new URL('http://127.0.0.1:3010/mcp')\n));\ntry {\n  const read = async (name, args) => {\n    const result = await client.callTool({ name, arguments: args });\n    if (result.isError) throw new Error(JSON.stringify(result.content));\n    return result.structuredContent;\n  };\n  const tree = await read('list_documentation_tree', { system: '<system>' });\n  const page = await read('get_documentation_page', {\n    system: '<system>', section: 'technische-anbindung'\n  });\n  const button = await read('get_component_page', {\n    system: '<system>', component: 'button'\n  });\n  console.log(tree.tree, page.updatedAt);\n  console.log(button.contractReference, button.contract?.sources);\n  console.log(button.contractArtifacts, button.implementations);\n} finally {\n  await client.close();\n}",
+          "states": "",
+          "sources": "Evidence\n\nQuellen, Prüfumfang und ursprünglicher Inhalt\n\nGelesene lokale Quellen: src/app/mcp/route.ts (vier lesende Werkzeuge und Eingabeschemas), src/docs/published-documentation.ts und component-pages.ts (veröffentlichte Inhalte), src/docs/pattern-catalog.ts (ID-/Tag-Projektion), Komponenten-files/route.ts (Originaldateien und Hashprüfung), scripts/import-contract-library.mjs (vollständiges portables Paket einschließlich Skills). Keine Schreib- oder Publikationsfunktion ist in der MCP-Route registriert.\n\nDer folgende ursprüngliche Inhaltsblock bleibt wörtlich erhalten. Ausgangsstand der veröffentlichten Seite: 2026-11-13T12:43:02.810Z; gelesen am ."
+        },
+        "notes": ""
+      }
+    },
+    {
+      "id": "arve.referenz-pflegen",
+      "slug": "referenz-pflegen",
+      "title": "Von der Quelle zum Release",
+      "summary": "So übernimmst du eine Quellenänderung als portables Contractpaket und wählst die geprüfte Revision für die betroffene Handbuchseite.",
+      "pageScope": "global",
+      "pageType": "guide",
+      "authoringSkillMode": "detached",
+      "chapter": "operations",
+      "template": {
+        "guide": {
+          "task": "Handoff\n\nVor der Übergabe klären\n\nQuelle und Entscheidung: Kannst du den Ausgangsstand, die betroffenen Zustände und die Änderung nachvollziehen? Ist klar, welche Vorgabe dein Team übernehmen möchte?\n\nPaket und Seitenbezug: Liegt der vollständige Export inklusive Skills vor? Hast du die neue Revision im Katalog registriert und für jede betroffene Seite entschieden, welche Revision sie verwenden soll?\n\nPrüfung und Veröffentlichung: Sind Umfang, Umgebung, Ergebnis und offene Fälle benannt? Stimmen die veröffentlichte Seite und ihre MCP-Ausgabe überein? Eine Prüfsumme bestätigt Dateiintegrität; sie bestätigt keine fachliche oder barrierefreie Umsetzung.",
+          "example": "",
+          "rules": "",
+          "states": "",
+          "sources": "Links\n\nMitwirken\n\n – Beitrag und Review im Team vorbereiten.\n\nReleases und Migrationen\n\n – Seitenfassung, Contractrevision und Paketversion unterscheiden.\n\nTechnische Anbindung und MCP\n\n – veröffentlichte Quellen und Prüfbezüge lesen.\n\nOriginal\n\nUrsprünglicher Inhalt\n\nDie drei folgenden Blöcke wurden am 20. November 2026 über get_documentation_page wörtlich erfasst. Veröffentlichter Ausgangsstand: 2026-11-17T22:33:55.533Z. Der ursprüngliche externe Registry-Link bleibt als Quellenverweis erhalten; daraus folgt keine lokale Paketfreigabe."
+        },
+        "notes": "Technical\n\nTechnischer Pflegeweg und Prüfgrenzen\n\nDer folgende Befehl zeigt den Import im Arve-Projektverzeichnis. Er wurde für diese Seitenüberarbeitung nicht ausgeführt. Den Exportordner erzeugst du vorher separat in der Autorenumgebung von UI Contracts. Das Paket enthält weder Autorenwerkzeuge noch eine ausführbare Plattformprüfung.\n\nnode scripts/import-contract-library.mjs /pfad/zum/shadcn-export\n\nRegistriere danach die neue contracts.json in src/contracts/catalog.ts. Das Importziel ist src/contracts/libraries/<bibliothek>/<revision>/. Das vollständige Paket bleibt unter package/ erhalten; contracts.json ist die lokale Projektion für Portal und MCP.\n\nArve benötigt zum Lesen und Importieren nur das vollständige Paket. Kein benachbartes Quellrepository und keine Umgebungsvariable mit Repositorypfad sind erforderlich. skills/ui-contracts/SKILL.md und seine Referenzen bleiben im Paket; dependencies.json nennt die tatsächlichen Fähigkeiten und externen Voraussetzungen. Historische provenance-Kennungen sind keine auflösbaren lokalen Dateilinks.\n\nWähle im CMS den Contractbezug der Komponentenseite ausdrücklich aus und veröffentliche die Seite. Der Katalog sucht nach Bibliothek, Komponente und exakter Revision; er stellt bestehende veröffentlichte Seiten nicht automatisch auf einen neueren Import um.\n\nGezielt gelesen: README.md, scripts/import-contract-library.mjs, src/contracts/catalog.ts, Projekt-Leseskill sowie README.md, manifest.json, dependencies.json und Leseskill des genannten Pakets. Die Prüfung führte weder Export noch Import, CMS-Änderung, Seitenpinwechsel oder Plattformabnahme aus."
+      }
+    }
+  ]
+}

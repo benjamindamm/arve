@@ -4,12 +4,12 @@ import {NativeSelect} from '../native-select'
 
 import Link from 'next/link'
 import { useEffect, useState } from 'react'
-import { formatAmount, formatDate, invoicePath, invoices, statuses, type InvoiceStatus } from './data'
+import { formatAmount, formatDate, invoices, statuses, type InvoiceStatus } from './data'
 
 const states = { results: 'Rechnungen vorhanden', empty: 'Keine Rechnungen', error: 'Ladefehler' }
 type Scenario = keyof typeof states
 
-export function InvoiceList({ initialQuery, initialStatus }: { initialQuery: string; initialStatus: InvoiceStatus | '' }) {
+export function InvoiceList({ base, initialQuery, initialStatus }: { base: string; initialQuery: string; initialStatus: InvoiceStatus | '' }) {
   const [query, setQuery] = useState(initialQuery)
   const [status, setStatus] = useState(initialStatus)
   const [scenario, setScenario] = useState<Scenario>('results')
@@ -61,7 +61,7 @@ export function InvoiceList({ initialQuery, initialStatus }: { initialQuery: str
                 if (status) filters.set('status', status)
                 const suffix = filters.size ? '?' + filters.toString() : ''
                 return <tr key={invoice.id}>
-                  <th scope="row"><Link href={invoicePath + '/' + invoice.id + suffix}>{invoice.id}</Link><small>{invoice.title}</small></th>
+                  <th scope="row"><Link href={base + '/' + invoice.id + suffix}>{invoice.id}</Link><small>{invoice.title}</small></th>
                   <td>{formatDate(invoice.date)}</td>
                   <td><span className={'invoice-badge ' + invoice.status}>{statuses[invoice.status]}</span></td>
                   <td>{formatAmount(invoice.amount)}</td>

@@ -6,14 +6,14 @@
 
 Ein vorhandenes Design-System lässt sich mit [system:export aus der Datenbank exportieren](system-export.md).
 
-Das [Formatbeispiel](examples/system.json) enthält ein System mit Startseite, Unterseite, Inhaltsblock und externer Quelle. Es benötigt keine UI Contracts.
+Das [Formatbeispiel](examples/system.json) verwendet **Format 3** und enthält ein System mit Startseite, Unterseite, Inhaltsblock und externer Quelle. Es benötigt keine UI Contracts. Format 1 und 2 werden weiterhin gelesen; das [Legacy-Beispiel](examples/system-v1.json) zeigt die ältere Ein-System-Form.
 
 ```sh
 cp docs/deployment/examples/system.json bootstrap/system.json
 npm run bootstrap:validate -- bootstrap/system.json
 ```
 
-Die Prüfung benötigt keine Datenbank. Sie liefert Systemkennung, Seitenzahl und SHA256-Hash. Fehler enthalten die Fundstelle, etwa `pages.0.title`. Der Prozess endet bei Fehlern mit einem Fehlercode, sodass eine Pipeline vor dem Deployment abbrechen kann.
+Die Prüfung benötigt keine Datenbank. Sie liefert Format, Systemkennungen, Seitenzahl und SHA256-Hash. Fehler enthalten die Fundstelle, etwa `pages.0.title`. Der Prozess endet bei Fehlern mit einem Fehlercode, sodass eine Pipeline vor dem Deployment abbrechen kann.
 
 ## Deployment konfigurieren
 

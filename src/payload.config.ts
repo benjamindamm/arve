@@ -16,6 +16,8 @@ import { PublicationEvents } from './collections/PublicationEvents'
 import {uiContractsPlugin} from './contracts/payload/plugin'
 import { Media } from './collections/Media'
 import { SeedTombstones } from './collections/SeedTombstones'
+import { CatalogueCategories } from './collections/CatalogueCategories'
+import { AuthoringSkills } from './collections/AuthoringSkills'
 
 export default buildConfig({
   admin: { user: 'users',components:{beforeDashboard:['/src/admin/author-dashboard#AuthorDashboard'],beforeNavLinks:['/src/admin/page-tree-links#PageTreeNavLink'],views:{handbook:{Component:'/src/admin/page-tree-view#PageTreeView',path:'/handbook'}}} },
@@ -32,6 +34,8 @@ export default buildConfig({
     Implementations,
     Media,
     SeedTombstones,
+    CatalogueCategories,
+    AuthoringSkills,
   ],
   editor: lexicalEditor(),
   endpoints: [profileOptionsEndpoint, profilePreviewEndpoint, profileApplyEndpoint, extensionPackageOptionsEndpoint, extensionPackageResolveEndpoint, extensionEmbedResolveEndpoint],

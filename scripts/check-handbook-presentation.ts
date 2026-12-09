@@ -6,7 +6,7 @@ import {pathToFileURL} from 'node:url'
 import {Client} from '@modelcontextprotocol/sdk/client/index.js'
 import {StreamableHTTPClientTransport} from '@modelcontextprotocol/sdk/client/streamableHttp.js'
 const raw=JSON.parse(await readFile('scripts/content/handbook-snapshot.json','utf8'))
-const shadcn=raw.format===2?raw.systems.find((entry:any)=>entry.system.slug==='shadcn'):{system:raw.system,pages:raw.pages,implementations:raw.implementations,contractRevision:raw.contractRevision}
+const shadcn=[2,3].includes(raw.format)?raw.systems.find((entry:any)=>entry.system.slug==='shadcn'):{system:raw.system,pages:raw.pages,implementations:raw.implementations,contractRevision:raw.contractRevision}
 const snapshot={...shadcn,pages:shadcn.pages,system:shadcn.system,implementations:shadcn.implementations,contractRevision:shadcn.contractRevision}
 const progress=JSON.parse(await readFile('docs/handbook/presentation-review/page-progress.json','utf8'))
 const editorial=JSON.parse(await readFile('docs/handbook/editorial-review/revisions/progress.json','utf8'))

@@ -1,5 +1,6 @@
 import { PageTreeSystemLink as PageTreeSystemLink_087e841efbdd7f91b456b8ca12a0d508 } from '../../../../src/admin/page-tree-links'
 import { ProfilePanel as ProfilePanel_3bed6858acb826c75da51325e17efa80 } from '../../../../src/admin/profile-panel'
+import { GuidanceField as GuidanceField_63f83ab972c5e459a558ea3772ce5150 } from '../../../../src/admin/guidance-field'
 import { SystemExportField as SystemExportField_5493df07fb7f9e3e834cf2cb222826b5 } from '../../../../src/admin/system-export-field'
 import { SystemDeletePanel as SystemDeletePanel_e05ba3d5f1f74a4a0a5094197f61492a } from '../../../../src/admin/system-delete-panel'
 import { EditorialStatusField as EditorialStatusField_d247806c897a7d2012b48a5fb735f47e } from '../../../../src/admin/editorial-status-field'
@@ -35,8 +36,11 @@ import { ItalicFeatureClient as ItalicFeatureClient_e70f5e05f09f93e00b997edb1ef0
 import { ContractPicker as ContractPicker_9757f07ed861bd3f3ac709af728c6fb3 } from '../../../../src/contracts/payload/contract-picker'
 import { ContractUpload as ContractUpload_f375b1811bc39b71acf85466dfaf7815 } from '../../../../src/contracts/payload/contract-upload'
 import { DemoKeyField as DemoKeyField_3c9c01d31aa0150b92cc750a14b736d1 } from '../../../../src/admin/demo-key-field'
+import { AuthoringSkillSelect as AuthoringSkillSelect_d0eb58f46286ce03788c1026b51fba33 } from '../../../../src/admin/authoring-skill-select'
+import { CanonicalStructurePanel as CanonicalStructurePanel_1f667cbfa0c478a65901ef018f436cd5 } from '../../../../src/admin/canonical-structure-panel'
 import { PageTreeListLink as PageTreeListLink_087e841efbdd7f91b456b8ca12a0d508 } from '../../../../src/admin/page-tree-links'
 import { PageTreeDocumentLink as PageTreeDocumentLink_087e841efbdd7f91b456b8ca12a0d508 } from '../../../../src/admin/page-tree-links'
+import { BuiltinSkillCopy as BuiltinSkillCopy_739d41a7ab6d5493d7a4d3fe20c50225 } from '../../../../src/admin/builtin-skill-copy'
 import { AuthorDashboard as AuthorDashboard_d7adacb21100c362bf7c802e48d68183 } from '../../../../src/admin/author-dashboard'
 import { PageTreeNavLink as PageTreeNavLink_087e841efbdd7f91b456b8ca12a0d508 } from '../../../../src/admin/page-tree-links'
 import { PageTreeView as PageTreeView_7a261743499de6131d33ab9c898d0868 } from '../../../../src/admin/page-tree-view'
@@ -46,6 +50,7 @@ import { CollectionCards as CollectionCards_f9c02e79a4aed9a3924487c0cd4cafb1 } f
 export const importMap = {
   "/src/admin/page-tree-links#PageTreeSystemLink": PageTreeSystemLink_087e841efbdd7f91b456b8ca12a0d508,
   "/src/admin/profile-panel#ProfilePanel": ProfilePanel_3bed6858acb826c75da51325e17efa80,
+  "/src/admin/guidance-field#GuidanceField": GuidanceField_63f83ab972c5e459a558ea3772ce5150,
   "/src/admin/system-export-field#SystemExportField": SystemExportField_5493df07fb7f9e3e834cf2cb222826b5,
   "/src/admin/system-delete-panel#SystemDeletePanel": SystemDeletePanel_e05ba3d5f1f74a4a0a5094197f61492a,
   "/src/admin/editorial-status-field#EditorialStatusField": EditorialStatusField_d247806c897a7d2012b48a5fb735f47e,
@@ -81,8 +86,11 @@ export const importMap = {
   "/src/contracts/payload/contract-picker#ContractPicker": ContractPicker_9757f07ed861bd3f3ac709af728c6fb3,
   "/src/contracts/payload/contract-upload#ContractUpload": ContractUpload_f375b1811bc39b71acf85466dfaf7815,
   "/src/admin/demo-key-field#DemoKeyField": DemoKeyField_3c9c01d31aa0150b92cc750a14b736d1,
+  "/src/admin/authoring-skill-select#AuthoringSkillSelect": AuthoringSkillSelect_d0eb58f46286ce03788c1026b51fba33,
+  "/src/admin/canonical-structure-panel#CanonicalStructurePanel": CanonicalStructurePanel_1f667cbfa0c478a65901ef018f436cd5,
   "/src/admin/page-tree-links#PageTreeListLink": PageTreeListLink_087e841efbdd7f91b456b8ca12a0d508,
   "/src/admin/page-tree-links#PageTreeDocumentLink": PageTreeDocumentLink_087e841efbdd7f91b456b8ca12a0d508,
+  "/src/admin/builtin-skill-copy#BuiltinSkillCopy": BuiltinSkillCopy_739d41a7ab6d5493d7a4d3fe20c50225,
   "/src/admin/author-dashboard#AuthorDashboard": AuthorDashboard_d7adacb21100c362bf7c802e48d68183,
   "/src/admin/page-tree-links#PageTreeNavLink": PageTreeNavLink_087e841efbdd7f91b456b8ca12a0d508,
   "/src/admin/page-tree-view#PageTreeView": PageTreeView_7a261743499de6131d33ab9c898d0868,

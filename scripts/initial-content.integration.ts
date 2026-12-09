@@ -11,9 +11,11 @@ const admin=new pg.Client({connectionString:uri});await admin.connect()
 const directory=await mkdtemp(join(tmpdir(),'arve-bootstrap-json-'))
 const file=join(directory,'system.json')
 const example=JSON.parse(await readFile('docs/deployment/examples/system.json','utf8'))
+const {singleSystem}=await import('./lib/bootstrap-format')
+const seed=singleSystem(example)
 // Exercise portable nested color rows through real initial import and export.
 const componentSample={blockType:'componentSpecimen',title:'Own field',kind:'input',axis:'states',recipe:{minHeightRem:2.75,paddingXRem:.75,paddingYRem:.5,radiusRem:.375,fontSizeRem:1,maxWidthRem:36,ringWidthPx:3,ringOffsetPx:2,background:'#FFFFFF',foreground:'#24342F',border:'#66786F',focus:'#6336B3',error:'#A82F32',hoverBorder:'#24342F'},samples:[{title:'Error',variant:'Regular',state:'invalid-focus',label:'Name',error:'Enter a name.'},{title:'Unavailable',variant:'Regular',state:'disabled',label:'Name',reason:'Select a type first.'}]}
-example.pages[1].content.push(
+seed.pages[1].content.push(
   componentSample,
   {blockType:'colorPalette',title:'Imported colors',colors:[{name:'Ink',value:'#123456',token:'text.strong'}]},
   {blockType:'contrastComparison',title:'Imported pairs',pairs:[{label:'Reading',preview:'text',foregroundName:'Ink',foreground:'#123456',backgroundName:'Paper',background:'#FFFFFF',target:4.5}]},
@@ -23,7 +25,7 @@ example.pages[1].content.push(
   {blockType:'layoutSpecimen',title:'Imported layout',arrangement:'main-sidebar',containerMaxRem:75,gapRem:3,mainMinRem:35,sidebarRem:20,breakpointRem:58,narrowGapRem:2,regions:[{role:'main',label:'Task',content:'Own task'},{role:'aside',label:'Context',content:'Own context'}]},
 )
 // Imported source approval must never become a new system's approval.
-example.pages[0]._status='published';example.pages[0].editorialStatus='checked'
+seed.pages[0]._status='published';seed.pages[0].editorialStatus='checked'
 const databases:string[]=[]
 const write=(value:unknown)=>writeFile(file,JSON.stringify(value))
 async function database(){
@@ -42,38 +44,38 @@ try{
   const target=await database()
   try{
     await write({...example,format:2})
-    const invalid=run(target.uri);assert.notEqual(invalid.status,0);assert.match(invalid.stderr,/Format/)
+    const invalid=run(target.uri);assert.notEqual(invalid.status,0);assert.match(invalid.stderr,/Unsupported format|Invalid input/)
     assert.equal((await target.db.query("SELECT count(*) FROM pg_tables WHERE schemaname='public'")).rows[0].count,'0','Invalid format must not create any schema')
-    const offline=run('postgresql://invalid:invalid@127.0.0.1:1/absent');assert.match(offline.stderr,/Format/,'Format must be checked before attempting to connect')
+    const offline=run('postgresql://invalid:invalid@127.0.0.1:1/absent');assert.match(offline.stderr,/Unsupported format|Invalid input/,'Format must be checked before attempting to connect')
     await write(example)
     ok(run(target.uri))
     const inspect=run(target.uri,'import {connect} from "./scripts/bootstrap-handbook.ts"; const p=await connect(process.env.DATABASE_URI);try{const pages=(await p.find({collection:"pages",draft:true,depth:0,pagination:false})).docs; console.log(JSON.stringify({testPages:pages})); const child=pages.find(p=>p.slug==="mein-system-farben");await p.update({collection:"pages",id:child.id,draft:true,data:{summary:"Editorial change survives restart"}})}finally{await p.destroy()}process.exit(0)')
     ok(inspect)
     const pages=JSON.parse(inspect.stdout.split('\n').find(line=>line.startsWith('{"testPages":'))!).testPages
     assert.equal(pages.length,2);assert(pages.every((p:any)=>p._status==='draft'&&p.editorialStatus==='draft'))
-    const home=pages.find((p:any)=>p.slug===example.system.home),child=pages.find((p:any)=>p.slug==='mein-system-farben')
+    const home=pages.find((p:any)=>p.slug===seed.system.home),child=pages.find((p:any)=>p.slug==='mein-system-farben')
     assert.equal(child.parent,home.id)
-    assert.equal(child.externalLinks[0].url,example.pages[1].externalLinks[0].url)
-    assert.equal((await target.db.query('SELECT home_id FROM design_systems WHERE slug=$1',[example.system.slug])).rows[0].home_id,home.id)
+    assert.equal(child.externalLinks[0].url,seed.pages[1].externalLinks[0].url)
+    assert.equal((await target.db.query('SELECT home_id FROM design_systems WHERE slug=$1',[seed.system.slug])).rows[0].home_id,home.id)
     assert.equal((await target.db.query('SELECT count(*) FROM public.arve_bootstrap_imports')).rows[0].count,'1')
     const before=await content(target.db)
     const versions=(await target.db.query('SELECT * FROM _pages_v ORDER BY id')).rows
     const restart=run(target.uri);ok(restart);assert.match(restart.stdout,/preserved/)
     assert.deepEqual(await content(target.db),before)
     assert.deepEqual((await target.db.query('SELECT * FROM _pages_v ORDER BY id')).rows,versions)
-    const changed=structuredClone(example);changed.system.name='Should not replace the name';changed.pages[1].title='Should not replace the title'
+    const changed=structuredClone(example);singleSystem(changed).system.name='Should not replace the name';singleSystem(changed).pages[1].title='Should not replace the title'
     await write(changed);const newer=run(target.uri);ok(newer);assert.match(newer.stdout,/"sourceChanged":true/)
     assert.deepEqual(await content(target.db),before)
     assert.deepEqual((await target.db.query('SELECT * FROM _pages_v ORDER BY id')).rows,versions)
-    assert.equal((await target.db.query('SELECT name FROM design_systems WHERE slug=$1',[example.system.slug])).rows[0].name,example.system.name)
+    assert.equal((await target.db.query('SELECT name FROM design_systems WHERE slug=$1',[seed.system.slug])).rows[0].name,seed.system.name)
 
     // Export the actual edited system, then restore it into another empty database.
     const exported=join(directory,'exported.json'),exportAgain=join(directory,'restored.json')
-    const exportFrom=(uri:string,out:string,state='latest')=>spawnSync(process.execPath,['--import','tsx','scripts/export-system.ts','--system',example.system.slug,'--out',out,'--state',state],{encoding:'utf8',timeout:60000,env:{...process.env,NODE_ENV:'production',DATABASE_URI:uri}})
+    const exportFrom=(uri:string,out:string,state='latest')=>spawnSync(process.execPath,['--import','tsx','scripts/export-system.ts','--system',seed.system.slug,'--out',out,'--state',state],{encoding:'utf8',timeout:60000,env:{...process.env,NODE_ENV:'production',DATABASE_URI:uri}})
     ok(exportFrom(target.uri,exported))
     const sourceJSON=JSON.parse(await readFile(exported,'utf8'))
-    assert.equal(sourceJSON.pages.find((p:any)=>p.slug==='mein-system-farben').summary,'Editorial change survives restart')
-    assert.equal(sourceJSON.pages.find((p:any)=>p.slug==='mein-system-farben').parent,example.system.home)
+    assert.equal(singleSystem(sourceJSON).pages.find((p:any)=>p.slug==='mein-system-farben').summary,'Editorial change survives restart')
+    assert.equal(singleSystem(sourceJSON).pages.find((p:any)=>p.slug==='mein-system-farben').parent,seed.system.home)
     const originalBytes=await readFile(exported)
     assert.notEqual(exportFrom(target.uri,exported).status,0,'Existing export files must not be overwritten')
     assert.deepEqual(await readFile(exported),originalBytes)

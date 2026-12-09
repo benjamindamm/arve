@@ -10,6 +10,7 @@ import type { Page } from '../payload-types'
 import { getContract } from '../contracts/catalog'
 import { pageAssetContract } from '../contracts/page-assets'
 import { catalogueMeta } from './component-catalogue-data'
+import { resolvePageAuthoringSkill } from './authoring-skill-binding'
 import { getComponentComparisons } from './component-comparison-data'
 import {arveRegistry} from '../modules/native'
 import { componentNextSteps } from './component-next-steps-data'
@@ -27,6 +28,12 @@ export async function getComponentPage(system: string, component: string) {
   const demo = page.demo?.key && arveRegistry.example(system, page.demo.key) ? page.demo : null
   const references = frameworkReferences((await readPublishedSection(system, 'frameworks'))?.content)
   const published = await data.pages(designSystem)
+  const categories = await data.catalogueCategories()
+  const stored = (page as any).catalogue as {category?:any; description?:string|null; keywords?:string|null; shape?:string|null}|undefined
+  const categoryID = stored?.category && typeof stored.category === 'object' ? stored.category.id : stored?.category
+  const category = categoryID ? categories.find(entry => entry.id === Number(categoryID)) : undefined
+  const fallback = catalogueMeta({slug:component,path:pagePath(system,page),summary:page.summary ?? undefined})
+  const catalogue = {group: category?.key ?? fallback.group, description: stored?.description ?? fallback.description ?? page.summary ?? '', keywords: stored?.keywords ?? fallback.keywords ?? '', shape: stored?.shape ?? fallback.shape ?? 'content', category: category ? {key:category.key,title:category.title,hint:category.hint ?? null} : null}
   const nextSteps = componentNextSteps({system,component,pagePath:pagePath(system,page),contract,implementations,referenceFrameworks:references,documentation:published.map(entry=>({slug:entry.slug,path:pagePath(system,entry,published),title:entry.title}))})
   const previewPath = assetSet ? 'preview.png' : `components/${contract?.component}/preview.png`
   const previewHash = contract?.artifacts?.[previewPath]
@@ -40,11 +47,12 @@ export async function getComponentPage(system: string, component: string) {
     componentRelease:componentReleaseOf(designSystem),
     externalLinks:externalSourcesOf(page),
     summary: page.summary,
+    authoringSkill: resolvePageAuthoringSkill(page, published),
     updatedAt: page.updatedAt,
     nextSteps,
     content: publicContent(page.content),
     templateSections: readTemplate(page.pageType, page.template),
-    catalogue: catalogueMeta({slug:component,path:pagePath(system,page),summary:page.summary ?? undefined}),
+    catalogue,
     visualComparisons: {
       kind: 'static-editorial' as const,
       variants: getComponentComparisons(component, contract, 'variants'),

@@ -1,0 +1,57 @@
+{
+  "system": "bootstrap",
+  "pages": [
+    {
+      "slug": "bootstrap-container-und-grid",
+      "template": {
+        "layout": {
+          "purpose": "Das Raster ordnet Inhalte in zwölf Spalten; Container begrenzen die Breite und halten seitlichen Abstand. Nicht jede Anordnung braucht ein Raster: Oft genügen Flexbox oder freier Raum.",
+          "regions": "Zeilen bündeln Spalten und bilden die Grundbausteine der Anordnung. Der Container umschliesst den Seiteninhalt und gibt ihm seitlichen Abstand.",
+          "grid": "Das Raster hat zwölf Spalten und 1.5 rem Zwischenraum. Die Breakpoints liegen bei 576, 768, 992, 1200 und 1400 px; die Containerbreiten wachsen von 540 über 720, 960 und 1140 auf 1320 px, darunter nutzt der Container die volle Breite mit 0.75 rem Innenabstand. Der Zwischenraum lässt sich für das ganze Raster oder nur für eine Richtung verändern.",
+          "responsive": "Spalten werden von der schmalen Ansicht aus festgelegt: eine Spalte auf kleinen, zwei auf mittleren und drei auf grossen Bildschirmen. Der Inhalt bestimmt den Umbruch, nicht nur die Spaltenzahl. Sehr breite Zeilen brauchen eine Lesbarkeitsgrenze; ein Container oder eine eigene maximale Breite verhindert zu lange Zeilen.",
+          "accessibility": "Die Reihenfolge im DOM bleibt die Lesereihenfolge; eine visuelle Umsortierung darf die logische Folge nicht verändern. Abstände und Spalten bleiben bei 200 % Zoom und in schmaler Ansicht erhalten."
+        },
+        "notes": ""
+      }
+    },
+    {
+      "slug": "bootstrap-dashboard",
+      "template": {
+        "layout": {
+          "purpose": "Ein Dashboard beantwortet eine wiederkehrende Frage mit wenigen Kennzahlen und dem Weg zu Details. Es ist keine Sammlung aller möglichen Diagramme.",
+          "regions": "Zeitraum und Filter stehen zuerst, damit alle Werte denselben Bezug haben. Darunter folgen drei bis fünf Kernkennzahlen mit Einheit, Zeitraum und Veränderung sowie ein Hauptdiagramm oder eine Tabelle für den Verlauf. Jede Kennzahl führt zu ihren Details, statt als Zahl ohne Kontext stehen zu bleiben.",
+          "grid": "",
+          "responsive": "Kennzahlen stehen auf grossen Bildschirmen nebeneinander, auf kleinen untereinander. Diagramme behalten eine lesbare Mindesthöhe. Tabellen scrollen innerhalb ihres Bereichs oder wechseln in eine reduzierte Darstellung.",
+          "accessibility": "Kennzahlen nennen Text und Einheit, nicht nur eine Farbe. Diagramme erhalten eine Textzusammenfassung oder eine Tabelle. Filter sind beschriftet, Änderungen werden angekündigt, und Aktualisierungen verschieben den Fokus nicht."
+        },
+        "notes": ""
+      }
+    },
+    {
+      "slug": "bootstrap-formular-layout",
+      "template": {
+        "layout": {
+          "purpose": "Das Formular-Layout ordnet Felder, Hilfe und Aktionen so, dass die Ausfüllreihenfolge klar ist. Einspaltig ist der Regelfall; zwei Spalten sind nur für kurze, zusammengehörige Felder sinnvoll.",
+          "regions": "Felder stehen in Gruppen mit Überschrift. Die Aktionsleiste steht am Ende der Gruppe, nicht schwebend über dem Inhalt.",
+          "grid": "Zugehörige kurze Felder teilen sich eine Zeile in einem Raster mit einheitlichem Abstand, etwa Postleitzahl und Ort. Lange Texte und Auswahlen bleiben einspaltig.",
+          "responsive": "Unterhalb von md werden alle Felder einspaltig. Die Aktionsleiste bleibt erreichbar und wird von der Tastatur nicht abgeschnitten. Hilfetexte umbrechen, statt abgeschnitten zu werden.",
+          "accessibility": "Die Reihenfolge im DOM entspricht der visuellen Reihenfolge. Gruppen sind über fieldset und legend oder über Überschriften verbunden. Die primäre Aktion ist per Tastatur erreichbar und nennt ihr Ergebnis."
+        },
+        "notes": ""
+      }
+    },
+    {
+      "slug": "bootstrap-seitenlayout",
+      "template": {
+        "layout": {
+          "purpose": "Das Seitenlayout legt fest, wo Navigation, Hauptinhalt und ergänzende Bereiche liegen. Es gilt für alle Seiten eines Typs und bleibt beim Wechsel stabil.",
+          "regions": "Der Kopfbereich trägt Marke und Hauptnavigation und bleibt auf jeder Seite gleich. Der Hauptinhalt enthält eine h1 und die primäre Aufgabe; ein optionaler sekundärer Bereich nimmt Filter, Metadaten oder Verlauf auf. Der Fussbereich trägt rechtliche Hinweise und seltene Links.",
+          "grid": "",
+          "responsive": "Der sekundäre Bereich wandert unter den Hauptinhalt, bevor er diesem den Platz nimmt. Unterhalb von lg wird die Navigation klappbar. Der Hauptinhalt bleibt zuerst lesbar; nichts Wichtiges steht ausschliesslich in der Seitenleiste.",
+          "accessibility": "header, main, nav und footer strukturieren die Seite, und es gibt genau ein main. Skip-Links führen direkt zum Inhalt. Die Fokusreihenfolge folgt der sichtbaren Reihenfolge."
+        },
+        "notes": ""
+      }
+    }
+  ]
+}

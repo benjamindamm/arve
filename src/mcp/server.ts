@@ -7,6 +7,7 @@ import {registerColorReview} from '../agent-ui/register'
 import {registerAuthoringSkillsFrom} from '../agent-ui/authoring-tools'
 import {LibrarySkillError} from '../contracts/skill-error'
 import {compactTree} from '../docs/mcp-navigation'
+import {globalGuidance,guidanceBySlug,guidanceSections,guidancePath} from '../docs/global-guidance'
 import {ReadError,assertSnapshot,snapshotOf,textChunk,compactComponent,compactDocumentation,pageSections,componentDomain} from '../docs/mcp-model'
 import type {Entry} from '../docs/published-documentation'
 import type {liveProvider} from './live-provider'
@@ -23,7 +24,7 @@ export function createHandbookServer(provider:HandbookProvider,baseUrl:string){
   const {findContractPages,getLibrarySkill,listLibrarySkills,compactLibrarySkills,getComponentPage,listSystems,documentationTree,getDocumentationPage,searchDocumentationDetailed,componentFile,authoringSkills,colorReviewHtml}=provider
   const server=new McpServer({name:'arve',version:arveVersion})
   registerColorReview(server,colorReviewHtml)
-  registerAuthoringSkillsFrom(server,authoringSkills)
+  registerAuthoringSkillsFrom(server,authoringSkills as any)
   const slug = z.string().regex(/^[a-z][a-z0-9-]{0,79}$/)
   const sectionPath = z.string().max(500).regex(/^[a-z][a-z0-9-]*(?:\/[a-z][a-z0-9-]*)*$/)
   const withUrl = <T extends { path: string }>(entry: T) => ({
@@ -97,13 +98,35 @@ export function createHandbookServer(provider:HandbookProvider,baseUrl:string){
   }, async ({ system, view, parentPath, snapshot, offset, limit }) => {
     const result = await documentationTree(system)
     if (!result) return notFound('Unknown documentation system.')
+    const guidance = globalGuidance.map(entry => ({id:entry.id, slug:entry.slug, title:entry.title, summary:entry.summary, scope:'global' as const, pageScope:entry.pageScope, pageType:entry.pageType, chapter:entry.chapter, path:guidancePath(entry), read:{tool:'get_global_guidance',arguments:{slug:entry.slug}}}))
     try {
-    if (view !== 'full') return success(compactTree(system,result.tree,baseUrl,parentPath,offset,limit,snapshot))
+    if (view !== 'full') return success({...compactTree(system,result.tree,baseUrl,parentPath,offset,limit,snapshot), guidance})
     const mapTree = ({ children, ...entry }: Entry): Entry & { pageUrl: string } => ({
       ...withUrl(entry), children: children?.map(mapTree),
     })
-    return success({ system, tree: result.tree.map(mapTree) })
+    return success({ system, tree: result.tree.map(mapTree), guidance })
     } catch (error) { return readError(error) }
+  })
+
+  server.registerTool('list_global_guidance', {
+    description: 'List general Arve guidance that applies across design systems. Each entry has a canonical /handbuch/wissen path and scope=global; use get_global_guidance for the full text.',
+    inputSchema: { offset: z.number().int().min(0).default(0), limit: z.number().int().min(1).max(50).default(20) },
+    annotations: { readOnlyHint: true },
+  }, async ({ offset, limit }) => {
+    const entries = globalGuidance.map(entry => ({id:entry.id, slug:entry.slug, title:entry.title, summary:entry.summary, scope:'global' as const, pageScope:entry.pageScope, pageType:entry.pageType, chapter:entry.chapter, path:guidancePath(entry), sections:guidanceSections(entry).length, read:{tool:'get_global_guidance',arguments:{slug:entry.slug}}}))
+    const page = entries.slice(offset, offset + limit)
+    const nextOffset = offset + page.length < entries.length ? offset + page.length : null
+    return success({ guidance: page, pagination:{offset,limit,total:entries.length,nextOffset}, ...(nextOffset !== null ? {next:{tool:'list_global_guidance',arguments:{offset:nextOffset,limit}}} : {}) })
+  })
+
+  server.registerTool('get_global_guidance', {
+    description: 'Read one general Arve guidance page with its canonical sections. This is not a design-system page; scope is always global.',
+    inputSchema: { slug: z.string().regex(/^[a-z][a-z0-9-]{0,79}$/) },
+    annotations: { readOnlyHint: true },
+  }, async ({ slug }) => {
+    const entry = guidanceBySlug(slug)
+    if (!entry) return notFound('Unknown global guidance entry.')
+    return success({id:entry.id, slug:entry.slug, title:entry.title, summary:entry.summary, scope:'global' as const, pageScope:entry.pageScope, pageType:entry.pageType, chapter:entry.chapter, path:guidancePath(entry), sections:guidanceSections(entry)})
   })
 
   server.registerTool('search_documentation', {

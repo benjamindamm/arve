@@ -1,0 +1,101 @@
+{
+  "system": "bootstrap",
+  "pages": [
+    {
+      "slug": "bootstrap-container-und-grid",
+      "title": "Container und Grid",
+      "pageType": "layout",
+      "structureRole": "page",
+      "summary": "Breiten, Breakpoints und das 12-Spalten-Raster.",
+      "skill": "arve-page-layouts-handbook",
+      "template": {
+        "notes": "accessibility\n\nLesereihenfolge Die DOM-Reihenfolge bleibt die Lesereihenfolge. Visuelle Umsortierung über order darf die logische Reihenfolge nicht verändern. Abstände und Spalten müssen bei 200 % Zoom und schmaler Ansicht erhalten bleiben.",
+        "overview": {},
+        "foundation": {},
+        "guide": {},
+        "layout": {
+          "purpose": "Einsatz Das Grid ordnet Inhalte in einem 12-Spalten-Raster. Container begrenzen die Breite und geben seitlichen Abstand. Nicht jede Anordnung braucht ein Grid; Flexbox und freier Raum sind oft ausreichend.",
+          "regions": "Raster und Container Breakpoints: sm ab 576, md ab 768, lg ab 992, xl ab 1200, xxl ab 1400 px. Containerbreiten: 540, 720, 960, 1140 und 1320 px; darunter volle Breite mit 0.75 rem Innenabstand. Das Grid hat 12 Spalten und 1.5 rem Gutter. row und col-* sind die Grundbausteine. g-0 bis g-5 ändern den Gutter; gx-* und gy-* nur eine Richtung.\n\nUmbruch Spalten werden mobile-first definiert: col-12 col-md-6 col-lg-4 ergibt eine Spalte auf kleinen, zwei auf mittleren und drei auf grossen Bildschirmen. Der Inhalt bestimmt den Umbruch, nicht nur die Spaltenzahl. Sehr breite Zeilen brauchen eine Lesbarkeitsgrenze. Ein Container mit container oder eine eigene maximale Breite verhindert zu lange Zeilen.",
+          "grid": "",
+          "responsive": "",
+          "accessibility": ""
+        },
+        "pattern": {},
+        "component": {}
+      },
+      "blocks": []
+    },
+    {
+      "slug": "bootstrap-dashboard",
+      "title": "Dashboard",
+      "pageType": "layout",
+      "structureRole": "page",
+      "summary": "Verdichtete Übersicht mit Kennzahlen, Filtern und Detailweg.",
+      "skill": "arve-page-layouts-handbook",
+      "template": {
+        "notes": "accessibility\n\nZugänglichkeit Kennzahlen haben Text und Einheit, nicht nur Farbe. Diagramme erhalten eine Textzusammenfassung oder Tabelle. Filter sind beschriftet, Änderungen werden angekündigt. Aktualisierungen verschieben den Fokus nicht.",
+        "overview": {},
+        "foundation": {},
+        "guide": {},
+        "layout": {
+          "purpose": "Einsatz Ein Dashboard beantwortet eine wiederkehrende Frage mit wenigen Kennzahlen und dem Weg zu Details. Es ist keine Sammlung aller möglichen Diagramme.",
+          "regions": "Bereiche Zeitraum und Filter zuerst, damit alle Werte denselben Bezug haben. Drei bis fünf Kernkennzahlen mit Einheit, Zeitraum und Veränderung. Ein Hauptdiagramm oder eine Tabelle für den Verlauf. Detailweg pro Kennzahl, nicht nur eine Zahl ohne Kontext.\n\nUmbruch Kennzahlen stehen auf grossen Bildschirmen nebeneinander, auf kleinen untereinander. Diagramme behalten eine lesbare Mindesthöhe. Tabellen scrollen innerhalb ihres Bereichs oder wechseln in eine reduzierte Darstellung.",
+          "grid": "",
+          "responsive": "",
+          "accessibility": ""
+        },
+        "pattern": {},
+        "component": {}
+      },
+      "blocks": []
+    },
+    {
+      "slug": "bootstrap-formular-layout",
+      "title": "Formular-Layout",
+      "pageType": "layout",
+      "structureRole": "page",
+      "summary": "Ein- und zweispaltige Formulare mit Gruppen und klarer Aktionsleiste.",
+      "skill": "arve-page-layouts-handbook",
+      "template": {
+        "notes": "accessibility\n\nStruktur Die Reihenfolge im DOM entspricht der visuellen Reihenfolge. Gruppen sind über fieldset / legend oder Überschriften verbunden. Die primäre Aktion ist per Tastatur erreichbar und nennt ihr Ergebnis.",
+        "overview": {},
+        "foundation": {},
+        "guide": {},
+        "layout": {
+          "purpose": "Einsatz Das Formular-Layout ordnet Felder, Hilfe und Aktionen so, dass die Ausfüllreihenfolge klar ist. Einspaltig ist der Regelfall; zwei Spalten nur für kurze, zusammengehörige Felder.",
+          "regions": "Aufbau Felder stehen in Gruppen mit Überschrift. Zugehörige Felder teilen eine Zeile ( row g-3 ), etwa Postleitzahl und Ort. Lange Texte und Auswahlen bleiben einspaltig. Die Aktionsleiste steht am Ende der Gruppe, nicht schwebend über dem Inhalt.\n\nUmbruch Unter md werden alle Felder einspaltig. Die Aktionsleiste bleibt erreichbar und wird nicht von der Tastatur abgeschnitten. Hilfetexte umbrechen, statt abgeschnitten zu werden.",
+          "grid": "",
+          "responsive": "",
+          "accessibility": ""
+        },
+        "pattern": {},
+        "component": {}
+      },
+      "blocks": []
+    },
+    {
+      "slug": "bootstrap-seitenlayout",
+      "title": "Seitenlayout",
+      "pageType": "layout",
+      "structureRole": "page",
+      "summary": "Kopfbereich, Hauptinhalt und sekundäre Bereiche einer Seite.",
+      "skill": "arve-page-layouts-handbook",
+      "template": {
+        "notes": "accessibility\n\nStruktur header , main , nav und footer strukturieren die Seite. Es gibt genau ein main . Skip-Links führen direkt zum Inhalt. Die Fokusreihenfolge folgt der sichtbaren Reihenfolge.",
+        "overview": {},
+        "foundation": {},
+        "guide": {},
+        "layout": {
+          "purpose": "Einsatz Das Seitenlayout legt fest, wo Navigation, Hauptinhalt und ergänzende Bereiche liegen. Es gilt für alle Seiten eines Typs und bleibt beim Wechsel stabil.",
+          "regions": "Bereiche Kopfbereich mit Marke und Hauptnavigation, auf jeder Seite gleich. Hauptinhalt mit einer h1 und der primären Aufgabe. Optionaler sekundärer Bereich für Filter, Metadaten oder Verlauf. Fussbereich für rechtliche Hinweise und seltene Links.\n\nUmbruch Der sekundäre Bereich wandert unter den Hauptinhalt, bevor er den Hauptinhalt verdrängt. Die Navigation wird unterhalb von lg klappbar. Der Hauptinhalt bleibt zuerst lesbar; nichts Wichtiges steht ausschliesslich in der Seitenleiste.",
+          "grid": "",
+          "responsive": "",
+          "accessibility": ""
+        },
+        "pattern": {},
+        "component": {}
+      },
+      "blocks": []
+    }
+  ]
+}

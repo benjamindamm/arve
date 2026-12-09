@@ -8,7 +8,8 @@ Bearbeite den konkreten Nutzerauftrag. Plane, implementiere und veröffentliche 
 | --- | --- |
 | Projekt verstehen oder starten | [README](README.md), danach nur die verlinkte Anleitung zur Aufgabe |
 | Module, Plugins, Inhaltsblöcke und Erweiterbarkeit | [OpenSpec-Übersicht](openspec/README.md), dann den beauftragten Entwurf |
-| Handbuchinhalte erstellen oder überarbeiten | [Autoren-Skills](.agents/skills/README.md), dann den passenden `SKILL.md` |
+| Handbuchinhalte erstellen oder überarbeiten | [Seitentypen und Autoren-Skills](docs/handbook/authoring/page-types-and-skills.md), dann den passenden `SKILL.md` |
+| Seitenstruktur, Skills, globale Leitfäden | [Kanonischer Seitenaufbau](docs/contracts/canonical-page-structure.md) |
 | Betrieb, Rechte, Veröffentlichungen | [Betrieb](docs/operations.md) |
 | Export und Erstimport | [Systemexport](docs/deployment/system-export.md), [Erstimport](docs/deployment/initial-content-import.md) |
 | UI Contracts anbinden | [Connector](docs/contracts/connector-usage.md) |
@@ -35,6 +36,23 @@ Die Modul-OpenSpec ist ein **Entwurf für zukünftige Funktionen**. Ihre Dokumen
 - Historische Berichte, Contract-Archive und alle Handbuchseiten nicht vorsorglich einlesen. Nur relevante Dateien und für konkrete Belegfragen den betreffenden Nachweis öffnen.
 - Nur tatsächlich ausgeführte Prüfungen berichten. Für Code passende Prüfungen aus `package.json` wählen; Datenbankprüfungen brauchen eine ausdrücklich isolierte Datenbank. `npm run dev` kann durch `predev` die Referenzeinrichtung auslösen: vor einem Start die Umgebung prüfen.
 - Commit, Push, Release und Veröffentlichung nur auf Nutzerauftrag. Abschluss nennt Ergebnis, tatsächliche Prüfungen und verbleibende Grenzen.
+
+## Harte Bedingung: Design-Systeme sind Daten
+
+Arve muss jedes dokumentierte Design-System gleich behandeln. Ein Kunde startet den Container und pflegt Inhalte im CMS; dafür ändert er keinen Code.
+
+- Laufzeitcode unter `src/` enthält keine design-system-spezifischen Verzweigungen, Pfade, Felddefinitionen, Renderer oder Inhalte. Verboten sind insbesondere `system === 'shadcn'`, feste `/systems/shadcn/...`-Pfade und slugbasierte Auswahlhilfen.
+- Neue Design-Systeme funktionieren ohne Codeänderung: allgemeine Seitentypen, allgemeine Felder und generische Renderer.
+- Inhalte, Kategorien, Darstellungsbindungen, Versionen, Modulkonfigurationen und Beispiele liegen in der Datenbank und in exportierbaren Seeds.
+- Kanonische Felder dürfen leer bleiben, wenn ein System das Konzept nicht kennt. Ein allgemeines Freitextfeld deckt Besonderheiten ab; es gibt keine systemspezifischen Pflichtfelder.
+- Auch die Seitenhierarchie ist für alle Systeme gleich: ein Systemstart, darunter dieselben Kapitelrollen, darunter die Seiten. Kapitel dürfen leer bleiben; systemspezifische Elternstrukturen sind unzulässig.
+- Jede Seite folgt einem festen Seitentyp. Die Skill-Bindung ist datengetrieben und frei gestaltbar: geerbt, überschrieben oder bewusst gelöst. Ohne Seitentyp entsteht keine neue Referenzseite; keine freihändigen Systemtexte und keine neuen Annahmen pro System.
+- Allgemeine Arve-Leitfäden ausserhalb der Design-Systeme sind globale Seiten (`pageScope: global`): eine eigene Arve-Handbuch-Wurzel, dieselben Seitentypen, Felder und Skill-Bindungen, aber kein Design-System, keine Systemversion und keine Systemmodule. Systemseiten bleiben systemgebunden; die Scope-Entscheidung ist ein Datenfeld, keine Systemkennung im Code.
+- Arve-eigene Texte (Produktoberfläche, Admin-Hilfen, Fehlermeldungen, `/handbuch`, Autoren-Skills und globale Arve-Leitfäden) liegen im Code/Dateisystem, versioniert mit Arve, nicht in der Datenbank oder im Systemseed. Die Datenbank enthält nur kundeneditierbare Design-System-Inhalte und deren Seeds.
+- Die Systemnavigation bindet globale Leitfäden nur als kuratierte, datengetriebene Verweise (`system.guidance`) in einem sekundären Bereich ein; keine Kopie, keine zweite URL. MCP, Suche und Statik kennzeichnen `scope: global`.
+- Arves eigene Produktoberfläche (Admin, Portalrahmen, Suche, Dialoge) ist eine neutrale Produktschicht und darf shadcn/ui als interne UI-Bibliothek nutzen. Sie darf nicht von dokumentierten Design-Systemen abhängen; umgekehrt darf Dokumentationsinhalt die Produkt-UI nicht stylen. Die Systemunabhängigkeitsregel betrifft dokumentierte Systeme, nicht Arves UI-Abhängigkeiten.
+- Ausnahmen nur in Migrations- und Seed-Skripten sowie Tests, nie im Laufzeitcode.
+- Änderungen an Seitentypen, Templates oder Renderern mit mindestens zwei Systemen prüfen; ein drittes System darf keine Codeänderung erfordern.
 
 ## Übergabe
 

@@ -7,8 +7,8 @@ const schema='handbook_bootstrap_test_'+Date.now()+'_'+process.pid
 const uri=process.env.BOOTSTRAP_TEST_DATABASE_URI
 assert(uri,'BOOTSTRAP_TEST_DATABASE_URI is required')
 const fullSnapshot=JSON.parse(await readFile('scripts/content/handbook-snapshot.json','utf8'))
-const snapshot=fullSnapshot.format===2?{...fullSnapshot,systems:fullSnapshot.systems.filter((entry:any)=>entry.system.slug==='shadcn')}:fullSnapshot
-const seed=snapshot.format===2?snapshot.systems[0]:{system:snapshot.system,pages:snapshot.pages,implementations:snapshot.implementations,contractRevision:snapshot.contractRevision}
+const snapshot=[2,3].includes(fullSnapshot.format)?{...fullSnapshot,systems:fullSnapshot.systems.filter((entry:any)=>entry.system.slug==='shadcn')}:fullSnapshot
+const seed=[2,3].includes(snapshot.format)?snapshot.systems[0]:{system:snapshot.system,pages:snapshot.pages,implementations:snapshot.implementations,contractRevision:snapshot.contractRevision}
 let payload:any
 try{
  payload=await connect(uri,schema,true)
@@ -27,7 +27,7 @@ try{
  const impl=(await payload.find({collection:'implementations',pagination:false,depth:0})).docs[0]
  assert.deepEqual(await payload.findByID({collection:'design-systems',id:foreignSystem.id,depth:0}),foreignSystem)
  assert.deepEqual(await payload.findByID({collection:'pages',id:foreignPage.id,depth:0}),foreignPage)
- assert.equal(impl.componentPage,bySlug.get(snapshot.implementations[0].componentPage).id)
+ assert.equal(impl.componentPage,bySlug.get(seed.implementations[0].componentPage).id)
  assert.equal(impl.contract.revision,'fe29eb804f0b742433f143d6b6adbe4787aac0e183fed413f46b94313af9162d')
  const page=bySlug.get('shadcn-button');await payload.update({collection:'pages',id:page.id,data:{summary:'Editorial change under test'},draft:true})
  await assert.rejects(bootstrap(payload,snapshot,true),/Existing editorial content differs/)

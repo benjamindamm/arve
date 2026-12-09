@@ -1,39 +1,36 @@
-export const pageTemplates = [
-  { key: 'foundation', label: 'Grundlagen', fields: [
-    { key: 'purpose', label: 'Zweck und Geltungsbereich' },
-    { key: 'roles', label: 'Rollen und Verwendung' },
-    { key: 'source', label: 'Token-Quelle und technische Referenz' },
-    { key: 'accessibility', label: 'Barrierefreiheit und Prüfkriterien' },
-  ] },
-  { key: 'layout', label: 'Layout', fields: [
-    { key: 'purpose', label: 'Einsatz und Grenzen' },
-    { key: 'regions', label: 'Bereiche und Inhaltsreihenfolge' },
-    { key: 'grid', label: 'Raster, Container und Abstände' },
-    { key: 'responsive', label: 'Umbruch und responsive Regeln' },
-    { key: 'accessibility', label: 'Lesereihenfolge und Barrierefreiheit' },
-  ] },
-  { key: 'pattern', label: 'UX-Pattern', fields: [
-    { key: 'task', label: 'Nutzeraufgabe und Kontext' },
-    { key: 'usage', label: 'Wann einsetzen und wann vermeiden' },
-    { key: 'flow', label: 'Ablauf und beteiligte Komponenten' },
-    { key: 'states', label: 'Zustände, Fehler und Wiederherstellung' },
-    { key: 'accessibility', label: 'Barrierefreiheit und Prüfkriterien' },
-  ] },
-  { key: 'component', label: 'Komponente', fields: [
-    { key: 'usage', label: 'Einsatz und Grenzen' },
-    { key: 'anatomy', label: 'Aufbau und Varianten' },
-    { key: 'states', label: 'Zustände und Interaktion' },
-    { key: 'accessibility', label: 'Tastatur, Fokus und Semantik' },
-    { key: 'verification', label: 'Implementierungsversion und Prüfumfang' },
-  ] },
-] as const
+import {pageStructures, structureFor, universalSection} from './page-structure'
 
-export function readTemplate(pageType: string | null | undefined, values: unknown) {
-  const template = pageTemplates.find(({ key }) => key === pageType)
-  if (!template || !values || typeof values !== 'object') return []
-  const fields = (values as Record<string, Record<string, unknown>>)[template.key]
-  return template.fields.flatMap(({ key, label }) => {
-    const text = fields?.[key]
-    return typeof text === 'string' && text.trim() ? [{ key, label, text }] : []
-  })
+/**
+ * Field shape for the Payload template group. The canonical definitions live in
+ * page-structure.ts; this module keeps the existing collection/render API stable.
+ */
+export const pageTemplates = pageStructures.map(({key, label, sections}) => ({
+  key,
+  label,
+  fields: sections.map(({key: fieldKey, label: fieldLabel}) => ({key: fieldKey, label: fieldLabel})),
+}))
+
+export type PageTemplateKey = typeof pageTemplates[number]['key']
+export type PageTemplateField = typeof pageTemplates[number]['fields'][number]
+
+export function templateFor(pageType: string | null | undefined) {
+  const structure = structureFor(pageType)
+  return structure ? pageTemplates.find(({key}) => key === structure.key) : undefined
 }
+
+/** Returns the filled canonical sections in their fixed order; empty fields are omitted. */
+export function readTemplate(pageType: string | null | undefined, values: unknown) {
+  const structure = structureFor(pageType)
+  if (!structure || !values || typeof values !== 'object') return []
+  const fields = (values as Record<string, Record<string, unknown>>)[structure.key]
+  const sections = structure.sections.flatMap(({key, label}) => {
+    const text = fields?.[key]
+    return typeof text === 'string' && text.trim() ? [{key, label, text}] : []
+  })
+  const notes = (values as Record<string, unknown>).notes
+  return typeof notes === 'string' && notes.trim()
+    ? [...sections, {key: universalSection.key, label: universalSection.label, text: notes}]
+    : sections
+}
+
+export {pageStructures, universalSection}

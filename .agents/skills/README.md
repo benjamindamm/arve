@@ -33,6 +33,10 @@ Beispielauftrag:
 
 Die Autoren-Skills liegen im Repository und können direkt gelesen werden. Über MCP sind sie mit `list_authoring_skills` auffindbar und mit `get_authoring_skill` schrittweise lesbar. MCP stellt die veröffentlichten Handbuchinhalte sowie separat die mit den UI-Contracts importierten Bibliotheks-Skills bereit.
 
+## Seitentypen und Autoren-Skills
+
+Welcher Seitentyp welchen Skill verwendet und welche Abschnitte verbindlich sind, steht in [Seitentypen und Autoren-Skills](../../docs/handbook/authoring/page-types-and-skills.md). Die Zuordnung gilt für alle Design-Systeme gleich. Ohne Seitentyp und Skill entstehen keine neuen Referenzseiten; fehlende Konzepte bleiben leer, statt mit eigenen Annahmen gefüllt zu werden.
+
 ## Strukturprofile und Bausteine
 
 Strukturprofile sind versionierte, deklarative Empfehlungen: Kapitel-Schlüssel, Seitentypen, Autorenfragen und optionale Modul-Empfehlungen. Sie enthalten keine inhaltlichen Antworten. Im Admin zeigt die Systemansicht unter „Strukturprofil“ die Vorschau (bestehende, neue und konfliktäre Kapitel sowie deaktivierte Module) und die verfügbaren Bausteine. Erst die bestätigte Anwendung legt fehlende Kapitel als leere Entwürfe mit den Fragen an; bestehende Titel, URLs, Freigaben und Fachtexte bleiben unverändert. Die Ausarbeitung bleibt Autorenarbeit.

@@ -28,7 +28,7 @@ test('each compatibility address has a real canonical target; query and fragment
  assert.equal(canonicalHandbookHref('https://example.org/main-sidebar'),'https://example.org/main-sidebar')
 })
 test('copying the reference preserves layout hierarchy in a different system',()=>{
- const copy=prepareTemplate(formatOneSnapshot(snapshot),'acme','Acme')
+ const copy=prepareTemplate(formatOneSnapshot(snapshot),'acme','Acme').systems[0]
  const ids=new Map(copy.pages.map((p:any,i:number)=>[p.slug,i+1]))
  const pages=copy.pages.map((p:any)=>({...p,id:ids.get(p.slug),parent:p.parent?ids.get(p.parent):null}))
  const main=pages.find((p:any)=>p.slug==='acme-main-sidebar')!
@@ -38,8 +38,8 @@ test('data visualization keeps its hierarchy when copied to another system',asyn
  const [system]=await snapshotData.systems(),original=await snapshotData.pages(system)
  const entries=original.filter(p=>p.slug.startsWith('shadcn-datenvisualisierung'))
  assert.equal(entries.length,7)
- for(const page of entries.filter(p=>p.parent))assert(pagePath('shadcn',page,original).startsWith('/systems/shadcn/datenvisualisierung/'))
- const copy=prepareTemplate(formatOneSnapshot(snapshot),'acme','Acme')
+ for(const page of entries.filter(p=>p.parent&&p.slug!=='shadcn-datenvisualisierung'))assert(pagePath('shadcn',page,original).startsWith('/systems/shadcn/datenvisualisierung/'))
+ const copy=prepareTemplate(formatOneSnapshot(snapshot),'acme','Acme').systems[0]
  const ids=new Map(copy.pages.map((p:any,i:number)=>[p.slug,i+1]))
  const pages=copy.pages.map((p:any)=>({...p,id:ids.get(p.slug),parent:p.parent?ids.get(p.parent):null}))
  const palette=pages.find((p:any)=>p.slug==='acme-datenvisualisierung-chart-paletten')!

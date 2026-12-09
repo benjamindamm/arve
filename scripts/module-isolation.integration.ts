@@ -2,6 +2,7 @@ import assert from 'node:assert/strict'
 import pg from 'pg'
 import {connect} from './bootstrap-handbook'
 import {exportSystem} from './lib/export-system'
+import {singleSystem} from './lib/bootstrap-format'
 import {publishedModuleState} from '../src/modules/publication-state'
 const uri=process.env.DATABASE_URI;assert(uri)
 const schema='handbook_bootstrap_isolation_'+Date.now()+'_'+process.pid
@@ -31,19 +32,19 @@ try{
  assert.equal((await publishedModuleState(p,b.id)).revision,null)
  const exportA=await exportSystem(p,'isolation-a','published')
  const exportB=await exportSystem(p,'isolation-b','published')
- assert.equal(exportA.moduleConfiguration.published,true)
- assert.equal(exportA.moduleConfiguration.modules[0].enabled,false)
- assert.equal(exportB.moduleConfiguration.published,false)
- assert.deepEqual(exportB.moduleConfiguration,{published:false,revision:null,modules:[]})
+ assert.equal(singleSystem(exportA).moduleConfiguration.published,true)
+ assert.equal(singleSystem(exportA).moduleConfiguration.modules[0].enabled,false)
+ assert.equal(singleSystem(exportB).moduleConfiguration.published,false)
+ assert.deepEqual(singleSystem(exportB).moduleConfiguration,{published:false,revision:null,modules:[]})
  await p.update({collection:'system-module-configurations',id:config.id,data:{modules:[{moduleId:'arve.color-specimens',moduleVersion:'0.3.0',moduleApiVersion:1,enabled:true}]},...call(publisherA,{draft:true})})
  await p.update({collection:'system-module-configurations',id:config.id,data:{editorialStatus:'checked'},...call(publisherA,{draft:true})})
  await p.update({collection:'system-module-configurations',id:config.id,data:{_status:'published'},...call(publisherA)})
  const changedA=await exportSystem(p,'isolation-a','published')
- assert.notEqual(changedA.moduleConfiguration.revision,exportA.moduleConfiguration.revision,'Publication in A changes A only')
- assert.equal(changedA.moduleConfiguration.modules[0].enabled,true)
+ assert.notEqual(singleSystem(changedA).moduleConfiguration.revision,singleSystem(exportA).moduleConfiguration.revision,'Publication in A changes A only')
+ assert.equal(singleSystem(changedA).moduleConfiguration.modules[0].enabled,true)
  const unchangedB=await exportSystem(p,'isolation-b','published')
- assert.deepEqual(unchangedB.moduleConfiguration,exportB.moduleConfiguration)
- assert.deepEqual(unchangedB.pages,exportB.pages,'Pages in B stay unchanged')
+ assert.deepEqual(singleSystem(unchangedB).moduleConfiguration,singleSystem(exportB).moduleConfiguration)
+ assert.deepEqual(singleSystem(unchangedB).pages,singleSystem(exportB).pages,'Pages in B stay unchanged')
  assert.equal((await publishedModuleState(p,b.id)).configurationPublished,false)
  console.log(JSON.stringify({status:'PASS',scope:'isolated Postgres schema',perSystemResolution:true,systemIsolation:true,exportIsolation:true,republicationOnlyAffectsA:true}))
 }finally{

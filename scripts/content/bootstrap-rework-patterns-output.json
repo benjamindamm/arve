@@ -1,0 +1,57 @@
+{
+  "system": "bootstrap",
+  "pages": [
+    {
+      "slug": "bootstrap-feedback",
+      "template": {
+        "pattern": {
+          "task": "Nach einer Aktion weiss die Person, was geschehen ist, ob es geklappt hat und was als Nächstes zu tun ist. Die Rückmeldung erscheint nahe der auslösenden Stelle.",
+          "usage": "Für kurze Rückmeldungen zu einer ausgelösten Aktion: Erfolg, Warnung, Fehler und laufender Vorgang. Ein Ergebnis, das nachvollziehbar bleiben muss, steht in der Ansicht selbst und nicht nur in einem Hinweis, der wieder verschwindet. Ein Fehler an einem Eingabewert gehört an das betroffene Feld.",
+          "flow": "Die Aktion startet, und die Schaltfläche zeigt den laufenden Zustand. Danach erscheint das Ergebnis als Erfolg, Teilerfolg oder Fehler. Bei Erfolg genügt eine kurze Bestätigung, bei einem Fehler nennt die Meldung die konkrete Korrektur.",
+          "states": "Erfolg erscheint als kurze Bestätigung zusammen mit der aktualisierten Ansicht. Eine Warnung nennt eine Handlungsoption, ein Fehler steht als Meldung oder am Feld und wird nicht automatisch ausgeblendet. Während eine Aktion läuft, ist sie gesperrt und trägt einen erklärenden Text.",
+          "accessibility": "Bestätigungen mit role=\"status\", Fehler mit role=\"alert\". Farbe wird durch Symbol und Text ergänzt. Der Fokus bleibt am Ort der Aktion, ausser ein Fehler verlangt die Korrektur."
+        },
+        "notes": "Überarbeitet aus den vorhandenen Abschnitten dieser Seite. Ein Beispiel mit den Zuständen Erfolg, Warnung und Fehler fehlt; die Aussagen sind deshalb nicht durch eine Vorschau belegt."
+      }
+    },
+    {
+      "slug": "bootstrap-formulare-validierung",
+      "template": {
+        "pattern": {
+          "task": "Eine Person erfasst Daten, erkennt Pflichtangaben und korrigiert Fehler ohne Verlust bereits eingegebener Werte. Das Formular nennt vor dem Absenden, was passiert.",
+          "usage": "Für Aufgaben, in denen Angaben erfasst und vor dem Absenden geprüft werden. Zweck und Umfang stehen vor den Feldern, Pflichtangaben und Formatregeln vor dem jeweiligen Feld. Zusammengehörige Angaben bilden eine Gruppe mit eigener Überschrift.",
+          "flow": "Zuerst nennt das Formular Zweck und Umfang und ordnet die Felder in benannte Gruppen. Pflichtfelder und Formatregeln sind vor dem Feld erklärt. Beim Absenden wird geprüft, Fehler erscheinen am Feld, und bei Erfolg bestätigt das Formular den nächsten Schritt.",
+          "states": "Fehler erscheinen nach dem Absenden oder beim Verlassen des Feldes und nennen Feld, Problem und Korrektur. Bestehen mehrere Fehler gleichzeitig, verlinkt eine Zusammenfassung am Formularkopf die betroffenen Felder. Während des Sendens ist die primäre Schaltfläche gesperrt und zeigt den laufenden Zustand; Netzwerkfehler behalten die Eingaben.",
+          "accessibility": "Sichtbare Labels, aria-describedby für Hilfe und Fehler, aria-invalid für fehlerhafte Felder. Die Fehlerzusammenfassung erhält den Fokus, wenn sie erscheint. Enter im letzten Feld löst nicht ungewollt eine destruktive Aktion aus."
+        },
+        "notes": "Überarbeitet aus den vorhandenen Abschnitten dieser Seite. Ein Beispiel mit Absenden, Feldfehlern und Korrektur fehlt; die Prüfzeitpunkte und die Fokusführung sind damit nicht belegt."
+      }
+    },
+    {
+      "slug": "bootstrap-navigation",
+      "template": {
+        "pattern": {
+          "task": "Eine Person erkennt, wo sie sich befindet, welche Bereiche es gibt und wie sie zurückkommt. Die Navigation bleibt auf allen Seiten gleich.",
+          "usage": "Für Haupt- und Nebenwege über mehrere Seiten. Die Hauptnavigation zeigt höchstens eine Ebene gleichzeitig; für tiefe Hierarchien ergänzt ein Breadcrumb den Weg. Auf kleinen Bildschirmen wird dieselbe Navigation klappbar und behält ihren Zustand.",
+          "flow": "Die Hauptnavigation zeigt jeweils eine Ebene, der aktuelle Bereich ist markiert. Ein Breadcrumb ordnet tiefe Hierarchien ein. Auf kleinen Bildschirmen lässt sich die Navigation aufklappen, ohne dass der Zustand verloren geht.",
+          "states": "Aktiver Link, Fokus, geöffnetes Menü und deaktivierter Bereich sind unterscheidbar. Ein geöffnetes Menü verdeckt keine Inhalte dauerhaft. Nach dem Wechsel ist der neue Ort sofort erkennbar.",
+          "accessibility": "Landmarks (nav) mit Namen, konsistente Reihenfolge, Tastaturbedienung. Der Toggler beschreibt seinen Zustand. Escape schliesst temporäre Menüs, wenn sie den Inhalt überlagern."
+        },
+        "notes": "Überarbeitet aus den vorhandenen Abschnitten dieser Seite. Ein Beispiel für breite und schmale Ansicht mit geöffnetem Menü fehlt; die Zustands- und Fokusaussagen sind nicht durch eine Vorschau belegt."
+      }
+    },
+    {
+      "slug": "bootstrap-suchen-filtern",
+      "template": {
+        "pattern": {
+          "task": "Eine Person findet einen Eintrag in einer grösseren Menge und erkennt, welche Filter aktiv sind. Suche und Filter wirken zusammen, ohne die Übersicht zu verlieren.",
+          "usage": "Für das Wiederfinden eines Eintrags in einer grösseren Menge. Das Suchfeld trägt ein sichtbares Label und nennt seine Reichweite, etwa Titel, Inhalt oder Nummer. Sekundäre Filter bleiben standardmässig eingeklappt.",
+          "flow": "Das Suchfeld ist beschriftet und benennt, was durchsucht wird. Bei Bedarf kommen sekundäre Filter hinzu, die zunächst eingeklappt sind. Die Ergebnisse zeigen ihre Anzahl und die aktiven Filter; ohne Treffer nennt die Ansicht den Suchbegriff und bietet das Zurücksetzen der Filter an.",
+          "states": "Die Suche startet nach kurzer Eingabepause oder explizit und springt nicht bei jedem Zeichen. Ladezustand und Ergebnisanzahl sind sichtbar. Ein entfernter Filter aktualisiert die Ergebnisse ohne Seitenwechsel.",
+          "accessibility": "Das Suchfeld ist als search typisiert und beschriftet. Ergebnisänderungen werden höflich angekündigt, ohne den Fokus zu verschieben. Filter sind per Tastatur erreichbar, aktive Filter haben einen entfernbaren Namen."
+        },
+        "notes": "Überarbeitet aus den vorhandenen Abschnitten dieser Seite. Ein Beispiel mit Treffern, keinem Treffer und zurückgenommenem Filter fehlt; Ankündigung und Fokusverhalten sind nicht durch eine Vorschau belegt."
+      }
+    }
+  ]
+}

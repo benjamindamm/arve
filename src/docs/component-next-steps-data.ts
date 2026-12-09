@@ -15,7 +15,7 @@ export type ComponentNextStepsInput = {
   referenceFrameworks?: readonly { framework: string; name: string }[]
 }
 
-// Editorial associations apply to the published shadcn project pilot only.
+// Editorial associations to published task pages; a link appears only when the target exists.
 const pilotTasks: Record<string, { slug: string; label: string }> = {
   button: { slug: 'formulare-validierung', label: 'Aktionen im Formular gestalten' },
   input: { slug: 'formulare-validierung', label: 'Eingaben im Formular gestalten' },
@@ -47,7 +47,7 @@ export function componentNextSteps(input: ComponentNextStepsInput): ComponentNex
     scope: 'Datei aus dem Seitencontract; keine freigegebene Figma-Bibliothek. Statische Vorschauen belegen keine Varianten, Auto-Layout oder Importierbarkeit im Zielwerkzeug.',
   })
 
-  const association = system === 'shadcn' ? pilotTasks[component] : undefined
+  const association = pilotTasks[component]
   const task = association ? section(association.slug) : undefined
   const pilot = association ? section('gestaltungs-pilot') : undefined
   const patterns = section('patterns')

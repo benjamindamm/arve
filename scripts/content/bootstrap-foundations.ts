@@ -46,7 +46,7 @@ export const bootstrapFoundations: ContentPage[] = [
       text('verification', md(
         '## Prüfumfang',
         '',
-        'Der Bestand ist über den Referenz-Seed reproduzierbar: 14 Komponentenbeispiele liegen als versioniertes Paket vor, alle Seiten werden über Suche, Portal und MCP ausgeliefert. Ein Systemwechsel zeigt, dass Contract-Dateien optional sind.',
+        'Der Bestand ist über den Referenz-Seed reproduzierbar: 30 Komponentenbeispiele liegen als versioniertes Paket vor, alle Seiten werden über Suche, Portal und MCP ausgeliefert. Ein Systemwechsel zeigt, dass Contract-Dateien optional sind.',
       )),
     ],
   },

@@ -1,22 +1,30 @@
 import {test} from 'node:test'
+import {createHash} from 'node:crypto'
 import assert from 'node:assert/strict'
 import {readFile,mkdtemp,writeFile,truncate,rm} from 'node:fs/promises'
 import {tmpdir} from 'node:os'
 import {join} from 'node:path'
 import {spawnSync} from 'node:child_process'
 import {validateBootstrap,readBootstrapFile} from './lib/bootstrap-format'
-const example=JSON.parse(await readFile('docs/deployment/examples/system.json','utf8'))
+const example=JSON.parse(await readFile('docs/deployment/examples/system-v1.json','utf8'))
+const current=JSON.parse(await readFile('docs/deployment/examples/system.json','utf8'))
 const changed=(mutate:(v:any)=>void)=>{const value=structuredClone(example);mutate(value);return value}
 
 test('portable example validates without a database or contract dependency',()=>{
-  assert.equal(validateBootstrap(example).pages.length,2)
+  assert.equal((validateBootstrap(example) as any).pages.length,2)
   const result=spawnSync(process.execPath,['--import','tsx','scripts/validate-bootstrap.ts','docs/deployment/examples/system.json'],{encoding:'utf8',env:{...process.env,DATABASE_URI:'postgresql://unreachable:unreachable@127.0.0.1:1/absent',PAYLOAD_SECRET:''}})
   assert.equal(result.status,0,result.stderr)
   assert.equal(JSON.parse(result.stdout).databaseAccess,false)
 })
-test('the existing full reference export is accepted by the same format validator',async()=>{
+test('the current format 3 example and the full reference export validate',async()=>{
+  const example3=validateBootstrap(current) as any
+  assert.equal(example3.format,3)
+  assert.equal(example3.systems[0].pages.length,current.systems[0].pages.length)
+
   const source=JSON.parse(await readFile('scripts/content/handbook-snapshot.json','utf8'))
-  assert.equal(validateBootstrap(source).pages.length,source.pages.length)
+  const exported=validateBootstrap(source) as any
+  assert.equal(exported.format,3)
+  assert.equal(exported.systems.reduce((sum:number,seed:any)=>sum+seed.pages.length,0),source.systems.reduce((sum:number,seed:any)=>sum+seed.pages.length,0))
 })
 test('file reader rejects broken JSON, directories and oversized files before reading content',async()=>{
   const dir=await mkdtemp(join(tmpdir(),'arve-format-test-')),file=join(dir,'input.json')
@@ -40,7 +48,7 @@ test('format 2 carries a bounded module configuration; format 1 stays readable',
   const v2=changed(v=>{v.format=2;v.moduleConfiguration={published:false,revision:null,modules:[]}})
   assert.equal(validateBootstrap(v2).format,2)
   const published=changed(v=>{v.format=2;v.moduleConfiguration={published:true,revision:'a'.repeat(64),modules:[{moduleId:'arve.color-specimens',moduleVersion:'0.3.0',moduleApiVersion:1,enabled:true}]}})
-  assert.equal(validateBootstrap(published).moduleConfiguration.modules.length,1)
+  assert.equal((validateBootstrap(published) as any).moduleConfiguration.modules.length,1)
   for(const mutate of [
     (v:any)=>{v.format=2},
     (v:any)=>{v.format=2;v.moduleConfiguration={published:true,revision:null,modules:[]}},
@@ -116,4 +124,12 @@ test('portable component probes reject mixed axes, missing reasons and unsafe co
  for(const alter of [(b:any)=>{b.samples[0].reason=''},(b:any)=>{b.recipe.focus='url(https://example.org)'},(b:any)=>{b.samples.push({...b.samples[0],variant:'Other'})},(b:any)=>{b.samples[0].state='invalid';delete b.samples[0].error}]){
   const value=changed(v=>{v.pages[0].content=[structuredClone(block)]});alter(value.pages[0].content[0]);assert.throws(()=>validateBootstrap(value))
  }
+})
+
+test('format 3 accepts published database skills with revision and status', async () => {
+  const source = JSON.parse(await readFile('scripts/content/handbook-snapshot.json', 'utf8'))
+  const content = '# Skill\n'
+  const sha = createHash('sha256').update(content).digest('hex')
+  const value = {...structuredClone(source), authoringSkills: [{skillId: 'custom.check', title: 'Check', description: '', scope: 'global', status: 'published', baseSkillId: null, revision: 'a'.repeat(64), files: [{path: 'SKILL.md', content, sha256: sha}]}]}
+  assert.doesNotThrow(() => validateBootstrap(value))
 })

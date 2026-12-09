@@ -11,7 +11,34 @@
 - Design-Systeme lassen sich als Ganzes löschen: Seiten inklusive Versionen, Implementierungen, Contract-Bindings, Modulkonfiguration, Medien und Benutzerrechte in einer Transaktion; Bestätigung per Systemkennung und Audit-Marke.
 - Gelöschte Referenzsysteme werden beim Neustart nicht wieder angelegt. `npm run reference:restore -- --system <slug>` stellt sie ausdrücklich wieder her.
 - Referenz-Seed für mehrere Systeme; shadcn und weitere Systeme teilen sich Format, Rechte und Löschweg.
-- Bootstrap 5.3.9 als zweites Referenzsystem **ohne UI Contracts**: 34 Seiten, 14 offline gebündelte Beispiele, eigene Suche und MCP-Ausgabe. Belegt die Optionalität der Contract-Dateien.
+- Kanonische Seitenvorlagen für alle Systeme: `overview` und `guide` ergänzt, allgemeiner Freitext (`notes`) für jeden Seitentyp; additive Migration `db:canonical-template-fields`.
+- Seitenfelder für Strukturrollen, Kapitelrollen, URL-Bildung und freie Autoren-Skill-Bindung; additive Migration `db:page-structure-roles`.
+- Kanonische Seitenhierarchie: eine Startseite, Kapitel unter der Startseite, Grundlagen-Kapitel für Bootstrap, URL-Bildung über `pathMode`; bestehende URLs bleiben stabil (`db:page-hierarchy`).
+- Kanonischer Abschnittsrenderer mit Pilot für shadcn- und Bootstrap-Button; Systemstand jetzt im festen Fuss „Quelle und Stand“ statt im Header.
+- Komponenteninhalte in die kanonischen Abschnitte migriert (99 Seiten); alte Blöcke bleiben vorerst als Rückfall erhalten, Bootstrap bleibt Entwurf.
+- Komponentenkatalog aus CMS-Daten: Kategorien als Sammlung, Katalogbeschreibung/Suchbegriffe/Miniaturform pro Seite; derselbe Katalog für shadcn und Bootstrap.
+- Globale Arve-Leitfäden aus dem Code: 14 allgemeine Leitfäden unter `/handbuch/wissen`, zweite Sidebar-Sektion „Arbeitshilfen aus Arve“ auf System- und Abschnittsseiten, Verweise pro System kuratiert.
+- Alte System-URLs der allgemeinen Leitfäden leiten mit 307 auf `/handbuch/wissen/...` um; die Altseiten sind aus dem öffentlichen Bestand genommen.
+- Datenbank-Skill-Bibliothek: eigene Markdown-Skills mit Namespace, Umfang, Dateien und Herkunft; Live-MCP führt sie mit den mitgelieferten Skills zusammen.
+- Rechnungsbeispiel liegt generisch unter `/systems/[system]/beispiele/rechnungen`; Navigation und Rücklinks kommen aus dem Systemparameter, nicht aus einem festen shadcn-Pfad.
+- Nachprüfung: Guard erkennt auch `slug`-, Objekt-, Slug-Map- und JSX-Systemmuster; externe Related-Links liegen als Seitenquellen vor, System-/Revisionsinhalte sind aus den globalen Leitfäden entfernt. Format-3-Roundtrip inklusive Skillstatus/-revision, Kapitel-Skill-Auflösung und Skill-Limits (20/256 KB/2 MB) sind nachgezogen.
+- Referenz-Seeds melden Abweichungen bei Kategorien, Autoren-Skills, Strukturrollen, Katalogfeldern, Darstellungen und Vorlagen, statt sie still zu übernehmen.
+- Autoren-Skills haben einen lifecycle: Entwurf/Veröffentlicht (nur veröffentlichte Skills erscheinen in Portal, MCP und Statik), inhaltsbasierte Revision, automatische SHA-256-Prüfsummen, Grössen-/Dateilimits und Löschschutz für gebundene Skills. „Mitgelieferten Skill kopieren“ legt einen Entwurf an; MCP-Aufrufe können auf eine exakte Revision pinnen. Migration `20261209-authoring-skill-status.sql`.
+- Globale Leitfäden sind kanonische Seiten: `pageScope: global`, `pageType: guide`, Template-Felder und `notes`, vier Kapitel (Methoden, Barrierefreiheit/Inhalte, Betrieb/Technik, Mitwirken); `/handbuch/wissen` zeigt Kapitel und Leitfäden, jede Seite nutzt dieselbe Abschnittsfolge.
+- Suche, `list_documentation_tree` und MCP kennzeichnen globale Treffer mit `scope: global`; `get_global_guidance` liefert die kanonischen Abschnitte. System-/Contract-Revisionen und shadcn-spezifische Regeln wurden aus den globalen Texten entfernt.
+- Arbeitshilfen im Admin: geordnete Auswahl mit Kapitelgruppen und Vorschau; unbekannte oder doppelte IDs werden serverseitig abgelehnt.
+- Systemunabhängigkeit ist erzwungen: Der Guard prüft System-, Pfad- und Abschnitts-Literale gegen die Seed-Slugs, erkennt auch Regex-Pfade und läuft mit `--enforce` in `check:system-independence` und `check:release`.
+- Laufzeitcode ohne shadcn-Sonderfälle: Abschnitts- und Komponentenroute, Navigation, Katalogdaten, Layout-, Farb- und Komponentenstudien, Rechnungsbeispiel und globale Leitfäden beziehen System und Ziele aus Daten. Darstellungen werden über `presentation`-Deskriptoren gebunden (neu `arve.content-layout-*`, Migration `db:presentation-bindings`).
+- Katalog ohne kuratierte Code-Map: Kategorien, Beschreibung, Suchbegriffe und Form kommen aus dem CMS; ein drittes System funktioniert ohne Codeänderung.
+- Neue Prüfungen `check:canonical-structure` und `check:page-hierarchy`; der Guard meldet keine Laufzeitverstösse mehr.
+- Struktur ist vor der Veröffentlichung verbindlich: Pflicht-Seitentyp, keine fremden Abschnittsbereiche, keine Blöcke mit unbekanntem `sectionKey`; Entwürfe bleiben frei speicherbar.
+- Kanonische Hierarchie serverseitig: genau eine Startseite, Kapitel unter der Startseite, Unterkapitel nur unter dem Layout-Kapitel; die Elternauswahl im Admin folgt denselben Regeln. Migration `db:canonical-hierarchy` hebt bestehende Container-Seiten zu Unterkapiteln.
+- Freie Blöcke können über `sectionKey` an einen kanonischen Abschnitt gebunden werden; der Renderer gruppiert sie dort, ungebundene Blöcke bleiben in bisheriger Reihenfolge. Additive Migration `scripts/migrations/20261209-block-section-keys.sql`.
+- Der Freigabe-Hash umfasst jetzt Strukturrolle, Kapitelrolle, URL-Bildung, Skill-Bindung und Katalogfelder; Strukturänderungen verlangen eine neue Prüfung. Migration `db:publication-hashes` übernimmt bestehende Freigaben ohne Inhaltsänderung.
+- MCP und Live-Lesen zerstören nicht mehr die gemeinsame Payload-Instanz beim Lesen der Autoren-Skills.
+- Seed-Normalisierung: Format 1 und 2 werden beim Lesen auf das Format-3-Modell gebracht (Seitentyp-Abschnitte, `notes`, Struktur-/Kapitelrolle, `pathMode`, Skill-Bindungszustand, Katalogfeld, Status). Fehlende Werte bleiben leer statt erfunden.
+- Export/Import in Seed-Format 3: Katalogkategorien, Katalogfelder, globale Leitfäden-Verweise, Strukturrollen und Autoren-Skills; Referenzsysteme ohne veröffentlichte Startseite werden als Entwürfe mitgeführt und nie veröffentlicht. Entwürfe bleiben aus Portal, Statik und MCP ausgeschlossen.
+- Bootstrap 5.3.9 als zweites Referenzsystem **ohne UI Contracts**: 50 Seiten, 30 offline gebündelte Beispiele, eigene Suche und MCP-Ausgabe. Belegt die Optionalität der Contract-Dateien.
 
 ### Hinweise zum Betrieb
 - Bestehende Datenbanken additiv migrieren: `db:seed-tombstones` (mit `--apply`).

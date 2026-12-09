@@ -1,4 +1,5 @@
 import {validatePageHierarchy,lockPageHierarchy} from '../access/page-hierarchy'
+import {validatePublishedStructure} from '../access/page-structure-hook'
 import {pageTreeEndpoints} from '../admin/page-tree-api'
 import {pageEditorFields} from '../admin/editor-fields'
 import {externalLinksField} from './external-links'
@@ -12,7 +13,7 @@ import { pageTemplates } from '../docs/page-templates'
 import { componentTemplateHelp } from '../docs/component-standard'
 import {editorialStates} from '../docs/editorial'
 import {arveRegistry} from '../modules/native'
-import {withPortableBlockIds} from '../modules/blocks'
+import {withPortableBlockIds, withSectionKeys} from '../modules/blocks'
 import {assignPortableBlockIds, enforceModuleBlocks} from '../modules/enforcement'
 import {validatePresentationBinding, validatePresentationCards} from '../modules/presentation-binding'
 import {validateSearchMetadata} from '../modules/search-metadata-binding'
@@ -27,7 +28,7 @@ export const Pages: CollectionConfig = {
   endpoints:[...pageTreeEndpoints,restoreDraftEndpoint('pages')],
   access: pageAccess,
   versions: { drafts: true, maxPerDoc: 0 },
-  hooks: { beforeOperation:[lockPageHierarchy,capturePublicationIntent],beforeChange:[enforcePublication,assignPortableBlockIds,enforceModuleBlocks,validateExampleBlocks,validateExternalEmbedBlocks,validatePresentationBinding,validatePresentationCards,validateSearchMetadata,validatePageHierarchy],afterChange:[recordPublicationEvent] },
+  hooks: { beforeOperation:[lockPageHierarchy,capturePublicationIntent],beforeValidate:[validatePublishedStructure],beforeChange:[enforcePublication,assignPortableBlockIds,enforceModuleBlocks,validateExampleBlocks,validateExternalEmbedBlocks,validatePresentationBinding,validatePresentationCards,validateSearchMetadata,validatePageHierarchy],afterChange:[recordPublicationEvent] },
   fields: pageEditorFields([
     publicationField,
     homeTemplateField,
@@ -39,14 +40,55 @@ export const Pages: CollectionConfig = {
     { name: 'profileChapterKey', type: 'text', maxLength: 100, admin: { hidden: true } },
     { name: 'designSystem', type: 'relationship', relationTo: 'design-systems', label: 'Design-System', index: true },
     { name: 'parent', type: 'relationship', relationTo: 'pages', label: 'Übergeordnete Seite',
-      filterOptions: ({ siblingData, id }): import('payload').Where | boolean => {
-        const designSystem = (siblingData as { designSystem?: number }).designSystem
+      admin: {condition: (data) => (data.structureRole ?? 'page') !== 'home'},
+      filterOptions: ({ data, siblingData, id }): import('payload').Where | boolean => {
+        const designSystem = (siblingData as { designSystem?: number }).designSystem ?? (data as { designSystem?: number }).designSystem
         if (!designSystem) return false
-        if (id) return { and: [{ designSystem: { equals: designSystem } }, { id: { not_equals: id } }] }
-        return { designSystem: { equals: designSystem } }
+        const role = (data as { structureRole?: string }).structureRole ?? 'page'
+        const and: import('payload').Where[] = [{ designSystem: { equals: designSystem } }]
+        if (id) and.push({ id: { not_equals: id } })
+        if (role === 'chapter') and.push({ structureRole: { equals: 'home' } })
+        else if (role === 'subchapter') { and.push({ structureRole: { equals: 'chapter' } }); and.push({ chapterRole: { equals: 'layout' } }) }
+        else if (role === 'page') and.push({ structureRole: { in: ['chapter', 'subchapter'] } })
+        else return false
+        return { and }
       } },
-    { name: 'pageType', type: 'select', label: 'Seitentyp',
+    { name: 'pageType', type: 'select', label: 'Seitentyp', required: true,
       options: pageTypeKeys.map(key => ({ value: key, label: pageTypeLabels[key] })) },
+    { name: 'structureRole', type: 'select', label: 'Strukturrolle', defaultValue: 'page',
+      options: [
+        {value:'home',label:'Startseite'},
+        {value:'chapter',label:'Kapitel'},
+        {value:'subchapter',label:'Unterkapitel'},
+        {value:'page',label:'Seite'},
+      ],
+      admin: {description:'Bestimmt die Position im Seitenbaum. Startseite ohne Parent; Kapitel unter der Startseite; Seiten unter dem passenden Kapitel.'} },
+    { name: 'chapterRole', type: 'select', label: 'Kapitelrolle',
+      options: [
+        {value:'foundation',label:'Grundlagen'},
+        {value:'component',label:'Komponenten'},
+        {value:'pattern',label:'UX-Patterns'},
+        {value:'layout',label:'Seitenlayouts'},
+        {value:'guide',label:'Weitere Themen'},
+        {value:'other',label:'Andere'},
+      ],
+      admin: {condition: (data) => ['chapter','subchapter'].includes(data.structureRole), description:'Fachliche Rolle des Kapitels. Titel und Sprache bleiben redaktionell.'} },
+    { name: 'pathMode', type: 'select', label: 'URL-Bildung', defaultValue: 'flat',
+      options: [
+        {value:'ancestry',label:'Aus dem Seitenbaum'},
+        {value:'chapter',label:'Kapitel und Seite'},
+        {value:'flat',label:'Nur Seite'},
+      ],
+      admin: {description:'Steuert die URL ohne Systemkennung. Bestehende URLs nur mit Weiterleitung ändern.'} },
+    { name: 'authoringSkillMode', type: 'select', label: 'Autoren-Skill', defaultValue: 'inherit',
+      options: [
+        {value:'inherit',label:'Vom Kapitel erben'},
+        {value:'override',label:'Eigener Skill'},
+        {value:'detached',label:'Nicht gebunden'},
+      ],
+      admin: {description:'Die Bindung ist freiwillig. Geerbt, überschrieben oder bewusst gelöst.'} },
+    { name: 'authoringSkill', type: 'text', label: 'Eigener Skill',
+      admin: {condition: (data) => data.authoringSkillMode === 'override', description:'Installierte Skill-ID, zum Beispiel arve-component-handbook.', components: {Field: '/src/admin/authoring-skill-select#AuthoringSkillSelect'}} },
     { name: 'presentation', type: 'group', label: 'Darstellung',
       admin: { description: 'Optionale versionierte Seitendarstellung. Ohne Bindung gilt die bisherige Darstellung.' },
       fields: [
@@ -57,13 +99,28 @@ export const Pages: CollectionConfig = {
       admin: { description: 'Begrenzte Suchsynonyme, Aufgaben und explizite Quellenbeziehungen (JSON). Wird mit dem Inhalt veröffentlicht; Entwürfe werden nicht indiziert.' } },
     { name: 'template', type: 'group', label: 'Seitenvorlage',
       admin: { condition: (_, siblings) => pageTemplates.some(({ key }) => key === siblings.pageType) },
-      fields: pageTemplates.map(({ key, label, fields }): Field => ({
-        name: key, type: 'group', label,
-        admin: { condition: (data) => data.pageType === key },
-        fields: fields.map(({ key: fieldKey, label: fieldLabel }) => ({ name: fieldKey, label: fieldLabel, type: 'textarea',
-          ...(key === 'component' ? { admin: { description: componentTemplateHelp(fieldKey) } } : {}),
+      fields: [
+        { name: 'notes', type: 'textarea', label: 'Weitere Hinweise',
+          admin: { description: 'Universeller Freitext für Besonderheiten. Gilt für jeden Seitentyp und jedes System; darf leer bleiben.' } },
+        ...pageTemplates.map(({ key, label, fields }): Field => ({
+          name: key, type: 'group', label,
+          admin: { condition: (data) => data.pageType === key },
+          fields: fields.map(({ key: fieldKey, label: fieldLabel }) => ({ name: fieldKey, label: fieldLabel, type: 'textarea',
+            ...(key === 'component' && ['usage','anatomy','states'].includes(fieldKey) ? { admin: { description: componentTemplateHelp(fieldKey) } } : {}),
+          })),
         })),
-      })) },
+      ] },
+    { name: 'structurePanel', type: 'ui', admin: {components: {Field: '/src/admin/canonical-structure-panel#CanonicalStructurePanel'}} },
+    { name: 'catalogue', type: 'group', label: 'Katalogeintrag',
+      admin: {condition: (_, siblings) => siblings.pageType === 'component', description: 'Nur für Komponentenseiten. Ohne Kategorie erscheint die Komponente unter „Weitere Komponenten“.'},
+      fields: [
+        {name: 'category', label: 'Kategorie', type: 'relationship', relationTo: 'catalogue-categories'},
+        {name: 'description', label: 'Katalogbeschreibung', type: 'textarea', maxLength: 300},
+        {name: 'keywords', label: 'Suchbegriffe', type: 'text', admin: {description: 'Kommagetrennt; hilft bei der Suche im Katalog.'}},
+        {name: 'shape', label: 'Miniaturform', type: 'select', options: [
+          {value:'button',label:'Schaltfläche'},{value:'select',label:'Auswahl'},{value:'check',label:'Prüfen'},{value:'calendar',label:'Kalender'},{value:'field',label:'Feld'},{value:'table',label:'Tabelle'},{value:'chart',label:'Diagramm'},{value:'content',label:'Inhalt'},{value:'feedback',label:'Rückmeldung'},{value:'dialog',label:'Dialog'},{value:'menu',label:'Menü'},{value:'message',label:'Nachricht'},
+        ]},
+      ] },
     { name: 'order', type: 'number', label: 'Sortierung', defaultValue: 0 },
     { name: 'summary', type: 'textarea', label: 'Kurzbeschreibung' },
     externalLinksField,
@@ -78,7 +135,7 @@ export const Pages: CollectionConfig = {
       name: 'content',
       label: 'Inhalt',
       type: 'blocks',
-      blocks: withPortableBlockIds([
+      blocks: withSectionKeys(withPortableBlockIds([
         ...arveRegistry.contentBlocks(),
         {
           slug: 'study',
@@ -167,7 +224,7 @@ export const Pages: CollectionConfig = {
             { name: 'explanation', label: 'Begründung', type: 'textarea', required: true },
           ],
         },
-      ]),
+      ])),
     },
   ]),
 }

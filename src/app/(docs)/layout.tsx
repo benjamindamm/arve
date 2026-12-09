@@ -1,3 +1,4 @@
+import './product-ui.css'
 import '../../docs/component-specimen.css'
 import { SiteAnchor } from '../../docs/site-anchor'
 import type { Metadata } from 'next'
@@ -17,6 +18,7 @@ export const metadata: Metadata = {
   generator: `Arve ${arveVersion}`,
   title: { default: 'Arve · Design-Systeme', template: '%s | Arve' },
   description: 'Arve verbindet Designwissen, UI Contracts und Komponentenbibliotheken. Eine gemeinsame Grundlage für Teams und KI-Agenten.',
+  icons: { icon: [{ url: sitePath('/arve-favicon.svg'), type: 'image/svg+xml' }] },
 }
 
 export default function DocsLayout({ children }: { children: ReactNode }) {

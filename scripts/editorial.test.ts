@@ -17,10 +17,10 @@ test('compact reads carry the full editorial context before content pagination',
  assert.deepEqual(compactComponent(component,'https://arve.invalid/mcp').editorial,editorial)
 })
 test('a copied system does not inherit review judgements, issues or ownership',()=>{
- const shadcn=snapshot.format===2?snapshot.systems.find((entry:any)=>entry.system.slug==='shadcn'):{system:snapshot.system,pages:snapshot.pages,implementations:snapshot.implementations,contractRevision:snapshot.contractRevision}
+ const shadcn=[2,3].includes(snapshot.format)?snapshot.systems.find((entry:any)=>entry.system.slug==='shadcn'):{system:snapshot.system,pages:snapshot.pages,implementations:snapshot.implementations,contractRevision:snapshot.contractRevision}
  const source=structuredClone({format:1,sourceCommit:snapshot.sourceCommit,capturedAt:snapshot.capturedAt,contractRevision:shadcn.contractRevision,system:shadcn.system,pages:shadcn.pages,implementations:shadcn.implementations,media:snapshot.media}) as any
  source.pages[0].editorialStatus='checked';source.pages[0].editorialOwner='Reference team';source.pages[0].editorialNote='Only reference reviewed'
  const copy=prepareTemplate(source,'other','Other')
- assert(copy.pages.every((p:any)=>p.editorialStatus==='draft'&&p.editorialNote===null&&p.editorialOwner===null))
+ assert(copy.systems[0].pages.every((p:any)=>p.editorialStatus==='draft'&&p.editorialNote===null&&p.editorialOwner===null))
  assert.equal(source.pages[0].editorialStatus,'checked')
 })

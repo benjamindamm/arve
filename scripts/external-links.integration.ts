@@ -25,10 +25,11 @@ try{
  await upgradeExternalLinks(c,{schema,apply:true});await upgradeExternalLinks(c,{schema,apply:true})
  assert.equal(contentHash('pages',await p.findByID({collection:'pages',id:existing.id})),baseline)
  const sources=[{type:'figma',url:'https://www.figma.com/design/example/File?node-id=1-2',label:'Figma · Mobile'},{type:'storybook',url:'https://example.org/storybook/?path=/story/button--default'}]
+ await p.update({collection:'design-systems',id:system.id,data:{home:existing.id}})
  const published=await p.update({collection:'pages',id:existing.id,data:{externalLinks:sources,_status:'published'}})
  const links=externalSourcesOf(published)
  const copy=prepareTemplate({format:1,system:{slug:system.slug,home:published.slug},pages:[published],implementations:[],media:[]},'source-copy','Source copy')
- assert.deepEqual(externalSourcesOf(copy.pages[0]),links,'System copies retain source links')
+ assert.deepEqual(externalSourcesOf(copy.systems[0].pages[0]),links,'System copies retain source links')
  const component=await p.create({collection:'pages',data:{designSystem:system.id,title:'Linked component',slug:'linked-component',pageType:'component',component:'test-control',externalLinks:sources,_status:'published'}})
  const server=createHandbookServer(liveProvider,'http://example.org/'),client=new Client({name:'source-reader',version:'1'})
  const [a,b]=InMemoryTransport.createLinkedPair();await server.connect(a);await client.connect(b)

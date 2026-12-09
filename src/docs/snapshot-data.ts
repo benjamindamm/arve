@@ -6,16 +6,18 @@ import type {PublishedModuleState} from '../modules/publication-state'
 import {resolveModules} from '../modules/resolve'
 import {arveRegistry} from '../modules/native'
 import {mapHomeTargets} from './system-home-template'
+import {normalizeSnapshot} from './snapshot-format'
 import {resolvePackageBinding} from '../modules/package-intake'
 
 /**
  * Format 1 carried exactly one system. Format 2 carries several systems with
  * their own pages, implementations and optional contract revision.
  */
-const snapshot = JSON.parse(readFileSync(process.env.ARVE_STATIC_SNAPSHOT ?? path.resolve('scripts/content/handbook-snapshot.json'), 'utf8')) as any
-const seeds: {system: any; pages: any[]; implementations: any[]; contractRevision?: string; moduleState?: PublishedModuleState}[] = snapshot.format === 2
-  ? snapshot.systems
-  : [{system: snapshot.system, pages: snapshot.pages, implementations: snapshot.implementations, contractRevision: snapshot.contractRevision}]
+const snapshot = normalizeSnapshot(JSON.parse(readFileSync(process.env.ARVE_STATIC_SNAPSHOT ?? path.resolve('scripts/content/handbook-snapshot.json'), 'utf8')))
+/** Draft pages never enter the published snapshot read model, even when the seed carries them. */
+const seeds: {system: any; pages: any[]; implementations: any[]; contractRevision?: string; moduleState?: PublishedModuleState}[] = snapshot.systems
+  .map((seed: any) => ({...seed, pages: seed.pages.filter((page: any) => page._status === 'published')}))
+  .filter((seed: any) => seed.pages.length > 0)
 const media = new Map((snapshot.media as {key: string; alt: string}[]).map(item => [item.key, item]))
 const needsPackages = seeds.some(seed => seed.pages.some(page => (page.content ?? []).some((block: any) => block.blockType === 'extensionExample')))
 let packages: Awaited<ReturnType<typeof import('../modules/package-intake').loadPackagesFromEnv>> = []
@@ -62,6 +64,7 @@ const systems = seeds.map((seed, index) => {
 const modules = () => resolveModules({registry: arveRegistry, configurationPublished: false}).map(resolution => ({moduleId: resolution.moduleId, state: resolution.state, reason: resolution.reason}))
 
 export const snapshotData: DocumentationData = {
+  async catalogueCategories() { return (snapshot.catalogueCategories ?? []) as any },
   async systems() { return systems.map(entry => entry.system) },
   async pages(selected) { return systems.find(entry => entry.system.id === selected.id)?.pages ?? [] },
   async page(selected, selector) {

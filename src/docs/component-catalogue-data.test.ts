@@ -1,14 +1,16 @@
 import assert from 'node:assert/strict'
-import { readdirSync } from 'node:fs'
+import { readFileSync } from 'node:fs'
 import { test } from 'node:test'
-import { catalogueMeta, searchCatalogue } from './component-catalogue-data'
+import { catalogueMeta, effectiveCatalogueMeta, searchCatalogue } from './component-catalogue-data'
 import type { Entry } from './published-documentation'
 
-const entries: Entry[] = [...readdirSync('scripts/content/component-docs').filter(name => name.endsWith('.json')).map(name => name.slice(0, -5)), 'button'].map(slug => ({ slug, title: slug, path: '/systems/shadcn/components/' + slug, kind: 'component' }))
+const snapshot = JSON.parse(readFileSync('scripts/content/handbook-snapshot.json', 'utf8'))
+const pages = snapshot.systems.find((seed: any) => seed.system.slug === 'shadcn').pages.filter((page: any) => page.component)
+const entries: Entry[] = pages.map((page: any) => ({ slug: page.component, title: page.title, path: '/systems/shadcn/components/' + page.component, kind: 'component', summary: page.summary ?? '', catalogue: page.catalogue }))
 test('all 69 documented families remain reachable and assigned to tasks', () => {
   assert.equal(new Set(entries.map(entry => entry.slug)).size, 69)
   assert.equal(searchCatalogue(entries, '').length, 69)
-  assert.deepEqual(entries.filter(entry => catalogueMeta(entry).group === 'other'), [])
+  assert.deepEqual(entries.filter(entry => effectiveCatalogueMeta(entry).group === 'other'), [])
 })
 test('real German tasks find suitable choices without knowing component names', () => {
   const tasks: [string, string[]][] = [

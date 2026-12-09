@@ -50,6 +50,6 @@ test('invalid presentation descriptors are rejected', () => {
 
 test('the native registry exposes the pilot presentations', () => {
   assert.equal(arveRegistry.presentation('arve.foundations-overview', '1.0.0')?.renderer, 'foundations-overview')
-  assert.deepEqual(arveRegistry.presentationsFor('overview').map(item => item.id).sort(), ['arve.component-catalogue', 'arve.foundations-overview'])
+  assert.deepEqual(arveRegistry.presentationsFor('overview').map(item => item.id).sort(), ['arve.color-page', 'arve.component-catalogue', 'arve.content-layout-card-header', 'arve.content-layout-form-layout', 'arve.content-layout-label-value', 'arve.foundations-overview', 'arve.pattern-catalog'])
   assert.equal(arveRegistry.presentation('arve.pattern-catalog', '1.0.0')?.input, 'catalogue')
 })

@@ -14,7 +14,7 @@ try {
   const tombstones = await payload.find({collection: 'seed-tombstones', where: {systemSlug: {equals: slug}}, limit: 1, depth: 0})
   for (const doc of tombstones.docs as any[]) await payload.delete({collection: 'seed-tombstones', id: doc.id, overrideAccess: true})
   const snapshot = JSON.parse(await readFile('scripts/content/handbook-snapshot.json', 'utf8'))
-  const filtered = snapshot.format === 2
+  const filtered = [2,3].includes(snapshot.format)
     ? (snapshot.systems.some((seed: any) => seed.system.slug === slug) ? {...snapshot, systems: snapshot.systems.filter((seed: any) => seed.system.slug === slug)} : null)
     : (snapshot.system.slug === slug ? snapshot : null)
   assert(filtered, `System ${slug} is not part of the reference snapshot`)

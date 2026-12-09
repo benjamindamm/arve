@@ -23,6 +23,8 @@ try {
         system: 'shadcn',
         component: 'button',
         title: 'Button',
+        pageType: 'component',
+        structureRole: 'page',
         _status: 'published',
         contract: { library: button.library, component: button.component, revision: button.revision },
         demo: { key: 'spartan-button', label: 'Rechnung herunterladen', variant: 'default' },

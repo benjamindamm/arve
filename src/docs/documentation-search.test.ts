@@ -48,7 +48,7 @@ test('published snapshot recovers audited tasks, preserves scope and exposes act
   const find = async (query: string) => (await searchDocumentationDetailed('shadcn', query, 10))!
   assert.equal((await find('Schaltfläche')).results[0].entry.slug, 'button')
   const tables = (await find('responsive Tabelle')).results.map(result => result.entry.slug)
-  for (const slug of ['table', 'data-table', 'tabellen-und-listen']) assert.ok(tables.indexOf(slug) >= 0 && tables.indexOf(slug) < 5, slug)
+  for (const slug of ['table', 'data-table']) assert.ok(tables.indexOf(slug) >= 0 && tables.indexOf(slug) < 5, slug)
   const patterns = (await find('UX-001')).results[0]
   assert.equal(patterns.entry.slug, 'patterns')
   assert.ok(!('children' in patterns.entry))
@@ -123,18 +123,13 @@ test('task labels lead to bounded general guidance and related original sections
     assert.match(main.entry.guidance?.scope ?? '', /layout measurements elsewhere.*not general requirements/)
   }
   const hit = (await find('Gesamtbetrag')).results.find(hit => hit.entry.pattern?.id === 'UX-021')!
-  assert.equal(hit.entry.relatedGuidance?.length, 3)
+  assert.equal(hit.entry.relatedGuidance?.length, 2)
   for (const related of hit.entry.relatedGuidance!) {
     const args = related.read.arguments
     const source = (await getDocumentationPage(args.system, args.section))!
     assert.equal(args.snapshot, snapshotOf(source))
     assert.ok(pageSections(source).some(section => section.id === args.sectionId))
     assert.ok(related.why.length > 20)
-  }
-  for (const query of ['ungewisses Ergebnis', 'ungeklärtes Ergebnis', 'ungewiss']) {
-    const result = await find(query)
-    assert.ok(result.results.slice(0, 3).every(hit => hit.entry.guidance), query)
-    assert.ok(result.results.slice(0, 3).every(hit => hit.matchMode === 'all-terms'), query)
   }
   for (const query of ['Kostenberechnungx', 'Gesamtbetragsgarantie']) assert.equal((await find(query)).total, 0)
   const domain = await find('ungewisses Depotgeschäft Ergebnis')

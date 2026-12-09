@@ -10,6 +10,8 @@ import {layoutExamples} from '../src/docs/layout-metadata'
 import {registeredSkillPackages} from '../src/contracts/library-skills'
 
 const sha=(bytes:string|Uint8Array)=>createHash('sha256').update(bytes).digest('hex')
+/** Published database skills from the seed, in the same shape as live MCP skills. */
+export function snapshotAuthoringSkills(snapshot:any){return (snapshot.authoringSkills??[]).filter((skill:any)=>(skill.status??'published')!=='draft').map((skill:any)=>({id:skill.skillId,title:skill.title,description:skill.description??'',source:'database' as const,scope:skill.scope,designSystem:skill.designSystem??null,baseSkillId:skill.baseSkillId??null,revision:skill.revision??'',status:'published' as const,files:(skill.files??[]).map((file:any)=>({name:file.path,content:file.content,sha256:file.sha256}))}))}
 /** Materialize exactly the published read model. Same snapshot adapter as static HTML. No credentials or CMS records. */
 export async function exportMcpData(output:string,emitAsset?:(name:string,bytes:Uint8Array)=>Promise<void>,options?:{systems?:string[];skills?:boolean}){
  const files:Record<string,{sha256:string;bytes:number;sitePath?:string}>={}
@@ -21,7 +23,7 @@ export async function exportMcpData(output:string,emitAsset?:(name:string,bytes:
  }
  const allSystems=await source.listSystems(),data=await documentationData()
  const systems=options?.systems?.length?allSystems.filter(system=>options.systems!.includes(system.slug)):allSystems
- const index:any={systems:put(systems.map(system=>({slug:system.slug,name:system.name,componentRelease:componentReleaseOf(system)}))),documentation:{},components:{},trees:{},modules:{},search:{},mappings:put(await Promise.all(systems.map(s=>data.pages(s))).then(rows=>rows.flatMap((pages,i)=>pages.filter(p=>p.component&&p.contract?.library).map(p=>({system:systems[i].slug,component:p.component,title:p.title,contractReference:p.contract,read:{tool:'get_component_page',arguments:{system:systems[i].slug,component:p.component}}}))).sort((a,b)=>a.system.localeCompare(b.system)||a.component!.localeCompare(b.component!)))),authoring:put(await source.authoringSkills()),libraries:{},skillResources:{},artifacts:{},colorReview:put(await source.colorReviewHtml())}
+ const index:any={systems:put(systems.map(system=>({slug:system.slug,name:system.name,componentRelease:componentReleaseOf(system)}))),documentation:{},components:{},trees:{},modules:{},search:{},mappings:put(await Promise.all(systems.map(s=>data.pages(s))).then(rows=>rows.flatMap((pages,i)=>pages.filter(p=>p.component&&p.contract?.library).map(p=>({system:systems[i].slug,component:p.component,title:p.title,contractReference:p.contract,read:{tool:'get_component_page',arguments:{system:systems[i].slug,component:p.component}}}))).sort((a,b)=>a.system.localeCompare(b.system)||a.component!.localeCompare(b.component!)))),authoring:put([...await source.authoringSkills(), ...(process.env.ARVE_STATIC_EXPORT === '1' ? snapshotAuthoringSkills(JSON.parse(await readFile(process.env.ARVE_STATIC_SNAPSHOT ?? 'scripts/content/handbook-snapshot.json', 'utf8'))) : [])]),libraries:{},skillResources:{},artifacts:{},colorReview:put(await source.colorReviewHtml())}
  for(const system of systems){
   const tree=await source.documentationTree(system.slug)
   if(!tree)throw Error('Missing published tree')

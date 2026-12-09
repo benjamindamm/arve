@@ -15,7 +15,7 @@ type ContentBlock = Extract<Block, { blockType: 'text' | 'study' | 'componentStu
     image?: number | { url?: string | null; alt: string } | null
   })
 
-export function Content({ blocks }: { blocks?: ContentBlock[] | null }) {
+export function Content({ blocks, system }: { blocks?: ContentBlock[] | null; system?: string }) {
   return blocks?.map((block, index) => {
     const key = block.id ?? index
     const Contributed=blockRenderers[block.blockType]
@@ -29,7 +29,7 @@ export function Content({ blocks }: { blocks?: ContentBlock[] | null }) {
     }
 
     if (block.blockType === 'componentStudy') {
-      return <ComponentStudy key={key} kind={block.kind} title={block.title} explanation={block.explanation}
+      return <ComponentStudy key={key} kind={block.kind} title={block.title} explanation={block.explanation} system={system}
         source={block.source ?? undefined} revision={block.revision ?? undefined} />
     }
 

@@ -1,4 +1,3 @@
-export const invoicePath = '/systems/shadcn/beispiele/rechnungen'
 
 export const statuses = { open: 'Offen', paid: 'Bezahlt', overdue: 'Überfällig' }
 export type InvoiceStatus = keyof typeof statuses

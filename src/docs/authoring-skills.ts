@@ -1,6 +1,12 @@
+import {createHash} from 'node:crypto'
 import {readdir,readFile,realpath} from 'node:fs/promises'
 import path from 'node:path'
 import {loadSkillPackagesFromEnv} from './skill-packages'
+import {databaseAuthoringSkills} from './authoring-skill-database'
+/** Revision over file names and contents; stable for MCP pinning and seeding. */
+export function authoringSkillRevision(files:{name:string;content:string}[]){
+ return createHash('sha256').update(files.map(file=>file.name+':'+createHash('sha256').update(file.content).digest('hex')).sort().join('\n')).digest('hex')
+}
 /** Only checked-in authoring Markdown, never arbitrary paths supplied by a request. */
 export async function authoringSkills(){
  const root=await realpath(path.resolve('.agents/skills'))
@@ -19,4 +25,12 @@ export async function authoringSkills(){
  const ids=new Set<string>()
  for(const skill of [...result,...packages]){if(ids.has(skill.id))throw Error('Doppelte Autoren-Skill-ID: '+skill.id);ids.add(skill.id)}
  return [...result,...packages]
+}
+
+export async function allAuthoringSkills(instance?: any){
+ const files=await authoringSkills()
+ const database=await databaseAuthoringSkills(instance)
+ const ids=new Set(files.map(skill=>skill.id))
+ for(const skill of database){if(ids.has(skill.id))throw Error('Doppelte Autoren-Skill-ID: '+skill.id);ids.add(skill.id)}
+ return [...files,...database]
 }

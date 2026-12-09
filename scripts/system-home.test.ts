@@ -25,8 +25,8 @@ test('explicit targets override defaults, but unpublished or foreign targets nev
 test('portable templates remap every explicit home target to the copied system',()=>{
   const source:any={format:1,system:{slug:'atlas',name:'Atlas',home:'atlas-home'},pages:[{slug:'atlas-home',homeTemplate:{intro:'Our rules',page:{primary:'atlas-types'}}},{slug:'atlas-types'}],implementations:[],media:[]}
   const copy=prepareTemplate(source,'new','New')
-  assert.equal(copy.pages[0].homeTemplate.page.primary,'new-types')
-  assert.equal(copy.pages[0].homeTemplate.intro,'Our rules')
+  assert.equal(copy.systems[0].pages[0].homeTemplate.page.primary,'new-types')
+  assert.equal(copy.systems[0].pages[0].homeTemplate.intro,'Our rules')
   assert.equal(source.pages[0].homeTemplate.page.primary,'atlas-types')
   source.pages[0].homeTemplate.page.primary='foreign'
   assert.throws(()=>prepareTemplate(source,'new','New'),/External home template target/)

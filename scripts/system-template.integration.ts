@@ -5,9 +5,12 @@ import { createHash } from 'node:crypto'
 import pg from 'pg'
 import { connect, bootstrap } from './bootstrap-handbook'
 import { prepareTemplate, importTemplate } from './lib/system-template'
+import { shadcnSeed } from './lib/snapshot-seeds'
 const uri=process.env.DATABASE_URI;assert(uri)
 const schema='handbook_bootstrap_copy_'+Date.now()+'_'+process.pid
 const snapshot=JSON.parse(await readFile('scripts/content/handbook-snapshot.json','utf8'))
+const seed=shadcnSeed(snapshot)
+const source={format:1,system:seed.system,pages:seed.pages,implementations:seed.implementations,contractRevision:seed.contractRevision,media:snapshot.media}
 let payload:any
 let mediaFilename:string|undefined
 const mediaDirectory='.runtime/'+schema
@@ -15,26 +18,26 @@ try {
  payload=await connect(uri,schema,true)
  await bootstrap(payload,snapshot,true)
  const original=(await payload.find({collection:'pages',pagination:false,depth:0,draft:true,sort:'slug'})).docs
- const copy=prepareTemplate(snapshot,'reference-copy','Reference copy')
+ const copy=prepareTemplate(source,'reference-copy','Reference copy')
  const preview=await importTemplate(payload,copy)
- assert.equal(preview.pages,snapshot.pages.length)
+ assert.equal(preview.pages,seed.pages.length)
  assert.equal((await payload.find({collection:'pages',pagination:false})).totalDocs,original.length)
  await importTemplate(payload,copy,true)
  const target=(await payload.find({collection:'design-systems',where:{slug:{equals:'reference-copy'}},depth:0})).docs[0]
  const pages=(await payload.find({collection:'pages',where:{designSystem:{equals:target.id}},pagination:false,depth:0,draft:true})).docs
- assert.equal(pages.length,snapshot.pages.length); assert(pages.every((p:any)=>p._status==='draft'))
+ assert.equal(pages.length,seed.pages.length); assert(pages.every((p:any)=>p._status==='draft'))
  const ids=new Set(pages.map((p:any)=>p.id)); assert(ids.has(target.home))
  assert(pages.every((p:any)=>!p.parent||ids.has(p.parent)))
  const {mapHomeTargets}=await import('../src/docs/system-home-template')
  const copiedHome=pages.find((page:any)=>page.id===target.home)
  assert(copiedHome.homeTemplate?.page?.primary,'Reference startpage targets must be copied')
  for(const page of pages)mapHomeTargets(page.homeTemplate,id=>{assert(ids.has(id),'Home target points outside copied system');return id})
- const sourceHome=original.find((page:any)=>page.slug===snapshot.system.home)
+ const sourceHome=original.find((page:any)=>page.slug===seed.system.home)
  assert.notEqual(copiedHome.homeTemplate.page.primary,sourceHome.homeTemplate.page.primary)
  const repeat=await bootstrap(payload,snapshot,false)
  assert.equal(repeat.pages.create,0,'Reference with home bindings remains idempotent')
  const impl=(await payload.find({collection:'implementations',where:{componentPage:{in:[...ids]}},pagination:false,draft:true,depth:0})).docs
- assert.equal(impl.length,snapshot.implementations.length);assert(impl.every((i:any)=>i._status==='draft' && i.releaseStatus==='draft'))
+ assert.equal(impl.length,seed.implementations.length);assert(impl.every((i:any)=>i._status==='draft' && i.releaseStatus==='draft'))
  assert.deepEqual((await payload.find({collection:'pages',where:{designSystem:{not_equals:target.id}},pagination:false,depth:0,draft:true,sort:'slug'})).docs,original)
  await assert.rejects(importTemplate(payload,copy,true),/already exists/)
  await mkdir(mediaDirectory,{recursive:true})

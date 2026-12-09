@@ -2,10 +2,10 @@ import manifest from '../../docs/handbook/design-resources/manifest.json'
 import { sitePath, staticPublication } from './site-path'
 
 // Resources are scoped to their published handbook page, never to the global home.
-const registry = [{ system: 'shadcn', section: 'gestaltungs-pilot', manifest }]
+const registry = [{ section: 'gestaltungs-pilot', manifest }]
 
 export function designResources(system: string, section: string) {
-  const entry = registry.find(item => item.system === system && item.section === section)
+  const entry = registry.find(item => item.section === section)
   if (!entry) return null
   return {
     revision: entry.manifest.revision,
@@ -19,7 +19,7 @@ export function designResources(system: string, section: string) {
 }
 
 export function findDesignResource(system: string, id: string) {
-  for (const entry of registry.filter(item => item.system === system)) {
+  for (const entry of registry) {
     const resource = entry.manifest.templates.find(item => item.id === id)
     if (resource) return { section: entry.section, resource }
   }

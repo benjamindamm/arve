@@ -10,7 +10,7 @@ import palette from './foundation-colors.json'
 import './color-page.css'
 
 type Theme = 'light'|'dark'
-export function ColorPage({content, presentation='palette'}: {content:Page['content']; presentation?:'palette'|'usage'}) {
+export function ColorPage({content, presentation='palette', system}: {content:Page['content']; presentation?:'palette'|'usage'; system?:string}) {
  const [theme,setTheme]=useState<Theme>('light')
  const blocks=content??[],map=new Map(blocks.map(b=>[b.blockName,b]))
  if(!map.has('col-roles'))return <Content blocks={content}/>
@@ -76,6 +76,6 @@ export function ColorPage({content, presentation='palette'}: {content:Page['cont
   </section>}
   <details className="cp-evidence" id={heading('col-evidence')}><summary>Quellen, Rechenweg und vollständige Farbwerte</summary>{text('col-evidence')}<p><a href="https://flatuicolors.com/palette/defo">Flat UI Palette v1</a> · <a href="https://www.carbondesignsystem.com/building-blocks/foundations/color/overview">Carbon: Farbe und Rollen</a></p><h3>Vollständige Rollenwerte</h3>{palette.roles.map(r=><div key={r.id}>{text('col-role-'+r.id)}</div>)}{text('col-neutral')}{text('col-states')}<p>Geltungsbereich: {palette.scope}</p></details>
   {map.has('col-charts')&&<section className="cp-section" id={heading('col-charts')}>{text('col-charts')}</section>}
-  <SiteAnchor className="cp-next" href={presentation==='palette'?'/systems/shadcn/themes-und-zustaende':'/systems/shadcn/farben'}>{presentation==='palette'?'Farben anwenden: Themes und visuelle Zustände →':'Zur Farbpalette →'}</SiteAnchor>
+  <SiteAnchor className="cp-next" href={presentation==='palette'?`/systems/${system}/themes-und-zustaende`:`/systems/${system}/farben`}>{presentation==='palette'?'Farben anwenden: Themes und visuelle Zustände →':'Zur Farbpalette →'}</SiteAnchor>
  </div>
 }

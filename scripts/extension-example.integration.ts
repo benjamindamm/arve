@@ -2,6 +2,7 @@ import assert from 'node:assert/strict'
 import pg from 'pg'
 import {connect} from './bootstrap-handbook'
 import {exportSystem} from './lib/export-system'
+import {singleSystem} from './lib/bootstrap-format'
 const uri=process.env.DATABASE_URI;assert(uri)
 const schema='handbook_bootstrap_extension_example_'+Date.now()+'_'+process.pid
 let p:any
@@ -16,8 +17,8 @@ try{
  const home=await p.create({collection:'pages',data:{title:'Start',slug:'example-a-home',designSystem:a.id,pageType:'overview',_status:'published',editorialStatus:'checked',content:[example]}})
  await p.update({collection:'design-systems',id:a.id,data:{home:home.id}})
  const snapshot:any=await exportSystem(p,'example-a','published')
- assert.equal(snapshot.format,2)
- const exported=snapshot.pages.find((page:any)=>page.slug==='example-a-home')
+ assert.equal(snapshot.format,3)
+ const exported=singleSystem(snapshot).pages.find((page:any)=>page.slug==='example-a-home')
  assert.equal(exported.content[0].blockType,'extensionExample')
  assert.deepEqual(exported.content[0].props,{label:'Termin'})
  await assert.rejects(p.create({collection:'pages',data:{title:'Bad props',slug:'bad-props',designSystem:a.id,content:[{...example,props:{label:'x'.repeat(81)}}]},...call(publisher,{draft:true})}),/80/)
@@ -30,7 +31,7 @@ try{
  await p.update({collection:'pages',id:home.id,data:{title:'Start neu'},...call(publisher,{draft:true})})
  const unchanged=await p.update({collection:'pages',id:home.id,data:{content:current.content},...call(publisher,{draft:true})})
  assert.equal(unchanged.title,'Start neu')
- console.log(JSON.stringify({status:'PASS',scope:'isolated Postgres schema',exportV2:true,propsValidated:true,unavailableRejected:true,moduleDisableBlocksNewExamples:true,unchangedAllowed:true}))
+ console.log(JSON.stringify({status:'PASS',scope:'isolated Postgres schema',exportV3:true,propsValidated:true,unavailableRejected:true,moduleDisableBlocksNewExamples:true,unchangedAllowed:true}))
 }finally{
  if(p)await p.destroy()
  const c=new pg.Client({connectionString:uri});await c.connect();try{await c.query('DROP SCHEMA IF EXISTS "'+schema+'" CASCADE')}finally{await c.end()}

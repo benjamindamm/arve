@@ -31,8 +31,10 @@ try{
  const admin=await p.create({collection:'users',data:{email:'release-admin@arve.test',password:'Test-only-password-12345'}})
  const a=await p.create({collection:'design-systems',data:{name:'Release A',slug:'release-a'}})
  const b=await p.create({collection:'design-systems',data:{name:'Release B',slug:'release-b'}})
- const page=await p.create({collection:'pages',data:{designSystem:a.id,title:'Release guide',slug:'release-a-guide',_status:'published',editorialStatus:'checked',content:[{blockType:'text',blockName:'rule',body:{root:{type:'root',version:1,format:'',indent:0,direction:'ltr',children:[{type:'paragraph',version:1,format:'',indent:0,direction:'ltr',children:[{type:'text',version:1,text:'Published rule.',format:0,detail:0,mode:'normal',style:''}]}]}}}]}})
- const component=await p.create({collection:'pages',data:{designSystem:a.id,title:'Release component',slug:'release-a-control',component:'control',_status:'published',editorialStatus:'checked'}})
+ const page=await p.create({collection:'pages',data:{designSystem:a.id,title:'Release guide',slug:'release-a-guide',pageType:'guide',_status:'published',editorialStatus:'checked',content:[{blockType:'text',blockName:'rule',body:{root:{type:'root',version:1,format:'',indent:0,direction:'ltr',children:[{type:'paragraph',version:1,format:'',indent:0,direction:'ltr',children:[{type:'text',version:1,text:'Published rule.',format:0,detail:0,mode:'normal',style:''}]}]}}}]}})
+ const component=await p.create({collection:'pages',data:{designSystem:a.id,title:'Release component',slug:'release-a-control',pageType:'component',component:'control',_status:'published',editorialStatus:'checked'}})
+ // Systems without a published start page are not listed publicly.
+ await p.update({collection:'design-systems',id:a.id,data:{home:page.id}})
  const pagesBefore=(await c.query(`SELECT row_to_json(p) AS data FROM "${schema}".pages p ORDER BY id`)).rows
  const versionsBefore=(await c.query(`SELECT row_to_json(v) AS data FROM "${schema}"._pages_v v ORDER BY id`)).rows
  await c.query(`DROP TABLE "${schema}".design_systems_component_release_libraries`)
@@ -54,7 +56,7 @@ try{
  assert.equal(componentReleaseOf(await p.findByID({collection:'design-systems',id:b.id}))?.version,'9.0.0')
  await assert.rejects(p.update({collection:'design-systems',id:a.id,data:{componentRelease:{libraries:[{library:' ',version:'1'}]}},...call(publisher)}))
  const copy=prepareTemplate({format:1,system:{slug:a.slug,home:page.slug,componentRelease:expected},pages:[page],implementations:[],media:[]},'release-copy','Copy')
- assert.equal(componentReleaseOf(copy.system),null,'New systems must choose their own release')
+ assert.equal(componentReleaseOf(copy.systems[0].system),null,'New systems must choose their own release')
  assert.deepEqual((await c.query(`SELECT row_to_json(p) AS data FROM "${schema}".pages p ORDER BY id`)).rows,pagesBefore,'Central metadata must not modify page approvals/content')
  const live=await mcp(liveProvider)
  try{

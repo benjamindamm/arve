@@ -1,0 +1,89 @@
+{
+  "system": "bootstrap",
+  "pages": [
+    {
+      "slug": "bootstrap-abstaende",
+      "template": {
+        "foundation": {
+          "purpose": "Abstände ordnen Inhalte nach Zugehörigkeit und steuern die Dichte einer Ansicht. Sie beantworten, welche Elemente eng zusammengehören, wo ein neuer Zusammenhang beginnt und wie viel Weissraum eine Aufgabe braucht.",
+          "roles": "Margin und Padding werden getrennt nach Seiten gesetzt (t, b, s, e, x, y), auto bildet den automatischen Rand. Für Formulargruppen sind 16 px (mb-3) üblich, für dicht stehende Beschriftung und Wert 4 px (mb-1). Den Layoutrahmen bilden 0.75 rem Innenabstand pro Containerseite und 1.5 rem Gutter im Raster; gap-* ersetzt manuelle Ränder, negative Margins bleiben Grid-Interna.",
+          "source": "Die sechs Stufen 0, 0.25, 0.5, 1, 1.5 und 3 rem leiten sich von einer Basiseinheit von 1 rem ab; die Skala ist eine begrenzte Auswahl, keine Verdopplungsregel.",
+          "accessibility": "Verdichtete Ansichten dürfen die Klickfläche nicht verkleinern: 24 px sind die Untergrenze für Zeigerziele, 44 px sind für Touch empfehlenswert."
+        },
+        "notes": "Dichte ist eine redaktionelle Entscheidung pro Ansicht: Tabellen und Listen dürfen kompakter sein als Formulare, typische Ausgangswerte sind py-2 in Tabellenzellen und py-3 in Formularfeldern. Responsive gilt mobile-first, also kleiner Basiswert plus grössere Werte ab Mindestbreite (etwa p-3 p-lg-5); die Breakpoints liegen bei 576, 768, 992, 1200 und 1400 px, Zwischenwerte werden nicht interpoliert."
+      }
+    },
+    {
+      "slug": "bootstrap-bewegung",
+      "template": {
+        "foundation": {
+          "purpose": "Bewegung zeigt eine Zustandsänderung, sie dekoriert nicht. Sie macht Übergänge nachvollziehbar, ohne die Bedienung zu verzögern: Aktionen wirken sofort, auch wenn die Darstellung nachzieht.",
+          "roles": "Kurze Übergänge für Farbe, Rand und Schatten dauern 0.15 s, das Ein- und Ausblenden von Overlays länger. Modal, Offcanvas und Collapse animieren beim Öffnen und Schliessen; Toasts erscheinen kurz und verschwinden selbstständig.",
+          "source": "",
+          "accessibility": "Keine dauerhaften Schleifen oder pulsierenden Elemente und keine Bewegung, die eine Statusänderung nur vortäuscht; parallaxartige Effekte gehören nicht in Formulare oder Tabellen. Bei reduzierter Bewegung erscheint der Zielzustand direkt, alle Zustände bleiben erreichbar und unterscheidbar."
+        },
+        "notes": "Während einer Overlay-Animation bleiben Fokusführung und Esc-Verhalten aktiv. Toasts dürfen nicht die einzige Rückmeldung sein."
+      }
+    },
+    {
+      "slug": "bootstrap-farben",
+      "template": {
+        "foundation": {
+          "purpose": "Farben tragen Bedeutung: Sie unterscheiden Handlungen, Rückmeldungen und Flächen und behalten diese Aussage in hellem wie dunklem Modus. Das Kapitel ordnet Farben ihren Rollen zu und nennt die Kontrastgrenzen der Standardpalette.",
+          "roles": "Acht Themenfarben: primary für die Hauptaktion, secondary für eine neutrale zweite Aktion, success für bestätigten Erfolg, info für ergänzende Information, warning für Aufmerksamkeit mit Handlungsbedarf, danger für Fehler und destruktive Aktionen, light und dark für helle und dunkle Flächen. Jede Themenfarbe bietet abgestufte Varianten für Text (-text-emphasis), Fläche (-bg-subtle) und Rand (-border-subtle). Die Graustufen reichen von gray-100 bis gray-900; gray-600 eignet sich für zurückgenommene Beschriftungen, gray-300 für dekorative Trennlinien, nicht als Textfarbe.",
+          "source": "Die acht Themenfarben liegen als CSS- und Sass-Variablen vor: primary #0d6efd, secondary #6c757d, success #198754, info #0dcaf0, warning #ffc107, danger #dc3545, light #f8f9fa, dark #212529.",
+          "accessibility": "Die Paare sind nicht automatisch barrierefrei: primary, secondary, success und danger erreichen gegen Weiss etwa 4,5:1 und sind damit für normale Textgrössen grenzwertig, für grosse Schrift und Flächen gut geeignet. info und warning liegen gegen Weiss unter 3:1 und brauchen dunkle Textfarbe, light braucht dunklen, dark hellen Text. Für Fliesstext auf weissem Grund bleibt #212529 die sichere Wahl."
+        },
+        "notes": "Abgestufte Varianten sind für Hinweise, Markierungen und Rahmen gedacht und ersetzen keine eigene semantische Palette: Ein Warnhinweis nutzt warning-bg-subtle als Fläche, warning-text-emphasis als Text und warning-border-subtle als Rand. Ein Moduswechsel darf nicht nur Flächen umfärben; Text, Ränder, Fokus und Zustände werden mitgeprüft, eigene Markenfarben gehören in eine begründete Theme-Anpassung statt in einzelne Komponenten."
+      }
+    },
+    {
+      "slug": "bootstrap-form-und-ebenen",
+      "template": {
+        "foundation": {
+          "purpose": "Form und Ebenen fassen Inhalte, grenzen Flächen voneinander ab und ordnen Überlagerungen. Das Kapitel hilft zu entscheiden, wann Kontur, Füllung, Schatten oder eine zusätzliche Ebene eine Aufgabe lösen und wann Abstand genügt.",
+          "roles": "Radien: Standard 0.375 rem (6 px), klein 0.25 rem (4 px), gross 0.5 rem (8 px), dazu xl 1 rem, xxl 2 rem und eine Pillenform. Zusammenhängende Elemente teilen einen Radius: Karten, Felder und Schaltflächen im selben Formular verwenden denselben Wert. Der Standardrahmen ist 1 px in gray-300 (#dee2e6); border-0 entfernt ihn, border-* setzt einzelne Seiten.",
+          "source": "",
+          "accessibility": "Erhabenheit ändert sich mit dem Zustand: Ein Dialog liegt über der Seite, ein geöffnetes Menü über seinem Auslöser, und beim Schliessen kehrt der Fokus zum Auslöser zurück. Deaktivierte Elemente erscheinen mit opacity 0.65 und nehmen keine Zeigerereignisse an; das genügt für die Darstellung, nicht für die Semantik, deshalb werden sie zusätzlich als deaktiviert ausgezeichnet."
+        },
+        "notes": "Schatten staffeln sichtbare Tiefe: shadow-sm als feine Kante, shadow als deutliche Erhebung, shadow-lg für schwebende Flächen; sie ersetzen keine Fokus- oder Zustandsanzeige und bedeuten nicht allein eine Ebene. Die Ebenen sind fest geordnet: Dropdown 1000, Sticky 1020, Fixed 1030, Offcanvas-Backdrop 1040, Offcanvas 1045, Modal-Backdrop 1050, Modal 1055, Popover 1070, Tooltip 1080, Toast 1090; eigene Ebenen dazwischen erzeugen Konflikte."
+      }
+    },
+    {
+      "slug": "bootstrap-icons",
+      "template": {
+        "foundation": {
+          "purpose": "Icons unterstützen eine Beschriftung, sie ersetzen sie nicht. Das Kapitel hilft, ein Zeichen für eine Handlung zu wählen, zu beschriften und in der passenden Grösse einzusetzen.",
+          "roles": "Ein Icon trägt eine Handlung oder Navigation, ergänzt eine informative Darstellung oder bleibt Dekoration; die Rolle folgt dem tatsächlichen Gebrauch, nicht dem Motiv. In Schaltflächen steht das Icon vor dem Text, sofern die Leserichtung das nahelegt. Strichstärke und Farbton bleiben über die Auswahl hinweg einheitlich.",
+          "source": "Icons sind nicht im Stylesheet enthalten, sondern ein getrenntes Paket in Version 1.13.2, das SVG-Symbole und eine Icon-Schrift liefert; Quelle ist der offizielle Icon-Katalog des Systems unter MIT-Lizenz. Eingebunden wird nur, was tatsächlich gebraucht wird.",
+          "accessibility": "Dekorative Icons erhalten aria-hidden=\"true\" und focusable=\"false\"; allgemein bekannte Symbole ohne sichtbaren Text brauchen einen zugänglichen Namen, etwa ein Schliessen-Kreuz mit aria-label. Die Icon-Schrift lädt eine zusätzliche Datei und kann bei blockierter Schrift als leeres Feld erscheinen – wo das kritisch ist, werden SVGs direkt eingebettet oder eine Textalternative vorgesehen. Fachliche Piktogramme für Domänenobjekte gehören nicht in die allgemeine Iconauswahl; dafür braucht es eine geprüfte eigene Auswahl."
+        },
+        "notes": "Icons folgen der Textgrösse (1em) und richten sich an der Grundlinie aus; grössere Icons brauchen einen eigenen Container statt mit jeder Überschrift blind mitzuwachsen. Ein Icon darf nicht allein durch Farbe eine Bedeutung tragen."
+      }
+    },
+    {
+      "slug": "bootstrap-interaktion",
+      "template": {
+        "foundation": {
+          "purpose": "Interaktion beschreibt, woran Bedienbarkeit schon vor dem ersten Kontakt erkennbar ist und was Hover, Tastaturfokus, Betätigung, Auswahl und Nichtverfügbarkeit verändern. Sie verbindet sichtbare Zustände mit erwartbarem Verhalten, damit jede Aktion auch ohne Maus erreichbar und erkennbar bleibt.",
+          "roles": "Fokus zeigt sich als sichtbarer Ring von 0.25 rem in der Fokusfarbe plus passender Randfarbe; er ist unabhängig von Hover und wird nie ersatzlos entfernt. Dialoge und Offcanvas schliessen mit Esc, halten den Fokus im Dialog und geben ihn danach an den Auslöser zurück; Dropdowns öffnen mit Enter oder Leertaste, bewegen mit Pfeiltasten und schliessen mit Esc. Deaktivierte Schaltflächen erscheinen mit opacity 0.65 und nehmen keine Zeigerereignisse an, bleiben aber für Tastatur und Screenreader erreichbar und als deaktiviert erkennbar.",
+          "source": "",
+          "accessibility": "Wer nur mit der Tastatur arbeitet, muss jede Aktion erreichen und erkennen können. Aufklappbare Bereiche zeichnen ihre Schaltfläche mit aria-expanded und aria-controls aus. Ein deaktivierter Zustand braucht einen Grund in der Nähe: warum die Aktion nicht möglich ist und was weiterführt."
+        },
+        "notes": "Nach einer Aktion nennt die Rückmeldung Ergebnis und nächsten Schritt; kurze Bestätigungen dürfen als Toast erscheinen, Fehler mit Korrekturbedarf bleiben im Formular und sind mit dem Feld verknüpft. Toasts sind keine Pflichtbestätigung: Wichtige Ergebnisse brauchen zusätzlich eine lesbare Meldung im Seitenfluss. Ladezustände blockieren nicht die ganze Seite; die auslösende Schaltfläche zeigt den laufenden Zustand und verhindert Doppelklicks."
+      }
+    },
+    {
+      "slug": "bootstrap-typografie",
+      "template": {
+        "foundation": {
+          "purpose": "Typografie ordnet Text nach Aufgabe: Was soll zuerst auffallen, was wird länger gelesen, was unterstützt eine Handlung? Das Kapitel beschreibt Schriftstapel, Grössen, Gewichte und Zeilenabstände und die Regeln für ihren Einsatz.",
+          "roles": "Grundgrösse ist 1 rem mit Zeilenhöhe 1.5; h1 bis h6 staffeln 2.5, 2, 1.75, 1.5, 1.25 und 1 rem ab 1200 px Breite, darunter skalieren sie mit der Viewportbreite. display-1 bis display-6 reichen von 5 bis 2.5 rem, lead nutzt 1.25 rem bei Gewicht 300, small 0.875 em. Die Gewichtsstufen 300 bis 700 bilden die Auszeichnung; Fett ist Betonung, keine Hierarchie, denn Überschriften erhalten ihre Ordnung über Grösse und Position.",
+          "source": "Es wird keine Schriftdatei mitgeliefert: Die Darstellung stammt aus den Systemschriften des Geräts (system-ui, -apple-system, Segoe UI, Roboto, Helvetica Neue, Noto Sans, Arial und Emoji-Schriften). Eine Markenschrift ist möglich, verlangt aber geprüfte Metrik, Lizenz und Ladeverhalten.",
+          "accessibility": "Keine Schrift unter 14 px für Fliesstext, Zeilenlänge im Lesetext etwa 45 bis 75 Zeichen und Vergrösserung auf 200 % ohne abgeschnittene Inhalte. Die Überschriftenfolge bleibt ohne ausgelassene Ebenen; das Aussehen ersetzt nicht die Semantik. Nebentext über text-body-secondary und text-body-tertiary muss den Kontrast bestehen."
+        },
+        "notes": "Zeilenumbruch und Lesbarkeit hängen stärker an Zeilenlänge und Abstand als an zusätzlichen Gewichten; Fliesstext bleibt bei 1.5 Zeilenhöhe. text-truncate kürzt einzeilig und braucht einen zusätzlichen zugänglichen Volltext, etwa über title oder eine Detailansicht; text-break verhindert Überlauf langer Wörter, text-nowrap bleibt kurzen Beschriftungen vorbehalten."
+      }
+    }
+  ]
+}

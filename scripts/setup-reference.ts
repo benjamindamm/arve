@@ -4,17 +4,19 @@ import { readFile } from 'node:fs/promises'
 import pg from 'pg'
 import { bootstrap, connect } from './bootstrap-handbook'
 import {BootstrapFormatError,readBootstrapFile} from './lib/bootstrap-format'
+import {normalizeSnapshot} from '../src/docs/snapshot-format'
+import {singleSystem} from './lib/bootstrap-format'
 import {applySchemaBaseline} from './lib/schema-baseline'
 import {importInitialContent} from './lib/initial-content'
-import {resolveReferenceSystems} from '../src/modules/reference-selection'
+import {resolveReferenceSystems} from './lib/reference-selection'
 async function main() {
   // File and relation validation always happen before the first database access.
   const custom=process.env.ARVE_BOOTSTRAP_FILE?await readBootstrapFile(process.env.ARVE_BOOTSTRAP_FILE):undefined
-  const snapshot=JSON.parse(await readFile('scripts/content/handbook-snapshot.json','utf8'))
-  const available=snapshot.format===2?snapshot.systems.map((seed:any)=>seed.system.slug):[snapshot.system.slug]
+  const snapshot=normalizeSnapshot(JSON.parse(await readFile('scripts/content/handbook-snapshot.json','utf8')))
+  const available=snapshot.systems.map((seed:any)=>seed.system.slug)
   const selected=resolveReferenceSystems(process.env.ARVE_REFERENCE_SYSTEMS,process.env.ARVE_BOOTSTRAP_REFERENCE,available)
   const reference=selected.length>0
-  assert(!(reference&&custom&&selected.includes(custom.snapshot.system.slug)),'Custom import duplicates a selected reference system; deselect it with ARVE_REFERENCE_SYSTEMS.')
+  assert(!(reference&&custom&&selected.includes(singleSystem(custom.snapshot).system.slug)),'Custom import duplicates a selected reference system; deselect it with ARVE_REFERENCE_SYSTEMS.')
   const uri = process.env.DATABASE_URI; assert(uri,'DATABASE_URI required')
   const client = new pg.Client({connectionString:uri}); await client.connect()
   let payload: any
@@ -30,10 +32,10 @@ async function main() {
         const rows = await payload.find({collection:'seed-tombstones',pagination:false,depth:0})
         tombstones = new Set(rows.docs.map((doc:any)=>doc.systemSlug))
       }catch{}
-      const seeds = (snapshot.format === 2 ? snapshot.systems : [snapshot]).filter((seed:any)=>selected.includes(seed.system.slug))
+      const seeds = snapshot.systems.filter((seed:any)=>selected.includes(seed.system.slug))
       const removed = seeds.filter((seed:any)=>tombstones.has(seed.system.slug)).map((seed:any)=>seed.system.slug)
       const remaining = seeds.filter((seed:any)=>!tombstones.has(seed.system.slug))
-      const filtered = remaining.length ? (snapshot.format === 2 ? {...snapshot,systems:remaining} : snapshot) : null
+      const filtered = remaining.length ? {...snapshot,systems:remaining} : null
       if(!filtered) console.log(JSON.stringify({reference:'skipped',selected,deleted:removed}))
       else{
         const result = await bootstrap(payload,filtered,true,{skipExisting:true})

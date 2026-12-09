@@ -5,6 +5,7 @@ import { resolve, join, relative, dirname, basename } from 'node:path'
 import { createHash } from 'node:crypto'
 import { parseArgs } from 'node:util'
 import { prepareTemplate, importTemplate, type Snapshot } from './lib/system-template'
+import { shadcnSeed } from './lib/snapshot-seeds'
 
 const hash = (data: Buffer) => createHash('sha256').update(data).digest('hex')
 async function inventory(root: string, directory = root): Promise<Record<string,string>> {
@@ -33,8 +34,9 @@ async function main() {
     const actual = await inventory(root); delete actual['manifest.json']
     assert.deepEqual(actual,manifest.files,'Package checksum mismatch')
   }
-  const snapshot = JSON.parse(await readFile(file,'utf8')) as Snapshot
-  assert.equal(snapshot.format,1)
+  const raw = JSON.parse(await readFile(file,'utf8')) as any
+  const seed = [1,2].includes(raw.format) ? raw : shadcnSeed(raw)
+  const snapshot: Snapshot = [1,2].includes(raw.format) ? raw : {format:1,sourceCommit:raw.sourceCommit,capturedAt:raw.capturedAt,contractRevision:seed.contractRevision,system:seed.system,pages:seed.pages,implementations:seed.implementations,media:raw.media}
   const dependencies: string[] = []
   for (const row of [...snapshot.pages,...snapshot.implementations].filter(p=>p.contract?.revision)) {
     const ref = row.contract

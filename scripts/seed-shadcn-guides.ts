@@ -63,7 +63,7 @@ try {
     })
     if (existing.totalDocs) continue
     await payload.create({ collection: 'pages', data: {
-      title, slug, system: 'shadcn', _status: 'published',
+      title, slug, system: 'shadcn', pageType: 'guide', structureRole: 'chapter', chapterRole: 'guide', _status: 'published',
       content: [{ blockType: 'text', body: { root: {
         type: 'root', version: 1, direction: 'ltr', format: '', indent: 0,
         children: parts.flatMap(([heading, text]) => [

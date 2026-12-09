@@ -24,7 +24,7 @@ export async function downloadSystemJSON(req:PayloadRequest):Promise<Response>{
     const snapshot=await exportSystem(req.payload,id,state)
     return new Response(serializeBootstrap(snapshot),{headers:{...privateHeaders,
       'Content-Type':'application/json; charset=utf-8',
-      'Content-Disposition':`attachment; filename="${snapshot.system.slug}.json"`,
+      'Content-Disposition':`attachment; filename="${snapshot.systems[0].system.slug}.json"`,
     }})
   }catch(error){
     if(error instanceof assert.AssertionError){

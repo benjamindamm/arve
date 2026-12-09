@@ -2,19 +2,23 @@ import assert from 'node:assert/strict'
 import { test } from 'node:test'
 import { readFile } from 'node:fs/promises'
 import { prepareTemplate, importTemplate } from './lib/system-template'
-const snapshot = JSON.parse(await readFile('scripts/content/handbook-snapshot.json','utf8'))
+import { shadcnSeed } from './lib/snapshot-seeds'
+const handbook = JSON.parse(await readFile('scripts/content/handbook-snapshot.json','utf8'))
+const seed = shadcnSeed(handbook)
+/** The template tooling operates on one system at a time, regardless of the seed format. */
+const snapshot = {format: 1, sourceCommit: handbook.sourceCommit, capturedAt: handbook.capturedAt, media: handbook.media, system: seed.system, pages: seed.pages, implementations: seed.implementations, contractRevision: seed.contractRevision}
 test('complete reference becomes independent drafts, retaining every content field and immutable pin',()=>{
- const copy = prepareTemplate(snapshot,'acme','Acme')
- assert.equal(copy.pages.length,snapshot.pages.length); assert.equal(copy.pages.filter(p=>p.component).length,69)
- assert(copy.pages.every(p=>p._status==='draft' && p.system==='acme' && p.slug.startsWith('acme-')))
+ const copy = prepareTemplate(snapshot,'acme','Acme').systems[0]
+ assert.equal(copy.pages.length,snapshot.pages.length); assert.equal(copy.pages.filter((p:any)=>p.component).length,69)
+ assert(copy.pages.every((p:any)=>p._status==='draft' && p.system==='acme' && p.slug.startsWith('acme-')))
  for(let i=0;i<copy.pages.length;i++) { assert.deepEqual(copy.pages[i].contract,snapshot.pages[i].contract); assert.deepEqual(copy.pages[i].template,snapshot.pages[i].template) }
- assert(copy.implementations.every(i=>i._status==='draft' && i.releaseStatus==='draft' && i.componentPage.startsWith('acme-')))
+ assert(copy.implementations.every((i:any)=>i._status==='draft' && i.releaseStatus==='draft' && i.componentPage.startsWith('acme-')))
  assert.equal(snapshot.system.slug,'shadcn'); assert(snapshot.pages.every((p:any)=>p._status==='published'))
 })
 test('links change only at URL boundaries, prose and sources remain intact',()=>{
  const input=structuredClone(snapshot)
  input.pages[0].content=[{blockType:'text',url:'/systems/shadcn/page#x',href:'/systems/shadcn?x=1',body:'Use shadcn',source:'https://ui.shadcn.com',other:{url:'/systems/shadcn-other'}}]
- const block=prepareTemplate(input,'acme','Acme').pages[0].content[0]
+ const block=prepareTemplate(input,'acme','Acme').systems[0].pages[0].content[0]
  assert.equal(block.url,'/systems/acme/page#x');assert.equal(block.href,'/systems/acme?x=1');assert.equal(block.body,'Use shadcn');assert.equal(block.source,'https://ui.shadcn.com');assert.equal(block.other.url,'/systems/shadcn-other')
 })
 test('reject same name, external parents, cycles and unmapped internal document references',()=>{

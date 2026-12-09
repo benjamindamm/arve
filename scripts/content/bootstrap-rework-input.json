@@ -1,0 +1,2071 @@
+{
+  "system": "bootstrap",
+  "pages": [
+    {
+      "slug": "bootstrap-abstaende",
+      "title": "Abstände",
+      "pageType": "foundation",
+      "structureRole": "page",
+      "summary": "Spacing-Skala, Utilities und Gutter-Werte für Gruppierung und Dichte.",
+      "skill": "arve-spacing-handbook",
+      "template": {
+        "notes": "scale\n\nSkala Bootstrap leitet Abstände von $spacer: 1rem ab. Die Utility-Stufen sind: 0 – 0 1 – 0.25 rem (4 px) 2 – 0.5 rem (8 px) 3 – 1 rem (16 px) 4 – 1.5 rem (24 px) 5 – 3 rem (48 px) m steht für Margin, p für Padding; t , b , s , e , x , y bezeichnen die Seiten und auto den automatischen Rand.\n\ngrouping\n\nGruppierung Abstand zeigt Zugehörigkeit. Gleiche Beziehungen erhalten gleiche Werte; ein Themenwechsel braucht mehr Abstand als ein Zeilenwechsel. Die Skala ist keine Verdopplungsregel, sondern eine begrenzte Auswahl. Für Formulargruppen ist mb-3 (16 px) der übliche Abstand, für dicht stehende Beschriftung und Wert mb-1 .\n\nlayout\n\nLayout-Abstände Container haben standardmässig 0.75 rem Innenabstand pro Seite. Das Grid verwendet 1.5 rem Gutter, aufteilbar über g-* -Klassen. gap-* funktioniert in Flex- und Grid-Containern und ersetzt manuelle Ränder. Negative Margins gehören zu den Grid-Interna; eigene negative Abstände sind zu vermeiden.\n\ndensity\n\nDichte Dichte ist eine redaktionelle Entscheidung pro Ansicht. Tabellen und Listen dürfen kompakter sein als Formulare. py-2 in Tabellenzellen und py-3 in Formularfeldern sind typische Ausgangswerte. Kompakte Ansichten dürfen die Klickfläche nicht verkleinern: 24 px bleiben die Untergrenze für Zeigerziele, 44 px sind für Touch empfehlenswert.\n\nresponsive\n\nResponsive Abstände Die Breakpoint-Infixe sm , md , lg , xl und xxl gelten ab der jeweiligen Mindestbreite. Mobile-first bedeutet: den kleinen Wert als Basis setzen und grössere Werte ergänzen, etwa p-3 p-lg-5 . Zwischen 576, 768, 992, 1200 und 1400 px ändert sich das Layout. Zwischenwerte werden nicht interpoliert.",
+        "overview": {},
+        "foundation": {
+          "purpose": "",
+          "roles": "",
+          "source": "",
+          "accessibility": ""
+        },
+        "guide": {},
+        "layout": {},
+        "pattern": {},
+        "component": {}
+      },
+      "blocks": []
+    },
+    {
+      "slug": "bootstrap-accordion",
+      "title": "Accordion",
+      "pageType": "component",
+      "structureRole": "page",
+      "summary": "Aufklappbare Abschnitte für gleichrangige, optionale Inhalte.",
+      "skill": "arve-component-handbook",
+      "template": {
+        "overview": {},
+        "foundation": {},
+        "guide": {},
+        "layout": {},
+        "pattern": {},
+        "component": {
+          "usage": "Einsatz\n\nEin Accordion ordnet gleichrangige Abschnitte, die nicht alle gleichzeitig gebraucht werden, etwa FAQ oder Einstellungen. Wichtige Inhalte, die immer gelten, gehören nicht in ein zugeklapptes Panel.",
+          "example": "Beispiel\n\nDas Beispiel zeigt zwei Abschnitte mit genau einer offenen Antwort.",
+          "anatomy": "Aufbau\n\nJeder Abschnitt besteht aus einer Schaltfläche im Header und einem Collapse-Bereich. data-bs-parent sorgt dafür, dass nur ein Abschnitt offen bleibt. accordion-flush entfernt die äusseren Rahmen.\n\nDie Schaltfläche enthält die vollständige Überschrift, nicht nur ein Icon.",
+          "states": "Zustände\n\naria-expanded beschreibt den Zustand, aria-controls verweist auf den Bereich. Beim Öffnen bleibt der Fokus auf der Schaltfläche. Der Inhalt ist ohne JavaScript lesbar, wenn die Anwendung ihn zu Beginn sichtbar lässt oder eine Alternative anbietet.",
+          "semantics": "Tastatur\n\nEnter und Leertaste schalten den Abschnitt. Die Überschriftenebene bleibt konsistent. Innerhalb des geöffneten Bereichs gelten die normalen Fokusregeln; der Bereich ist kein Dialog."
+        }
+      },
+      "blocks": [
+        {
+          "type": "text",
+          "name": "usage",
+          "text": "Einsatz Ein Accordion ordnet gleichrangige Abschnitte, die nicht alle gleichzeitig gebraucht werden, etwa FAQ oder Einstellungen. Wichtige Inhalte, die immer gelten, gehören nicht in ein zugeklapptes Panel."
+        },
+        {
+          "type": "text",
+          "name": "example",
+          "text": "Beispiel Das Beispiel zeigt zwei Abschnitte mit genau einer offenen Antwort."
+        },
+        {
+          "type": "text",
+          "name": "anatomy",
+          "text": "Aufbau Jeder Abschnitt besteht aus einer Schaltfläche im Header und einem Collapse-Bereich.  data-bs-parent  sorgt dafür, dass nur ein Abschnitt offen bleibt.  accordion-flush  entfernt die äusseren Rahmen. Die Schaltfläche enthält die vollständige Überschrift, nicht nur ein Icon."
+        },
+        {
+          "type": "text",
+          "name": "states",
+          "text": "Zustände aria-expanded  beschreibt den Zustand,  aria-controls  verweist auf den Bereich. Beim Öffnen bleibt der Fokus auf der Schaltfläche. Der Inhalt ist ohne JavaScript lesbar, wenn die Anwendung ihn zu Beginn sichtbar lässt oder eine Alternative anbietet."
+        },
+        {
+          "type": "text",
+          "name": "accessibility",
+          "text": "Tastatur Enter und Leertaste schalten den Abschnitt. Die Überschriftenebene bleibt konsistent. Innerhalb des geöffneten Bereichs gelten die normalen Fokusregeln; der Bereich ist kein Dialog."
+        },
+        {
+          "type": "extensionExample",
+          "name": null
+        }
+      ]
+    },
+    {
+      "slug": "bootstrap-alert",
+      "title": "Alert",
+      "pageType": "component",
+      "structureRole": "page",
+      "summary": "Hinweise zu Status, Warnung und Fehler mit passender Dringlichkeit.",
+      "skill": "arve-component-handbook",
+      "template": {
+        "overview": {},
+        "foundation": {},
+        "guide": {},
+        "layout": {},
+        "pattern": {},
+        "component": {
+          "usage": "Einsatz\n\nAlerts kommunizieren einen Zustand, der für die aktuelle Aufgabe wichtig ist. Sie stehen im Inhaltsfluss, nicht schwebend. Ein Alert ersetzt keine Feldvalidierung und keinen Dialog.",
+          "example": "Beispiel\n\nDas Beispiel zeigt Information, Warnung, schliessbaren Fehler und Erfolg.",
+          "anatomy": "Varianten\n\nalert-info für ergänzende Information, alert-warning für Aufmerksamkeit, alert-danger für Fehler, alert-success für bestätigte Ergebnisse. alert-dismissible ergänzt eine Schliessen-Schaltfläche.\n\nDie Variante folgt der Bedeutung, nicht der gewünschten Farbe.",
+          "states": "Zustände\n\nEin Fehler bleibt sichtbar, bis er behoben ist oder bewusst geschlossen wird. Schliessbare Alerts behalten ihren Inhalt in der Textalternative, wenn sie erneut erscheinen können.\n\nErfolgsmeldungen dürfen verschwinden; Fehler nicht automatisch ausblenden.",
+          "semantics": "Ankündigung\n\nStatische Hinweise nutzen role=\"status\"; Fehler mit Handlungsbedarf role=\"alert\". Die Schliessen-Schaltfläche hat einen zugänglichen Namen. Farbe wird durch Symbol oder Text ergänzt."
+        }
+      },
+      "blocks": [
+        {
+          "type": "text",
+          "name": "usage",
+          "text": "Einsatz Alerts kommunizieren einen Zustand, der für die aktuelle Aufgabe wichtig ist. Sie stehen im Inhaltsfluss, nicht schwebend. Ein Alert ersetzt keine Feldvalidierung und keinen Dialog."
+        },
+        {
+          "type": "text",
+          "name": "example",
+          "text": "Beispiel Das Beispiel zeigt Information, Warnung, schliessbaren Fehler und Erfolg."
+        },
+        {
+          "type": "text",
+          "name": "anatomy",
+          "text": "Varianten alert-info  für ergänzende Information,  alert-warning  für Aufmerksamkeit,  alert-danger  für Fehler,  alert-success  für bestätigte Ergebnisse.  alert-dismissible  ergänzt eine Schliessen-Schaltfläche. Die Variante folgt der Bedeutung, nicht der gewünschten Farbe."
+        },
+        {
+          "type": "text",
+          "name": "states",
+          "text": "Zustände Ein Fehler bleibt sichtbar, bis er behoben ist oder bewusst geschlossen wird. Schliessbare Alerts behalten ihren Inhalt in der Textalternative, wenn sie erneut erscheinen können. Erfolgsmeldungen dürfen verschwinden; Fehler nicht automatisch ausblenden."
+        },
+        {
+          "type": "text",
+          "name": "accessibility",
+          "text": "Ankündigung Statische Hinweise nutzen  role=\"status\" ; Fehler mit Handlungsbedarf  role=\"alert\" . Die Schliessen-Schaltfläche hat einen zugänglichen Namen. Farbe wird durch Symbol oder Text ergänzt."
+        },
+        {
+          "type": "extensionExample",
+          "name": null
+        }
+      ]
+    },
+    {
+      "slug": "bootstrap-badge",
+      "title": "Badge",
+      "pageType": "component",
+      "structureRole": "page",
+      "summary": "Kurze Status- und Zählmarken, die Text ergänzen statt ersetzen.",
+      "skill": "arve-component-handbook",
+      "template": {
+        "overview": {},
+        "foundation": {},
+        "guide": {},
+        "layout": {},
+        "pattern": {},
+        "component": {
+          "usage": "Einsatz\n\nBadges markieren Status oder Zähler. Sie sind kurz, statisch und nicht interaktiv. Für ausführlichere Status gehört ein lesbarer Text in die Nähe.",
+          "example": "Beispiel\n\nDas Beispiel zeigt Statusmarken in einer Überschrift und in einer Schaltfläche.",
+          "anatomy": "Varianten\n\ntext-bg-* setzt Fläche und passende Textfarbe. rounded-pill betont die Markenform. In Überschriften skaliert ein Badge mit der Schrift; für ruhige Darstellung fs-6 setzen.\n\nZähler in Schaltflächen dürfen die Beschriftung nicht verdrängen.",
+          "states": "Bedeutung\n\nStatusfarben brauchen eine feste Bedeutung im System, etwa offen, geprüft, abgelehnt. Ein Badge allein ist kein Link und kein Filter; wenn es bedienbar wirkt, muss es bedienbar sein.",
+          "semantics": "Zugänglichkeit\n\nDer Text des Badges wird vorgelesen. Rein dekorative Marken erhalten aria-hidden. Bei Zählern nennt der umgebende Text, was gezählt wird."
+        }
+      },
+      "blocks": [
+        {
+          "type": "text",
+          "name": "usage",
+          "text": "Einsatz Badges markieren Status oder Zähler. Sie sind kurz, statisch und nicht interaktiv. Für ausführlichere Status gehört ein lesbarer Text in die Nähe."
+        },
+        {
+          "type": "text",
+          "name": "example",
+          "text": "Beispiel Das Beispiel zeigt Statusmarken in einer Überschrift und in einer Schaltfläche."
+        },
+        {
+          "type": "text",
+          "name": "anatomy",
+          "text": "Varianten text-bg-*  setzt Fläche und passende Textfarbe.  rounded-pill  betont die Markenform. In Überschriften skaliert ein Badge mit der Schrift; für ruhige Darstellung  fs-6  setzen. Zähler in Schaltflächen dürfen die Beschriftung nicht verdrängen."
+        },
+        {
+          "type": "text",
+          "name": "states",
+          "text": "Bedeutung Statusfarben brauchen eine feste Bedeutung im System, etwa offen, geprüft, abgelehnt. Ein Badge allein ist kein Link und kein Filter; wenn es bedienbar wirkt, muss es bedienbar sein."
+        },
+        {
+          "type": "text",
+          "name": "accessibility",
+          "text": "Zugänglichkeit Der Text des Badges wird vorgelesen. Rein dekorative Marken erhalten  aria-hidden . Bei Zählern nennt der umgebende Text, was gezählt wird."
+        },
+        {
+          "type": "extensionExample",
+          "name": null
+        }
+      ]
+    },
+    {
+      "slug": "bootstrap-bewegung",
+      "title": "Bewegung",
+      "pageType": "foundation",
+      "structureRole": "page",
+      "summary": "Übergänge, Einblendungen und Rücksicht auf reduzierte Bewegung.",
+      "skill": "arve-animation-handbook",
+      "template": {
+        "notes": "transitions\n\nÜbergänge Bootstrap verwendet kurze Übergänge für Farbe, Rand und Schatten (0.15 s) sowie längere für das Ein- und Ausblenden von Overlays. Bewegung zeigt eine Zustandsänderung, sie dekoriert nicht. Ein Übergang darf die Bedienung nicht verzögern: Aktionen wirken sofort, auch wenn die Darstellung nachzieht.\n\noverlays\n\nOverlays Modal, Offcanvas und Collapse animieren beim Öffnen und Schliessen. Während der Animation bleiben Fokusführung und Esc-Verhalten aktiv. prefers-reduced-motion: reduce deaktiviert die Übergänge; der Zielzustand erscheint direkt. Toasts erscheinen kurz und verschwinden selbstständig; sie dürfen nicht die einzige Rückmeldung sein.",
+        "overview": {},
+        "foundation": {
+          "purpose": "",
+          "roles": "",
+          "source": "",
+          "accessibility": "Grenzen Keine dauerhaften Schleifen oder pulsierenden Elemente. Keine Bewegung, die eine Statusänderung nur vortäuscht. Keine parallaxartigen Effekte in Formularen oder Tabellen. Bei reduzierter Bewegung bleiben alle Zustände erreichbar und unterscheidbar."
+        },
+        "guide": {},
+        "layout": {},
+        "pattern": {},
+        "component": {}
+      },
+      "blocks": []
+    },
+    {
+      "slug": "bootstrap-breadcrumb",
+      "title": "Breadcrumb",
+      "pageType": "component",
+      "structureRole": "page",
+      "summary": "Pfadnavigation zur Einordnung der aktuellen Seite.",
+      "skill": "arve-component-handbook",
+      "template": {
+        "overview": {},
+        "foundation": {},
+        "guide": {},
+        "layout": {},
+        "pattern": {},
+        "component": {
+          "usage": "Einsatz\n\nEin Breadcrumb zeigt den Pfad in einer Hierarchie und ermöglicht den Sprung zu übergeordneten Ebenen. Er ersetzt keine Hauptnavigation und keine Zurück-Aktion des Browsers.",
+          "example": "Beispiel\n\nDas Beispiel zeigt Übersicht → Dokumente → Jahresbericht.",
+          "anatomy": "Aufbau\n\nbreadcrumb enthält breadcrumb-item. Die aktuelle Seite ist active und trägt aria-current=\"page\"; sie ist kein Link. Trennzeichen sind dekorativ und werden von Assistenztechnik nicht vorgelesen.\n\nDie Reihenfolge entspricht der Hierarchie, nicht der Besuchshistorie.",
+          "states": "Grenzen\n\nAuf kleinen Bildschirmen kann der Pfad gekürzt werden; die übergeordneten Ebenen bleiben erreichbar. Lange Seitentitel werden gekürzt, der vollständige Titel bleibt über den Link oder die Seite erreichbar.",
+          "semantics": "Semantik\n\nDer Breadcrumb ist ein nav-Landmark mit aria-label. Die aktuelle Seite ist klar markiert. Die Links sind per Tab erreichbar; das letzte Element ist kein Link."
+        }
+      },
+      "blocks": [
+        {
+          "type": "text",
+          "name": "usage",
+          "text": "Einsatz Ein Breadcrumb zeigt den Pfad in einer Hierarchie und ermöglicht den Sprung zu übergeordneten Ebenen. Er ersetzt keine Hauptnavigation und keine Zurück-Aktion des Browsers."
+        },
+        {
+          "type": "text",
+          "name": "example",
+          "text": "Beispiel Das Beispiel zeigt Übersicht → Dokumente → Jahresbericht."
+        },
+        {
+          "type": "text",
+          "name": "anatomy",
+          "text": "Aufbau breadcrumb  enthält  breadcrumb-item . Die aktuelle Seite ist  active  und trägt  aria-current=\"page\" ; sie ist kein Link. Trennzeichen sind dekorativ und werden von Assistenztechnik nicht vorgelesen. Die Reihenfolge entspricht der Hierarchie, nicht der Besuchshistorie."
+        },
+        {
+          "type": "text",
+          "name": "states",
+          "text": "Grenzen Auf kleinen Bildschirmen kann der Pfad gekürzt werden; die übergeordneten Ebenen bleiben erreichbar. Lange Seitentitel werden gekürzt, der vollständige Titel bleibt über den Link oder die Seite erreichbar."
+        },
+        {
+          "type": "text",
+          "name": "accessibility",
+          "text": "Semantik Der Breadcrumb ist ein  nav -Landmark mit  aria-label . Die aktuelle Seite ist klar markiert. Die Links sind per Tab erreichbar; das letzte Element ist kein Link."
+        },
+        {
+          "type": "extensionExample",
+          "name": null
+        }
+      ]
+    },
+    {
+      "slug": "bootstrap-button",
+      "title": "Button",
+      "pageType": "component",
+      "structureRole": "page",
+      "summary": "Schaltflächen in Varianten und Grössen, mit klaren Zuständen und Beschriftung.",
+      "skill": "arve-component-handbook",
+      "template": {
+        "overview": {},
+        "foundation": {},
+        "guide": {},
+        "layout": {},
+        "pattern": {},
+        "component": {
+          "usage": "Einsatz\n\nButtons lösen eine Aktion aus. Für Navigation wird ein Link verwendet, nicht eine Schaltfläche. Pro Abschnitt gibt es eine primäre Aktion; sekundäre und tertiäre Aktionen treten zurück.",
+          "example": "Beispiel\n\nDie Beispielorigin zeigt Varianten, Grössen und den deaktivierten Zustand.",
+          "variants": "Varianten und Grössen\n\n- btn-primary: die eine Hauptaktion.\n- btn-secondary: gleichrangige Alternative.\n- btn-outline-*: zurückhaltende Aktion auf ruhigen Flächen.\n- btn-link: sieht wie ein Link aus, verhält sich wie eine Schaltfläche.\n- btn-sm und btn-lg ändern Innenabstand und Schriftgrösse; die Standardgrösse bleibt der Regelfall.\n\nEin Formular verwendet höchstens eine primär gefüllte Schaltfläche.",
+          "states": "Zustände\n\ndisabled oder .disabled setzen opacity: 0.65 und pointer-events: none. Ein deaktivierter Button nennt in der Nähe den Grund. Laufende Aktionen zeigen Text wie „Wird gespeichert …“ und verhindern Mehrfachklicks.\n\nUmschaltbare Schaltflächen nutzen aria-pressed; die Darstellung allein reicht nicht.",
+          "labels": "Beschriftung und Tastatur\n\nDie Beschriftung nennt die Folge, nicht das Werkzeug: „Bestellung aufgeben“ statt „Absenden“. Icons erhalten eine Textalternative oder sind dekorativ ausgezeichnet.\n\nButtons sind per Tab erreichbar und reagieren auf Enter und Leertaste. Der Fokusring bleibt sichtbar."
+        }
+      },
+      "blocks": [
+        {
+          "type": "text",
+          "name": "usage",
+          "text": "Einsatz Buttons lösen eine Aktion aus. Für Navigation wird ein Link verwendet, nicht eine Schaltfläche. Pro Abschnitt gibt es eine primäre Aktion; sekundäre und tertiäre Aktionen treten zurück."
+        },
+        {
+          "type": "text",
+          "name": "example",
+          "text": "Beispiel Die Beispielorigin zeigt Varianten, Grössen und den deaktivierten Zustand."
+        },
+        {
+          "type": "text",
+          "name": "variants",
+          "text": "Varianten und Grössen btn-primary : die eine Hauptaktion. btn-secondary : gleichrangige Alternative. btn-outline-* : zurückhaltende Aktion auf ruhigen Flächen. btn-link : sieht wie ein Link aus, verhält sich wie eine Schaltfläche. btn-sm  und  btn-lg  ändern Innenabstand und Schriftgrösse; die Standardgrösse bleibt der Regelfall. Ein Formular verwendet höchstens eine primär gefüllte Schaltfläche."
+        },
+        {
+          "type": "text",
+          "name": "states",
+          "text": "Zustände disabled  oder  .disabled  setzen  opacity: 0.65  und  pointer-events: none . Ein deaktivierter Button nennt in der Nähe den Grund. Laufende Aktionen zeigen Text wie „Wird gespeichert …“ und verhindern Mehrfachklicks. Umschaltbare Schaltflächen nutzen  aria-pressed ; die Darstellung allein reicht nicht."
+        },
+        {
+          "type": "text",
+          "name": "labels",
+          "text": "Beschriftung und Tastatur Die Beschriftung nennt die Folge, nicht das Werkzeug: „Bestellung aufgeben“ statt „Absenden“. Icons erhalten eine Textalternative oder sind dekorativ ausgezeichnet. Buttons sind per Tab erreichbar und reagieren auf Enter und Leertaste. Der Fokusring bleibt sichtbar."
+        },
+        {
+          "type": "extensionExample",
+          "name": null
+        }
+      ]
+    },
+    {
+      "slug": "bootstrap-button-group",
+      "title": "Button Group",
+      "pageType": "component",
+      "structureRole": "page",
+      "summary": "Zusammengehörige Aktionen in einer gemeinsamen Leiste.",
+      "skill": "arve-component-handbook",
+      "template": {
+        "overview": {},
+        "foundation": {},
+        "guide": {},
+        "layout": {},
+        "pattern": {},
+        "component": {
+          "usage": "Einsatz\n\nEine Button Group fasst gleichrangige Aktionen zusammen oder bildet eine Umschaltgruppe. Einzelne, unabhängige Aktionen bleiben besser getrennte Buttons.",
+          "example": "Beispiel\n\nDas Beispiel zeigt eine Gruppe gleicher Aktionen und eine Werkzeugleiste.",
+          "anatomy": "Aufbau\n\nbtn-group verbindet die Schaltflächen ohne doppelte Innenränder. btn-group-lg/-sm ändern die Grösse. Eine Toolbar kombiniert mehrere Gruppen mit btn-toolbar und gap.",
+          "states": "Zustände\n\nUmschaltbare Gruppen nutzen aria-pressed. Genau eine aktive Option? Dann sind Radios oder Tabs die passendere Semantik. Deaktivierte Gruppen zeigen den Grund in der Nähe.",
+          "semantics": "Bedienung\n\nDie Gruppe ist kein Menü. Jede Schaltfläche bleibt per Tab erreichbar und hat eine eigene Beschriftung. Die visuelle Verbindung ersetzt keine semantische Gruppe."
+        }
+      },
+      "blocks": [
+        {
+          "type": "text",
+          "name": "usage",
+          "text": "Einsatz Eine Button Group fasst gleichrangige Aktionen zusammen oder bildet eine Umschaltgruppe. Einzelne, unabhängige Aktionen bleiben besser getrennte Buttons."
+        },
+        {
+          "type": "text",
+          "name": "example",
+          "text": "Beispiel Das Beispiel zeigt eine Gruppe gleicher Aktionen und eine Werkzeugleiste."
+        },
+        {
+          "type": "text",
+          "name": "anatomy",
+          "text": "Aufbau btn-group  verbindet die Schaltflächen ohne doppelte Innenränder.  btn-group-lg / -sm  ändern die Grösse. Eine Toolbar kombiniert mehrere Gruppen mit  btn-toolbar  und  gap ."
+        },
+        {
+          "type": "text",
+          "name": "states",
+          "text": "Zustände Umschaltbare Gruppen nutzen  aria-pressed . Genau eine aktive Option? Dann sind Radios oder Tabs die passendere Semantik. Deaktivierte Gruppen zeigen den Grund in der Nähe."
+        },
+        {
+          "type": "text",
+          "name": "accessibility",
+          "text": "Bedienung Die Gruppe ist kein Menü. Jede Schaltfläche bleibt per Tab erreichbar und hat eine eigene Beschriftung. Die visuelle Verbindung ersetzt keine semantische Gruppe."
+        },
+        {
+          "type": "extensionExample",
+          "name": null
+        }
+      ]
+    },
+    {
+      "slug": "bootstrap-card",
+      "title": "Card",
+      "pageType": "component",
+      "structureRole": "page",
+      "summary": "Abgegrenzte Inhaltsgruppe mit Kopf, Inhalt und optionalem Fuss.",
+      "skill": "arve-component-handbook",
+      "template": {
+        "overview": {},
+        "foundation": {},
+        "guide": {},
+        "layout": {},
+        "pattern": {},
+        "component": {
+          "usage": "Einsatz\n\nEine Card bündelt zusammengehörige Information, die auch ohne Card als Gruppe erkennbar wäre. Sie ist kein Standardbehälter für jeden Abschnitt; freier Raum und Ausrichtung reichen oft.",
+          "example": "Beispiel\n\nDas Beispiel zeigt Kopf, Inhalt, Aktion und Fuss.",
+          "anatomy": "Aufbau\n\ncard-header, card-body und card-footer bilden die Bereiche. Der Titel ist eine Überschrift, üblicherweise h5 oder eine passende Ebene. Eine Card enthält höchstens eine primäre Aktion.\n\nBilder erhalten eine feste Proportion und einen Alternativtext. Listen in Cards nutzen list-group list-group-flush.",
+          "states": "Zustände\n\nAuswählbare Cards brauchen einen klaren Auswahlzustand und Tastaturbedienung; die ganze Fläche als Klickziel ist bequem, aber nur mit korrekter Rolle. Ladezustände zeigen die Struktur, nicht nur einen Spinner.",
+          "semantics": "Struktur\n\nDie Card ist kein semantisches Landmark. Überschriften ordnen den Inhalt ein. Klickbare Cards enthalten einen echten Link oder Button; verschachtelte interaktive Elemente bleiben getrennt bedienbar."
+        }
+      },
+      "blocks": [
+        {
+          "type": "text",
+          "name": "usage",
+          "text": "Einsatz Eine Card bündelt zusammengehörige Information, die auch ohne Card als Gruppe erkennbar wäre. Sie ist kein Standardbehälter für jeden Abschnitt; freier Raum und Ausrichtung reichen oft."
+        },
+        {
+          "type": "text",
+          "name": "example",
+          "text": "Beispiel Das Beispiel zeigt Kopf, Inhalt, Aktion und Fuss."
+        },
+        {
+          "type": "text",
+          "name": "anatomy",
+          "text": "Aufbau card-header ,  card-body  und  card-footer  bilden die Bereiche. Der Titel ist eine Überschrift, üblicherweise  h5  oder eine passende Ebene. Eine Card enthält höchstens eine primäre Aktion. Bilder erhalten eine feste Proportion und einen Alternativtext. Listen in Cards nutzen  list-group list-group-flush ."
+        },
+        {
+          "type": "text",
+          "name": "states",
+          "text": "Zustände Auswählbare Cards brauchen einen klaren Auswahlzustand und Tastaturbedienung; die ganze Fläche als Klickziel ist bequem, aber nur mit korrekter Rolle. Ladezustände zeigen die Struktur, nicht nur einen Spinner."
+        },
+        {
+          "type": "text",
+          "name": "accessibility",
+          "text": "Struktur Die Card ist kein semantisches Landmark. Überschriften ordnen den Inhalt ein. Klickbare Cards enthalten einen echten Link oder Button; verschachtelte interaktive Elemente bleiben getrennt bedienbar."
+        },
+        {
+          "type": "extensionExample",
+          "name": null
+        }
+      ]
+    },
+    {
+      "slug": "bootstrap-carousel",
+      "title": "Carousel",
+      "pageType": "component",
+      "structureRole": "page",
+      "summary": "Durchlaufende Inhalte mit Steuerung und Pause.",
+      "skill": "arve-component-handbook",
+      "template": {
+        "overview": {},
+        "foundation": {},
+        "guide": {},
+        "layout": {},
+        "pattern": {},
+        "component": {
+          "usage": "Einsatz\n\nEin Carousel zeigt mehrere gleichrangige Inhalte nacheinander. Es ist kein Ort für kritische Informationen, die ohne Interaktion verstanden werden müssen.",
+          "example": "Beispiel\n\nDas Beispiel zeigt drei Folien mit Zurück/Weiter und Punkten.",
+          "anatomy": "Aufbau\n\ncarousel enthält carousel-inner mit carousel-item. Steuerungen haben aria-label, die Punkte benennen ihr Ziel. data-bs-ride=\"carousel\" startet automatisch.",
+          "states": "Zustände\n\nAutomatisches Wechseln pausiert bei Fokus und Hover. prefers-reduced-motion erhält eine statische Darstellung. Die aktuelle Folie ist für Assistenztechnik erkennbar.",
+          "semantics": "Bedienung\n\nPfeiltasten wechseln die Folie, wenn das Carousel fokussiert ist. Ein Pause-Knopf ist bei automatischem Lauf Pflicht. Inhalte ausserhalb der aktiven Folie bleiben nicht fokussierbar."
+        }
+      },
+      "blocks": [
+        {
+          "type": "text",
+          "name": "usage",
+          "text": "Einsatz Ein Carousel zeigt mehrere gleichrangige Inhalte nacheinander. Es ist kein Ort für kritische Informationen, die ohne Interaktion verstanden werden müssen."
+        },
+        {
+          "type": "text",
+          "name": "example",
+          "text": "Beispiel Das Beispiel zeigt drei Folien mit Zurück/Weiter und Punkten."
+        },
+        {
+          "type": "text",
+          "name": "anatomy",
+          "text": "Aufbau carousel  enthält  carousel-inner  mit  carousel-item . Steuerungen haben  aria-label , die Punkte benennen ihr Ziel.  data-bs-ride=\"carousel\"  startet automatisch."
+        },
+        {
+          "type": "text",
+          "name": "states",
+          "text": "Zustände Automatisches Wechseln pausiert bei Fokus und Hover.  prefers-reduced-motion  erhält eine statische Darstellung. Die aktuelle Folie ist für Assistenztechnik erkennbar."
+        },
+        {
+          "type": "text",
+          "name": "accessibility",
+          "text": "Bedienung Pfeiltasten wechseln die Folie, wenn das Carousel fokussiert ist. Ein Pause-Knopf ist bei automatischem Lauf Pflicht. Inhalte ausserhalb der aktiven Folie bleiben nicht fokussierbar."
+        },
+        {
+          "type": "extensionExample",
+          "name": null
+        }
+      ]
+    },
+    {
+      "slug": "bootstrap-checks-radios",
+      "title": "Checks und Radios",
+      "pageType": "component",
+      "structureRole": "page",
+      "summary": "Checkboxen, Switches und Optionsgruppen mit klarer Gruppenbeschriftung.",
+      "skill": "arve-component-handbook",
+      "template": {
+        "overview": {},
+        "foundation": {},
+        "guide": {},
+        "layout": {},
+        "pattern": {},
+        "component": {
+          "usage": "Einsatz\n\nCheckboxen wählen null bis viele Optionen, Radios genau eine aus einer Gruppe. Ein Switch schaltet eine Einstellung sofort um; er ist keine Alternative für eine Bestätigung vor dem Speichern.",
+          "example": "Beispiel\n\nDas Beispiel zeigt eine Checkbox, einen Switch und eine Optionsgruppe.",
+          "anatomy": "Aufbau\n\nJede Option besteht aus .form-check mit Eingabe und verknüpftem Label. form-check-inline ordnet kurze Optionen nebeneinander. Eine Optionsgruppe erhält fieldset und legend.\n\nDer Switch verwendet role=\"switch\"; ohne diese Rolle bleibt die Bedeutung unklar.",
+          "states": "Zustände\n\nchecked, disabled und der unbestimmte Zustand (indeterminate) sind sichtbar zu unterscheiden. Ein deaktivierter Switch braucht eine Begründung, wenn die Einstellung relevant bleibt.\n\nDie Auswahl darf nicht nur über Farbe kommuniziert werden; Kontrollkästchen und Text ändern sich mit.",
+          "semantics": "Beschriftung und Tastatur\n\nDas Label ist anklickbar und mit for verknüpft. Die Gruppe hat einen Namen. Fehlermeldungen betreffen die Gruppe, nicht nur die erste Option. Leertaste schaltet die fokussierte Option."
+        }
+      },
+      "blocks": [
+        {
+          "type": "text",
+          "name": "usage",
+          "text": "Einsatz Checkboxen wählen null bis viele Optionen, Radios genau eine aus einer Gruppe. Ein Switch schaltet eine Einstellung sofort um; er ist keine Alternative für eine Bestätigung vor dem Speichern."
+        },
+        {
+          "type": "text",
+          "name": "example",
+          "text": "Beispiel Das Beispiel zeigt eine Checkbox, einen Switch und eine Optionsgruppe."
+        },
+        {
+          "type": "text",
+          "name": "anatomy",
+          "text": "Aufbau Jede Option besteht aus  .form-check  mit Eingabe und verknüpftem Label.  form-check-inline  ordnet kurze Optionen nebeneinander. Eine Optionsgruppe erhält  fieldset  und  legend . Der Switch verwendet  role=\"switch\" ; ohne diese Rolle bleibt die Bedeutung unklar."
+        },
+        {
+          "type": "text",
+          "name": "states",
+          "text": "Zustände checked ,  disabled  und der unbestimmte Zustand ( indeterminate ) sind sichtbar zu unterscheiden. Ein deaktivierter Switch braucht eine Begründung, wenn die Einstellung relevant bleibt. Die Auswahl darf nicht nur über Farbe kommuniziert werden; Kontrollkästchen und Text ändern sich mit."
+        },
+        {
+          "type": "text",
+          "name": "accessibility",
+          "text": "Beschriftung und Tastatur Das Label ist anklickbar und mit  for  verknüpft. Die Gruppe hat einen Namen. Fehlermeldungen betreffen die Gruppe, nicht nur die erste Option. Leertaste schaltet die fokussierte Option."
+        },
+        {
+          "type": "extensionExample",
+          "name": null
+        }
+      ]
+    },
+    {
+      "slug": "bootstrap-collapse",
+      "title": "Collapse",
+      "pageType": "component",
+      "structureRole": "page",
+      "summary": "Einzelne Bereiche ein- und ausblenden.",
+      "skill": "arve-component-handbook",
+      "template": {
+        "overview": {},
+        "foundation": {},
+        "guide": {},
+        "layout": {},
+        "pattern": {},
+        "component": {
+          "usage": "Einsatz\n\nCollapse zeigt oder verbirgt einen zusammenhängenden Bereich. Für mehrere gleichrangige Abschnitte ist ein Accordion übersichtlicher.",
+          "example": "Beispiel\n\nDas Beispiel zeigt eine Schaltfläche, die einen Textbereich öffnet.",
+          "anatomy": "Aufbau\n\nDie auslösende Schaltfläche trägt aria-expanded und aria-controls; der Bereich hat collapse. Mehrere Auslöser können denselben Bereich steuern, wenn die Beziehung eindeutig bleibt.",
+          "states": "Zustände\n\nDer Zustand ist ohne JavaScript lesbar, wenn der Inhalt initial sichtbar bleibt oder eine Alternative existiert. Beim Öffnen bleibt der Fokus auf dem Auslöser.",
+          "semantics": "Tastatur\n\nEnter und Leertaste schalten. Der Bereich ist kein Dialog. Überschriften strukturieren den Inhalt; die Schaltfläche enthält den vollständigen Text."
+        }
+      },
+      "blocks": [
+        {
+          "type": "text",
+          "name": "usage",
+          "text": "Einsatz Collapse zeigt oder verbirgt einen zusammenhängenden Bereich. Für mehrere gleichrangige Abschnitte ist ein Accordion übersichtlicher."
+        },
+        {
+          "type": "text",
+          "name": "example",
+          "text": "Beispiel Das Beispiel zeigt eine Schaltfläche, die einen Textbereich öffnet."
+        },
+        {
+          "type": "text",
+          "name": "anatomy",
+          "text": "Aufbau Die auslösende Schaltfläche trägt  aria-expanded  und  aria-controls ; der Bereich hat  collapse . Mehrere Auslöser können denselben Bereich steuern, wenn die Beziehung eindeutig bleibt."
+        },
+        {
+          "type": "text",
+          "name": "states",
+          "text": "Zustände Der Zustand ist ohne JavaScript lesbar, wenn der Inhalt initial sichtbar bleibt oder eine Alternative existiert. Beim Öffnen bleibt der Fokus auf dem Auslöser."
+        },
+        {
+          "type": "text",
+          "name": "accessibility",
+          "text": "Tastatur Enter und Leertaste schalten. Der Bereich ist kein Dialog. Überschriften strukturieren den Inhalt; die Schaltfläche enthält den vollständigen Text."
+        },
+        {
+          "type": "extensionExample",
+          "name": null
+        }
+      ]
+    },
+    {
+      "slug": "bootstrap-container-und-grid",
+      "title": "Container und Grid",
+      "pageType": "layout",
+      "structureRole": "page",
+      "summary": "Breiten, Breakpoints und das 12-Spalten-Raster.",
+      "skill": "arve-page-layouts-handbook",
+      "template": {
+        "notes": "accessibility\n\nLesereihenfolge Die DOM-Reihenfolge bleibt die Lesereihenfolge. Visuelle Umsortierung über order darf die logische Reihenfolge nicht verändern. Abstände und Spalten müssen bei 200 % Zoom und schmaler Ansicht erhalten bleiben.",
+        "overview": {},
+        "foundation": {},
+        "guide": {},
+        "layout": {
+          "purpose": "Einsatz Das Grid ordnet Inhalte in einem 12-Spalten-Raster. Container begrenzen die Breite und geben seitlichen Abstand. Nicht jede Anordnung braucht ein Grid; Flexbox und freier Raum sind oft ausreichend.",
+          "regions": "Raster und Container Breakpoints: sm ab 576, md ab 768, lg ab 992, xl ab 1200, xxl ab 1400 px. Containerbreiten: 540, 720, 960, 1140 und 1320 px; darunter volle Breite mit 0.75 rem Innenabstand. Das Grid hat 12 Spalten und 1.5 rem Gutter. row und col-* sind die Grundbausteine. g-0 bis g-5 ändern den Gutter; gx-* und gy-* nur eine Richtung.\n\nUmbruch Spalten werden mobile-first definiert: col-12 col-md-6 col-lg-4 ergibt eine Spalte auf kleinen, zwei auf mittleren und drei auf grossen Bildschirmen. Der Inhalt bestimmt den Umbruch, nicht nur die Spaltenzahl. Sehr breite Zeilen brauchen eine Lesbarkeitsgrenze. Ein Container mit container oder eine eigene maximale Breite verhindert zu lange Zeilen.",
+          "grid": "",
+          "responsive": "",
+          "accessibility": ""
+        },
+        "pattern": {},
+        "component": {}
+      },
+      "blocks": []
+    },
+    {
+      "slug": "bootstrap-dashboard",
+      "title": "Dashboard",
+      "pageType": "layout",
+      "structureRole": "page",
+      "summary": "Verdichtete Übersicht mit Kennzahlen, Filtern und Detailweg.",
+      "skill": "arve-page-layouts-handbook",
+      "template": {
+        "notes": "accessibility\n\nZugänglichkeit Kennzahlen haben Text und Einheit, nicht nur Farbe. Diagramme erhalten eine Textzusammenfassung oder Tabelle. Filter sind beschriftet, Änderungen werden angekündigt. Aktualisierungen verschieben den Fokus nicht.",
+        "overview": {},
+        "foundation": {},
+        "guide": {},
+        "layout": {
+          "purpose": "Einsatz Ein Dashboard beantwortet eine wiederkehrende Frage mit wenigen Kennzahlen und dem Weg zu Details. Es ist keine Sammlung aller möglichen Diagramme.",
+          "regions": "Bereiche Zeitraum und Filter zuerst, damit alle Werte denselben Bezug haben. Drei bis fünf Kernkennzahlen mit Einheit, Zeitraum und Veränderung. Ein Hauptdiagramm oder eine Tabelle für den Verlauf. Detailweg pro Kennzahl, nicht nur eine Zahl ohne Kontext.\n\nUmbruch Kennzahlen stehen auf grossen Bildschirmen nebeneinander, auf kleinen untereinander. Diagramme behalten eine lesbare Mindesthöhe. Tabellen scrollen innerhalb ihres Bereichs oder wechseln in eine reduzierte Darstellung.",
+          "grid": "",
+          "responsive": "",
+          "accessibility": ""
+        },
+        "pattern": {},
+        "component": {}
+      },
+      "blocks": []
+    },
+    {
+      "slug": "bootstrap-dropdowns",
+      "title": "Dropdowns",
+      "pageType": "component",
+      "structureRole": "page",
+      "summary": "Menüs für eine begrenzte Auswahl an Aktionen.",
+      "skill": "arve-component-handbook",
+      "template": {
+        "overview": {},
+        "foundation": {},
+        "guide": {},
+        "layout": {},
+        "pattern": {},
+        "component": {
+          "usage": "Einsatz\n\nEin Dropdown bündelt mehrere Aktionen hinter einem Auslöser. Wenn alle Optionen oft gebraucht werden, ist eine sichtbare Liste besser.",
+          "example": "Beispiel\n\nDas Beispiel zeigt ein Aktionsmenü mit Trenner und deaktiviertem Eintrag.",
+          "anatomy": "Aufbau\n\nAuslöser und Menü sind über data-bs-toggle=\"dropdown\" verbunden. Einträge sind Links oder Buttons, keine Divs. dropdown-divider trennt Gruppen, disabled markiert nicht verfügbare Einträge.",
+          "states": "Zustände\n\nDas Menü öffnet per Klick oder Tastatur, schliesst bei Esc und nach einer Auswahl. Der Fokus kehrt zum Auslöser zurück. Ein offenes Menü verdeckt keine kritischen Inhalte dauerhaft.",
+          "semantics": "Bedienung\n\nPfeiltasten bewegen den Fokus, Enter löst aus. aria-haspopup und aria-expanded beschreiben den Zustand. Menüpunkte haben klare Verben und keine mehrdeutigen Icons."
+        }
+      },
+      "blocks": [
+        {
+          "type": "text",
+          "name": "usage",
+          "text": "Einsatz Ein Dropdown bündelt mehrere Aktionen hinter einem Auslöser. Wenn alle Optionen oft gebraucht werden, ist eine sichtbare Liste besser."
+        },
+        {
+          "type": "text",
+          "name": "example",
+          "text": "Beispiel Das Beispiel zeigt ein Aktionsmenü mit Trenner und deaktiviertem Eintrag."
+        },
+        {
+          "type": "text",
+          "name": "anatomy",
+          "text": "Aufbau Auslöser und Menü sind über  data-bs-toggle=\"dropdown\"  verbunden. Einträge sind Links oder Buttons, keine Divs.  dropdown-divider  trennt Gruppen,  disabled  markiert nicht verfügbare Einträge."
+        },
+        {
+          "type": "text",
+          "name": "states",
+          "text": "Zustände Das Menü öffnet per Klick oder Tastatur, schliesst bei Esc und nach einer Auswahl. Der Fokus kehrt zum Auslöser zurück. Ein offenes Menü verdeckt keine kritischen Inhalte dauerhaft."
+        },
+        {
+          "type": "text",
+          "name": "accessibility",
+          "text": "Bedienung Pfeiltasten bewegen den Fokus, Enter löst aus.  aria-haspopup  und  aria-expanded  beschreiben den Zustand. Menüpunkte haben klare Verben und keine mehrdeutigen Icons."
+        },
+        {
+          "type": "extensionExample",
+          "name": null
+        }
+      ]
+    },
+    {
+      "slug": "bootstrap-farben",
+      "title": "Farben",
+      "pageType": "foundation",
+      "structureRole": "page",
+      "summary": "Themenfarben, Graustufen und Kontrastgrenzen der Standardpalette.",
+      "skill": "arve-color-handbook",
+      "template": {
+        "notes": "roles\n\nThemenfarben Bootstrap definiert acht Themenfarben. Sie sind als CSS-Variablen und als Sass-Variablen verfügbar: primary #0d6efd – Hauptaktion secondary #6c757d – neutrale zweite Aktion success #198754 – bestätigter Erfolg info #0dcaf0 – ergänzende Information warning #ffc107 – Aufmerksamkeit mit Handlungsbedarf danger #dc3545 – Fehler und destruktive Aktion light #f8f9fa – helle Fläche dark #212529 – dunkle Fläche und Standardtextfarbe\n\ncontrast\n\nKontrast Die Paare sind nicht automatisch barrierefrei: primary , secondary , success und danger erreichen gegen Weiss etwa 4,5:1; sie sind für normale Textgrössen grenzwertig, für grosse Schrift und Flächen gut geeignet. info und warning liegen gegen Weiss unter 3:1. Für Text auf diesen Flächen die dunkle Textfarbe verwenden, etwa mit text-bg-info oder text-bg-warning . light braucht dunklen Text, dark hellen Text. Für Fliesstext auf weissem Grund bleibt body ( #212529 ) die sichere Wahl.\n\nsubtle\n\nAbgestufte Varianten Zu jeder Themenfarbe gibt es -text-emphasis , -bg-subtle und -border-subtle . Diese Abstufungen sind für Hinweise, Markierungen und Rahmen gedacht; sie ersetzen keine eigene semantische Palette. Beispiel: Ein Warnhinweis nutzt warning-bg-subtle als Fläche, warning-text-emphasis als Text und warning-border-subtle als Rand.\n\ngrays\n\nGraustufen Die Skala reicht von gray-100 #f8f9fa bis gray-900 #212529 . gray-600 entspricht der Sekundärfarbe und eignet sich für zurückgenommene Beschriftungen, sofern der Kontrast ausreicht. Für dekorative Trennlinien ist gray-300 #dee2e6 üblich; sie ist kein Textfarbton.\n\nmodes\n\nHelle und dunkle Darstellung Seit 5.3 steuert data-bs-theme=\"dark\" die Farbmodus-Variablen. Ein Moduswechsel darf nicht nur Flächen umfärben: Text, Ränder, Fokus und Zustände müssen mitgeprüft werden. Eigene Markenfarben gehören in eine begründete Theme-Anpassung, nicht in einzelne Komponenten. Die Bedeutung einer Farbe bleibt auch bei anderem Farbton erhalten.",
+        "overview": {},
+        "foundation": {
+          "purpose": "",
+          "roles": "",
+          "source": "",
+          "accessibility": ""
+        },
+        "guide": {},
+        "layout": {},
+        "pattern": {},
+        "component": {}
+      },
+      "blocks": []
+    },
+    {
+      "slug": "bootstrap-feedback",
+      "title": "Feedback und Rückmeldung",
+      "pageType": "pattern",
+      "structureRole": "page",
+      "summary": "Erfolg, Fehler und laufende Aktionen an der richtigen Stelle.",
+      "skill": "arve-pattern-handbook",
+      "template": {
+        "notes": "flow\n\nAblauf Aktion startet, Schaltfläche zeigt den laufenden Zustand. Ergebnis erscheint: Erfolg, Teilerfolg oder Fehler. Bei Erfolg kurze Bestätigung; bei Fehler konkrete Korrektur. Wichtige Ergebnisse bleiben sichtbar, auch wenn ein Toast verschwindet.\n\naccessibility\n\nBarrierefreiheit Bestätigungen mit role=\"status\" , Fehler mit role=\"alert\" . Farbe wird durch Symbol und Text ergänzt. Der Fokus bleibt am Ort der Aktion, ausser ein Fehler verlangt die Korrektur.",
+        "overview": {},
+        "foundation": {},
+        "guide": {},
+        "layout": {},
+        "pattern": {
+          "task": "Aufgabe Nach einer Aktion weiss die Person, was geschehen ist, ob es geklappt hat und was als Nächstes zu tun ist. Die Rückmeldung erscheint nahe der auslösenden Stelle.",
+          "usage": "",
+          "flow": "",
+          "states": "Zustände Erfolg: alert-success oder Toast plus aktualisierte Ansicht. Warnung: alert-warning mit Handlungsoption. Fehler: alert-danger oder Feldmeldung, nicht automatisch ausgeblendet. Laufend: gesperrte Aktion mit Text.",
+          "accessibility": ""
+        },
+        "component": {}
+      },
+      "blocks": []
+    },
+    {
+      "slug": "bootstrap-floating-labels",
+      "title": "Floating Labels",
+      "pageType": "component",
+      "structureRole": "page",
+      "summary": "Beschriftung, die beim Ausfüllen in die Feldkante wandert.",
+      "skill": "arve-component-handbook",
+      "template": {
+        "overview": {},
+        "foundation": {},
+        "guide": {},
+        "layout": {},
+        "pattern": {},
+        "component": {
+          "usage": "Einsatz\n\nFloating Labels sparen Platz in kompakten Formularen. Sie sind kein Ersatz für Hilfe oder Fehlertexte und eignen sich schlecht für lange Beschriftungen.",
+          "example": "Beispiel\n\nDas Beispiel zeigt ein gefülltes und ein leeres Feld mit schwebender Beschriftung.",
+          "anatomy": "Aufbau\n\nform-floating enthält das Feld und ein nachfolgendes label. Der Platzhalter ist erforderlich, damit die Beschriftung schweben kann; er darf keine zusätzliche Information tragen.",
+          "states": "Zustände\n\nBeschriftung und Wert überlappen nie. Fehler- und Hilfetexte stehen unter dem Feld. Bei Autofill bleibt die Beschriftung sichtbar.",
+          "semantics": "Lesbarkeit\n\nDas Label bleibt mit dem Feld verknüpft und wird vorgelesen. Die Bewegung ist bei reduzierter Bewegung abgeschaltet. Lange Labels werden nicht abgeschnitten."
+        }
+      },
+      "blocks": [
+        {
+          "type": "text",
+          "name": "usage",
+          "text": "Einsatz Floating Labels sparen Platz in kompakten Formularen. Sie sind kein Ersatz für Hilfe oder Fehlertexte und eignen sich schlecht für lange Beschriftungen."
+        },
+        {
+          "type": "text",
+          "name": "example",
+          "text": "Beispiel Das Beispiel zeigt ein gefülltes und ein leeres Feld mit schwebender Beschriftung."
+        },
+        {
+          "type": "text",
+          "name": "anatomy",
+          "text": "Aufbau form-floating  enthält das Feld und ein nachfolgendes  label . Der Platzhalter ist erforderlich, damit die Beschriftung schweben kann; er darf keine zusätzliche Information tragen."
+        },
+        {
+          "type": "text",
+          "name": "states",
+          "text": "Zustände Beschriftung und Wert überlappen nie. Fehler- und Hilfetexte stehen unter dem Feld. Bei Autofill bleibt die Beschriftung sichtbar."
+        },
+        {
+          "type": "text",
+          "name": "accessibility",
+          "text": "Lesbarkeit Das Label bleibt mit dem Feld verknüpft und wird vorgelesen. Die Bewegung ist bei reduzierter Bewegung abgeschaltet. Lange Labels werden nicht abgeschnitten."
+        },
+        {
+          "type": "extensionExample",
+          "name": null
+        }
+      ]
+    },
+    {
+      "slug": "bootstrap-form-control",
+      "title": "Form Control",
+      "pageType": "component",
+      "structureRole": "page",
+      "summary": "Einzeilige und mehrzeilige Eingaben mit Hilfe, Fehler und Zuständen.",
+      "skill": "arve-component-handbook",
+      "template": {
+        "overview": {},
+        "foundation": {},
+        "guide": {},
+        "layout": {},
+        "pattern": {},
+        "component": {
+          "usage": "Einsatz\n\nform-control deckt Text-, E-Mail-, Passwort-, Zahlen- und Datumsfelder sowie Textareas ab. Jedes Feld braucht eine sichtbare Beschriftung; der Platzhalter ist kein Ersatz.",
+          "example": "Beispiel\n\nDas Beispiel zeigt ein Feld mit Hilfe, eine Textarea und ein Feld im Fehlerzustand.",
+          "anatomy": "Aufbau\n\nStandard: Innenabstand 0.375 rem × 0.75 rem, Schriftgrösse 1 rem, Zeilenhöhe 1.5, Rand 1 px in gray-300, Radius 0.375 rem. Der Fokus setzt den Rand auf #86b7fe und ergänzt den Fokusring.\n\nHilfetext steht als .form-text unter dem Feld und ist über aria-describedby verknüpft. Mehrzeilige Felder nutzen rows, wachsen aber nicht automatisch.",
+          "states": "Zustände\n\n- disabled: nicht bearbeitbar, abgesetzte Fläche, kein Fokus.\n- readonly: lesbar und fokussierbar, aber nicht änderbar.\n- is-invalid mit .invalid-feedback: Fehlertext direkt am Feld.\n- is-valid: nur einsetzen, wenn die Bestätigung einen Nutzen hat.\n\nFehler erscheinen nach dem Absenden oder beim Verlassen des Feldes, nicht bei jedem Tastendruck. Die Meldung nennt die Korrektur.",
+          "semantics": "Beschriftung und Tastatur\n\n<label for> bleibt die Regel. Pflichtfelder werden im Text erklärt und mit required/aria-required ausgezeichnet. Autocomplete-Attribute helfen beim Ausfüllen.\n\nDie Reihenfolge im DOM folgt der Lesereihenfolge. Fehler werden über aria-live oder eine Zusammenfassung angekündigt."
+        }
+      },
+      "blocks": [
+        {
+          "type": "text",
+          "name": "usage",
+          "text": "Einsatz form-control  deckt Text-, E-Mail-, Passwort-, Zahlen- und Datumsfelder sowie Textareas ab. Jedes Feld braucht eine sichtbare Beschriftung; der Platzhalter ist kein Ersatz."
+        },
+        {
+          "type": "text",
+          "name": "example",
+          "text": "Beispiel Das Beispiel zeigt ein Feld mit Hilfe, eine Textarea und ein Feld im Fehlerzustand."
+        },
+        {
+          "type": "text",
+          "name": "anatomy",
+          "text": "Aufbau Standard: Innenabstand 0.375 rem × 0.75 rem, Schriftgrösse 1 rem, Zeilenhöhe 1.5, Rand 1 px in  gray-300 , Radius 0.375 rem. Der Fokus setzt den Rand auf  #86b7fe  und ergänzt den Fokusring. Hilfetext steht als  .form-text  unter dem Feld und ist über  aria-describedby  verknüpft. Mehrzeilige Felder nutzen  rows , wachsen aber nicht automatisch."
+        },
+        {
+          "type": "text",
+          "name": "states",
+          "text": "Zustände disabled : nicht bearbeitbar, abgesetzte Fläche, kein Fokus. readonly : lesbar und fokussierbar, aber nicht änderbar. is-invalid  mit  .invalid-feedback : Fehlertext direkt am Feld. is-valid : nur einsetzen, wenn die Bestätigung einen Nutzen hat. Fehler erscheinen nach dem Absenden oder beim Verlassen des Feldes, nicht bei jedem Tastendruck. Die Meldung nennt die Korrektur."
+        },
+        {
+          "type": "text",
+          "name": "accessibility",
+          "text": "Beschriftung und Tastatur <label for>  bleibt die Regel. Pflichtfelder werden im Text erklärt und mit  required / aria-required  ausgezeichnet. Autocomplete-Attribute helfen beim Ausfüllen. Die Reihenfolge im DOM folgt der Lesereihenfolge. Fehler werden über  aria-live  oder eine Zusammenfassung angekündigt."
+        },
+        {
+          "type": "extensionExample",
+          "name": null
+        }
+      ]
+    },
+    {
+      "slug": "bootstrap-form-und-ebenen",
+      "title": "Form und Ebenen",
+      "pageType": "foundation",
+      "structureRole": "page",
+      "summary": "Radien, Rahmen, Schatten und die Ebenenordnung von Overlays.",
+      "skill": "arve-shape-layers-handbook",
+      "template": {
+        "notes": "radius\n\nRadien Standard: 0.375 rem (6 px) Klein: 0.25 rem (4 px) Gross: 0.5 rem (8 px) xl : 1 rem, xxl : 2 rem rounded-pill : 50 rem für pillenförmige Elemente Ein Radius gilt für zusammengehörige Elemente. Karten, Felder und Schaltflächen im selben Formular verwenden denselben Radius.\n\nborders\n\nRahmen Der Standardrahmen ist 1 px in gray-300 ( #dee2e6 ). border-0 entfernt ihn, border-* setzt einzelne Seiten. Ein Rahmen ist eine Grenze, kein Schmuck: Ohne Rahmen braucht eine Fläche ausreichend Kontrast zur Umgebung. Fokusrahmen sind davon getrennt und immer sichtbar.\n\nshadows\n\nSchatten shadow-sm ist eine feine Kante, shadow eine deutliche Erhebung, shadow-lg für schwebende Flächen. Schatten ersetzen keine Fokus- oder Zustandsanzeige und dürfen nicht allein eine Ebene bedeuten. Auf dunklen Flächen wirken Standardschatten schwach; dort ist ein heller Rand oft wirksamer.\n\nlayers\n\nEbenen Die z-index-Reihenfolge ist festgelegt: Dropdown 1000, Sticky 1020, Fixed 1030, Offcanvas-Backdrop 1040, Offcanvas 1045, Modal-Backdrop 1050, Modal 1055, Popover 1070, Tooltip 1080, Toast 1090. Eigene Ebenen dazwischen erzeugen Konflikte. Overlays erhalten Fokusführung und Esc-Verhalten; sie sind keine rein visuelle Schicht.",
+        "overview": {},
+        "foundation": {
+          "purpose": "",
+          "roles": "",
+          "source": "",
+          "accessibility": "Zustände Erhabenheit und Tiefe ändern sich mit dem Zustand: Ein Dialog liegt über der Seite, ein geöffnetes Menü über dem Auslöser. Beim Schliessen kehrt der Fokus zum Auslöser zurück. Deaktivierte Elemente erhalten opacity: 0.65 und pointer-events: none . Das reicht für die Darstellung, nicht für die Semantik: Deaktivierte Steuerelemente werden zusätzlich als solche ausgezeichnet."
+        },
+        "guide": {},
+        "layout": {},
+        "pattern": {},
+        "component": {}
+      },
+      "blocks": []
+    },
+    {
+      "slug": "bootstrap-formular-layout",
+      "title": "Formular-Layout",
+      "pageType": "layout",
+      "structureRole": "page",
+      "summary": "Ein- und zweispaltige Formulare mit Gruppen und klarer Aktionsleiste.",
+      "skill": "arve-page-layouts-handbook",
+      "template": {
+        "notes": "accessibility\n\nStruktur Die Reihenfolge im DOM entspricht der visuellen Reihenfolge. Gruppen sind über fieldset / legend oder Überschriften verbunden. Die primäre Aktion ist per Tastatur erreichbar und nennt ihr Ergebnis.",
+        "overview": {},
+        "foundation": {},
+        "guide": {},
+        "layout": {
+          "purpose": "Einsatz Das Formular-Layout ordnet Felder, Hilfe und Aktionen so, dass die Ausfüllreihenfolge klar ist. Einspaltig ist der Regelfall; zwei Spalten nur für kurze, zusammengehörige Felder.",
+          "regions": "Aufbau Felder stehen in Gruppen mit Überschrift. Zugehörige Felder teilen eine Zeile ( row g-3 ), etwa Postleitzahl und Ort. Lange Texte und Auswahlen bleiben einspaltig. Die Aktionsleiste steht am Ende der Gruppe, nicht schwebend über dem Inhalt.\n\nUmbruch Unter md werden alle Felder einspaltig. Die Aktionsleiste bleibt erreichbar und wird nicht von der Tastatur abgeschnitten. Hilfetexte umbrechen, statt abgeschnitten zu werden.",
+          "grid": "",
+          "responsive": "",
+          "accessibility": ""
+        },
+        "pattern": {},
+        "component": {}
+      },
+      "blocks": []
+    },
+    {
+      "slug": "bootstrap-formulare-validierung",
+      "title": "Formulare und Validierung",
+      "pageType": "pattern",
+      "structureRole": "page",
+      "summary": "Felder, Gruppen, Fehler und der Weg zum Abschluss.",
+      "skill": "arve-pattern-handbook",
+      "template": {
+        "notes": "flow\n\nAblauf Zweck und Umfang nennen. Felder in sinnvolle Gruppen ordnen, jede Gruppe mit Überschrift. Pflichtfelder und Formatregeln vor dem Feld erklären. Beim Absenden prüfen und Fehler am Feld anzeigen. Bei Erfolg den nächsten Schritt bestätigen.\n\naccessibility\n\nBarrierefreiheit Sichtbare Labels, aria-describedby für Hilfe und Fehler, aria-invalid für fehlerhafte Felder. Die Fehlerzusammenfassung erhält den Fokus, wenn sie erscheint. Enter im letzten Feld löst nicht ungewollt eine destruktive Aktion aus.",
+        "overview": {},
+        "foundation": {},
+        "guide": {},
+        "layout": {},
+        "pattern": {
+          "task": "Aufgabe Eine Person erfasst Daten, erkennt Pflichtangaben und korrigiert Fehler ohne Verlust bereits eingegebener Werte. Das Formular nennt vor dem Absenden, was passiert.",
+          "usage": "",
+          "flow": "",
+          "states": "Zustände Fehler erscheinen nach dem Absenden oder beim Verlassen des Feldes. Die Meldung nennt Feld, Problem und Korrektur. Eine Zusammenfassung am Formularkopf verlinkt die betroffenen Felder, wenn mehrere Fehler gleichzeitig bestehen. Während des Sendens ist die primäre Schaltfläche gesperrt und zeigt den laufenden Zustand. Netzwerkfehler behalten die Eingaben.",
+          "accessibility": ""
+        },
+        "component": {}
+      },
+      "blocks": []
+    },
+    {
+      "slug": "bootstrap-grundlagen",
+      "title": "Grundlagen",
+      "pageType": "foundation",
+      "structureRole": "chapter",
+      "chapterRole": "foundation",
+      "summary": "Bootstrap 5.3.9 als zweites Referenzsystem: Herkunft, Geltungsbereich und Prüfumfang.",
+      "skill": null,
+      "template": {
+        "notes": "role\n\nRolle im Handbuch Bootstrap liefert fertige Klassen und JavaScript-Verhalten. Die Redaktion entscheidet, welche Varianten zulässig sind, wie Fehler und leere Zustände aussehen und welche Texte eine Aktion begleiten. Weil keine Contract-Dateien hinterlegt sind, beschreiben die Seiten Bedeutung und Verhalten direkt. Es gibt keine technische Schnittstellenbeschreibung und keine Revisionsbindung an eine Contract-Bibliothek.\n\naccessibility\n\nBarrierefreiheit Bootstrap liefert Semantik für viele Komponenten, aber keine Konformitätsgarantie. Fokusführung, Beschriftung und Fehlermeldungen bleiben Aufgaben der Anwendung. Jede Komponentenseite nennt die wichtigsten Tastatur- und ARIA-Punkte. Prüfungen erfolgen mit Tastatur, Zoom und Hilfsmitteln; automatische Kontrastprüfungen ersetzen keine Bedienprüfung.\n\nverification\n\nPrüfumfang Der Bestand ist über den Referenz-Seed reproduzierbar: 30 Komponentenbeispiele liegen als versioniertes Paket vor, alle Seiten werden über Suche, Portal und MCP ausgeliefert. Ein Systemwechsel zeigt, dass Contract-Dateien optional sind.",
+        "overview": {},
+        "foundation": {
+          "purpose": "Bootstrap ist ein CSS- und JavaScript-Framework für responsive Weboberflächen. Arve dokumentiert 5.3.9 als zweites Design-System neben shadcn und verwendet dabei bewusst keine UI Contracts . Die Dokumentation beschreibt die Standardbibliothek, nicht einen eigenen Theme-Build. Anpassungen über Sass-Variablen sind möglich, solange die hier beschriebenen Bedeutungen erhalten bleiben.\n\nGeltungsbereich Verbindlich sind Komponenten, Utilities und Verhalten der Version 5.3.9. Beispiele laufen offline aus einem gebündelten Paket; es gibt keinen CDN-Zwang und keine Laufzeitinstallation aus dem Netz. Icons stammen aus dem getrennten Projekt Bootstrap Icons und werden nur bei ausdrücklicher Verwendung erwartet. Nicht Teil dieses Systems sind eigene React-, Angular- oder Vue-Portierungen.",
+          "roles": "",
+          "source": "Version und Quellen Referenzversion: Bootstrap 5.3.9, Lizenz MIT. Dokumentation: getbootstrap.com/docs/5.3 . Quellstand: github.com/twbs/bootstrap beim Tag v5.3.9 . Icons: Bootstrap Icons 1.13.2, ebenfalls MIT.",
+          "accessibility": ""
+        },
+        "guide": {},
+        "layout": {},
+        "pattern": {},
+        "component": {}
+      },
+      "blocks": []
+    },
+    {
+      "slug": "bootstrap-icons",
+      "title": "Icons",
+      "pageType": "foundation",
+      "structureRole": "page",
+      "summary": "Bootstrap Icons als getrennte Bibliothek: Auswahl, Beschriftung und Grenzen.",
+      "skill": "arve-icons-handbook",
+      "template": {
+        "notes": "origin\n\nHerkunft Icons sind nicht im Bootstrap-CSS enthalten. Das getrennte Paket Bootstrap Icons 1.13.2 liefert SVG-Symbole und eine Icon-Schrift. In Arve werden Icons nur eingebunden, wenn sie tatsächlich gebraucht werden. Quelle: icons.getbootstrap.com , Lizenz MIT.\n\nuse\n\nVerwendung Ein Icon unterstützt eine Beschriftung, es ersetzt sie nicht. Ausnahmen sind allgemein bekannte Symbole mit zugänglichem Namen, etwa ein Schliessen-Kreuz mit aria-label . Dekorative Icons erhalten aria-hidden=\"true\" und focusable=\"false\" . Icons in Schaltflächen stehen vor dem Text, sofern die Leserichtung das nahelegt.\n\nsizes\n\nGrösse und Ausrichtung Icons folgen der Textgrösse ( 1em ) und richten sich an der Grundlinie aus. Grössere Icons brauchen einen eigenen Container; sie skalieren nicht mit jeder Überschrift blind mit. Strichstärke und Farbton bleiben einheitlich. Ein Icon darf nicht allein durch Farbe eine Bedeutung tragen.",
+        "overview": {},
+        "foundation": {
+          "purpose": "",
+          "roles": "",
+          "source": "",
+          "accessibility": "Grenzen Die Icon-Schrift lädt eine zusätzliche Datei und kann bei blockierter Schrift als leeres Feld erscheinen. Wo das kritisch ist, SVGs direkt einbetten oder eine Textalternative vorsehen. Fachliche Piktogramme für Domänenobjekte gehören nicht in die allgemeine Iconauswahl; dafür braucht es eine geprüfte eigene Auswahl."
+        },
+        "guide": {},
+        "layout": {},
+        "pattern": {},
+        "component": {}
+      },
+      "blocks": []
+    },
+    {
+      "slug": "bootstrap-input-group",
+      "title": "Input Group",
+      "pageType": "component",
+      "structureRole": "page",
+      "summary": "Eingabe mit Präfix, Suffix oder angehängter Aktion.",
+      "skill": "arve-component-handbook",
+      "template": {
+        "overview": {},
+        "foundation": {},
+        "guide": {},
+        "layout": {},
+        "pattern": {},
+        "component": {
+          "usage": "Einsatz\n\nEine Input Group verbindet ein Feld mit einer festen Ergänzung, etwa Währung, Einheit oder einer Aktion. Für erklärende Hilfe ist ein Hilfetext besser als ein Präfix.",
+          "example": "Beispiel\n\nDas Beispiel zeigt ein Feld mit Präfix und eines mit angehängter Schaltfläche.",
+          "anatomy": "Aufbau\n\ninput-group enthält input-group-text und das Feld. Die Reihenfolge im DOM entspricht der sichtbaren Reihenfolge. Mehrere Felder in einer Gruppe bleiben klar beschriftet.",
+          "states": "Zustände\n\nFehler und Hilfe betreffen das Feld, nicht den Zusatz. Die Gruppe bleibt bei Zoom und schmaler Ansicht bedienbar; Zusätze umbrechen nicht willkürlich.",
+          "semantics": "Beschriftung\n\nDer Zusatz ist kein Ersatz für das Label. Die Schaltfläche hat einen eigenen Namen. Präfixe werden nicht als Teil des Werts vorgelesen, wenn sie nur Darstellung sind."
+        }
+      },
+      "blocks": [
+        {
+          "type": "text",
+          "name": "usage",
+          "text": "Einsatz Eine Input Group verbindet ein Feld mit einer festen Ergänzung, etwa Währung, Einheit oder einer Aktion. Für erklärende Hilfe ist ein Hilfetext besser als ein Präfix."
+        },
+        {
+          "type": "text",
+          "name": "example",
+          "text": "Beispiel Das Beispiel zeigt ein Feld mit Präfix und eines mit angehängter Schaltfläche."
+        },
+        {
+          "type": "text",
+          "name": "anatomy",
+          "text": "Aufbau input-group  enthält  input-group-text  und das Feld. Die Reihenfolge im DOM entspricht der sichtbaren Reihenfolge. Mehrere Felder in einer Gruppe bleiben klar beschriftet."
+        },
+        {
+          "type": "text",
+          "name": "states",
+          "text": "Zustände Fehler und Hilfe betreffen das Feld, nicht den Zusatz. Die Gruppe bleibt bei Zoom und schmaler Ansicht bedienbar; Zusätze umbrechen nicht willkürlich."
+        },
+        {
+          "type": "text",
+          "name": "accessibility",
+          "text": "Beschriftung Der Zusatz ist kein Ersatz für das Label. Die Schaltfläche hat einen eigenen Namen. Präfixe werden nicht als Teil des Werts vorgelesen, wenn sie nur Darstellung sind."
+        },
+        {
+          "type": "extensionExample",
+          "name": null
+        }
+      ]
+    },
+    {
+      "slug": "bootstrap-interaktion",
+      "title": "Interaktion",
+      "pageType": "foundation",
+      "structureRole": "page",
+      "summary": "Fokus, Tastatur, deaktivierte Zustände und Rückmeldung bei Aktionen.",
+      "skill": "arve-interaction-handbook",
+      "template": {
+        "notes": "focus\n\nFokus Fokussierte Felder und Schaltflächen erhalten einen sichtbaren Ring: box-shadow: 0 0 0 0.25rem rgba(13, 110, 253, 0.25) mit passender Randfarbe. Der Ring darf nicht durch outline: none entfernt werden, ohne gleichwertigen Ersatz. Fokus ist unabhängig von :hover . Wer nur mit der Tastatur arbeitet, muss jede Aktion erreichen und erkennen können.\n\nkeyboard\n\nTastatur Dialoge und Offcanvas: Esc schliesst, der Fokus bleibt im Dialog und kehrt danach zum Auslöser zurück. Dropdowns und Navigation: Enter oder Leertaste öffnet, Pfeiltasten bewegen, Esc schliesst. Aufklappbare Bereiche: die Schaltfläche trägt aria-expanded und aria-controls . Toasts sind keine Pflichtbestätigung; wichtige Ergebnisse brauchen zusätzlich eine lesbare Meldung im Seitenfluss.\n\ndisabled\n\nDeaktivierte Zustände Deaktivierte Schaltflächen haben opacity: 0.65 und nehmen keine Zeigerereignisse an. Für Tastatur und Screenreader sind sie weiterhin erreichbar und als deaktiviert erkennbar. Ein deaktivierter Zustand braucht einen Grund in der Nähe: Warum ist die Aktion nicht möglich, und was führt weiter?\n\nfeedback\n\nRückmeldung Nach einer Aktion erscheint eine Rückmeldung, die Ergebnis und nächsten Schritt nennt. Kurze Bestätigungen dürfen als Toast erscheinen; Fehler mit Korrekturbedarf bleiben im Formular und sind mit dem Feld verknüpft. Ladezustände blockieren nicht die gesamte Seite. Die auslösende Schaltfläche zeigt den laufenden Zustand und verhindert Doppelklicks.",
+        "overview": {},
+        "foundation": {
+          "purpose": "",
+          "roles": "",
+          "source": "",
+          "accessibility": ""
+        },
+        "guide": {},
+        "layout": {},
+        "pattern": {},
+        "component": {}
+      },
+      "blocks": []
+    },
+    {
+      "slug": "bootstrap-komponenten",
+      "title": "Komponenten",
+      "pageType": "overview",
+      "structureRole": "chapter",
+      "chapterRole": "component",
+      "summary": "30 dokumentierte Bootstrap-Komponenten mit gebündelten Beispielen.",
+      "skill": null,
+      "template": {
+        "notes": "list\n\nÜbersicht Button Form Control Select Checks und Radios Card Alert Badge Navbar Modal Table Accordion Toast Pagination Breadcrumb Button Group Carousel Collapse Dropdowns List Group Navs und Tabs Offcanvas Placeholders Popovers Progress Scrollspy Spinners Tooltips Range Input Group Floating Labels",
+        "overview": {
+          "purpose": "Komponenten Jede Seite beschreibt Einsatz, Aufbau, Zustände und Barrierefreiheit. Das Beispiel stammt aus dem Paket dev.arve.bootstrap-examples@1.0.0 ; es ist keine allgemeine Freigabe für jeden Kontext.",
+          "start": "",
+          "examples": "",
+          "boundaries": "",
+          "sources": ""
+        },
+        "foundation": {},
+        "guide": {},
+        "layout": {},
+        "pattern": {},
+        "component": {}
+      },
+      "blocks": []
+    },
+    {
+      "slug": "bootstrap-layouts",
+      "title": "Seitenlayouts",
+      "pageType": "overview",
+      "structureRole": "chapter",
+      "chapterRole": "layout",
+      "summary": "Raster, Seitenrahmen und typische Anordnungen.",
+      "skill": null,
+      "template": {
+        "notes": "list\n\nÜbersicht Container und Grid Seitenlayout Dashboard Formular-Layout",
+        "overview": {
+          "purpose": "Seitenlayouts Layoutseiten beschreiben Bereiche, Breiten und Umbruch. Sie sind keine fertigen Screens und keine Vorgabe für jede Anwendung.",
+          "start": "",
+          "examples": "",
+          "boundaries": "",
+          "sources": ""
+        },
+        "foundation": {},
+        "guide": {},
+        "layout": {},
+        "pattern": {},
+        "component": {}
+      },
+      "blocks": []
+    },
+    {
+      "slug": "bootstrap-list-group",
+      "title": "List Group",
+      "pageType": "component",
+      "structureRole": "page",
+      "summary": "Zusammenhängende Listen mit Status, Aktionen und Badges.",
+      "skill": "arve-component-handbook",
+      "template": {
+        "overview": {},
+        "foundation": {},
+        "guide": {},
+        "layout": {},
+        "pattern": {},
+        "component": {
+          "usage": "Einsatz\n\nEine List Group zeigt zusammengehörige Einträge, optional mit Aktion, Status oder Badge. Für einfache Aufzählungen genügt eine Liste ohne Rahmen.",
+          "example": "Beispiel\n\nDas Beispiel zeigt aktive, normale und deaktivierte Einträge mit Badge.",
+          "anatomy": "Aufbau\n\nlist-group enthält list-group-item. Aktionen sind Links oder Buttons mit list-group-item-action. Badges sitzen am Zeilenende, Zusatztext bleibt lesbar.",
+          "states": "Zustände\n\nDer aktive Eintrag ist nicht nur farblich markiert. Deaktivierte Einträge bleiben semantisch erkennbar. Die Reihenfolge folgt der Aufgabe, nicht der Aktualisierung.",
+          "semantics": "Semantik\n\nJe nach Inhalt ul/ol oder eine Gruppe von Links. Klickbare Zeilen enthalten einen echten Link. Status wird durch Text ergänzt, nicht nur durch Farbe."
+        }
+      },
+      "blocks": [
+        {
+          "type": "text",
+          "name": "usage",
+          "text": "Einsatz Eine List Group zeigt zusammengehörige Einträge, optional mit Aktion, Status oder Badge. Für einfache Aufzählungen genügt eine Liste ohne Rahmen."
+        },
+        {
+          "type": "text",
+          "name": "example",
+          "text": "Beispiel Das Beispiel zeigt aktive, normale und deaktivierte Einträge mit Badge."
+        },
+        {
+          "type": "text",
+          "name": "anatomy",
+          "text": "Aufbau list-group  enthält  list-group-item . Aktionen sind Links oder Buttons mit  list-group-item-action . Badges sitzen am Zeilenende, Zusatztext bleibt lesbar."
+        },
+        {
+          "type": "text",
+          "name": "states",
+          "text": "Zustände Der aktive Eintrag ist nicht nur farblich markiert. Deaktivierte Einträge bleiben semantisch erkennbar. Die Reihenfolge folgt der Aufgabe, nicht der Aktualisierung."
+        },
+        {
+          "type": "text",
+          "name": "accessibility",
+          "text": "Semantik Je nach Inhalt  ul / ol  oder eine Gruppe von Links. Klickbare Zeilen enthalten einen echten Link. Status wird durch Text ergänzt, nicht nur durch Farbe."
+        },
+        {
+          "type": "extensionExample",
+          "name": null
+        }
+      ]
+    },
+    {
+      "slug": "bootstrap-modal",
+      "title": "Modal",
+      "pageType": "component",
+      "structureRole": "page",
+      "summary": "Unterbrechende Dialoge für eine Entscheidung oder eine kurze Aufgabe.",
+      "skill": "arve-component-handbook",
+      "template": {
+        "overview": {},
+        "foundation": {},
+        "guide": {},
+        "layout": {},
+        "pattern": {},
+        "component": {
+          "usage": "Einsatz\n\nEin Modal unterbricht den Ablauf für eine Entscheidung, die nicht aufgeschoben werden kann. Für lange Formulare ist eine eigene Seite besser; für ergänzende Information ein Disclosure oder eine Detailansicht.",
+          "example": "Beispiel\n\nDas Beispiel zeigt einen Bestätigungsdialog mit Abbrechen und Veröffentlichen.",
+          "anatomy": "Aufbau\n\nmodal-dialog enthält Kopf, Inhalt und Fuss. Der Titel ist über aria-labelledby verknüpft, aria-describedby verweist auf den erklärenden Text. modal-lg und modal-xl vergrössern, modal-fullscreen füllt den Viewport.\n\nDie primäre Aktion steht rechts, die abbrechende Aktion links davon.",
+          "states": "Verhalten\n\nBeim Öffnen wandert der Fokus in den Dialog und bleibt dort. Esc schliesst, sofern der Vorgang abgebrochen werden darf. data-bs-backdrop=\"static\" verhindert das Schliessen per Klick, ersetzt aber keine Begründung.\n\nNach dem Schliessen kehrt der Fokus zum Auslöser zurück. Lange Inhalte scrollen im Dialogkörper, nicht im Hintergrund.",
+          "semantics": "Semantik\n\nDer Dialog hat role=\"dialog\" und aria-modal=\"true\". Der Hintergrund ist für Assistenztechnik nicht erreichbar. Die Schliessen-Schaltfläche hat einen Namen. Ein Dialog ohne sichtbaren Titel ist unzulässig."
+        }
+      },
+      "blocks": [
+        {
+          "type": "text",
+          "name": "usage",
+          "text": "Einsatz Ein Modal unterbricht den Ablauf für eine Entscheidung, die nicht aufgeschoben werden kann. Für lange Formulare ist eine eigene Seite besser; für ergänzende Information ein Disclosure oder eine Detailansicht."
+        },
+        {
+          "type": "text",
+          "name": "example",
+          "text": "Beispiel Das Beispiel zeigt einen Bestätigungsdialog mit Abbrechen und Veröffentlichen."
+        },
+        {
+          "type": "text",
+          "name": "anatomy",
+          "text": "Aufbau modal-dialog  enthält Kopf, Inhalt und Fuss. Der Titel ist über  aria-labelledby  verknüpft,  aria-describedby  verweist auf den erklärenden Text.  modal-lg  und  modal-xl  vergrössern,  modal-fullscreen  füllt den Viewport. Die primäre Aktion steht rechts, die abbrechende Aktion links davon."
+        },
+        {
+          "type": "text",
+          "name": "states",
+          "text": "Verhalten Beim Öffnen wandert der Fokus in den Dialog und bleibt dort. Esc schliesst, sofern der Vorgang abgebrochen werden darf.  data-bs-backdrop=\"static\"  verhindert das Schliessen per Klick, ersetzt aber keine Begründung. Nach dem Schliessen kehrt der Fokus zum Auslöser zurück. Lange Inhalte scrollen im Dialogkörper, nicht im Hintergrund."
+        },
+        {
+          "type": "text",
+          "name": "accessibility",
+          "text": "Semantik Der Dialog hat  role=\"dialog\"  und  aria-modal=\"true\" . Der Hintergrund ist für Assistenztechnik nicht erreichbar. Die Schliessen-Schaltfläche hat einen Namen. Ein Dialog ohne sichtbaren Titel ist unzulässig."
+        },
+        {
+          "type": "extensionExample",
+          "name": null
+        }
+      ]
+    },
+    {
+      "slug": "bootstrap-navbar",
+      "title": "Navbar",
+      "pageType": "component",
+      "structureRole": "page",
+      "summary": "Responsive Hauptnavigation mit Umschalter, Marke und Suche.",
+      "skill": "arve-component-handbook",
+      "template": {
+        "overview": {},
+        "foundation": {},
+        "guide": {},
+        "layout": {},
+        "pattern": {},
+        "component": {
+          "usage": "Einsatz\n\nDie Navbar trägt die Hauptnavigation einer Anwendung. Sie erscheint auf jeder Seite gleich und zeigt den aktuellen Bereich. Sekundäre Navigation gehört nicht in dieselbe Leiste.",
+          "example": "Beispiel\n\nDas Beispiel zeigt Marke, Umschalter, drei Navigationspunkte und eine Suche.",
+          "anatomy": "Aufbau\n\nnavbar-expand-lg legt den Umbruchpunkt fest. Der Toggler steuert den collapse-Bereich über data-bs-target; aria-controls und aria-expanded beschreiben den Zustand. Der aktive Link erhält active und aria-current=\"page\".\n\nDie Suche ist ein Formular mit Beschriftung; sie ist kein dekoratives Feld.",
+          "states": "Zustände und Umbruch\n\nUnterhalb des Umbruchpunkts klappt die Navigation zusammen. Der Toggler bleibt sichtbar und bedienbar; die geöffnete Navigation verdeckt keine Inhalte dauerhaft. Esc schliesst sie nicht automatisch, das muss die Anwendung ergänzen, wenn die Navigation als Overlay erscheint.",
+          "semantics": "Tastatur und Semantik\n\nDie Navigation ist ein nav-Landmark mit Namen, wenn es mehrere gibt. Der Toggler hat aria-label, der Fokus bleibt nach dem Öffnen erreichbar. Die Reihenfolge im DOM entspricht der sichtbaren Reihenfolge."
+        }
+      },
+      "blocks": [
+        {
+          "type": "text",
+          "name": "usage",
+          "text": "Einsatz Die Navbar trägt die Hauptnavigation einer Anwendung. Sie erscheint auf jeder Seite gleich und zeigt den aktuellen Bereich. Sekundäre Navigation gehört nicht in dieselbe Leiste."
+        },
+        {
+          "type": "text",
+          "name": "example",
+          "text": "Beispiel Das Beispiel zeigt Marke, Umschalter, drei Navigationspunkte und eine Suche."
+        },
+        {
+          "type": "text",
+          "name": "anatomy",
+          "text": "Aufbau navbar-expand-lg  legt den Umbruchpunkt fest. Der Toggler steuert den collapse-Bereich über  data-bs-target ;  aria-controls  und  aria-expanded  beschreiben den Zustand. Der aktive Link erhält  active  und  aria-current=\"page\" . Die Suche ist ein Formular mit Beschriftung; sie ist kein dekoratives Feld."
+        },
+        {
+          "type": "text",
+          "name": "states",
+          "text": "Zustände und Umbruch Unterhalb des Umbruchpunkts klappt die Navigation zusammen. Der Toggler bleibt sichtbar und bedienbar; die geöffnete Navigation verdeckt keine Inhalte dauerhaft. Esc schliesst sie nicht automatisch, das muss die Anwendung ergänzen, wenn die Navigation als Overlay erscheint."
+        },
+        {
+          "type": "text",
+          "name": "accessibility",
+          "text": "Tastatur und Semantik Die Navigation ist ein  nav -Landmark mit Namen, wenn es mehrere gibt. Der Toggler hat  aria-label , der Fokus bleibt nach dem Öffnen erreichbar. Die Reihenfolge im DOM entspricht der sichtbaren Reihenfolge."
+        },
+        {
+          "type": "extensionExample",
+          "name": null
+        }
+      ]
+    },
+    {
+      "slug": "bootstrap-navigation",
+      "title": "Navigation",
+      "pageType": "pattern",
+      "structureRole": "page",
+      "summary": "Haupt- und Nebenwege, aktueller Ort und Rückkehr.",
+      "skill": "arve-pattern-handbook",
+      "template": {
+        "notes": "flow\n\nAblauf Hauptnavigation mit höchstens einer Ebene gleichzeitig sichtbar. Aktueller Bereich markiert und mit aria-current ausgezeichnet. Breadcrumb für tiefe Hierarchien. Auf kleinen Bildschirmen klappbare Navigation mit erhaltenem Zustand.\n\naccessibility\n\nBarrierefreiheit Landmarks ( nav ) mit Namen, konsistente Reihenfolge, Tastaturbedienung. Der Toggler beschreibt seinen Zustand. Escape schliesst temporäre Menüs, wenn sie den Inhalt überlagern.",
+        "overview": {},
+        "foundation": {},
+        "guide": {},
+        "layout": {},
+        "pattern": {
+          "task": "Aufgabe Eine Person erkennt, wo sie sich befindet, welche Bereiche es gibt und wie sie zurückkommt. Die Navigation bleibt auf allen Seiten gleich.",
+          "usage": "",
+          "flow": "",
+          "states": "Zustände Aktiver Link, Fokus, geöffnetes Menü und deaktivierter Bereich sind unterscheidbar. Ein geöffnetes Menü verdeckt keine Inhalte dauerhaft. Nach dem Wechsel ist der neue Ort sofort erkennbar.",
+          "accessibility": ""
+        },
+        "component": {}
+      },
+      "blocks": []
+    },
+    {
+      "slug": "bootstrap-navs-tabs",
+      "title": "Navs und Tabs",
+      "pageType": "component",
+      "structureRole": "page",
+      "summary": "Wechsel zwischen gleichrangigen Ansichten oder Bereichen.",
+      "skill": "arve-component-handbook",
+      "template": {
+        "overview": {},
+        "foundation": {},
+        "guide": {},
+        "layout": {},
+        "pattern": {},
+        "component": {
+          "usage": "Einsatz\n\nTabs wechseln zwischen gleichrangigen Ansichten innerhalb einer Seite. Sie ersetzen keine Hauptnavigation und sind keine Schritte eines Assistenten.",
+          "example": "Beispiel\n\nDas Beispiel zeigt drei Reiter mit je einem Inhaltsbereich.",
+          "anatomy": "Aufbau\n\nDer Reiter hat role=\"tab\", der Bereich role=\"tabpanel\". aria-selected und aria-controls verbinden beide. Der aktive Reiter ist sichtbar markiert.",
+          "states": "Zustände\n\nGenau ein Reiter ist aktiv. Beim Wechsel bleibt der Fokus auf dem Reiter; der neue Bereich wird nicht automatisch fokussiert. Deaktivierte Reiter erklären, warum sie nicht verfügbar sind.",
+          "semantics": "Tastatur\n\nPfeiltasten wechseln zwischen Reitern, Home/End springen an den Rand. Tab verlässt die Reitergruppe zum Inhalt. Reiter ohne JavaScript müssen als Links funktionieren."
+        }
+      },
+      "blocks": [
+        {
+          "type": "text",
+          "name": "usage",
+          "text": "Einsatz Tabs wechseln zwischen gleichrangigen Ansichten innerhalb einer Seite. Sie ersetzen keine Hauptnavigation und sind keine Schritte eines Assistenten."
+        },
+        {
+          "type": "text",
+          "name": "example",
+          "text": "Beispiel Das Beispiel zeigt drei Reiter mit je einem Inhaltsbereich."
+        },
+        {
+          "type": "text",
+          "name": "anatomy",
+          "text": "Aufbau Der Reiter hat  role=\"tab\" , der Bereich  role=\"tabpanel\" .  aria-selected  und  aria-controls  verbinden beide. Der aktive Reiter ist sichtbar markiert."
+        },
+        {
+          "type": "text",
+          "name": "states",
+          "text": "Zustände Genau ein Reiter ist aktiv. Beim Wechsel bleibt der Fokus auf dem Reiter; der neue Bereich wird nicht automatisch fokussiert. Deaktivierte Reiter erklären, warum sie nicht verfügbar sind."
+        },
+        {
+          "type": "text",
+          "name": "accessibility",
+          "text": "Tastatur Pfeiltasten wechseln zwischen Reitern, Home/End springen an den Rand. Tab verlässt die Reitergruppe zum Inhalt. Reiter ohne JavaScript müssen als Links funktionieren."
+        },
+        {
+          "type": "extensionExample",
+          "name": null
+        }
+      ]
+    },
+    {
+      "slug": "bootstrap-offcanvas",
+      "title": "Offcanvas",
+      "pageType": "component",
+      "structureRole": "page",
+      "summary": "Seitliche oder untere Fläche für Navigation und Filter.",
+      "skill": "arve-component-handbook",
+      "template": {
+        "overview": {},
+        "foundation": {},
+        "guide": {},
+        "layout": {},
+        "pattern": {},
+        "component": {
+          "usage": "Einsatz\n\nOffcanvas eignet sich für Navigation oder Filter auf kleinen Bildschirmen. Für eine Entscheidung, die den Ablauf unterbricht, ist ein Modal klarer.",
+          "example": "Beispiel\n\nDas Beispiel zeigt ein Offcanvas von links mit Navigationseinträgen.",
+          "anatomy": "Aufbau\n\noffcanvas enthält Kopf, Inhalt und optional einen Schliessen-Knopf. offcanvas-start/-end/-top/-bottom legen die Seite fest. Ein Backdrop trennt die Fläche vom Rest.",
+          "states": "Zustände\n\nBeim Öffnen wandert der Fokus in die Fläche und bleibt dort. Esc und der Schliessen-Knopf beenden sie; danach kehrt der Fokus zurück. Die Seite dahinter scrollt nicht mit.",
+          "semantics": "Semantik\n\nDie Fläche hat einen Titel über aria-labelledby und role=\"dialog\". Der Hintergrund ist für Assistenztechnik nicht erreichbar. Enge Filter bleiben auch bei 200 % Zoom bedienbar."
+        }
+      },
+      "blocks": [
+        {
+          "type": "text",
+          "name": "usage",
+          "text": "Einsatz Offcanvas eignet sich für Navigation oder Filter auf kleinen Bildschirmen. Für eine Entscheidung, die den Ablauf unterbricht, ist ein Modal klarer."
+        },
+        {
+          "type": "text",
+          "name": "example",
+          "text": "Beispiel Das Beispiel zeigt ein Offcanvas von links mit Navigationseinträgen."
+        },
+        {
+          "type": "text",
+          "name": "anatomy",
+          "text": "Aufbau offcanvas  enthält Kopf, Inhalt und optional einen Schliessen-Knopf.  offcanvas-start / -end / -top / -bottom  legen die Seite fest. Ein Backdrop trennt die Fläche vom Rest."
+        },
+        {
+          "type": "text",
+          "name": "states",
+          "text": "Zustände Beim Öffnen wandert der Fokus in die Fläche und bleibt dort. Esc und der Schliessen-Knopf beenden sie; danach kehrt der Fokus zurück. Die Seite dahinter scrollt nicht mit."
+        },
+        {
+          "type": "text",
+          "name": "accessibility",
+          "text": "Semantik Die Fläche hat einen Titel über  aria-labelledby  und  role=\"dialog\" . Der Hintergrund ist für Assistenztechnik nicht erreichbar. Enge Filter bleiben auch bei 200 % Zoom bedienbar."
+        },
+        {
+          "type": "extensionExample",
+          "name": null
+        }
+      ]
+    },
+    {
+      "slug": "bootstrap-pagination",
+      "title": "Pagination",
+      "pageType": "component",
+      "structureRole": "page",
+      "summary": "Seitennavigation für aufgeteilte Listen und Suchergebnisse.",
+      "skill": "arve-component-handbook",
+      "template": {
+        "overview": {},
+        "foundation": {},
+        "guide": {},
+        "layout": {},
+        "pattern": {},
+        "component": {
+          "usage": "Einsatz\n\nPagination teilt lange Listen in überschaubare Seiten. Sie zeigt die aktuelle Position und den Weg zurück. Bei wenigen Einträgen ist Nachladen oder eine vollständige Liste besser.",
+          "example": "Beispiel\n\nDas Beispiel zeigt Zurück, drei Seiten und Weiter.",
+          "anatomy": "Aufbau\n\npagination enthält page-item mit page-link. Die aktive Seite erhält active und aria-current=\"page\"; nicht verfügbare Schritte disabled. Die Anzahl der Seiten ist sichtbar oder über eine Zusammenfassung erklärt.\n\n„Zurück“ und „Weiter“ sind beschriftet, nicht nur durch Pfeile dargestellt.",
+          "states": "Zustände\n\nDie erste Seite deaktiviert „Zurück“, die letzte „Weiter“. Ein Seitenwechsel erhält die Filter und die Scrollposition sinnvoll. Ladezustände blockieren nicht die gesamte Navigation.",
+          "semantics": "Semantik\n\nDie Pagination ist ein nav-Landmark mit Namen. Jeder Link nennt sein Ziel („Seite 2“). Die aktuelle Seite ist nicht nur farblich markiert. Tastaturfokus bleibt nach dem Wechsel nachvollziehbar."
+        }
+      },
+      "blocks": [
+        {
+          "type": "text",
+          "name": "usage",
+          "text": "Einsatz Pagination teilt lange Listen in überschaubare Seiten. Sie zeigt die aktuelle Position und den Weg zurück. Bei wenigen Einträgen ist Nachladen oder eine vollständige Liste besser."
+        },
+        {
+          "type": "text",
+          "name": "example",
+          "text": "Beispiel Das Beispiel zeigt Zurück, drei Seiten und Weiter."
+        },
+        {
+          "type": "text",
+          "name": "anatomy",
+          "text": "Aufbau pagination  enthält  page-item  mit  page-link . Die aktive Seite erhält  active  und  aria-current=\"page\" ; nicht verfügbare Schritte  disabled . Die Anzahl der Seiten ist sichtbar oder über eine Zusammenfassung erklärt. „Zurück“ und „Weiter“ sind beschriftet, nicht nur durch Pfeile dargestellt."
+        },
+        {
+          "type": "text",
+          "name": "states",
+          "text": "Zustände Die erste Seite deaktiviert „Zurück“, die letzte „Weiter“. Ein Seitenwechsel erhält die Filter und die Scrollposition sinnvoll. Ladezustände blockieren nicht die gesamte Navigation."
+        },
+        {
+          "type": "text",
+          "name": "accessibility",
+          "text": "Semantik Die Pagination ist ein  nav -Landmark mit Namen. Jeder Link nennt sein Ziel („Seite 2“). Die aktuelle Seite ist nicht nur farblich markiert. Tastaturfokus bleibt nach dem Wechsel nachvollziehbar."
+        },
+        {
+          "type": "extensionExample",
+          "name": null
+        }
+      ]
+    },
+    {
+      "slug": "bootstrap-patterns",
+      "title": "UX-Patterns",
+      "pageType": "overview",
+      "structureRole": "chapter",
+      "chapterRole": "pattern",
+      "summary": "Wiederkehrende Aufgaben mit Bootstrap-Komponenten.",
+      "skill": null,
+      "template": {
+        "notes": "list\n\nÜbersicht Formulare und Validierung Suchen und Filtern Feedback und Rückmeldung Navigation",
+        "overview": {
+          "purpose": "UX-Patterns Patterns verbinden mehrere Komponenten zu einer Aufgabe. Sie beschreiben den Ablauf, typische Zustände und die Prüfpunkte, nicht eine fertige Implementierung.",
+          "start": "",
+          "examples": "",
+          "boundaries": "",
+          "sources": ""
+        },
+        "foundation": {},
+        "guide": {},
+        "layout": {},
+        "pattern": {},
+        "component": {}
+      },
+      "blocks": []
+    },
+    {
+      "slug": "bootstrap-placeholders",
+      "title": "Placeholders",
+      "pageType": "component",
+      "structureRole": "page",
+      "summary": "Ladeplatzhalter, die die spätere Struktur zeigen.",
+      "skill": "arve-component-handbook",
+      "template": {
+        "overview": {},
+        "foundation": {},
+        "guide": {},
+        "layout": {},
+        "pattern": {},
+        "component": {
+          "usage": "Einsatz\n\nPlaceholders überbrücken kurze Ladezeiten und zeigen die erwartete Struktur. Sie ersetzen keinen Fortschritt bei langen Vorgängen und keine Fehlermeldung.",
+          "example": "Beispiel\n\nDas Beispiel zeigt eine Karte mit Platzhalterzeilen und eine Ladeanzeige.",
+          "anatomy": "Aufbau\n\nplaceholder erzeugt die animierte Fläche, placeholder-glow oder placeholder-wave die Bewegung. Die Platzhalterbreite entspricht ungefähr dem späteren Inhalt.",
+          "states": "Zustände\n\nNach dem Laden verschwinden die Platzhalter ohne Layoutsprung. Bei reduzierter Bewegung bleibt eine ruhige Fläche. Ein Timeout führt zu einer Fehlermeldung mit Wiederholung.",
+          "semantics": "Ankündigung\n\nDer Ladezustand wird per Text angekündigt (role=\"status\"), nicht nur visuell. Platzhalter sind dekorativ und erhalten aria-hidden. Der Fokus springt nicht."
+        }
+      },
+      "blocks": [
+        {
+          "type": "text",
+          "name": "usage",
+          "text": "Einsatz Placeholders überbrücken kurze Ladezeiten und zeigen die erwartete Struktur. Sie ersetzen keinen Fortschritt bei langen Vorgängen und keine Fehlermeldung."
+        },
+        {
+          "type": "text",
+          "name": "example",
+          "text": "Beispiel Das Beispiel zeigt eine Karte mit Platzhalterzeilen und eine Ladeanzeige."
+        },
+        {
+          "type": "text",
+          "name": "anatomy",
+          "text": "Aufbau placeholder  erzeugt die animierte Fläche,  placeholder-glow  oder  placeholder-wave  die Bewegung. Die Platzhalterbreite entspricht ungefähr dem späteren Inhalt."
+        },
+        {
+          "type": "text",
+          "name": "states",
+          "text": "Zustände Nach dem Laden verschwinden die Platzhalter ohne Layoutsprung. Bei reduzierter Bewegung bleibt eine ruhige Fläche. Ein Timeout führt zu einer Fehlermeldung mit Wiederholung."
+        },
+        {
+          "type": "text",
+          "name": "accessibility",
+          "text": "Ankündigung Der Ladezustand wird per Text angekündigt ( role=\"status\" ), nicht nur visuell. Platzhalter sind dekorativ und erhalten  aria-hidden . Der Fokus springt nicht."
+        },
+        {
+          "type": "extensionExample",
+          "name": null
+        }
+      ]
+    },
+    {
+      "slug": "bootstrap-popovers",
+      "title": "Popovers",
+      "pageType": "component",
+      "structureRole": "page",
+      "summary": "Kurzinfo oder kleine Auswahl an einem Auslöser.",
+      "skill": "arve-component-handbook",
+      "template": {
+        "overview": {},
+        "foundation": {},
+        "guide": {},
+        "layout": {},
+        "pattern": {},
+        "component": {
+          "usage": "Einsatz\n\nEin Popover zeigt ergänzende Information oder eine kleine Auswahl. Für reinen Hinweistext ist ein Tooltip leichter; für eine Entscheidung ein Modal.",
+          "example": "Beispiel\n\nDas Beispiel zeigt ein Popover mit Titel und Text an einer Schaltfläche.",
+          "anatomy": "Aufbau\n\nDer Auslöser trägt data-bs-toggle=\"popover\" und einen Titel. Der Inhalt ist kurz und lesbar; Interaktionen im Popover bleiben einfach. Popovers brauchen eine Initialisierung per JavaScript.",
+          "states": "Zustände\n\nDas Popover schliesst bei Esc oder Klick ausserhalb. Der Fokus bleibt beim Auslöser, sofern der Inhalt nicht interaktiv ist. Bei Platzmangel wird es innerhalb des Viewports positioniert.",
+          "semantics": "Bedienung\n\nDer Auslöser ist per Tastatur erreichbar; der Inhalt wird bei Fokus geöffnet oder angekündigt. Rein informative Popovers dürfen nicht die einzige Quelle wichtiger Information sein."
+        }
+      },
+      "blocks": [
+        {
+          "type": "text",
+          "name": "usage",
+          "text": "Einsatz Ein Popover zeigt ergänzende Information oder eine kleine Auswahl. Für reinen Hinweistext ist ein Tooltip leichter; für eine Entscheidung ein Modal."
+        },
+        {
+          "type": "text",
+          "name": "example",
+          "text": "Beispiel Das Beispiel zeigt ein Popover mit Titel und Text an einer Schaltfläche."
+        },
+        {
+          "type": "text",
+          "name": "anatomy",
+          "text": "Aufbau Der Auslöser trägt  data-bs-toggle=\"popover\"  und einen Titel. Der Inhalt ist kurz und lesbar; Interaktionen im Popover bleiben einfach. Popovers brauchen eine Initialisierung per JavaScript."
+        },
+        {
+          "type": "text",
+          "name": "states",
+          "text": "Zustände Das Popover schliesst bei Esc oder Klick ausserhalb. Der Fokus bleibt beim Auslöser, sofern der Inhalt nicht interaktiv ist. Bei Platzmangel wird es innerhalb des Viewports positioniert."
+        },
+        {
+          "type": "text",
+          "name": "accessibility",
+          "text": "Bedienung Der Auslöser ist per Tastatur erreichbar; der Inhalt wird bei Fokus geöffnet oder angekündigt. Rein informative Popovers dürfen nicht die einzige Quelle wichtiger Information sein."
+        },
+        {
+          "type": "extensionExample",
+          "name": null
+        }
+      ]
+    },
+    {
+      "slug": "bootstrap-progress",
+      "title": "Progress",
+      "pageType": "component",
+      "structureRole": "page",
+      "summary": "Fortschritt eines längeren Vorgangs.",
+      "skill": "arve-component-handbook",
+      "template": {
+        "overview": {},
+        "foundation": {},
+        "guide": {},
+        "layout": {},
+        "pattern": {},
+        "component": {
+          "usage": "Einsatz\n\nProgress zeigt den Fortschritt eines Vorgangs mit bekanntem Umfang. Bei unbekannter Dauer ist ein Spinner oder eine unbestimmte Anzeige passender.",
+          "example": "Beispiel\n\nDas Beispiel zeigt einen beschrifteten Fortschritt und eine gestapelte Variante.",
+          "anatomy": "Aufbau\n\nprogress enthält progress-bar mit aria-valuenow, aria-valuemin und aria-valuemax. Die sichtbare Beschriftung nennt den Wert oder den Schritt.",
+          "states": "Zustände\n\nDer Wert aktualisiert sich ohne Layoutsprung. Bei Abschluss erscheint ein Ergebnis, nicht nur 100 %. Fehler brechen den Fortschritt sichtbar ab und bieten Wiederholung.",
+          "semantics": "Ankündigung\n\nDer Fortschritt ist ein progressbar-Rollenbild mit Wert. Häufige Updates werden nicht bei jedem Prozentpunkt vorgelesen. Ein Status-Text beschreibt den aktuellen Schritt."
+        }
+      },
+      "blocks": [
+        {
+          "type": "text",
+          "name": "usage",
+          "text": "Einsatz Progress zeigt den Fortschritt eines Vorgangs mit bekanntem Umfang. Bei unbekannter Dauer ist ein Spinner oder eine unbestimmte Anzeige passender."
+        },
+        {
+          "type": "text",
+          "name": "example",
+          "text": "Beispiel Das Beispiel zeigt einen beschrifteten Fortschritt und eine gestapelte Variante."
+        },
+        {
+          "type": "text",
+          "name": "anatomy",
+          "text": "Aufbau progress  enthält  progress-bar  mit  aria-valuenow ,  aria-valuemin  und  aria-valuemax . Die sichtbare Beschriftung nennt den Wert oder den Schritt."
+        },
+        {
+          "type": "text",
+          "name": "states",
+          "text": "Zustände Der Wert aktualisiert sich ohne Layoutsprung. Bei Abschluss erscheint ein Ergebnis, nicht nur 100 %. Fehler brechen den Fortschritt sichtbar ab und bieten Wiederholung."
+        },
+        {
+          "type": "text",
+          "name": "accessibility",
+          "text": "Ankündigung Der Fortschritt ist ein  progressbar -Rollenbild mit Wert. Häufige Updates werden nicht bei jedem Prozentpunkt vorgelesen. Ein Status-Text beschreibt den aktuellen Schritt."
+        },
+        {
+          "type": "extensionExample",
+          "name": null
+        }
+      ]
+    },
+    {
+      "slug": "bootstrap-range",
+      "title": "Range",
+      "pageType": "component",
+      "structureRole": "page",
+      "summary": "Wertauswahl auf einer Skala mit sichtbarem Wert.",
+      "skill": "arve-component-handbook",
+      "template": {
+        "overview": {},
+        "foundation": {},
+        "guide": {},
+        "layout": {},
+        "pattern": {},
+        "component": {
+          "usage": "Einsatz\n\nEin Range eignet sich für eine grobe, kontinuierliche Auswahl. Für exakte Werte ist ein Zahlenfeld besser; für wenige Stufen Radios oder ein Select.",
+          "example": "Beispiel\n\nDas Beispiel zeigt einen Bereich von 0 bis 100 mit sichtbarem Wert.",
+          "anatomy": "Aufbau\n\nform-range erzeugt den Regler. min, max, step und value definieren den Bereich. Die Beschriftung nennt Zweck und Einheit; der aktuelle Wert steht sichtbar daneben.",
+          "states": "Zustände\n\nDer Wert aktualisiert sich beim Ziehen und per Tastatur. Deaktivierte Regler bleiben lesbar. Fehlerhafte Bereiche werden im Text erklärt, nicht nur farblich.",
+          "semantics": "Bedienung\n\nPfeiltasten ändern den Wert, Home/End springen an die Grenzen. aria-valuetext kann den Wert verständlich machen. Der Fokusring bleibt sichtbar."
+        }
+      },
+      "blocks": [
+        {
+          "type": "text",
+          "name": "usage",
+          "text": "Einsatz Ein Range eignet sich für eine grobe, kontinuierliche Auswahl. Für exakte Werte ist ein Zahlenfeld besser; für wenige Stufen Radios oder ein Select."
+        },
+        {
+          "type": "text",
+          "name": "example",
+          "text": "Beispiel Das Beispiel zeigt einen Bereich von 0 bis 100 mit sichtbarem Wert."
+        },
+        {
+          "type": "text",
+          "name": "anatomy",
+          "text": "Aufbau form-range  erzeugt den Regler.  min ,  max ,  step  und  value  definieren den Bereich. Die Beschriftung nennt Zweck und Einheit; der aktuelle Wert steht sichtbar daneben."
+        },
+        {
+          "type": "text",
+          "name": "states",
+          "text": "Zustände Der Wert aktualisiert sich beim Ziehen und per Tastatur. Deaktivierte Regler bleiben lesbar. Fehlerhafte Bereiche werden im Text erklärt, nicht nur farblich."
+        },
+        {
+          "type": "text",
+          "name": "accessibility",
+          "text": "Bedienung Pfeiltasten ändern den Wert, Home/End springen an die Grenzen.  aria-valuetext  kann den Wert verständlich machen. Der Fokusring bleibt sichtbar."
+        },
+        {
+          "type": "extensionExample",
+          "name": null
+        }
+      ]
+    },
+    {
+      "slug": "bootstrap-scrollspy",
+      "title": "Scrollspy",
+      "pageType": "component",
+      "structureRole": "page",
+      "summary": "Navigation, die den sichtbaren Abschnitt hervorhebt.",
+      "skill": "arve-component-handbook",
+      "template": {
+        "overview": {},
+        "foundation": {},
+        "guide": {},
+        "layout": {},
+        "pattern": {},
+        "component": {
+          "usage": "Einsatz\n\nScrollspy markiert beim Scrollen den aktuellen Abschnitt in einer Inhaltsnavigation. Sinnvoll bei langen Dokumenten mit klaren Abschnitten; nicht bei kurzen Seiten.",
+          "example": "Beispiel\n\nDas Beispiel zeigt eine Navigation neben einem scrollbaren Textbereich.",
+          "anatomy": "Aufbau\n\nDie Navigation verlinkt echte Abschnitts-IDs (href=\"#…\"). data-bs-spy=\"scroll\" beobachtet den Scrollcontainer, data-bs-target verweist auf die Navigation. scroll-margin-top hält Sprungziele frei.",
+          "states": "Zustände\n\nDer aktive Link erhält active und aria-current=\"true\". Ohne JavaScript bleiben die Links als Sprungmarken nutzbar. Die Auswahl springt nicht bei jedem Pixel.",
+          "semantics": "Bedienung\n\nDie Navigation ist ein nav-Landmark mit Namen. Der aktive Abschnitt ist nicht nur farblich markiert. Tastaturfokus und Scrollposition bleiben nach einem Sprung nachvollziehbar."
+        }
+      },
+      "blocks": [
+        {
+          "type": "text",
+          "name": "usage",
+          "text": "Einsatz Scrollspy markiert beim Scrollen den aktuellen Abschnitt in einer Inhaltsnavigation. Sinnvoll bei langen Dokumenten mit klaren Abschnitten; nicht bei kurzen Seiten."
+        },
+        {
+          "type": "text",
+          "name": "example",
+          "text": "Beispiel Das Beispiel zeigt eine Navigation neben einem scrollbaren Textbereich."
+        },
+        {
+          "type": "text",
+          "name": "anatomy",
+          "text": "Aufbau Die Navigation verlinkt echte Abschnitts-IDs ( href=\"#…\" ).  data-bs-spy=\"scroll\"  beobachtet den Scrollcontainer,  data-bs-target  verweist auf die Navigation.  scroll-margin-top  hält Sprungziele frei."
+        },
+        {
+          "type": "text",
+          "name": "states",
+          "text": "Zustände Der aktive Link erhält  active  und  aria-current=\"true\" . Ohne JavaScript bleiben die Links als Sprungmarken nutzbar. Die Auswahl springt nicht bei jedem Pixel."
+        },
+        {
+          "type": "text",
+          "name": "accessibility",
+          "text": "Bedienung Die Navigation ist ein  nav -Landmark mit Namen. Der aktive Abschnitt ist nicht nur farblich markiert. Tastaturfokus und Scrollposition bleiben nach einem Sprung nachvollziehbar."
+        },
+        {
+          "type": "extensionExample",
+          "name": null
+        }
+      ]
+    },
+    {
+      "slug": "bootstrap-seitenlayout",
+      "title": "Seitenlayout",
+      "pageType": "layout",
+      "structureRole": "page",
+      "summary": "Kopfbereich, Hauptinhalt und sekundäre Bereiche einer Seite.",
+      "skill": "arve-page-layouts-handbook",
+      "template": {
+        "notes": "accessibility\n\nStruktur header , main , nav und footer strukturieren die Seite. Es gibt genau ein main . Skip-Links führen direkt zum Inhalt. Die Fokusreihenfolge folgt der sichtbaren Reihenfolge.",
+        "overview": {},
+        "foundation": {},
+        "guide": {},
+        "layout": {
+          "purpose": "Einsatz Das Seitenlayout legt fest, wo Navigation, Hauptinhalt und ergänzende Bereiche liegen. Es gilt für alle Seiten eines Typs und bleibt beim Wechsel stabil.",
+          "regions": "Bereiche Kopfbereich mit Marke und Hauptnavigation, auf jeder Seite gleich. Hauptinhalt mit einer h1 und der primären Aufgabe. Optionaler sekundärer Bereich für Filter, Metadaten oder Verlauf. Fussbereich für rechtliche Hinweise und seltene Links.\n\nUmbruch Der sekundäre Bereich wandert unter den Hauptinhalt, bevor er den Hauptinhalt verdrängt. Die Navigation wird unterhalb von lg klappbar. Der Hauptinhalt bleibt zuerst lesbar; nichts Wichtiges steht ausschliesslich in der Seitenleiste.",
+          "grid": "",
+          "responsive": "",
+          "accessibility": ""
+        },
+        "pattern": {},
+        "component": {}
+      },
+      "blocks": []
+    },
+    {
+      "slug": "bootstrap-select",
+      "title": "Select",
+      "pageType": "component",
+      "structureRole": "page",
+      "summary": "Auswahllisten für kurze, bekannte Optionsmengen.",
+      "skill": "arve-component-handbook",
+      "template": {
+        "overview": {},
+        "foundation": {},
+        "guide": {},
+        "layout": {},
+        "pattern": {},
+        "component": {
+          "usage": "Einsatz\n\nEin Select ist sinnvoll bei einer überschaubaren, festen Optionsmenge. Bei vielen Optionen oder Suche ist ein Kombinationsfeld besser; bei wenigen gleichrangigen Optionen können Radios klarer sein.",
+          "example": "Beispiel\n\nDas Beispiel zeigt Standardgrösse, grosse Auswahl und den deaktivierten Zustand.",
+          "anatomy": "Aufbau\n\nform-select bringt den Pfeil und die Innenabstände mit. form-select-lg und form-select-sm ändern die Grösse. multiple erzeugt eine Mehrfachauswahl, die ohne zusätzliche Bedienhilfe oft schwer zu handhaben ist.\n\nDie erste Option ist entweder eine echte Auswahl oder eine Aufforderung („Bitte wählen“), nicht beides.",
+          "states": "Zustände\n\nDer leere Zustand bleibt sichtbar und wird nicht durch die erste Option vorweggenommen. disabled deaktiviert die gesamte Liste, einzelne option-Elemente können ebenfalls deaktiviert sein.\n\nValidierungszustände folgen dem Form Control: Fehlertext mit aria-describedby, keine reine Rotfärbung.",
+          "semantics": "Bedienung\n\nDie native Auswahl bleibt erhalten; eigene Div-Selects müssen Tastatur, Screenreader und mobile Auswahl nachbilden. Die Beschriftung ist mit dem Select verknüpft, die gewählte Option wird angesagt."
+        }
+      },
+      "blocks": [
+        {
+          "type": "text",
+          "name": "usage",
+          "text": "Einsatz Ein Select ist sinnvoll bei einer überschaubaren, festen Optionsmenge. Bei vielen Optionen oder Suche ist ein Kombinationsfeld besser; bei wenigen gleichrangigen Optionen können Radios klarer sein."
+        },
+        {
+          "type": "text",
+          "name": "example",
+          "text": "Beispiel Das Beispiel zeigt Standardgrösse, grosse Auswahl und den deaktivierten Zustand."
+        },
+        {
+          "type": "text",
+          "name": "anatomy",
+          "text": "Aufbau form-select  bringt den Pfeil und die Innenabstände mit.  form-select-lg  und  form-select-sm  ändern die Grösse.  multiple  erzeugt eine Mehrfachauswahl, die ohne zusätzliche Bedienhilfe oft schwer zu handhaben ist. Die erste Option ist entweder eine echte Auswahl oder eine Aufforderung („Bitte wählen“), nicht beides."
+        },
+        {
+          "type": "text",
+          "name": "states",
+          "text": "Zustände Der leere Zustand bleibt sichtbar und wird nicht durch die erste Option vorweggenommen.  disabled  deaktiviert die gesamte Liste, einzelne  option -Elemente können ebenfalls deaktiviert sein. Validierungszustände folgen dem Form Control: Fehlertext mit  aria-describedby , keine reine Rotfärbung."
+        },
+        {
+          "type": "text",
+          "name": "accessibility",
+          "text": "Bedienung Die native Auswahl bleibt erhalten; eigene Div-Selects müssen Tastatur, Screenreader und mobile Auswahl nachbilden. Die Beschriftung ist mit dem Select verknüpft, die gewählte Option wird angesagt."
+        },
+        {
+          "type": "extensionExample",
+          "name": null
+        }
+      ]
+    },
+    {
+      "slug": "bootstrap-spinners",
+      "title": "Spinners",
+      "pageType": "component",
+      "structureRole": "page",
+      "summary": "Kurze, unbestimmte Ladeanzeigen.",
+      "skill": "arve-component-handbook",
+      "template": {
+        "overview": {},
+        "foundation": {},
+        "guide": {},
+        "layout": {},
+        "pattern": {},
+        "component": {
+          "usage": "Einsatz\n\nEin Spinner zeigt einen kurzen, unbestimmten Ladevorgang. Bei bekanntem Fortschritt ist eine Progress-Anzeige besser; bei längeren Vorgängen braucht es zusätzlich Text.",
+          "example": "Beispiel\n\nDas Beispiel zeigt einen Spinner neben Text und einen kleinen Spinner in einer Schaltfläche.",
+          "anatomy": "Aufbau\n\nspinner-border oder spinner-grow erzeugen die Animation. visually-hidden liefert den Text für Assistenztechnik. Grössen werden über Utilities angepasst.",
+          "states": "Zustände\n\nDer Spinner erscheint nur, wenn tatsächlich geladen wird. Nach Erfolg oder Fehler verschwindet er. Bei reduzierter Bewegung ist die Animation ruhig oder statisch, der Text bleibt.",
+          "semantics": "Ankündigung\n\nDer Ladezustand wird als Text angekündigt (role=\"status\"). Ein Spinner allein ist keine Aussage. Der Fokus bleibt am auslösenden Element."
+        }
+      },
+      "blocks": [
+        {
+          "type": "text",
+          "name": "usage",
+          "text": "Einsatz Ein Spinner zeigt einen kurzen, unbestimmten Ladevorgang. Bei bekanntem Fortschritt ist eine Progress-Anzeige besser; bei längeren Vorgängen braucht es zusätzlich Text."
+        },
+        {
+          "type": "text",
+          "name": "example",
+          "text": "Beispiel Das Beispiel zeigt einen Spinner neben Text und einen kleinen Spinner in einer Schaltfläche."
+        },
+        {
+          "type": "text",
+          "name": "anatomy",
+          "text": "Aufbau spinner-border  oder  spinner-grow  erzeugen die Animation.  visually-hidden  liefert den Text für Assistenztechnik. Grössen werden über Utilities angepasst."
+        },
+        {
+          "type": "text",
+          "name": "states",
+          "text": "Zustände Der Spinner erscheint nur, wenn tatsächlich geladen wird. Nach Erfolg oder Fehler verschwindet er. Bei reduzierter Bewegung ist die Animation ruhig oder statisch, der Text bleibt."
+        },
+        {
+          "type": "text",
+          "name": "accessibility",
+          "text": "Ankündigung Der Ladezustand wird als Text angekündigt ( role=\"status\" ). Ein Spinner allein ist keine Aussage. Der Fokus bleibt am auslösenden Element."
+        },
+        {
+          "type": "extensionExample",
+          "name": null
+        }
+      ]
+    },
+    {
+      "slug": "bootstrap-suchen-filtern",
+      "title": "Suchen und Filtern",
+      "pageType": "pattern",
+      "structureRole": "page",
+      "summary": "Suchfeld, Filter und verständliche Ergebnisse ohne Treffer.",
+      "skill": "arve-pattern-handbook",
+      "template": {
+        "notes": "flow\n\nAblauf Suchfeld mit sichtbarem Label und klarer Reichweite (Titel, Inhalt, Nummer). Bei Bedarf sekundäre Filter, standardmässig eingeklappt. Ergebnisse zeigen Anzahl und aktive Filter. Kein Treffer: Suchbegriff nennen und Filter zurücksetzen anbieten.\n\naccessibility\n\nBarrierefreiheit Das Suchfeld ist typisiert ( search ) und beschriftet. Ergebnisänderungen werden höflich angekündigt, ohne den Fokus zu verschieben. Filter sind per Tastatur erreichbar, aktive Filter haben einen entfernbaren Namen.",
+        "overview": {},
+        "foundation": {},
+        "guide": {},
+        "layout": {},
+        "pattern": {
+          "task": "Aufgabe Eine Person findet einen Eintrag in einer grösseren Menge und erkennt, welche Filter aktiv sind. Suche und Filter wirken zusammen, ohne die Übersicht zu verlieren.",
+          "usage": "",
+          "flow": "",
+          "states": "Zustände Die Suche startet nach kurzer Eingabepause oder explizit; sie springt nicht bei jedem Zeichen. Ladezustand und Ergebnisanzahl sind sichtbar. Ein entfernter Filter aktualisiert die Ergebnisse ohne Seitenwechsel.",
+          "accessibility": ""
+        },
+        "component": {}
+      },
+      "blocks": []
+    },
+    {
+      "slug": "bootstrap-table",
+      "title": "Table",
+      "pageType": "component",
+      "structureRole": "page",
+      "summary": "Datentabellen mit Kopfzeile, Status und responsivem Überlauf.",
+      "skill": "arve-component-handbook",
+      "template": {
+        "overview": {},
+        "foundation": {},
+        "guide": {},
+        "layout": {},
+        "pattern": {},
+        "component": {
+          "usage": "Einsatz\n\nTabellen eignen sich für vergleichbare Datensätze mit mehreren Merkmalen. Für einfache Listen genügen Listen; für Kartenansichten auf kleinen Bildschirmen braucht es eine bewusste Alternative.",
+          "example": "Beispiel\n\nDas Beispiel zeigt eine responsive Tabelle mit Statusmarken und Beträgen.",
+          "anatomy": "Aufbau\n\ntable setzt Zellabstände und Rahmen, thead/tbody strukturieren, caption benennt die Tabelle. table-striped erleichtert das Zeilenlesen, table-hover zeigt die Zeile unter dem Zeiger, align-middle richtet Zellinhalte aus.\n\nZahlen werden rechtsbündig dargestellt. Die Kopfzeile bleibt bei langen Tabellen sinnvoll erreichbar.",
+          "states": "Responsivität\n\ntable-responsive erlaubt horizontales Scrollen innerhalb der Tabelle. Das ist besser als abgeschnittene Spalten, aber keine mobile Lösung: Bei vielen Spalten braucht es eine reduzierte Ansicht oder eine Detailseite.\n\nLeere Tabellen zeigen eine Erklärung und den nächsten Schritt, nicht nur eine leere Fläche.",
+          "semantics": "Semantik\n\nEchte Tabellen verwenden table, th und scope. Klickbare Zeilen enthalten einen echten Link. Sortierung wird über aria-sort angekündigt und per Tastatur auslösbar."
+        }
+      },
+      "blocks": [
+        {
+          "type": "text",
+          "name": "usage",
+          "text": "Einsatz Tabellen eignen sich für vergleichbare Datensätze mit mehreren Merkmalen. Für einfache Listen genügen Listen; für Kartenansichten auf kleinen Bildschirmen braucht es eine bewusste Alternative."
+        },
+        {
+          "type": "text",
+          "name": "example",
+          "text": "Beispiel Das Beispiel zeigt eine responsive Tabelle mit Statusmarken und Beträgen."
+        },
+        {
+          "type": "text",
+          "name": "anatomy",
+          "text": "Aufbau table  setzt Zellabstände und Rahmen,  thead / tbody  strukturieren,  caption  benennt die Tabelle.  table-striped  erleichtert das Zeilenlesen,  table-hover  zeigt die Zeile unter dem Zeiger,  align-middle  richtet Zellinhalte aus. Zahlen werden rechtsbündig dargestellt. Die Kopfzeile bleibt bei langen Tabellen sinnvoll erreichbar."
+        },
+        {
+          "type": "text",
+          "name": "states",
+          "text": "Responsivität table-responsive  erlaubt horizontales Scrollen innerhalb der Tabelle. Das ist besser als abgeschnittene Spalten, aber keine mobile Lösung: Bei vielen Spalten braucht es eine reduzierte Ansicht oder eine Detailseite. Leere Tabellen zeigen eine Erklärung und den nächsten Schritt, nicht nur eine leere Fläche."
+        },
+        {
+          "type": "text",
+          "name": "accessibility",
+          "text": "Semantik Echte Tabellen verwenden  table ,  th  und  scope . Klickbare Zeilen enthalten einen echten Link. Sortierung wird über  aria-sort  angekündigt und per Tastatur auslösbar."
+        },
+        {
+          "type": "extensionExample",
+          "name": null
+        }
+      ]
+    },
+    {
+      "slug": "bootstrap-toast",
+      "title": "Toast",
+      "pageType": "component",
+      "structureRole": "page",
+      "summary": "Kurze, nicht blockierende Rückmeldung nach einer Aktion.",
+      "skill": "arve-component-handbook",
+      "template": {
+        "overview": {},
+        "foundation": {},
+        "guide": {},
+        "layout": {},
+        "pattern": {},
+        "component": {
+          "usage": "Einsatz\n\nEin Toast bestätigt eine abgeschlossene Aktion, ohne den Ablauf zu unterbrechen. Er ist kein Ersatz für eine Fehlermeldung im Formular und nicht der einzige Ort für ein wichtiges Ergebnis.",
+          "example": "Beispiel\n\nDas Beispiel zeigt eine Bestätigung nach dem Klick auf die Schaltfläche.",
+          "anatomy": "Aufbau\n\nDer Toast enthält eine kurze Aussage und optional eine Schliessen-Schaltfläche. toast-container stapelt mehrere Meldungen. autohide mit delay ist für Bestätigungen üblich; Fehler bleiben stehen.\n\nDie Position ist konsistent, üblicherweise unten rechts oder unten mittig auf kleinen Bildschirmen.",
+          "states": "Verhalten\n\nEin Toast verschwindet nach etwa fünf Sekunden, kann aber geschlossen werden. Bei prefers-reduced-motion erscheint er ohne Animation. Mehrere Toasts überdecken keine Bedienelemente dauerhaft.",
+          "semantics": "Ankündigung\n\nrole=\"status\" mit aria-live=\"polite\" für Bestätigungen; role=\"alert\" nur für dringende Fehler. Der Text ist ohne Farbe verständlich. Der Fokus wird nicht in den Toast verschoben."
+        }
+      },
+      "blocks": [
+        {
+          "type": "text",
+          "name": "usage",
+          "text": "Einsatz Ein Toast bestätigt eine abgeschlossene Aktion, ohne den Ablauf zu unterbrechen. Er ist kein Ersatz für eine Fehlermeldung im Formular und nicht der einzige Ort für ein wichtiges Ergebnis."
+        },
+        {
+          "type": "text",
+          "name": "example",
+          "text": "Beispiel Das Beispiel zeigt eine Bestätigung nach dem Klick auf die Schaltfläche."
+        },
+        {
+          "type": "text",
+          "name": "anatomy",
+          "text": "Aufbau Der Toast enthält eine kurze Aussage und optional eine Schliessen-Schaltfläche.  toast-container  stapelt mehrere Meldungen.  autohide  mit  delay  ist für Bestätigungen üblich; Fehler bleiben stehen. Die Position ist konsistent, üblicherweise unten rechts oder unten mittig auf kleinen Bildschirmen."
+        },
+        {
+          "type": "text",
+          "name": "states",
+          "text": "Verhalten Ein Toast verschwindet nach etwa fünf Sekunden, kann aber geschlossen werden. Bei  prefers-reduced-motion  erscheint er ohne Animation. Mehrere Toasts überdecken keine Bedienelemente dauerhaft."
+        },
+        {
+          "type": "text",
+          "name": "accessibility",
+          "text": "Ankündigung role=\"status\"  mit  aria-live=\"polite\"  für Bestätigungen;  role=\"alert\"  nur für dringende Fehler. Der Text ist ohne Farbe verständlich. Der Fokus wird nicht in den Toast verschoben."
+        },
+        {
+          "type": "extensionExample",
+          "name": null
+        }
+      ]
+    },
+    {
+      "slug": "bootstrap-tooltips",
+      "title": "Tooltips",
+      "pageType": "component",
+      "structureRole": "page",
+      "summary": "Kurze Hinweise zu einem Element bei Fokus oder Hover.",
+      "skill": "arve-component-handbook",
+      "template": {
+        "overview": {},
+        "foundation": {},
+        "guide": {},
+        "layout": {},
+        "pattern": {},
+        "component": {
+          "usage": "Einsatz\n\nEin Tooltip erklärt ein Symbol oder eine knappe Beschriftung. Er ist keine Quelle für notwendige Information und kein Ort für längere Texte.",
+          "example": "Beispiel\n\nDas Beispiel zeigt Tooltips an zwei Schaltflächen.",
+          "anatomy": "Aufbau\n\ndata-bs-toggle=\"tooltip\" und title liefern den Text. Tooltips brauchen eine Initialisierung per JavaScript. Auf Touchgeräten sind sie oft nicht erreichbar; dort braucht es eine sichtbare Alternative.",
+          "states": "Zustände\n\nDer Tooltip erscheint bei Fokus und Hover, verschwindet bei Esc. Er verdeckt den Auslöser nicht und bleibt im Viewport. Bei reduzierter Bewegung erscheint er ohne Animation.",
+          "semantics": "Bedienung\n\nDer Auslöser ist per Tastatur erreichbar und hat einen zugänglichen Namen. Der Tooltip-Text wird nicht doppelt vorgelesen. Für Pflichtinformationen ist ein sichtbarer Text die richtige Wahl."
+        }
+      },
+      "blocks": [
+        {
+          "type": "text",
+          "name": "usage",
+          "text": "Einsatz Ein Tooltip erklärt ein Symbol oder eine knappe Beschriftung. Er ist keine Quelle für notwendige Information und kein Ort für längere Texte."
+        },
+        {
+          "type": "text",
+          "name": "example",
+          "text": "Beispiel Das Beispiel zeigt Tooltips an zwei Schaltflächen."
+        },
+        {
+          "type": "text",
+          "name": "anatomy",
+          "text": "Aufbau data-bs-toggle=\"tooltip\"  und  title  liefern den Text. Tooltips brauchen eine Initialisierung per JavaScript. Auf Touchgeräten sind sie oft nicht erreichbar; dort braucht es eine sichtbare Alternative."
+        },
+        {
+          "type": "text",
+          "name": "states",
+          "text": "Zustände Der Tooltip erscheint bei Fokus und Hover, verschwindet bei Esc. Er verdeckt den Auslöser nicht und bleibt im Viewport. Bei reduzierter Bewegung erscheint er ohne Animation."
+        },
+        {
+          "type": "text",
+          "name": "accessibility",
+          "text": "Bedienung Der Auslöser ist per Tastatur erreichbar und hat einen zugänglichen Namen. Der Tooltip-Text wird nicht doppelt vorgelesen. Für Pflichtinformationen ist ein sichtbarer Text die richtige Wahl."
+        },
+        {
+          "type": "extensionExample",
+          "name": null
+        }
+      ]
+    },
+    {
+      "slug": "bootstrap-typografie",
+      "title": "Typografie",
+      "pageType": "foundation",
+      "structureRole": "page",
+      "summary": "Schriftstapel, Grössen, Gewichte und Zeilenabstände der Standardtypografie.",
+      "skill": "arve-typography-handbook",
+      "template": {
+        "notes": "stack\n\nSchriftstapel Bootstrap verwendet die Systemschriften des Geräts: system-ui , -apple-system , Segoe UI , Roboto , Helvetica Neue , Noto Sans , Arial und Emoji-Schriften. Es wird keine Schriftdatei mitgeliefert. Das hält die Ladezeit tief, führt aber zu sichtbaren Unterschieden zwischen Windows, macOS, Android und Linux. Für Markenauftritte ist eine eigene Schrift möglich, dann müssen Metrik, Lizenz und Ladeverhalten geprüft werden.\n\nscale\n\nGrössen Grundgrösse: 1rem (16 px bei Standardroot), Zeilenhöhe 1.5 . h1 bis h6 : 2.5, 2, 1.75, 1.5, 1.25 und 1 rem ab 1200 px Breite; darunter skalieren die Überschriften mit calc() und Viewportbreite. display-1 bis display-6 : 5, 4.5, 4, 3.5, 3 und 2.5 rem ab 1200 px. lead : 1.25 rem mit Gewicht 300; small : 0.875 em.\n\nweights\n\nGewichte und Auszeichnung Die Utilities fw-light , fw-normal , fw-medium , fw-semibold und fw-bold bilden 300 bis 700 ab. Fett ist eine Betonung, keine Hierarchie: Überschriften erhalten ihre Ordnung über Grösse und Position. Zeilenumbruch und Lesbarkeit hängen stärker an Zeilenlänge und Abstand als an zusätzlichen Gewichten. Fliesstext bleibt bei 1.5 Zeilenhöhe.\n\nhelpers\n\nText-Utilities text-body-secondary schwächt Nebentext ab, text-body-tertiary noch stärker; beide müssen den Kontrast bestehen. text-truncate kürzt einzeilig und braucht zusätzlich einen zugänglichen Volltext, etwa über title oder eine Detailansicht. text-break verhindert Überlauf langer Wörter, text-nowrap verhindert Umbrüche – Letzteres nur für kurze Beschriftungen verwenden.\n\nchecks\n\nPrüfkriterien Überschriftenfolge ohne ausgelassene Ebenen; das Aussehen darf nicht die Semantik ersetzen. Keine Schrift unter 14 px für Fliesstext. Zeilenlänge im Lesetext ungefähr 45 bis 75 Zeichen. Vergrösserung auf 200 % ohne abgeschnittene Inhalte.",
+        "overview": {},
+        "foundation": {
+          "purpose": "",
+          "roles": "",
+          "source": "",
+          "accessibility": ""
+        },
+        "guide": {},
+        "layout": {},
+        "pattern": {},
+        "component": {}
+      },
+      "blocks": []
+    },
+    {
+      "slug": "bootstrap-uebersicht",
+      "title": "Bootstrap",
+      "pageType": "overview",
+      "structureRole": "home",
+      "summary": "Zweites Referenzsystem: Bootstrap 5.3.9 ohne UI Contracts, mit gebündelten Beispielen.",
+      "skill": null,
+      "template": {
+        "notes": "boundaries\n\nGrenzen Die Dokumentation ist eine Referenz, keine Freigabe für jeden Einsatz. Eigene Themes, fremde Komponenten und projektspezifische Regeln brauchen eine eigene Prüfung. Bootstrap-Icons sind ein separates Paket.",
+        "overview": {
+          "purpose": "Bootstrap als zweites System Dieses Handbuch dokumentiert Bootstrap 5.3.9 parallel zu shadcn. Es zeigt, dass Arve mehrere Design-Systeme mit eigenen Inhalten, Beispielen und Löschwegen führen kann. Bewusst ohne UI Contracts : Es gibt keine Contract-Dateien und keine Revisionsbindung. Die Seiten beschreiben Bedeutung und Verhalten direkt.\n\nEinstieg Grundlagen – Herkunft, Version und Geltungsbereich. Farben , Typografie und Abstände . Komponenten – 30 dokumentierte Bausteine mit Beispielen. Formulare und Validierung als durchgehendes Pattern.",
+          "start": "",
+          "examples": "Beispiele Die Beispiele laufen aus dem Paket dev.arve.bootstrap-examples@1.0.0 und werden offline ausgeliefert. Jede Komponentenseite bindet genau einen Eintrag; ohne erreichbare Beispielorigin bleibt die Textalternative sichtbar.",
+          "boundaries": "",
+          "sources": ""
+        },
+        "foundation": {},
+        "guide": {},
+        "layout": {},
+        "pattern": {},
+        "component": {}
+      },
+      "blocks": []
+    }
+  ]
+}

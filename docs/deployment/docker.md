@@ -94,7 +94,7 @@ services:
 
 `ARVE_EXTENSION_PACKAGES` kann mehrere, doppelpunktgetrennte Verzeichnisse nennen. Jedes Verzeichnis enthält `<paket-id>/<version>/manifest.json`. Das Manifestformat und die Header-Regeln für die Beispiel-Origin stehen in [Externe Beispiele](../contracts/external-examples.md). Fehlt ein gepinntes Paket, bleibt die gespeicherte Textalternative sichtbar; es gibt keinen Latest-Fallback.
 
-Die mitgelieferten Referenzen `dev.arve.shadcn-examples@1.0.0` (69 shadcn-Beispiele, Port 3022) und `dev.arve.bootstrap-examples@1.0.0` (14 Bootstrap-Beispiele, Port 3023) laufen als separate Container. Der Release-Workflow veröffentlicht sie zusätzlich als `ghcr.io/benjamindamm/arve-shadcn-examples` und `-bootstrap-examples` (sowie auf Docker Hub). Lokal bauen:
+Die mitgelieferten Referenzen `dev.arve.shadcn-examples@1.0.0` (69 shadcn-Beispiele, Port 3022) und `dev.arve.bootstrap-examples@1.0.0` (30 Bootstrap-Beispiele, Port 3023) laufen als separate Container. Der Release-Workflow veröffentlicht sie zusätzlich als `ghcr.io/benjamindamm/arve-shadcn-examples` und `-bootstrap-examples` (sowie auf Docker Hub). Lokal bauen:
 
 ```sh
 docker compose -f compose.examples.yaml up --build

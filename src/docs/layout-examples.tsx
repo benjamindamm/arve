@@ -2,33 +2,33 @@ import {SiteAnchor as Link} from './site-anchor'
 
 import { layoutExamples } from './layout-metadata'
 
-export function LayoutExamples() {
+export function LayoutExamples({system}:{system?:string}) {
   return (
     <section className="layout-example-list" aria-labelledby="seitentypen">
       <h2 id="seitentypen">Seitentypen</h2>
       <ul className="component-index">
         {layoutExamples.map(({ id, title, description }) => (
-          <li key={id}><Link href={'/systems/shadcn/layout/beispiele/' + id}><strong>{title}</strong><span> · {description}</span></Link></li>
+          <li key={id}><Link href={`/systems/${system}/layout/beispiele/${id}`}><strong>{title}</strong><span> · {description}</span></Link></li>
         ))}
       </ul>
     </section>
   )
 }
 
-export function LayoutExample({ id, embedded=false }: { id: string; embedded?:boolean }) {
+export function LayoutExample({ id, embedded=false, system }: { id: string; embedded?:boolean; system?:string }) {
   const example = layoutExamples.find((item) => item.id === id)
   if (!example) return null
   const Root=embedded?'div':'main'
   return (
     <Root className={embedded?'layout-example':'shell layout-example'} id={embedded?undefined:'inhalt'}>
       {!embedded&&<>
-      <Link href="/systems/shadcn/layout">← Layouts</Link>
+      <Link href={`/systems/${system}/layout`}>← Layouts</Link>
       <header>
         <h1>{example.title}</h1>
         <p>{example.description}</p>
         <nav aria-label="Seitentypen">
           {layoutExamples.map((item) => (
-            <Link key={item.id} href={'/systems/shadcn/layout/beispiele/' + item.id}
+            <Link key={item.id} href={`/systems/${system}/layout/beispiele/${item.id}`}
               aria-current={item.id === id ? 'page' : undefined} className={item.id === id ? 'system-button' : 'system-button outline'}>
               {item.title}
             </Link>

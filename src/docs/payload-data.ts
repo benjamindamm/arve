@@ -23,6 +23,9 @@ async function resolveExamples(payload: any, pages: any[]) {
 }
 
 export const payloadData: DocumentationData = {
+  async catalogueCategories() {
+    return (await (await getPayload({config})).find({collection: 'catalogue-categories' as any, depth: 0, pagination: false, sort: 'order'})).docs as any
+  },
   async systems() {
     return (await (await getPayload({ config })).find({ collection: 'design-systems', depth: 0, pagination: false, sort: 'name' })).docs
   },

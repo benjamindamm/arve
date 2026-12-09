@@ -7,6 +7,7 @@ import {documentationTree} from '../../../../docs/published-documentation'
 import {readSystem,relationId} from '../../../../docs/systems'
 import {documentationData} from '../../../../docs/documentation-data'
 import {SystemHomeTemplate} from '../../../../docs/system-home'
+import {guidanceForSystem} from '../../../../docs/global-guidance'
 
 export default async function SystemHome({params}:{params:Promise<{system:string}>}) {
   const {system:slug}=await params
@@ -14,5 +15,6 @@ export default async function SystemHome({params}:{params:Promise<{system:string
   if(!system||!documentation)notFound()
   const pages=await data.pages(system)
   const home=pages.find(page=>page.id===relationId(system.home))
-  return <EditorialPage componentRelease={componentReleaseOf(system)} as="section" className="shell system-home-editorial" externalLinks={externalSourcesOf(home)} editorial={editorialOf(home)}><SystemHomeTemplate system={system} home={home} pages={pages} entries={documentation.tree}/></EditorialPage>
+  if(!home)notFound()
+  return <EditorialPage componentRelease={componentReleaseOf(system)} as="section" className="shell system-home-editorial" externalLinks={externalSourcesOf(home)} editorial={editorialOf(home)}><SystemHomeTemplate system={system} home={home} pages={pages} entries={documentation.tree} guidance={guidanceForSystem(system)}/></EditorialPage>
 }

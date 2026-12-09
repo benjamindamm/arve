@@ -13,6 +13,8 @@ import { publicContent, readPublishedSection } from './component-pages'
 import { normalizeSearchMetadata, type SearchMetadata } from './search-metadata'
 import { layoutExamples } from './layout-metadata'
 import { searchDocuments, type SearchDocument } from './documentation-search'
+import { resolvePageAuthoringSkill } from './authoring-skill-binding'
+import {globalGuidance, guidancePath, guidanceSections} from './global-guidance'
 
 import { pageSections, snapshotOf } from './mcp-reads'
 
@@ -25,14 +27,17 @@ export type Entry = {
   path: string
   summary?: string
   pageType?: string
+  catalogue?: {group:string; description?:string|null; keywords?:string|null; shape?:string|null; category?:{key:string;title:string;hint?:string|null}|null}
   demo?: {key?: string|null; label?: string|null; variant?: string|null}
   children?: Entry[]
   kind: 'section' | 'layout-example' | 'component'
+  scope?: 'global' | 'system'
   guidance?: { scope: string; sourceBlock: string }
+  authoringSkill?: { skill: string | null; source: string }
   relatedGuidance?: { title: string; why: string; scope: string; read: NonNullable<Entry['matchedSection']> }[]
   pattern?: { id: string; status: 'candidate'; scope: string; observations: string }
   matchedSection?: { tool: 'get_documentation_section'; arguments: { system: string; section: string; snapshot: string; sectionId: string; offset: number; limit: number } }
-  retrieval?: { tool: 'get_component_page' | 'get_documentation_page'; arguments: { system: string; component?: string; section?: string; example?: string } }
+  retrieval?: { tool: 'get_component_page' | 'get_documentation_page' | 'get_global_guidance'; arguments: { system?: string; component?: string; section?: string; example?: string; slug?: string } }
 }
 
 const metadataForPage = (page: any): SearchMetadata => {
@@ -45,11 +50,13 @@ export async function documentationTree(system: string) {
 
   const data = await documentationData()
   const docs = await data.pages(designSystem)
+  const categories = await data.catalogueCategories()
+  const categoryById = new Map(categories.map(category => [category.id, category]))
   const moduleState = await data.moduleState(designSystem)
   const searchText = new Map<string, string>()
   const searchDocuments: SearchDocument[] = []
   const visible = docs.filter((page) => !isLayoutRedirect(page) && (page.id !== relationId(designSystem.home) || page.pageType !== 'overview'))
-  const rawPatternPage = visible.find(page => !page.component && sectionSlug(system, page.slug) === 'patterns')
+  const rawPatternPage = visible.find(page => !page.component && page.presentation?.key === 'arve.pattern-catalog')
   const patternPage = rawPatternPage ? await getDocumentationPage(system, 'patterns', undefined, {designSystem,docs}) : null
   const metadata = new Map(visible.map(page => [page.id, metadataForPage(page)]))
   const guidanceModels = new Map(await Promise.all(visible.filter(page => (metadata.get(page.id)?.guidance ?? []).length).map(async page => [page.id, await getDocumentationPage(system, sectionSlug(system, page.slug), undefined, {designSystem,docs})] as const)))
@@ -70,17 +77,28 @@ export async function documentationTree(system: string) {
   const entries = new Map(visible.map((page) => {
     const path = pagePath(system, page, docs)
     const slug = page.component || sectionSlug(system, page.slug)
-    const catalogue = page.component ? catalogueMeta({slug,path,summary:page.summary ?? undefined}) : undefined
+    const stored = (page as any).catalogue as {category?:any; description?:string|null; keywords?:string|null; shape?:string|null}|undefined
+    const categoryID = stored?.category && typeof stored.category === 'object' ? stored.category.id : stored?.category
+    const category = categoryID ? categoryById.get(Number(categoryID)) : undefined
+    const fallback = page.component ? catalogueMeta({slug,path,summary:page.summary ?? undefined}) : undefined
+    const catalogue = page.component ? {
+      group: category?.key ?? fallback?.group ?? 'other',
+      description: stored?.description ?? fallback?.description ?? page.summary ?? undefined,
+      keywords: stored?.keywords ?? fallback?.keywords ?? undefined,
+      shape: stored?.shape ?? fallback?.shape ?? 'content',
+      category: category ? {key: category.key, title: category.title, hint: category.hint ?? null} : null,
+    } : undefined
     searchText.set(path, [catalogue?.description ?? '', catalogue?.keywords ?? '', JSON.stringify(designResources(system, slug) ?? ''), plainText(page.content), ...readTemplate(page.pageType, page.template).map(({ label, text }) => label + ' ' + text)].join(' '))
     const entry: Entry = {
       slug, path, title: page.title, summary: page.summary ?? undefined, editorial:editorialOf(page),
       pageType: page.pageType ?? undefined,
+      ...(catalogue ? {catalogue} : {}),
       ...(page.demo && page.demo.key && arveRegistry.example(system, page.demo.key) ? {demo: {key: page.demo.key, label: page.demo.label ?? null, variant: page.demo.variant ?? null}} : {}),
       kind: page.component ? 'component' : page.content?.some(b=>b.blockName?.startsWith('guide-visual-demo-'))?'layout-example':'section',
       retrieval: page.component ? { tool: 'get_component_page', arguments: { system, component: page.component } } : { tool: 'get_documentation_page', arguments: { system, section: slug } },
       children: [],
     }
-    const patterns = slug === 'patterns' && !page.component ? patternCatalog(page.content) : []
+    const patterns = page.presentation?.key === 'arve.pattern-catalog' && !page.component ? patternCatalog(page.content) : []
     const patternMetadata = rawPatternPage ? (metadata.get(rawPatternPage.id)?.patterns ?? []) : []
     for (const pattern of patterns) {
       const meta = patternMetadata.find(item => item.patternId === pattern.id)
@@ -122,6 +140,15 @@ export async function documentationTree(system: string) {
     else tree.push(entry)
   }
 
+  // General Arve guidance is searchable from every system, but keeps scope=global.
+  for (const entry of globalGuidance) {
+    searchDocuments.push({
+      entry: {slug: entry.slug, path: guidancePath(entry), title: entry.title, summary: entry.summary, pageType: entry.pageType, kind: 'section', scope: 'global',
+        retrieval: {tool: 'get_global_guidance', arguments: {slug: entry.slug}}},
+      description: entry.summary,
+      sections: guidanceSections(entry).map(section => ({id: section.key, text: section.label + ' ' + section.text})),
+    })
+  }
   return { tree, searchText, searchDocuments, moduleState }
 }
 
@@ -160,7 +187,7 @@ export async function searchDocumentation(system: string, query: string, limit: 
 }
 
 export async function getDocumentationPage(system: string, section: string, example?: string, context?:{designSystem:DesignSystem;docs:Page[]}) {
-  const legacyExample=example&&section==='layout'?layoutExamples.find(item=>item.id===example):undefined
+  const legacyExample=example?layoutExamples.find(item=>item.id===example):undefined
   if(example&&!legacyExample)return null
   const designSystem=context?.designSystem??await readSystem(system)
   if(!designSystem)return null
@@ -179,11 +206,12 @@ export async function getDocumentationPage(system: string, section: string, exam
     componentRelease:componentReleaseOf(designSystem),
     externalLinks:externalSourcesOf(page),
     summary: page.summary ?? undefined,
+    authoringSkill: resolvePageAuthoringSkill(page, docs),
     updatedAt: page.updatedAt,
     content: publicContent(page.content),
     templateSections: readTemplate(page.pageType, page.template),
     resources: designResources(system,sectionSlug(system,page.slug)),
-    ...(section === 'patterns' && {patterns: patternCatalog(page.content)}),
+    ...(page.pageType === 'pattern' && {patterns: patternCatalog(page.content)}),
     ...(legacyExample&&{layout:legacyExample.layout}),
   }
 }

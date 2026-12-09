@@ -6,7 +6,15 @@ export async function readSystem(slug: string) {
 }
 
 export async function listSystems() {
-  return (await documentationData()).systems()
+  const data = await documentationData()
+  const visible = []
+  for (const system of await data.systems()) {
+    const home = relationId(system.home)
+    if (home === undefined) continue
+    const pages = await data.pages(system)
+    if (pages.some(page => page.id === home)) visible.push(system)
+  }
+  return visible
 }
 
 export function sectionSlug(system: string, slug: string) {
@@ -14,18 +22,26 @@ export function sectionSlug(system: string, slug: string) {
 }
 
 /** Components keep stable addresses; editorial descendants follow their actual CMS hierarchy. */
-export function pagePath(system: string, page: Pick<Page, 'slug' | 'component'> & Partial<Pick<Page,'id'|'parent'>>, pages?:Page[]) {
+export function pagePath(system: string, page: Pick<Page, 'slug' | 'component'> & Partial<Pick<Page,'id'|'parent'|'pathMode'|'structureRole'>>, pages?:Page[]) {
   const root = '/systems/' + encodeURIComponent(system)
   if(page.component)return root+'/components/'+encodeURIComponent(page.component)
-  const trail=[sectionSlug(system,page.slug)],seen=new Set([page.id])
-  let current=page
-  while(pages&&relationId(current.parent)){
-    const parent=pages.find(p=>p.id===relationId(current.parent))
+  const trail: {section:string; role:string|null|undefined}[] = []
+  const seen = new Set([page.id])
+  let current:any = page
+  while(current){
+    trail.unshift({section: sectionSlug(system,current.slug), role: current.structureRole})
+    if(!pages||!relationId(current.parent))break
+    const parent=pages.find(candidate=>candidate.id===relationId(current.parent))
     if(!parent||seen.has(parent.id))throw Error('Invalid documentation hierarchy: '+page.slug)
-    seen.add(parent.id);trail.unshift(sectionSlug(system,parent.slug));current=parent
+    seen.add(parent.id);current=parent
   }
-  // Existing flat chapters keep their addresses; new families opt into CMS ancestry.
-  const segments=['layout','datenvisualisierung'].includes(trail[0])?trail.map((part,i)=>i&&part.startsWith(trail[i-1]+'-')?part.slice(trail[i-1].length+1):part):[sectionSlug(system,page.slug)]
+  const visible=trail.filter(node=>node.role!=='home')
+  // Existing pages without pathMode keep the historic flat/ancestry behaviour.
+  const legacyAncestry=['layout','datenvisualisierung'].includes(visible[0]?.section)
+  const mode=page.pathMode ?? (legacyAncestry?'ancestry':'flat')
+  if(mode==='flat')return root+'/'+encodeURIComponent(sectionSlug(system,page.slug))
+  const nodes=mode==='chapter'?visible.slice(-2):visible
+  const segments=nodes.map((node,index)=>index&&node.section.startsWith(nodes[index-1].section+'-')?node.section.slice(nodes[index-1].section.length+1):node.section)
   return root+'/'+segments.map(encodeURIComponent).join('/')
 }
 

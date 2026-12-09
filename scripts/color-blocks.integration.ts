@@ -46,7 +46,7 @@ try{
   const exported=await exportSystem(payload,system.id,'latest')
   const template=prepareTemplate(exported,'colors-copy','Copied colors')
   await importTemplate(payload,template,true)
-  const copy=(await payload.find({collection:'pages',where:{slug:{equals:template.pages[0].slug}},draft:true,depth:0})).docs[0]
+  const copy=(await payload.find({collection:'pages',where:{slug:{equals:template.systems[0].pages[0].slug}},draft:true,depth:0})).docs[0]
   assert.equal(copy.content[0].colors[0].value,'#123456')
   assert.equal(pairAssessment(copy.content[1].pairs[0]).ratio,1)
   await assert.rejects(()=>payload.update({collection:'pages',id:page.id,draft:false,data:{content:[{...content[0],colors:[{name:'Invalid',value:'red'}]}],_status:'published'}}))

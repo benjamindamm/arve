@@ -84,78 +84,138 @@ const pageSchema=fieldsSchema(Pages.fields).extend({slug,title:z.string().trim()
 const implementationSchema=fieldsSchema(Implementations.fields).extend({contract,_status:status,...timestamps})
 const moduleBindingSchema=z.object({moduleId:z.string().regex(/^[a-z0-9]+(?:\.[a-z0-9-]+)+$/,'Stable module id required.'),moduleVersion:z.string().regex(/^\d+\.\d+\.\d+(?:[-+][0-9A-Za-z.-]+)?$/,'Exact module version required.'),moduleApiVersion:z.number().int().positive(),enabled:z.boolean()}).strict()
 const moduleConfigurationSchema=z.object({published:z.boolean(),revision:hash.nullable(),modules:z.array(moduleBindingSchema).max(200)}).strict()
-export const bootstrapSchema=z.object({
-  format:z.union([z.literal(1),z.literal(2)]),
+const catalogueCategorySchema=z.object({key:slug,title:z.string().trim().min(1).max(200),hint:z.string().max(500).nullish(),order:z.number().int().nonnegative().nullish()}).strict()
+const authoringSkillFileSchema=z.object({path:z.string().regex(/^[A-Za-z0-9._/-]+\.md$/),content:z.string().max(200_000),sha256:hash.nullish()}).strict()
+const authoringSkillSchema=z.object({skillId:z.string().regex(/^[a-z0-9]+(?:[.-][a-z0-9-]+)+$/),title:z.string().trim().min(1).max(300),description:z.string().max(500).nullish(),scope:z.enum(['global','system']),status:z.enum(['draft','published']).optional(),baseSkillId:z.string().max(200).nullish(),revision:hash.optional(),files:z.array(authoringSkillFileSchema).min(1).max(50)}).strict()
+const systemShape={
   system:fieldsSchema(DesignSystems.fields).extend({slug,home:slug}),
   pages:z.array(pageSchema).min(1).max(2000),
   implementations:z.array(implementationSchema).max(2000).default([]),
-  media:z.array(z.never()).max(0).default([]),
   moduleConfiguration:moduleConfigurationSchema.optional(),
-  sourceCommit:z.string().regex(/^[a-f0-9]{40}$/).optional(),
-  capturedAt:z.iso.datetime().optional(),
   contractRevision:hash.optional(),
-}).strict().superRefine((data,ctx)=>{
-  const configuration=data.moduleConfiguration
-  if(data.format===2&&!configuration)ctx.addIssue({code:'custom',path:['moduleConfiguration'],message:'Format 2 requires a module configuration section.'})
+}
+const seedSystemSchema=z.object(systemShape).strict()
+function moduleConfigurationIssues(configuration:any,prefix:(string|number)[],ctx:any){
   if(!configuration)return
-  if(configuration.published&&!configuration.revision)ctx.addIssue({code:'custom',path:['moduleConfiguration','revision'],message:'Published module configurations require a revision.'})
-  if(!configuration.published&&configuration.revision)ctx.addIssue({code:'custom',path:['moduleConfiguration','revision'],message:'Legacy mode carries no revision.'})
+  if(configuration.published&&!configuration.revision)ctx.addIssue({code:'custom',path:[...prefix,'revision'],message:'Published module configurations require a revision.'})
+  if(!configuration.published&&configuration.revision)ctx.addIssue({code:'custom',path:[...prefix,'revision'],message:'Legacy mode carries no revision.'})
   const seen=new Set<string>()
   for(const [index,binding] of configuration.modules.entries()){
-    if(seen.has(binding.moduleId))ctx.addIssue({code:'custom',path:['moduleConfiguration','modules',index,'moduleId'],message:'Duplicate module binding.'})
+    if(seen.has(binding.moduleId))ctx.addIssue({code:'custom',path:[...prefix,'modules',index,'moduleId'],message:'Duplicate module binding.'})
     seen.add(binding.moduleId)
   }
+}
+const legacyBootstrapSchema=z.object({
+  format:z.union([z.literal(1),z.literal(2)]),
+  ...systemShape,
+  media:z.array(z.never()).max(0).default([]),
+  sourceCommit:z.string().regex(/^[a-f0-9]{40}$/).optional(),
+  capturedAt:z.iso.datetime().optional(),
+}).strict().superRefine((data,ctx)=>{
+  if(data.format===2&&!data.moduleConfiguration)ctx.addIssue({code:'custom',path:['moduleConfiguration'],message:'Format 2 requires a module configuration section.'})
+  moduleConfigurationIssues(data.moduleConfiguration,['moduleConfiguration'],ctx)
 })
+const formatThreeSchema=z.object({
+  format:z.literal(3),
+  systems:z.array(seedSystemSchema).min(1).max(50),
+  catalogueCategories:z.array(catalogueCategorySchema).max(100).default([]),
+  authoringSkills:z.array(authoringSkillSchema).max(200).default([]),
+  media:z.array(z.never()).max(0).default([]),
+  sourceCommit:z.string().regex(/^[a-f0-9]{40}$/).optional(),
+  capturedAt:z.iso.datetime().optional(),
+}).strict().superRefine((data,ctx)=>{
+  data.systems.forEach((seed,index)=>moduleConfigurationIssues(seed.moduleConfiguration,['systems',index,'moduleConfiguration'],ctx))
+})
+export const bootstrapSchema=z.union([legacyBootstrapSchema,formatThreeSchema])
+export type Snapshot3={format:3;systems:any[];catalogueCategories:any[];authoringSkills:any[];media:any[];sourceCommit?:string;capturedAt?:string}
 
-export function validateBootstrap(value:unknown):Snapshot {
-  const result=bootstrapSchema.safeParse(value)
-  if(!result.success)throw new BootstrapFormatError(result.error.issues.slice(0,12).map(i=>`${i.path.join('.')||'$'}: ${i.message}`).join('\n'))
-  const data=result.data as Snapshot
-  const fail=(path:string,message:string):never=>{throw new BootstrapFormatError(`${path}: ${message}`)}
+type Fail=(path:string,message:string)=>never
+function validateSeed(seed:any,base:string,globalSlugs:Set<string>,fail:Fail){
+  const path=(suffix:string)=>base?`${base}.${suffix}`:suffix
   const pages=new Map<string,any>()
-  for(const [i,page]of data.pages.entries()){
-    for(const [j,block]of (page.content??[]).entries())if(block.blockType==='componentSpecimen'){const issue=componentSpecimenIssue(block);if(issue)fail(`pages.${i}.content.${j}`,issue)}
-    for(const [j,block]of (page.content??[]).entries())if(block.blockType==='layoutSpecimen'){const issue=layoutSpecimenIssue(block);if(issue)fail(`pages.${i}.content.${j}`,issue)}
-    if(pages.has(page.slug))fail(`pages.${i}.slug`,'Duplicate page slug.')
-    pages.set(page.slug,page)
-    if(page.system!=null&&page.system!==data.system.slug)fail(`pages.${i}.system`,'Page belongs to another system.')
-    for(const [j,link]of (page.externalLinks??[]).entries())if(!validSourceUrl(link.url))fail(`pages.${i}.externalLinks.${j}.url`,'Expected HTTP(S) URL without credentials.')
+  for(const [i,page]of seed.pages.entries()){
+    const prefix=path(`pages.${i}`)
+    for(const [j,block]of (page.content??[]).entries())if(block.blockType==='componentSpecimen'){const issue=componentSpecimenIssue(block);if(issue)fail(`${prefix}.content.${j}`,issue)}
+    for(const [j,block]of (page.content??[]).entries())if(block.blockType==='layoutSpecimen'){const issue=layoutSpecimenIssue(block);if(issue)fail(`${prefix}.content.${j}`,issue)}
+    if(pages.has(page.slug))fail(`${prefix}.slug`,'Duplicate page slug.')
+    if(globalSlugs.has(page.slug))fail(`${prefix}.slug`,'Duplicate page slug across systems.')
+    pages.set(page.slug,page);globalSlugs.add(page.slug)
+    if(page.system!=null&&page.system!==seed.system.slug)fail(`${prefix}.system`,'Page belongs to another system.')
+    for(const [j,link]of (page.externalLinks??[]).entries())if(!validSourceUrl(link.url))fail(`${prefix}.externalLinks.${j}.url`,'Expected HTTP(S) URL without credentials.')
     const assetSet=(page as any).contractAssets
     if(assetSet){
-      if(assetSet.fileCount!==assetSet.files.length)fail(`pages.${i}.contractAssets.fileCount`,'File count does not match the files array.')
+      if(assetSet.fileCount!==assetSet.files.length)fail(`${prefix}.contractAssets.fileCount`,'File count does not match the files array.')
       const seen=new Set<string>()
       let total=0
       const stored:StoredAssetFile[]=[]
       for(const [j,file]of assetSet.files.entries()){
         let normalized=''
-        try{normalized=normalizeAssetPath(file.path)}catch(error){fail(`pages.${i}.contractAssets.files.${j}.path`,error instanceof Error?error.message:'Invalid path.')}
-        if(normalized!==file.path)fail(`pages.${i}.contractAssets.files.${j}.path`,'Path is not normalized.')
-        if(seen.has(file.path))fail(`pages.${i}.contractAssets.files.${j}.path`,'Duplicate asset path.')
+        try{normalized=normalizeAssetPath(file.path)}catch(error){fail(`${prefix}.contractAssets.files.${j}.path`,error instanceof Error?error.message:'Invalid path.')}
+        if(normalized!==file.path)fail(`${prefix}.contractAssets.files.${j}.path`,'Path is not normalized.')
+        if(seen.has(file.path))fail(`${prefix}.contractAssets.files.${j}.path`,'Duplicate asset path.')
         seen.add(file.path)
         const bytes=file.encoding==='base64'?Buffer.from(file.content,'base64'):Buffer.from(file.content,'utf8')
-        if(bytes.length!==file.size)fail(`pages.${i}.contractAssets.files.${j}.size`,'Stored size differs from the content.')
-        if(sha256(bytes)!==file.sha256)fail(`pages.${i}.contractAssets.files.${j}.sha256`,'Asset checksum mismatch.')
+        if(bytes.length!==file.size)fail(`${prefix}.contractAssets.files.${j}.size`,'Stored size differs from the content.')
+        if(sha256(bytes)!==file.sha256)fail(`${prefix}.contractAssets.files.${j}.sha256`,'Asset checksum mismatch.')
         total+=file.size;stored.push(file)
       }
-      if(total!==assetSet.totalBytes)fail(`pages.${i}.contractAssets.totalBytes`,'Total size differs from the files.')
-      if(assetRevision(stored)!==assetSet.revision)fail(`pages.${i}.contractAssets.revision`,'Asset revision mismatch.')
-      for(const [domain,pathName]of Object.entries(assetSet.sources??{}))if(typeof pathName!=='string'||!seen.has(pathName))fail(`pages.${i}.contractAssets.sources.${domain}`,'Source path is not part of the asset set.')
+      if(total!==assetSet.totalBytes)fail(`${prefix}.contractAssets.totalBytes`,'Total size differs from the files.')
+      if(assetRevision(stored)!==assetSet.revision)fail(`${prefix}.contractAssets.revision`,'Asset revision mismatch.')
+      for(const [domain,pathName]of Object.entries(assetSet.sources??{}))if(typeof pathName!=='string'||!seen.has(pathName))fail(`${prefix}.contractAssets.sources.${domain}`,'Source path is not part of the asset set.')
     }
   }
-  if(!pages.has(data.system.home))fail('system.home','Unknown home page.')
+  if(!pages.has(seed.system.home))fail(path('system.home'),'Unknown home page.')
   const components=new Set<string>()
-  for(const [i,page]of data.pages.entries()){
+  for(const [i,page]of seed.pages.entries()){
+    const prefix=path(`pages.${i}`)
     const visited=new Set([page.slug]);let parent=page.parent
-    while(parent){if(!pages.has(parent))fail(`pages.${i}.parent`,'Unknown parent page.');if(visited.has(parent))fail(`pages.${i}.parent`,'Parent cycle.');visited.add(parent);parent=pages.get(parent).parent}
-    mapHomeTargets(page.homeTemplate,target=>{if(typeof target!=='string'||!pages.has(target)||target===page.slug)fail(`pages.${i}.homeTemplate`,'Expected another page slug in this file.');return target})
+    while(parent){if(!pages.has(parent))fail(`${prefix}.parent`,'Unknown parent page.');if(visited.has(parent))fail(`${prefix}.parent`,'Parent cycle.');visited.add(parent);parent=pages.get(parent).parent}
+    mapHomeTargets(page.homeTemplate,target=>{if(typeof target!=='string'||!pages.has(target)||target===page.slug)fail(`${prefix}.homeTemplate`,'Expected another page slug in this file.');return target})
     if(page.pageType==='component'){
-      if(!slug.safeParse(page.component).success||components.has(page.component))fail(`pages.${i}.component`,'Unique component identifier required.')
+      if(!slug.safeParse(page.component).success||components.has(page.component))fail(`${prefix}.component`,'Unique component identifier required.')
       components.add(page.component)
     }
   }
-  for(const [i,impl]of data.implementations.entries())if(pages.get(impl.componentPage)?.pageType!=='component')fail(`implementations.${i}.componentPage`,'Expected a component page in this file.')
-  for(const [i,row]of [...data.pages,...data.implementations].entries())if(row.contract?.library&&!getContract(row.contract))fail(`contract.${i}`,'Referenced contract is not installed in this revision.')
-  return data
+  for(const [i,impl]of seed.implementations.entries())if(pages.get(impl.componentPage)?.pageType!=='component')fail(path(`implementations.${i}.componentPage`),'Expected a component page in this file.')
+  for(const [i,row]of [...seed.pages,...seed.implementations].entries())if(row.contract?.library&&!getContract(row.contract))fail(path(`contract.${i}`),'Referenced contract is not installed in this revision.')
+}
+export function validateBootstrap(value:unknown):Snapshot|Snapshot3 {
+  const declared=(value as any)?.format
+  if(![1,2,3].includes(declared))throw new BootstrapFormatError('Unsupported format: expected 1, 2 or 3.')
+  const result=bootstrapSchema.safeParse(value)
+  if(!result.success)throw new BootstrapFormatError(result.error.issues.slice(0,12).map(i=>`${i.path.join('.')||'$'}: ${i.message}`).join('\n'))
+  const data=result.data as any
+  const fail:Fail=(path,message)=>{throw new BootstrapFormatError(`${path}: ${message}`)}
+  if(data.format===3){
+    const slugs=new Set<string>()
+    data.systems.forEach((seed:any,index:number)=>validateSeed(seed,`systems.${index}`,slugs,fail))
+    const categoryKeys=new Set<string>()
+    for(const [index,category] of data.catalogueCategories.entries()){
+      if(categoryKeys.has(category.key))fail(`catalogueCategories.${index}.key`,'Duplicate catalogue category key.')
+      categoryKeys.add(category.key)
+    }
+    const skillIds=new Set<string>()
+    for(const [index,skill] of data.authoringSkills.entries()){
+      if(skillIds.has(skill.skillId))fail(`authoringSkills.${index}.skillId`,'Duplicate authoring skill id.')
+      skillIds.add(skill.skillId)
+      for(const [fileIndex,file] of skill.files.entries())if(file.sha256&&createHash('sha256').update(file.content).digest('hex')!==file.sha256)fail(`authoringSkills.${index}.files.${fileIndex}.sha256`,'Skill file checksum mismatch.')
+    }
+    for(const [systemIndex,seed] of data.systems.entries())for(const [pageIndex,page] of seed.pages.entries()){
+      const category=page.catalogue?.category
+      if(category&&!categoryKeys.has(category))fail(`systems.${systemIndex}.pages.${pageIndex}.catalogue.category`,'Unknown catalogue category key.')
+    }
+    return data as Snapshot3
+  }
+  validateSeed(data,'',new Set<string>(),fail)
+  return data as Snapshot
+}
+/** Formats 1/2 are already single-system; format 3 must carry exactly one system for legacy callers. */
+export function singleSystem(snapshot:any):Snapshot{
+  if(snapshot?.format===3){
+    if(snapshot.systems?.length!==1)throw new BootstrapFormatError('Expected exactly one system.')
+    return {...snapshot.systems[0],format:3,media:snapshot.media??[]} as Snapshot
+  }
+  return snapshot as Snapshot
 }
 export async function readBootstrapFile(file:string){
   const info=await stat(file)
@@ -168,7 +228,7 @@ export async function readBootstrapFile(file:string){
 }
 
 /** Shared size limit for CLI files and authenticated admin downloads. */
-export function serializeBootstrap(snapshot:Snapshot){
+export function serializeBootstrap(snapshot:Snapshot|Snapshot3){
   const json=JSON.stringify(snapshot,null,2)+'\n'
   if(Buffer.byteLength(json)>maxBootstrapBytes)throw new BootstrapFormatError('Export exceeds the 25 MiB initial import limit. No file was written.')
   return json

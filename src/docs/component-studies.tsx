@@ -20,7 +20,7 @@ function Mark({ checked = false }: { checked?: boolean }) {
 function Toggle({ on = false }: { on?: boolean }) {
   return <span className={`cs-toggle${on ? ' cs-toggle-on' : ''}`} aria-hidden="true"><span /></span>
 }
-function Selection() {
+function Selection({system}: {system?: string}) {
   return <div className="cs-decisions">
     {[
       ['Handlung', 'Button', 'Änderungen speichern', 'Löst etwas aus. Der Button selbst hält keinen Auswahlwert.', 'button'],
@@ -28,7 +28,7 @@ function Selection() {
       ['Unabhängige Option', 'Checkbox', '✓ Tabellen einschliessen', 'Hält eine Ja/Nein-Auswahl. Mehrere unabhängige Optionen dürfen zugleich gelten.', 'checkbox'],
       ['Einstellung', 'Switch', 'Benachrichtigungen · Ein', 'Zeigt einen Ein-/Aus-Zustand. Wann die Änderung wirkt, muss im Ablauf klar sein.', 'switch'],
     ].map(([task, name, sample, meaning, path]) => <section key={name}>
-      <p className="cs-eyebrow">{task}</p><h3><SiteAnchor href={`/systems/shadcn/components/${path}`}>{name}</SiteAnchor></h3>
+      <p className="cs-eyebrow">{task}</p><h3>{system ? <SiteAnchor href={`/systems/${system}/components/${path}`}>{name}</SiteAnchor> : <span>{name}</span>}</h3>
       <p className="cs-sample-text">{sample}</p><p>{meaning}</p>
     </section>)}
   </div>
@@ -80,13 +80,13 @@ function Switch() {
     <p className="cs-boundary">Dies ist ein Ablaufentwurf; die Vorschau speichert keine Einstellung. Das Produkt legt fest, ob die Oberfläche die neue Schalterstellung sofort oder erst nach Bestätigung zeigt. Ist das Ergebnis unklar, darf sie weder Erfolg melden noch die Einstellung als «Aus» darstellen.</p>
   </>
 }
-const studies: Record<ComponentStudyKind, () => ReactNode> = { selection: Selection, button: Button, input: Input, checkbox: Checkbox, switch: Switch }
+const studies: Record<ComponentStudyKind, (props: {system?: string}) => ReactNode> = { selection: Selection, button: () => Button(), input: () => Input(), checkbox: () => Checkbox(), switch: () => Switch() }
 
-export function ComponentStudy({ kind, title, explanation, source, revision }: ComponentStudyProps) {
+export function ComponentStudy({ kind, title, explanation, source, revision, system }: ComponentStudyProps & {system?: string}) {
   const Study = studies[kind]
   return <figure className={`component-study cs-${kind}`}>
-    <figcaption><p className="cs-eyebrow">Gestaltungsstudie · shadcn-Referenz · keine Live-Demo</p><h2>{title}</h2><p>Die Beispiele erklären Entscheidungen. Sie sind keine bedienbaren Komponenten und kein Nachweis einer Implementierungsfreigabe.</p></figcaption>
-    <Study />
+    <figcaption><p className="cs-eyebrow">Gestaltungsstudie · Referenz · keine Live-Demo</p><h2>{title}</h2><p>Die Beispiele erklären Entscheidungen. Sie sind keine bedienbaren Komponenten und kein Nachweis einer Implementierungsfreigabe.</p></figcaption>
+    <Study system={system} />
     <details className="cs-text-version"><summary>Vollständige Textfassung der Studie</summary><p>{explanation}</p></details>
     {(source || revision) && <footer className="cs-source">{source && <p>{source}</p>}{revision && <p>Referenzstand: <code>{revision}</code></p>}</footer>}
   </figure>

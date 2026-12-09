@@ -4,12 +4,13 @@ import { SiteAnchor } from '../../../../../../docs/site-anchor'
 import '../../../../../../docs/component-page.css'
 import { CopyValue } from '../../../../../../docs/copy-value'
 import { ContractSource } from '../../../../../../docs/contract-source'
-import { loadPageRework } from '../../../../../../docs/page-reworks/registry'
 import type { Page } from '../../../../../../payload-types'
 import { HandbookContext } from '../../../../../../docs/handbook-context'
 import { TemplateContent } from '../../../../../../docs/template-content'
+import { CanonicalPageSections } from '../../../../../../docs/canonical-page-sections'
 import { notFound } from 'next/navigation'
 import { DocumentationNav } from '../../../../../../docs/documentation-nav'
+import { guidanceForSystem } from '../../../../../../docs/global-guidance'
 import { documentationTree } from '../../../../../../docs/published-documentation'
 import { readSystem } from '../../../../../../docs/systems'
 import { getComponentPage } from '../../../../../../docs/component-pages'
@@ -45,14 +46,15 @@ export default async function ComponentPage({ params }: {
   const editorialContent = page.content.filter(block => block !== scopeNote)
   const usesComponentStandard = componentTemplateCoverage(editorialContent as unknown as Page['content']).every(section=>section.blocks.length===1)
   const platformLabels = { web: 'Web', ios: 'iOS', android: 'Android' } as const
-  const useSharedHandbook = usesComponentStandard && !(system === 'shadcn' && component === 'button')
-  const ReworkedPage = system === 'shadcn' && !useSharedHandbook ? await loadPageRework(component) : undefined
+  const canonical = page.templateSections.length > 0
+  const exampleBlock = canonical ? editorialContent.find(block => block.blockType === 'extensionExample') : undefined
+  const useSharedHandbook = !canonical && usesComponentStandard
   // An empty demo group must not count as a configured example.
   const demo = page.demo?.key ? page.demo : undefined
 
   return (
     <main id="inhalt" className="shell docs-layout" data-system-theme={designSystem.theme}>
-      <DocumentationNav system={system} tree={documentation.tree} current={page.path} />
+      <DocumentationNav system={system} tree={documentation.tree} current={page.path} guidance={guidanceForSystem(designSystem)} />
       <EditorialPage componentRelease={componentReleaseOf(designSystem)} className="article component-documentation" externalLinks={page.externalLinks} editorial={page.editorial}>
         <ComponentHashLinks pagePath={page.path}/>
         <HandbookContext system={system} name={designSystem.name} tree={documentation.tree} current={page.path} />
@@ -60,16 +62,18 @@ export default async function ComponentPage({ params }: {
         {page.summary && <p className="lead">{page.summary}</p>}
         <p className="component-reference-label">Gestaltungsreferenz{demo ? ' · mit lokalem Beispiel zum Ausprobieren' : usesComponentStandard ? ' · mit statischem Beispiel' : ''}</p>
         <nav aria-label="Auf dieser Komponentenseite" className="component-jumps">
-          {usesComponentStandard ? <SiteAnchor href={useSharedHandbook ? '#komponenten-beispiel' : '#live-beispiel'}>Beispiel</SiteAnchor> : demo ? <SiteAnchor href="#live-beispiel">Beispiel</SiteAnchor> : page.designPreview ? <SiteAnchor href="#design-vorschau">Designvorschau</SiteAnchor> : null}
-          {editorialContent.filter(block => block.blockName === 'variants' || block.blockName === 'states').map(block => <SiteAnchor key={block.blockName} href={'#' + blockAnchor(block as unknown as NonNullable<Page['content']>[number])}>{block.blockName === 'variants' ? 'Varianten' : 'Zustände'}</SiteAnchor>)}
-          <SiteAnchor href="#weiterarbeiten">Weiterarbeiten</SiteAnchor>
-          <SiteAnchor href="#nachweise">Nachweise</SiteAnchor>
+          {canonical
+            ? <>{page.templateSections.map(section => <SiteAnchor key={section.key} href={'#' + section.key}>{section.label}</SiteAnchor>)}<SiteAnchor href="#nachweise">Nachweise</SiteAnchor></>
+            : <>{usesComponentStandard ? <SiteAnchor href={useSharedHandbook ? '#komponenten-beispiel' : '#live-beispiel'}>Beispiel</SiteAnchor> : demo ? <SiteAnchor href="#live-beispiel">Beispiel</SiteAnchor> : page.designPreview ? <SiteAnchor href="#design-vorschau">Designvorschau</SiteAnchor> : null}
+              {editorialContent.filter(block => block.blockName === 'variants' || block.blockName === 'states').map(block => <SiteAnchor key={block.blockName} href={'#' + blockAnchor(block as unknown as NonNullable<Page['content']>[number])}>{block.blockName === 'variants' ? 'Varianten' : 'Zustände'}</SiteAnchor>)}
+              <SiteAnchor href="#weiterarbeiten">Weiterarbeiten</SiteAnchor>
+              <SiteAnchor href="#nachweise">Nachweise</SiteAnchor></>}
         </nav>
-        {useSharedHandbook ? <ComponentHandbook component={component} contract={contract ?? undefined} content={editorialContent as unknown as Page['content']} demo={demo ?? undefined} /> : ReworkedPage ? <>{!usesComponentStandard && <p className="component-study-scope">Lokale Gestaltungsstudie</p>}<ReworkedPage content={editorialContent as unknown as Page['content']} demo={demo ?? undefined} contract={contract ?? undefined} /></> : <>
+        {canonical ? <CanonicalPageSections sections={page.templateSections} extras={exampleBlock ? {example: <Content blocks={[exampleBlock]} />} : {}} /> : useSharedHandbook ? <ComponentHandbook component={component} contract={contract ?? undefined} content={editorialContent as unknown as Page['content']} demo={demo ?? undefined} /> : <>
         <TemplateContent sections={page.templateSections} />
         <Content blocks={editorialContent} />
         </>}
-        {demo && !ReworkedPage && !useSharedHandbook && (
+        {demo && !useSharedHandbook && (
           <section className="component-section" id="live-beispiel">
             <h2>Beispiel ausprobieren</h2>
             {(component === 'checkbox' || component === 'switch') && (
@@ -84,7 +88,7 @@ export default async function ComponentPage({ params }: {
           <div className="component-availability" aria-label="Verfügbarer Stand">
             <span>Contract <strong>{contract?.status === 'complete' ? 'Quellenreferenz vollständig' : contract?.status === 'draft' ? 'Entwurf' : contract?.status ?? 'nicht verknüpft'}</strong></span>
             <span>{page.implementations.length ? page.implementations.map(entry => `${platformLabels[entry.platform]} · ${entry.releaseStatus}`).join(' / ') : 'Keine Implementierung veröffentlicht'}</span>
-            {demo && <span>Lokales Beispiel · shadcn</span>}
+            {demo && <span>Lokales Beispiel</span>}
           </div>
           {demo && !usesComponentStandard && <p className="component-demo-note">{page.implementations.length ? (page.implementations.every(entry => entry.releaseStatus === 'preview') ? 'Der veröffentlichte Stand ist eine Preview. Prüfumfang und Contractbezug stehen im Plattformstand.' : 'Das lokale Beispiel ist bedienbar. Veröffentlichte Implementierungen und ihre Prüfgrenzen stehen im Plattformstand.') : 'Das Live-Beispiel dient dem Ausprobieren; es ist kein veröffentlichter Implementierungsnachweis.'}</p>}
           {scopeNote && <details className="component-reference-scope"><summary>Referenz und Prüfstand einordnen</summary><Content blocks={[scopeNote]} /></details>}

@@ -5,7 +5,7 @@ import {arveRegistry} from './native'
 export class ProfileFormatError extends Error {}
 
 const pageTypeValues = pageTemplates.map(template => template.key) as [string, ...string[]]
-const pageType = z.enum(pageTypeValues)
+const pageType = z.enum(pageTypeValues.filter(key => key !== 'overview') as [string, ...string[]])
 const moduleReference = z.object({
   moduleId: z.string().regex(/^[a-z0-9]+(?:\.[a-z0-9-]+)+$/),
   moduleVersion: z.string().regex(/^\d+\.\d+\.\d+(?:[-+][0-9A-Za-z.-]+)?$/),

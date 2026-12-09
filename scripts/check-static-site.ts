@@ -14,8 +14,8 @@ const root=path.resolve('.runtime/static-site/out'), base=process.env.ARVE_BASE_
 const publication=JSON.parse(await readFile(path.join(root,'publication.json'),'utf8'))
 assert.equal(publication.mcp,false);assert.equal(publication.admin,false)
 import {snapshotSeeds} from './lib/snapshot-seeds'
-const seeds=snapshotSeeds(snapshot)
-assert.equal(publication.pages,seeds.reduce((sum:number,seed:any)=>sum+seed.pages.length,0))
+const publishedPages=snapshotSeeds(snapshot).flatMap((seed:any)=>seed.pages).filter((page:any)=>page._status==='published')
+assert.equal(publication.pages,publishedPages.length)
 const html:string[]=[]
 async function walk(dir:string) {for(const entry of await readdir(dir,{withFileTypes:true})){assert(!entry.isSymbolicLink());const name=path.join(dir,entry.name);if(entry.isDirectory())await walk(name);else if(name.endsWith('.html'))html.push(name);assert(!['.env','.git','node_modules'].includes(entry.name))}}
 await walk(root)

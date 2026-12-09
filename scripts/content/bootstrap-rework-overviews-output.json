@@ -1,0 +1,70 @@
+{
+  "system": "bootstrap",
+  "pages": [
+    {
+      "slug": "bootstrap-uebersicht",
+      "template": {
+        "overview": {
+          "purpose": "Dieses Handbuch dokumentiert Version 5.3.9 als zweites Referenzsystem und zeigt, dass mehrere Design-Systeme mit eigenen Inhalten, Beispielen und Löschwegen nebeneinander bestehen. Es arbeitet bewusst ohne UI Contracts: Es gibt keine Contract-Dateien und keine Revisionsbindung, deshalb beschreiben die Seiten Bedeutung und Verhalten direkt.",
+          "start": "Der Einstieg führt über Grundlagen zu Herkunft, Version und Geltungsbereich sowie zu Farben, Typografie und Abständen. Danach folgen Komponenten mit 30 dokumentierten Bausteinen, Seitenlayouts mit Raster und typischen Anordnungen sowie UX-Patterns für wiederkehrende Aufgaben; Formulare und Validierung begleiten als durchgehendes Pattern.",
+          "examples": "Die Beispiele stammen aus dem gebündelten Paket dev.arve.bootstrap-examples@1.0.0 und werden offline ausgeliefert. Jede Komponentenseite bindet genau einen Eintrag; bleibt die Beispielquelle unerreichbar, bleibt die Textalternative sichtbar.",
+          "boundaries": "Die Dokumentation ist eine Referenz und keine Freigabe für jeden Einsatz. Eigene Themes, fremde Komponenten und projektspezifische Regeln brauchen eine eigene Prüfung; Icons sind ein separates Paket.",
+          "sources": ""
+        },
+        "notes": "Überarbeitet aus den vorhandenen Abschnitten dieser Seite. Ein durchgehendes Einstiegsbeispiel fehlt; die Aussagen sind nicht durch eine Vorschau belegt."
+      }
+    },
+    {
+      "slug": "bootstrap-grundlagen",
+      "template": {
+        "overview": {
+          "purpose": "5.3.9 ist ein CSS- und JavaScript-Framework für responsive Weboberflächen. Dokumentiert wird die Standardbibliothek, nicht ein eigener Theme-Build; Anpassungen über Sass-Variablen sind möglich, solange die beschriebenen Bedeutungen erhalten bleiben.",
+          "start": "Beginne bei Herkunft, Version und Geltungsbereich. Danach folgen Farben, Typografie, Abstände, Form und Ebenen, Icons, Bewegung und Interaktion als einzelne Grundlagen.",
+          "examples": "",
+          "boundaries": "Verbindlich sind Komponenten, Utilities und Verhalten der Version 5.3.9. Beispiele laufen offline aus einem gebündelten Paket, ohne CDN-Zwang und ohne Laufzeitinstallation aus dem Netz; eigene React-, Angular- oder Vue-Portierungen sind nicht Teil des Systems. Icons stammen aus einem getrennten Iconprojekt und werden nur bei ausdrücklicher Verwendung erwartet.",
+          "sources": "Referenzversion 5.3.9, Lizenz MIT. Dokumentation: getbootstrap.com/docs/5.3; Quellstand: github.com/twbs/bootstrap, Tag v5.3.9. Iconpaket: 1.13.2, ebenfalls MIT."
+        },
+        "notes": "Rolle: Das System liefert fertige Klassen und JavaScript-Verhalten; die Redaktion entscheidet, welche Varianten zulässig sind, wie Fehler und leere Zustände aussehen und welche Texte eine Aktion begleiten. Barrierefreiheit: Semantik ist für viele Komponenten vorhanden, aber keine Konformitätsgarantie; Fokusführung, Beschriftung und Fehlermeldungen bleiben Aufgaben der Anwendung, geprüft wird mit Tastatur, Zoom und Hilfsmitteln. Prüfumfang: 30 Komponentenbeispiele liegen als versioniertes Paket vor, alle Seiten werden über Suche, Portal und MCP ausgeliefert."
+      }
+    },
+    {
+      "slug": "bootstrap-komponenten",
+      "template": {
+        "overview": {
+          "purpose": "Jede Seite beschreibt Einsatz, Aufbau, Zustände und Barrierefreiheit eines Bausteins. Der Katalog umfasst 30 dokumentierte Komponenten.",
+          "start": "Der Katalog führt Button, Button Group, Badge, Alert, Toast, Card, Table, List Group, Navbar, Navs und Tabs, Breadcrumb, Pagination, Accordion, Collapse, Dropdowns, Modal, Offcanvas, Popovers, Tooltips, Scrollspy, Carousel, Progress, Spinners und Placeholders sowie die Formularteile Form Control, Select, Checks und Radios, Input Group, Range und Floating Labels.",
+          "examples": "Das Beispiel stammt aus dem gebündelten Paket dev.arve.bootstrap-examples@1.0.0; jede Komponentenseite bindet genau einen Eintrag. Es zeigt einen möglichen Einsatz und ist keine allgemeine Freigabe für jeden Kontext.",
+          "boundaries": "",
+          "sources": ""
+        },
+        "notes": "Überarbeitet aus den vorhandenen Abschnitten dieser Seite. Ohne erreichbare Beispielquelle bleibt die Textalternative sichtbar."
+      }
+    },
+    {
+      "slug": "bootstrap-layouts",
+      "template": {
+        "overview": {
+          "purpose": "Layoutseiten beschreiben Bereiche, Breiten und Umbruch einer Seite. Sie zeigen, wie Inhalte auf grossen und schmalen Flächen angeordnet werden.",
+          "start": "Container und Grid erklärt Raster und Breiten; Seitenlayout ordnet die Bereiche einer Seite; Dashboard und Formular-Layout zeigen typische Anordnungen für Auswertung und Eingabe.",
+          "examples": "",
+          "boundaries": "Die Seiten sind keine fertigen Screens und keine Vorgabe für jede Anwendung.",
+          "sources": ""
+        },
+        "notes": "Überarbeitet aus den vorhandenen Abschnitten dieser Seite."
+      }
+    },
+    {
+      "slug": "bootstrap-patterns",
+      "template": {
+        "overview": {
+          "purpose": "Patterns verbinden mehrere Komponenten zu einer Aufgabe. Sie beschreiben Ablauf, typische Zustände und Prüfpunkte.",
+          "start": "Formulare und Validierung begleitet die Eingabe bis zur Korrektur; Suchen und Filtern führt zur passenden Ergebnismenge; Feedback und Rückmeldung sichert die Rückmeldung nach einer Aktion; Navigation ordnet den Weg durch die Anwendung.",
+          "examples": "",
+          "boundaries": "Die Seiten beschreiben Ablauf und Prüfpunkte, keine fertige Implementierung.",
+          "sources": ""
+        },
+        "notes": "Überarbeitet aus den vorhandenen Abschnitten dieser Seite."
+      }
+    }
+  ]
+}

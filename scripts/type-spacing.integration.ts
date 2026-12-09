@@ -40,7 +40,7 @@ try{
   assert(versions.some((v:any)=>v.version.content?.[0]?.samples?.[0]?.sizeRem===2))
   const exported=await exportSystem(p,system.id,'latest')
   const copy=prepareTemplate(exported,'specimen-copy','Copied specimens');await importTemplate(p,copy,true)
-  const copied=(await p.find({collection:'pages',where:{slug:{equals:copy.pages[0].slug}},draft:true,depth:0})).docs[0]
+  const copied=(await p.find({collection:'pages',where:{slug:{equals:copy.systems[0].pages[0].slug}},draft:true,depth:0})).docs[0]
   assert.equal(copied.content[0].samples[0].sizeRem,2);assert.equal(copied.content[2].paddingRem,1.5)
   for(const alter of [
     (b:any[])=>{b[0].fontFamily='url(https://example.org/font)'},

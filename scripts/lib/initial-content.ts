@@ -2,13 +2,15 @@ import assert from 'node:assert/strict'
 import {sql} from 'drizzle-orm'
 import type pg from 'pg'
 import {importTemplate,prepareInitialTemplate,type Snapshot} from './system-template'
+import {singleSystem} from './bootstrap-format'
 
 /** Dedicated deployment metadata, outside CMS content and its user-facing schema. */
-export async function importInitialContent(payload:any,client:pg.Client,input:{snapshot:Snapshot;sha256:string}){
+export async function importInitialContent(payload:any,client:pg.Client,input:{snapshot:any;sha256:string}){
   const {snapshot,sha256}=input
+  const seed=singleSystem(snapshot)
   const table=await client.query("SELECT to_regclass('public.arve_bootstrap_imports') AS name")
   if(table.rows[0].name){
-    const {rows:[receipt]}=await client.query('SELECT source_sha256, system_id FROM public.arve_bootstrap_imports WHERE system_slug=$1',[snapshot.system.slug])
+    const {rows:[receipt]}=await client.query('SELECT source_sha256, system_id FROM public.arve_bootstrap_imports WHERE system_slug=$1',[seed.system.slug])
     if(receipt){
       const system=await payload.findByID({collection:'design-systems',id:receipt.system_id,depth:0,disableErrors:true})
       assert(system,'Previously imported system was removed; automatic recreation is refused.')
@@ -25,6 +27,6 @@ export async function importInitialContent(payload:any,client:pg.Client,input:{s
       page_count integer NOT NULL, imported_at timestamptz NOT NULL DEFAULT now()
     )`)
     await tx.execute(sql`INSERT INTO public.arve_bootstrap_imports (system_slug,system_id,source_sha256,page_count)
-      VALUES (${snapshot.system.slug},${system.id},${sha256},${snapshot.pages.length})`)
+      VALUES (${seed.system.slug},${system.id},${sha256},${seed.pages.length})`)
   }})
 }

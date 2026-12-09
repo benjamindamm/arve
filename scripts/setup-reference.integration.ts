@@ -1,6 +1,8 @@
 import handbookSnapshotData from './content/handbook-snapshot.json'
 const snapshot: any = handbookSnapshotData
-const pageCount = snapshot.format === 2 ? snapshot.systems.reduce((sum: number, entry: any) => sum + entry.pages.length, 0) : snapshot.pages.length
+const pageCount = [2,3].includes(snapshot.format) ? snapshot.systems.reduce((sum: number, entry: any) => sum + entry.pages.length, 0) : snapshot.pages.length
+const statuses:string[] = [2,3].includes(snapshot.format) ? snapshot.systems.flatMap((entry: any) => entry.pages.map((page: any) => page._status)) : snapshot.pages.map((page: any) => page._status)
+const expectedCounts=[...new Set(statuses)].sort().map(status => ({_status: status, count: String(statuses.filter(value => value === status).length)}))
 /** First-start behaviour in a disposable database, never the configured application database. */
 import assert from 'node:assert/strict'
 import pg from 'pg'
@@ -17,7 +19,7 @@ try {
  try {
   await db.query('UPDATE pages SET summary=$1 WHERE slug=$2',['Editorial change survives restart','shadcn-interaktion'])
   const second=run();assert.equal(second.status,0,second.stdout+second.stderr);assert.match(second.stdout,/"system":"unchanged"/)
-  const counts=await db.query('SELECT _status, COUNT(*) FROM pages GROUP BY _status'); assert.deepEqual(counts.rows,[{_status:'published',count:String(pageCount)}])
+  const counts=await db.query('SELECT _status, COUNT(*) FROM pages GROUP BY _status ORDER BY _status'); assert.deepEqual(counts.rows,expectedCounts)
   const edited=await db.query('SELECT summary FROM pages WHERE slug=$1',['shadcn-interaktion']);assert.equal(edited.rows[0]?.summary,'Editorial change survives restart')
  } finally {await db.end()}
  const noneName='handbook_bootstrap_none_'+Date.now()+'_'+process.pid
