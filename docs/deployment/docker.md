@@ -1,21 +1,18 @@
 # Arve mit Docker betreiben
 
-Das Dockerfile baut die produktive Next.js-Anwendung. Das fertige Image enthält Portal, Payload CMS, MCP, Autoren-Skills und die shadcn-Referenz. Es läuft als Benutzer `node`; Datenbankzugang und Secret werden erst beim Start übergeben.
+Das Dockerfile baut die produktive Next.js-Anwendung. Das Image enthält Portal, Payload CMS, MCP, Autoren-Skills und die shadcn-Referenz. Es läuft als Benutzer `node`; Datenbankzugang und Secret werden erst beim Start übergeben. Ein vorgebautes Registry-Image gibt es nicht: Betreiber bauen aus dem gewünschten Tag.
 
-## Fertiges Image verwenden
-
-Die Release-Images liegen auf [Docker Hub](https://hub.docker.com/r/bndamm/arve): `docker.io/bndamm/arve:0.3.0`, für Linux AMD64 und ARM64. Für Installationen eine feste Version oder den Digest aus dem GitHub-Release verwenden. `latest` folgt dem zuletzt veröffentlichten Release.
-
-`compose.production.yaml` und `arve.env.example` werden auch als Dateien im GitHub-Release angeboten. Damit ist kein Checkout des Quellcodes nötig. Die Beispieldatei als `.env.docker` ablegen. Das leere Verzeichnis `bootstrap` muss existieren, auch ohne eigenen Import.
-
-## Anwendung und PostgreSQL gemeinsam starten
+## Aus den Quellen bauen
 
 ```sh
+git checkout arve-vX.Y.Z
 mkdir -p bootstrap
 cp .env.docker.example .env.docker
 printf '\nPAYLOAD_SECRET=%s\nPOSTGRES_PASSWORD=%s\n' "$(openssl rand -hex 32)" "$(openssl rand -hex 24)" >> .env.docker
-docker compose --env-file .env.docker -f compose.production.yaml up -d --pull always --wait
+docker compose --env-file .env.docker -f compose.production.yaml up -d --build --wait
 ```
+
+Der erste Build lädt die npm-Abhängigkeiten und erstellt die Anwendung; er braucht Netzwerkzugriff und einige Minuten. Spätere Starts verwenden das gebaute Image. `compose.production.yaml` und `arve.env.example` liegen zusätzlich im GitHub-Release. Das leere Verzeichnis `bootstrap` muss existieren, auch ohne eigenen Import.
 
 Portal: `http://127.0.0.1:3010/`. Redaktion: `/admin`. MCP über Streamable HTTP: `/mcp`.
 
@@ -31,7 +28,8 @@ Die Werte stehen in `.env.docker`. Diese Datei gehört nicht ins Repository oder
 
 | Variable | Bedeutung | Vorgabe |
 | --- | --- | --- |
-| `ARVE_IMAGE` | Versioniertes Image oder exakter Digest | `docker.io/bndamm/arve:0.3.0` |
+| `ARVE_IMAGE` | Lokaler Name des gebauten Images | `arve:local` |
+| `ARVE_VERSION` | Versionskennzeichnung im Image-Build | `dev` |
 | `PAYLOAD_SECRET` | Privates, dauerhaftes Secret, mindestens 32 Zeichen | Erforderlich |
 | `POSTGRES_HOST` | Adresse des Datenbankservers aus Sicht des Containers | `postgres` |
 | `POSTGRES_PORT` | Datenbankport | `5432` |
@@ -52,16 +50,16 @@ Die PostgreSQL-Umgebungswerte richten den mitgelieferten Datenbankcontainer nur 
 
 ## Bestehende oder verwaltete Datenbank verwenden
 
-Für eine externe Datenbank reicht das Arve-Image. Der mitgelieferte PostgreSQL-Dienst wird dabei nicht benötigt:
+Für eine externe Datenbank reicht ein einzelner Arve-Container. Zuerst das Image aus den Quellen bauen, dann starten:
 
 ```sh
-docker pull docker.io/bndamm/arve:0.3.0
+docker build -t arve:local .
 docker volume create arve_media
 docker run -d --name arve --init --restart unless-stopped \
   --env-file .env.docker \
   -p 127.0.0.1:3010:3010 \
   -v arve_media:/app/media \
-  docker.io/bndamm/arve:0.3.0
+  arve:local
 ```
 
 In `.env.docker` die passende `DATABASE_URI` oder die fünf PostgreSQL-Einzelwerte setzen. `localhost` bezeichnet innerhalb des Containers den Container selbst. Für eine Datenbank auf dem Docker-Desktop-Host kann `host.docker.internal` verwendet werden; auf einem Server die dort erreichbare Adresse eintragen.
@@ -123,10 +121,10 @@ docker compose --env-file .env.docker -f compose.production.yaml run --rm --no-d
   -e ARVE_BOOTSTRAP_REFERENCE=0 arve node --import tsx scripts/migrate-publishing.ts
 ```
 
-In `.env.docker` die gewünschte Image-Version setzen und anschliessend laden und starten:
+Nach Code-Änderungen neu bauen und starten:
 
 ```sh
-docker compose --env-file .env.docker -f compose.production.yaml up -d --pull always --wait
+docker compose --env-file .env.docker -f compose.production.yaml up -d --build --wait
 ```
 
 Status und Logs:
@@ -142,20 +140,23 @@ Der Aufbau orientiert sich an den offiziellen Anleitungen für [Payload-Deployme
 
 Zusätzlich können [eigene Seiten aus JSON beim Erststart importiert](initial-content-import.md) werden. Das Format wird vor dem Datenbankzugriff geprüft; ein Importnachweis verhindert erneutes Überschreiben beim Neustart.
 
-## Selbst bauen
+## Container prüfen
 
-Für Entwicklung oder eigene Änderungen bleibt das Dockerfile verfügbar:
+Ein Container-Build ist nicht Teil des Release-Gates. Vor dem eigenen Rollout den lokalen Build und den Erststart prüfen:
 
 ```sh
-docker compose --env-file .env.docker -f compose.production.yaml -f compose.build.yaml up -d --build --wait
+docker build -t arve:test .
+node scripts/docker-smoke.mjs arve:test
 ```
 
-Eigene Images sind von den veröffentlichten, geprüften Releases zu unterscheiden.
+Der Smoke-Test startet eine Wegwerf-Datenbank, prüft den Erstaufbau mit shadcn-Referenz und eigenem JSON-Import, Portal, Admin, MCP, Ausführung ohne Root sowie den Erhalt von Seiten und Dateien beim Neustart. Die Testdatenbanken werden danach entfernt.
 
-## Prüfungen des Release-Images
+Optional die Sicherheitsprüfung ausführen:
 
-Der Release-Workflow baut und prüft AMD64 und ARM64 nativ. Er testet Erstaufbau mit shadcn-Referenz und eigenem JSON-Import, Portal, Admin, MCP, Ausführung ohne Root sowie den Erhalt von Seiten und Dateien beim Neustart. Testdatenbanken werden danach entfernt.
+```sh
+node scripts/docker-security.mjs arve:test .runtime/container-security
+```
 
-Trivy prüft das fertige Image auf bekannte Betriebssystem- und Paketlücken sowie verdächtige Secrets. **Behebbare HIGH/CRITICAL-Lücken und HIGH/CRITICAL-Secret-Funde blockieren die Veröffentlichung.** Nicht behebbare Funde bleiben im Bericht sichtbar. Ein fehlgeschlagener Scan blockiert ebenfalls. Der Scanner ist per Digest festgelegt; seine Schwachstellendatenbank wird beim Lauf aktualisiert.
+Trivy prüft das Image auf bekannte Betriebssystem- und Paketlücken sowie verdächtige Secrets. **Behebbare HIGH/CRITICAL-Lücken und HIGH/CRITICAL-Secret-Funde blockieren den eigenen Rollout.** Nicht behebbare Funde bleiben im Bericht sichtbar. Ein fehlgeschlagener Scan ist ebenfalls ein Stoppsignal. Der Scanner ist per Digest festgelegt; seine Schwachstellendatenbank wird beim Lauf aktualisiert.
 
-Der GitHub-Release enthält pro Architektur eine CycloneDX-SBOM, den Scanbericht und das Policy-Ergebnis sowie die Container-Digests. Diese Prüfungen ersetzen kein vollständiges Sicherheitsaudit oder die Absicherung der eigenen Infrastruktur. Datenbank, Zugangsdaten und eigene Uploads sind nicht Teil des Images.
+SBOM und Scanbericht entstehen nur beim eigenen Lauf. Der GitHub-Release enthält keine vorgebauten Images, Digests oder SBOMs. Diese Prüfungen ersetzen kein vollständiges Sicherheitsaudit oder die Absicherung der eigenen Infrastruktur. Datenbank, Zugangsdaten und eigene Uploads sind nicht Teil des Images.

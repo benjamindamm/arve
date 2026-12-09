@@ -9,7 +9,7 @@ GitHub Pages bleibt auf `main`: Es gibt genau eine aktive Website. Ein Release e
 | Stand | Zuständiger Ort |
 | --- | --- |
 | Arve-Software | `package.json`, `CHANGELOG.md`, Tags `arve-vX.Y.Z` |
-| Container-Image | Dieselbe Arve-Version auf Docker Hub unter `bndamm/arve`, AMD64 und ARM64 |
+| Container-Image | Kein vorgebautes Release-Artefakt; Betrieb baut aus dem Tag mit `docker compose ... --build` |
 | MCP-Paket | Dieselbe Arve-Version; Paket unter `packages/arve-mcp`, im gemeinsamen GitHub-Release |
 | Handbuch und dokumentierte Komponentenreleases | Payload: Design-Systeme → Dokumentierter Komponentenrelease; Zielstand des aktiven Handbuchs |
 | Seitenhistorie und Freigaben | Payload-Datenbank |
@@ -43,18 +43,30 @@ Eine höhere Nummer bestätigt keinen Prüfstand des Handbuchs oder einer Kompon
 
 Unter **Actions → Release Arve → Run workflow** den Branch `main` wählen und die vorbereitete Version eingeben, zum Beispiel `0.2.0` für die erste Basis.
 
-Der Workflow prüft Version, Lockfile und Changelog, führt die Datenbank- und Portalprüfungen aus und baut den statischen Export. Erst danach erstellt er den Tag `arve-vX.Y.Z` am exakt geprüften Commit und einen GitHub-Release mit dem passenden Changelog-Auszug und dem geprüften MCP-Paket samt SHA256-Prüfsumme. Optional veröffentlicht derselbe Workflow das Paket auch in GitHub Packages. Vorhandene Tags und Releases werden nicht überschrieben. Der Release veröffentlicht Arve nicht auf npmjs.com.
+Der Workflow prüft Version, Lockfile und Changelog, führt die Datenbank- und Portalprüfungen aus und baut den statischen Export. Erst danach erstellt er den Tag `arve-vX.Y.Z` am exakt geprüften Commit und einen GitHub-Release mit dem passenden Changelog-Auszug, der geprüften Compose-Datei, dem Umgebungsbeispiel und dem geprüften MCP-Paket samt SHA256-Prüfsumme. Optional veröffentlicht derselbe Workflow das Paket auch in GitHub Packages. Vorhandene Tags und Releases werden nicht überschrieben. Der Release veröffentlicht Arve nicht auf npmjs.com.
 
 Ein fehlgeschlagener Prüflauf erzeugt keinen Release. Fehlschläge im separaten Pages-Workflow bleiben dort sichtbar; dessen Veröffentlichung erfolgt weiterhin bei Push auf `main`, unabhängig vom Release-Workflow.
 
 Für eine Wiederherstellung Code aus dem gewünschten Tag bereitstellen und erforderliche Datenbank-Backups verwenden. Ein Git-Tag enthält keine Datenbankinhalte, und ein älterer Code-Stand nimmt Schemaänderungen nicht automatisch zurück.
 
-## Docker Hub
+## Container
 
-Vor dem ersten Release das öffentliche Repository `bndamm/arve` anlegen. In den GitHub-Repository-Secrets `DOCKERHUB_TOKEN` hinterlegen: Docker-Hub-PAT für `bndamm` mit **Read & Write**, ohne Delete- oder Cloud-Sandbox-Rechte. Ein ablaufendes Token rechtzeitig erneuern; ohne gültiges Token schlägt die Veröffentlichung fehl.
+Arve veröffentlicht **keine vorgebauten Container-Images**. Betreiber bauen das Image aus dem gewünschten Tag:
 
-Der gemeinsame Release-Workflow prüft beide Architekturen einschliesslich Schwachstellenscan vor dem Push eines Kandidaten. Nur bei Erfolg beider Läufe entsteht die gemeinsame Versionsmarke `bndamm/arve:X.Y.Z`. Die verwendeten Architektur-Digests werden unverändert zusammengeführt; es findet kein weiterer Build statt. Kandidaten tragen Commit, Laufnummer, Versuch und Architektur im Tag und sind keine fertigen Releases.
+```sh
+git checkout arve-vX.Y.Z
+docker compose --env-file .env.docker -f compose.production.yaml up -d --build --wait
+```
 
-Vorhandene Versions-Tags werden nicht überschrieben. `latest` ist bewusst beweglich. Für verbindliche Installationen die konkrete Version oder den im Release dokumentierten Digest verwenden. Sollte der letzte GitHub-Release-Schritt nach erfolgreicher Container-Veröffentlichung scheitern, das vorhandene Image nicht neu bauen oder überschreiben: die geprüften Workflow-Artefakte und Digests für die Wiederaufnahme verwenden.
+Damit entfällt ein Registry-Zugang für die Installation. Der Build benötigt Netzwerkzugriff auf die npm-Registry und ausreichend Speicher auf dem Zielhost. Für reproduzierbare Installationen den Tag verwenden, nicht einen beweglichen Branch.
 
-Mit dem Release werden auch Compose-Datei, Umgebungsbeispiel, SBOMs und Sicherheitsberichte bereitgestellt. Secrets werden nicht ins Image kopiert; gefundene Secret-Werte werden aus dem veröffentlichten Bericht entfernt.
+Die Datei `compose.production.yaml` und das Umgebungsbeispiel liegen zusätzlich im GitHub-Release. Für eine externe Datenbank genügt ein einzelner Container; er wird mit `docker build -t arve:local .` gebaut und mit `docker run` gestartet.
+
+Ein Container-Build ist nicht Teil des Release-Gates. Vor einem eigenen Rollout den Build und den Erststart lokal prüfen:
+
+```sh
+docker build -t arve:test .
+node scripts/docker-smoke.mjs arve:test
+```
+
+Die optionale Sicherheitsprüfung bleibt ebenfalls ein bewusster, separater Lauf: `node scripts/docker-security.mjs arve:test .runtime/container-security`. Secrets werden nicht ins Image kopiert.

@@ -35,13 +35,13 @@ Arve funktioniert auch ohne eigene Contracts.
 
 ## Mit Docker starten
 
-Das fertige Image liegt auf [Docker Hub](https://hub.docker.com/r/bndamm/arve). Voraussetzung ist Docker mit Compose; Node.js und ein lokaler Build sind nicht nötig.
+Arve wird aus den Quellen gebaut. Voraussetzung sind Docker mit Compose und ein Checkout des Repositorys; Node.js auf dem Host ist nicht nötig. Der erste Build lädt die Abhängigkeiten und erstellt die produktive Anwendung.
 
 ```sh
 mkdir -p bootstrap
 cp .env.docker.example .env.docker
 printf '\nPAYLOAD_SECRET=%s\nPOSTGRES_PASSWORD=%s\n' "$(openssl rand -hex 32)" "$(openssl rand -hex 24)" >> .env.docker
-docker compose --env-file .env.docker -f compose.production.yaml up -d --pull always --wait
+docker compose --env-file .env.docker -f compose.production.yaml up -d --build --wait
 ```
 
 Datenbankname, Benutzer, Passwort, Host und Port lassen sich in `.env.docker` einstellen. Für eine bestehende Datenbank ist alternativ `DATABASE_URI` möglich. Beim ersten Start richtet Arve die shadcn-Referenz in der neuen Datenbank ein. Ein bereits vorhandenes System wird erhalten. Datenbank und hochgeladene Dateien liegen in dauerhaften Volumes.

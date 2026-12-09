@@ -1,7 +1,11 @@
 name: arve
 services:
   arve:
-    image: ${ARVE_IMAGE:-docker.io/bndamm/arve:0.4.0}
+    build:
+      context: .
+      args:
+        ARVE_VERSION: ${ARVE_VERSION:-dev}
+    image: ${ARVE_IMAGE:-arve:local}
     restart: unless-stopped
     init: true
     environment:

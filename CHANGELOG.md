@@ -28,6 +28,7 @@
 
 ### Hinweise zum Betrieb
 - Bestehende Datenbanken additiv migrieren: `db:module-configurations`, `db:page-block-ids`, `db:profile-chapter-key`, `db:extension-origin-blocks`, `db:extension-example`, `db:contract-asset-sets`, `db:external-embeds`, `db:presentation-pilot` und `db:search-metadata` (jeweils mit `--apply`).
+- Release veröffentlicht keine vorgebauten Container-Images mehr. Betreiber bauen aus dem gewünschten Tag mit `docker compose ... up -d --build --wait`; der Release enthält Compose-Datei, Umgebungsbeispiel und MCP-Paket.
 - Der Referenz-Stack ist lokal: `docker compose -f compose.reference.yaml up --build`. Produktions-Origins benötigen HTTPS; die Referenz-Manifeste nutzen die Entwicklungsausnahme für localhost.
 
 ## [0.3.0] - 2026-12-08
