@@ -4,6 +4,7 @@ import { readFile } from 'node:fs/promises'
 import pg from 'pg'
 import { bootstrap, connect } from './bootstrap-handbook'
 import {BootstrapFormatError,readBootstrapFile} from './lib/bootstrap-format'
+import {applySchemaBaseline} from './lib/schema-baseline'
 import {importInitialContent} from './lib/initial-content'
 async function main() {
   // File and relation validation always happen before the first database access.
@@ -18,7 +19,8 @@ async function main() {
     // All setup processes use the same advisory lock, including first schema creation.
     await client.query('SELECT pg_advisory_lock(198734, 1001)')
     const tables = await client.query("SELECT 1 FROM pg_class c JOIN pg_namespace n ON n.oid=c.relnamespace WHERE n.nspname !~ '^pg_' AND n.nspname <> 'information_schema' AND c.relkind IN ('r','p','v','m','S','f') LIMIT 1")
-    payload = await connect(uri,undefined,tables.rowCount === 0)
+    if(tables.rowCount === 0) await applySchemaBaseline(uri)
+    payload = await connect(uri,undefined,false)
     if(reference){
       const existing = await payload.find({collection:'design-systems',where:{slug:{equals:'shadcn'}},limit:1,depth:0})
       if(existing.docs.length) console.log('shadcn reference already present; existing content preserved.')

@@ -21,6 +21,7 @@
 - Referenzbeispiele auf die Standard-shadcn-Bibliothek umgestellt; Angular/Spartan aus Demos, Abhängigkeiten und Referenzinhalt entfernt.
 - Admin: Beispiel-Picker mit Vorschau, Profil-Panel, Contract-Upload mit Feldprüfung und Seitenbaum.
 - MCP und statische Ausgabe nutzen dieselbe veröffentlichte Auflösung für Module, Beispiele und Contract-Dateien; `static:capture` löst Beispiele beim Export auf.
+- Erststart: Das Basis-Schema wird einmal eingespielt; die Referenz ist in Sekunden statt Minuten verfügbar.
 
 ### Behoben
 - Beispiel-Overlays (Popover, Dialoge, Menüs, Toasts) reservieren im iframe ausreichend Platz; der Fehlerzustand bietet „Erneut versuchen“.
