@@ -10,6 +10,7 @@ import { invoices } from '../src/docs/invoices/data'
 
 const snapshotFile = process.env.ARVE_STATIC_SNAPSHOT ?? path.resolve('scripts/content/handbook-snapshot.json')
 const snapshot = JSON.parse(await readFile(snapshotFile, 'utf8'))
+const pages = snapshot.format === 2 ? snapshot.systems.flatMap((entry: any) => entry.pages) : snapshot.pages
 
 const output=path.resolve('.runtime/static-site/public'), hashes=new Map<string,string>()
 const hash=(bytes:Uint8Array)=>createHash('sha256').update(bytes).digest('hex')
@@ -22,7 +23,7 @@ async function emit(name:string, bytes:Uint8Array, expected?:string) {
   await mkdir(path.dirname(path.join(output,name)),{recursive:true})
   await writeFile(path.join(output,name),bytes)
 }
-for(const page of snapshot.pages) {
+for(const page of pages) {
   if(!page.component || page.contractAssets || !page.contract?.library)continue
   const contract=getContract(page.contract)
   if(!contract)throw Error('Contract unavailable: '+page.slug)
@@ -44,5 +45,5 @@ for(const invoice of invoices) {
 }
 await copyFile(snapshotFile,path.join(output,'handbook-snapshot.json'))
 const machine=await exportMcpData(output,emit,{skills:process.env.ARVE_STATIC_SKILLS!=='0'})
-await writeFile(path.join(output,'publication.json'),JSON.stringify({format:1,kind:'static-handbook',software:{name:'Arve',version:arveVersion},capturedAt:snapshot.capturedAt,pages:snapshot.pages.length,components:snapshot.pages.filter((p:any)=>p.component).length,mcp:false,machineReadable:machine,admin:false,assets:Object.fromEntries(hashes)},null,2)+'\n')
-console.log(JSON.stringify({status:'PASS',files:hashes.size,pages:snapshot.pages.length,output}))
+await writeFile(path.join(output,'publication.json'),JSON.stringify({format:1,kind:'static-handbook',software:{name:'Arve',version:arveVersion},capturedAt:snapshot.capturedAt,pages:pages.length,components:pages.filter((p:any)=>p.component).length,mcp:false,machineReadable:machine,admin:false,assets:Object.fromEntries(hashes)},null,2)+'\n')
+console.log(JSON.stringify({status:'PASS',files:hashes.size,pages:pages.length,output}))

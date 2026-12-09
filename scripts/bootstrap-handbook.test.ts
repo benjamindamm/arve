@@ -6,22 +6,24 @@ import {bootstrap,connect,revision} from './bootstrap-handbook'
 const schema='handbook_bootstrap_test_'+Date.now()+'_'+process.pid
 const uri=process.env.BOOTSTRAP_TEST_DATABASE_URI
 assert(uri,'BOOTSTRAP_TEST_DATABASE_URI is required')
-const snapshot=JSON.parse(await readFile('scripts/content/handbook-snapshot.json','utf8'))
+const fullSnapshot=JSON.parse(await readFile('scripts/content/handbook-snapshot.json','utf8'))
+const snapshot=fullSnapshot.format===2?{...fullSnapshot,systems:fullSnapshot.systems.filter((entry:any)=>entry.system.slug==='shadcn')}:fullSnapshot
+const seed=snapshot.format===2?snapshot.systems[0]:{system:snapshot.system,pages:snapshot.pages,implementations:snapshot.implementations,contractRevision:snapshot.contractRevision}
 let payload:any
 try{
  payload=await connect(uri,schema,true)
  const foreignSystem=await payload.create({collection:'design-systems',data:{slug:'bootstrap-unrelated',name:'Unrelated test system'}})
  const foreignPage=await payload.create({collection:'pages',depth:0,data:{slug:'bootstrap-unrelated-page',title:'Unrelated test page',designSystem:foreignSystem.id,_status:'published'},draft:false})
- const preview=await bootstrap(payload,snapshot);assert.equal(preview.pages.create,snapshot.pages.length)
+ const preview=await bootstrap(payload,snapshot);assert.equal(preview.pages.create,seed.pages.length)
  assert.equal((await payload.find({collection:'pages',pagination:false})).totalDocs,1)
- const first=await bootstrap(payload,snapshot,true);assert.equal(first.pages.create,snapshot.pages.length)
+ const first=await bootstrap(payload,snapshot,true);assert.equal(first.pages.create,seed.pages.length)
  const before=await payload.find({collection:'pages',pagination:false,depth:0,draft:true,sort:'slug'})
  const second=await bootstrap(payload,snapshot,true);assert.equal(second.pages.create,0);assert.equal(second.implementations.create,0)
  assert.deepEqual((await payload.find({collection:'pages',pagination:false,depth:0,draft:true,sort:'slug'})).docs,before.docs)
  const bySlug=new Map<string,any>(before.docs.map((p:any)=>[p.slug,p]))
  const system=(await payload.find({collection:'design-systems',where:{slug:{equals:'shadcn'}},pagination:false,depth:0})).docs[0]
- assert.equal(system.home,bySlug.get(snapshot.system.home).id)
- for(const p of snapshot.pages){const actual=bySlug.get(p.slug);assert.equal(actual.designSystem,system.id);if(p.parent)assert.equal(actual.parent,bySlug.get(p.parent).id);if(p.contract?.revision)assert.equal(actual.contract.revision,revision)}
+ assert.equal(system.home,bySlug.get(seed.system.home).id)
+ for(const p of seed.pages){const actual=bySlug.get(p.slug);assert.equal(actual.designSystem,system.id);if(p.parent)assert.equal(actual.parent,bySlug.get(p.parent).id);if(p.contract?.revision)assert.equal(actual.contract.revision,revision)}
  const impl=(await payload.find({collection:'implementations',pagination:false,depth:0})).docs[0]
  assert.deepEqual(await payload.findByID({collection:'design-systems',id:foreignSystem.id,depth:0}),foreignSystem)
  assert.deepEqual(await payload.findByID({collection:'pages',id:foreignPage.id,depth:0}),foreignPage)

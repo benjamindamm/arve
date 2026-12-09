@@ -1,6 +1,6 @@
 # Arve mit Docker betreiben
 
-Das Dockerfile baut die produktive Next.js-Anwendung. Das Image enthält Portal, Payload CMS, MCP, Autoren-Skills und die shadcn-Referenz. Es läuft als Benutzer `node`; Datenbankzugang und Secret werden erst beim Start übergeben. Ein vorgebautes Registry-Image gibt es nicht: Betreiber bauen aus dem gewünschten Tag.
+Das Dockerfile baut die produktive Next.js-Anwendung. Das Image enthält Portal, Payload CMS, MCP, Autoren-Skills und die shadcn-Referenz. Es läuft als Benutzer `node`; Datenbankzugang und Secret werden erst beim Start übergeben. Der Quellen-Release ist verbindlich; zusätzlich veröffentlicht der Workflow **Publish Arve container** nach jedem GitHub-Release geprüfte Images für AMD64 und ARM64 auf GHCR und Docker Hub. Standardweg bleibt der Build aus dem gewünschten Tag.
 
 ## Aus den Quellen bauen
 
@@ -12,15 +12,27 @@ printf '\nPAYLOAD_SECRET=%s\nPOSTGRES_PASSWORD=%s\n' "$(openssl rand -hex 32)" "
 docker compose --env-file .env.docker -f compose.production.yaml up -d --build --wait
 ```
 
-Der erste Build lädt die npm-Abhängigkeiten und erstellt die Anwendung; er braucht Netzwerkzugriff und einige Minuten. Spätere Starts verwenden das gebaute Image. `compose.production.yaml` und `arve.env.example` liegen zusätzlich im GitHub-Release. Das leere Verzeichnis `bootstrap` muss existieren, auch ohne eigenen Import.
+Der erste Build lädt die npm-Abhängigkeiten und erstellt die Anwendung; er braucht Netzwerkzugriff und einige Minuten. Spätere Starts verwenden das gebaute oder gepullte Image. `compose.production.yaml` und `arve.env.example` liegen zusätzlich im GitHub-Release. Das leere Verzeichnis `bootstrap` muss existieren, auch ohne eigenen Import.
 
 Portal: `http://127.0.0.1:3010/`. Redaktion: `/admin`. MCP über Streamable HTTP: `/mcp`.
 
 Die Compose-Datei startet einen eigenen PostgreSQL-Dienst ohne veröffentlichten Datenbankport. Sie ist unabhängig von `compose.yaml`, das weiterhin die Datenbank für die lokale Entwicklung bereitstellt.
 
-Beim ersten Start wird eine **leere** Datenbank eingerichtet und die Referenz importiert. Vorhandene shadcn-Inhalte bleiben unverändert. Bestehende Datenbankschemata werden beim Start nicht automatisch migriert. Bei Fehlern bricht der Start ab; die Anwendung startet erst nach erfolgreicher Einrichtung.
+Beim ersten Start wird eine **leere** Datenbank eingerichtet und die Referenz importiert. Vorhandene Systeme bleiben unverändert; fehlende Referenzsysteme werden ergänzt, absichtlich gelöschte bleiben gelöscht. Bestehende Datenbankschemata werden beim Start nicht automatisch migriert. Bei Fehlern bricht der Start ab; die Anwendung startet erst nach erfolgreicher Einrichtung.
 
 Das erste unter `/admin` angelegte Konto wird Administrator. Für einen öffentlichen Betrieb zuerst den Administrator einrichten und Arve über einen HTTPS-Reverse-Proxy bereitstellen. Standardmässig ist der veröffentlichte Port nur auf dem Docker-Host erreichbar.
+
+## Vorgebaute Images verwenden
+
+Nach einem Release stehen `ghcr.io/benjamindamm/arve:X.Y.Z` und `docker.io/bndamm/arve:X.Y.Z` für AMD64 und ARM64 bereit. Sie sind aus demselben Tag gebaut und wurden vor der Veröffentlichung mit dem Erststart-Smoke-Test geprüft. Für verbindliche Installationen die feste Version verwenden; `latest` ist beweglich.
+
+```sh
+docker pull ghcr.io/benjamindamm/arve:X.Y.Z
+ARVE_IMAGE=ghcr.io/benjamindamm/arve:X.Y.Z \
+  docker compose --env-file .env.docker -f compose.production.yaml up -d --no-build --wait
+```
+
+Für einen einzelnen Container genügt `docker run` mit dem gepullten Image. Ohne Registry-Zugriff bleibt der Build aus den Quellen der Standardweg.
 
 ## Konfiguration
 
@@ -81,7 +93,7 @@ services:
 
 `ARVE_EXTENSION_PACKAGES` kann mehrere, doppelpunktgetrennte Verzeichnisse nennen. Jedes Verzeichnis enthält `<paket-id>/<version>/manifest.json`. Das Manifestformat und die Header-Regeln für die Beispiel-Origin stehen in [Externe Beispiele](../contracts/external-examples.md). Fehlt ein gepinntes Paket, bleibt die gespeicherte Textalternative sichtbar; es gibt keinen Latest-Fallback.
 
-Die mitgelieferte Referenz `dev.arve.shadcn-examples@1.0.0` (69 shadcn-Beispiele) läuft nur für Entwicklung und Abnahme als separater Container:
+Die mitgelieferten Referenzen `dev.arve.shadcn-examples@1.0.0` (69 shadcn-Beispiele, Port 3022) und `dev.arve.bootstrap-examples@1.0.0` (14 Bootstrap-Beispiele, Port 3023) laufen nur für Entwicklung und Abnahme als separate Container:
 
 ```sh
 docker compose -f compose.examples.yaml up --build

@@ -35,7 +35,7 @@ Arve funktioniert auch ohne eigene Contracts.
 
 ## Mit Docker starten
 
-Arve wird aus den Quellen gebaut. Voraussetzung sind Docker mit Compose und ein Checkout des Repositorys; Node.js auf dem Host ist nicht nötig. Der erste Build lädt die Abhängigkeiten und erstellt die produktive Anwendung.
+Arve wird aus den Quellen gebaut. Voraussetzung sind Docker mit Compose und ein Checkout des Repositorys; Node.js auf dem Host ist nicht nötig. Der erste Build lädt die Abhängigkeiten und erstellt die produktive Anwendung. Nach jedem Release stehen zusätzlich geprüfte Images auf GHCR und Docker Hub bereit.
 
 ```sh
 mkdir -p bootstrap

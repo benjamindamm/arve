@@ -11,7 +11,7 @@ const id=`arve-smoke-${Date.now()}-${process.pid}`,db=id+'-db',app=id+'-app',med
 const directory=path.resolve('.runtime',id),password=randomBytes(24).toString('hex')
 function docker(...args){return execFileSync('docker',args,{encoding:'utf8',maxBuffer:16*1024*1024,timeout:180_000}).trim()}
 function sql(query){return docker('exec',db,'psql','-U','arve','-d','arve','-At','-c',query)}
-async function until(check,label,timeout=240_000){
+async function until(check,label,timeout=600_000){
  const deadline=Date.now()+timeout;let last
  while(Date.now()<deadline){try{const value=await check();if(value)return value}catch(error){last=error}await delay(1000)}
  throw Error(`${label} timed out${last?': '+last.message:''}`)

@@ -3,7 +3,8 @@ import assert from 'node:assert/strict'
 import {editorialOf,editorialStates} from '../src/docs/editorial'
 import {compactDocumentation,compactComponent} from '../src/docs/mcp-reads'
 import {prepareTemplate} from './lib/system-template'
-import snapshot from './content/handbook-snapshot.json'
+import handbookSnapshotData from './content/handbook-snapshot.json'
+const snapshot: any = handbookSnapshotData
 test('unknown editorial states never imply a review judgement',()=>{
  for(const editorialStatus of [null,undefined,'invalid'])assert.deepEqual(editorialOf({editorialStatus}),{status:null,label:'Nicht eingeordnet',note:null,owner:null})
  for(const state of editorialStates)assert.equal(editorialOf({editorialStatus:state.value}).label,state.label)
@@ -16,7 +17,8 @@ test('compact reads carry the full editorial context before content pagination',
  assert.deepEqual(compactComponent(component,'https://arve.invalid/mcp').editorial,editorial)
 })
 test('a copied system does not inherit review judgements, issues or ownership',()=>{
- const source=structuredClone(snapshot) as any
+ const shadcn=snapshot.format===2?snapshot.systems.find((entry:any)=>entry.system.slug==='shadcn'):{system:snapshot.system,pages:snapshot.pages,implementations:snapshot.implementations,contractRevision:snapshot.contractRevision}
+ const source=structuredClone({format:1,sourceCommit:snapshot.sourceCommit,capturedAt:snapshot.capturedAt,contractRevision:shadcn.contractRevision,system:shadcn.system,pages:shadcn.pages,implementations:shadcn.implementations,media:snapshot.media}) as any
  source.pages[0].editorialStatus='checked';source.pages[0].editorialOwner='Reference team';source.pages[0].editorialNote='Only reference reviewed'
  const copy=prepareTemplate(source,'other','Other')
  assert(copy.pages.every((p:any)=>p.editorialStatus==='draft'&&p.editorialNote===null&&p.editorialOwner===null))

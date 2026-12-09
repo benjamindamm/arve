@@ -51,22 +51,19 @@ Für eine Wiederherstellung Code aus dem gewünschten Tag bereitstellen und erfo
 
 ## Container
 
-Arve veröffentlicht **keine vorgebauten Container-Images**. Betreiber bauen das Image aus dem gewünschten Tag:
+Der Quellen-Release und die Container-Images sind entkoppelt. Nach der Veröffentlichung eines GitHub-Releases startet der Workflow **Publish Arve container** automatisch für Tags `arve-v*`:
+
+- baut AMD64 und ARM64 nativ aus dem Tag,
+- prüft Erststart, JSON-Import, MCP und Neustart,
+- veröffentlicht geprüfte Multi-Arch-Images unter `ghcr.io/benjamindamm/arve:X.Y.Z` und `docker.io/bndamm/arve:X.Y.Z`, zusätzlich `latest`.
+
+GHCR nutzt das eingebaute `GITHUB_TOKEN`; Docker Hub benötigt das Repository-Secret `DOCKERHUB_TOKEN` (PAT für `bndamm` mit **Read & Write**). Fehlt das Secret, schlägt nur der Image-Lauf fehl, nicht der Quellen-Release.
+
+Vorhandene Versions-Tags werden in beiden Registries nicht überschrieben. `latest` ist bewusst beweglich. Ein fehlgeschlagener Image-Lauf lässt sich über **Actions → Publish Arve container → Run workflow** mit der Version erneut starten. Bereits gepushte Architektur-Kandidaten tragen Commit, Laufnummer und Architektur und sind keine Versions-Tags.
+
+Der Quellen-Release bleibt der verbindliche Stand; die Images sind eine zusätzliche Bezugsform. Betreiber können weiterhin aus dem Tag bauen:
 
 ```sh
 git checkout arve-vX.Y.Z
 docker compose --env-file .env.docker -f compose.production.yaml up -d --build --wait
 ```
-
-Damit entfällt ein Registry-Zugang für die Installation. Der Build benötigt Netzwerkzugriff auf die npm-Registry und ausreichend Speicher auf dem Zielhost. Für reproduzierbare Installationen den Tag verwenden, nicht einen beweglichen Branch.
-
-Die Datei `compose.production.yaml` und das Umgebungsbeispiel liegen zusätzlich im GitHub-Release. Für eine externe Datenbank genügt ein einzelner Container; er wird mit `docker build -t arve:local .` gebaut und mit `docker run` gestartet.
-
-Ein Container-Build ist nicht Teil des Release-Gates. Vor einem eigenen Rollout den Build und den Erststart lokal prüfen:
-
-```sh
-docker build -t arve:test .
-node scripts/docker-smoke.mjs arve:test
-```
-
-Die optionale Sicherheitsprüfung bleibt ebenfalls ein bewusster, separater Lauf: `node scripts/docker-security.mjs arve:test .runtime/container-security`. Secrets werden nicht ins Image kopiert.

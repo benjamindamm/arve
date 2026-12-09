@@ -8,7 +8,8 @@ const basePath = process.env.ARVE_BASE_PATH ?? '/arve'
 if (!/^(?:\/[a-zA-Z0-9_-]+)*$/.test(basePath)) throw Error('Invalid ARVE_BASE_PATH')
 const snapshotFile = process.env.ARVE_STATIC_SNAPSHOT ? path.resolve(process.env.ARVE_STATIC_SNAPSHOT) : path.resolve('scripts/content/handbook-snapshot.json')
 const snapshot = JSON.parse(await readFile(snapshotFile,'utf8'))
-if (![1,2].includes(snapshot.format) || !snapshot.pages.length || snapshot.pages.some(page=>page._status!=='published')) throw Error('Expected an explicit published handbook snapshot')
+const seeds = snapshot.format === 2 ? snapshot.systems : [{pages: snapshot.pages}]
+if (![1,2].includes(snapshot.format) || !seeds.length || seeds.some(seed => !seed.pages.length || seed.pages.some(page => page._status !== 'published'))) throw Error('Expected an explicit published handbook snapshot')
 await rm(stage,{recursive:true,force:true})
 await mkdir(stage,{recursive:true})
 await cp('src',path.join(stage,'src'),{recursive:true})
@@ -41,13 +42,33 @@ const home = path.join(stage,'src/app/(docs)/page.tsx')
 const homeSource = await readFile(home,'utf8')
 if(!homeSource.includes("export const dynamic = 'force-dynamic'"))throw Error('Review static home route configuration')
 await writeFile(home,homeSource.replace("export const dynamic = 'force-dynamic'",''))
-const [system]=await snapshotData.systems(), pages=await snapshotData.pages(system)
+const systems=await snapshotData.systems()
 const legacy=JSON.parse(await readFile('src/docs/layout-legacy.json','utf8'))
-const sections=[...new Set([...pages.filter(p=>!p.component&&p.slug!==snapshot.system.home).map(p=>pagePath(system.slug,p,pages).split('/systems/'+system.slug+'/')[1]),...Object.keys(legacy.hrefs)])]
+const entries=[]
+for(const system of systems)entries.push({system,pages:await snapshotData.pages(system)})
+const sectionParams=[],componentParams=[]
+const seen=new Set()
+for(const {system,pages} of entries){
+  for(const page of pages.filter(page=>!page.component&&page.id!==system.home)){
+    const section=pagePath(system.slug,page,pages).split('/systems/'+system.slug+'/')[1]
+    if(!section)continue
+    const key=system.slug+'|'+section
+    if(seen.has(key))continue
+    seen.add(key)
+    sectionParams.push({system:system.slug,section:section.split('/')})
+  }
+  for(const page of pages.filter(page=>page.component))componentParams.push({system:system.slug,component:page.component})
+}
+for(const href of Object.keys(legacy.hrefs)){
+  const key='shadcn|'+href
+  if(seen.has(key))continue
+  seen.add(key)
+  sectionParams.push({system:'shadcn',section:href.split('/')})
+}
 const params = [
-  ['systems/[system]/page.tsx',[{system:snapshot.system.slug}]],
-  ['systems/[system]/[...section]/page.tsx',sections.map(section=>({system:system.slug,section:section.split('/')}))],
-  ['systems/[system]/components/[component]/page.tsx',snapshot.pages.filter(p=>p.component).map(p=>({system:snapshot.system.slug,component:p.component}))],
+  ['systems/[system]/page.tsx',entries.map(({system})=>({system:system.slug}))],
+  ['systems/[system]/[...section]/page.tsx',sectionParams],
+  ['systems/[system]/components/[component]/page.tsx',componentParams],
   ['systems/shadcn/beispiele/rechnungen/[id]/page.tsx',['RE-1048','RE-1047','RE-1046','RE-1045','RE-1044'].map(id=>({id}))],
 ]
 for(const [relative,values]of params) {
@@ -55,4 +76,4 @@ for(const [relative,values]of params) {
   await writeFile(file,(await readFile(file,'utf8'))+`\nexport const dynamicParams = false\nexport function generateStaticParams() { return ${JSON.stringify(values)} }\n`)
 }
 await writeFile(path.join(stage,'public/.nojekyll'),'')
-console.log(JSON.stringify({stage,basePath,pages:snapshot.pages.length,components:snapshot.pages.filter(p=>p.component).length,snapshot:snapshot.capturedAt}))
+console.log(JSON.stringify({stage,basePath,systems:systems.length,pages:entries.reduce((sum,entry)=>sum+entry.pages.length,0),components:componentParams.length,snapshot:snapshot.capturedAt}))

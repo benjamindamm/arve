@@ -1,0 +1,153 @@
+name: Publish Arve container
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+    inputs:
+      version:
+        description: Released Arve version without the arve-v prefix, for example 0.4.0
+        required: true
+        type: string
+permissions:
+  contents: read
+  packages: write
+concurrency:
+  group: arve-container
+  cancel-in-progress: false
+jobs:
+  build:
+    if: github.event_name == 'workflow_dispatch' || startsWith(github.event.release.tag_name, 'arve-v')
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - arch: amd64
+            runner: ubuntu-latest
+          - arch: arm64
+            runner: ubuntu-24.04-arm
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 45
+    env:
+      DOCKERHUB_TOKEN: ${{ secrets.DOCKERHUB_TOKEN }}
+      DOCKERHUB_IMAGE: docker.io/bndamm/arve
+      GHCR_IMAGE: ghcr.io/${{ github.repository_owner }}/arve
+    steps:
+      - name: Resolve released version
+        id: version
+        run: |
+          raw="${{ inputs.version || github.event.release.tag_name }}"
+          raw="${raw#arve-v}"
+          if ! printf '%s' "$raw" | grep -Eq '^[0-9]+\.[0-9]+\.[0-9]+$'; then
+            echo "Expected a stable X.Y.Z version, got: $raw" >&2
+            exit 1
+          fi
+          echo "version=$raw" >> "$GITHUB_OUTPUT"
+          echo "tag=arve-v$raw" >> "$GITHUB_OUTPUT"
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ steps.version.outputs.tag }}
+          persist-credentials: false
+      - name: Require the released tag
+        run: test "$(git describe --tags --exact-match)" = "${{ steps.version.outputs.tag }}"
+      - name: Refuse to overwrite a versioned image
+        env:
+          VERSION: ${{ steps.version.outputs.version }}
+          REGISTRY_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          test -n "$DOCKERHUB_TOKEN"
+          echo "$REGISTRY_TOKEN" | docker login ghcr.io -u "$GITHUB_ACTOR" --password-stdin
+          if docker manifest inspect "$GHCR_IMAGE:$VERSION" > /dev/null 2>&1; then
+            echo "GHCR image version already exists; refusing to overwrite." >&2
+            exit 1
+          fi
+          node --input-type=module -e '
+            const r = await fetch("https://hub.docker.com/v2/repositories/bndamm/arve/tags/" + encodeURIComponent(process.env.VERSION) + "/");
+            if (r.status !== 404) throw Error(r.ok ? "Docker Hub image version already exists" : "Cannot verify Docker Hub availability: " + r.status);
+          '
+      - name: Authenticate image publication
+        run: echo "$DOCKERHUB_TOKEN" | docker login docker.io -u bndamm --password-stdin
+      - name: Build the released commit on its native architecture
+        env:
+          VERSION: ${{ steps.version.outputs.version }}
+        run: |
+          docker build --pull \
+            --build-arg ARVE_VERSION="$VERSION" \
+            --build-arg ARVE_REVISION="$GITHUB_SHA" \
+            -t arve:release-test .
+      - name: Test first start, JSON import, MCP and restart
+        run: node scripts/docker-smoke.mjs arve:release-test
+      - name: Prepare and push architecture candidates
+        env:
+          ARCH: ${{ matrix.arch }}
+          VERSION: ${{ steps.version.outputs.version }}
+        run: |
+          suffix="sha-$GITHUB_SHA-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT-$ARCH"
+          mkdir -p .runtime/image-refs
+          for target in "$GHCR_IMAGE" "$DOCKERHUB_IMAGE"; do
+            candidate="$target:$suffix"
+            docker tag arve:release-test "$candidate"
+            docker push "$candidate"
+            name=$(printf '%s' "$target" | tr '/:.' '___')
+            docker image inspect "$candidate" --format '{{index .RepoDigests 0}}' > ".runtime/image-refs/$name-$ARCH.txt"
+          done
+      - uses: actions/upload-artifact@v6
+        with:
+          name: container-ref-${{ matrix.arch }}
+          path: .runtime/image-refs/*.txt
+          if-no-files-found: error
+          include-hidden-files: true
+      - name: Sign out of registries
+        if: always()
+        run: |
+          docker logout ghcr.io || true
+          docker logout docker.io || true
+  publish:
+    needs: build
+    if: github.event_name == 'workflow_dispatch' || startsWith(github.event.release.tag_name, 'arve-v')
+    runs-on: ubuntu-latest
+    env:
+      DOCKERHUB_TOKEN: ${{ secrets.DOCKERHUB_TOKEN }}
+      DOCKERHUB_IMAGE: docker.io/bndamm/arve
+      GHCR_IMAGE: ghcr.io/${{ github.repository_owner }}/arve
+    steps:
+      - name: Resolve released version
+        id: version
+        run: |
+          raw="${{ inputs.version || github.event.release.tag_name }}"
+          raw="${raw#arve-v}"
+          printf '%s' "$raw" | grep -Eq '^[0-9]+\.[0-9]+\.[0-9]+$'
+          echo "version=$raw" >> "$GITHUB_OUTPUT"
+      - uses: actions/download-artifact@v7
+        with:
+          pattern: container-ref-*
+          path: image-refs
+          merge-multiple: true
+      - name: Assemble the multi-architecture images
+        env:
+          VERSION: ${{ steps.version.outputs.version }}
+          REGISTRY_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          echo "$REGISTRY_TOKEN" | docker login ghcr.io -u "$GITHUB_ACTOR" --password-stdin
+          echo "$DOCKERHUB_TOKEN" | docker login docker.io -u bndamm --password-stdin
+          ghcr_amd=$(cat image-refs/*ghcr_io_*-amd64.txt)
+          ghcr_arm=$(cat image-refs/*ghcr_io_*-arm64.txt)
+          hub_amd=$(cat image-refs/*docker_io_*-amd64.txt)
+          hub_arm=$(cat image-refs/*docker_io_*-arm64.txt)
+          test -n "$ghcr_amd" && test -n "$ghcr_arm" && test -n "$hub_amd" && test -n "$hub_arm"
+          for tag in "$VERSION" latest; do
+            docker buildx imagetools create --tag "$GHCR_IMAGE:$tag" "$ghcr_amd" "$ghcr_arm"
+            docker buildx imagetools create --tag "$DOCKERHUB_IMAGE:$tag" "$hub_amd" "$hub_arm"
+          done
+      - name: Record the published references
+        env:
+          VERSION: ${{ steps.version.outputs.version }}
+        run: |
+          {
+            docker buildx imagetools inspect "$GHCR_IMAGE:$VERSION"
+            docker buildx imagetools inspect "$DOCKERHUB_IMAGE:$VERSION"
+          } > container-image.txt
+      - uses: actions/upload-artifact@v6
+        with:
+          name: container-image
+          path: container-image.txt
+          if-no-files-found: error

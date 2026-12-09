@@ -10,14 +10,17 @@ import { componentNextSteps } from '../src/docs/component-next-steps-data'
 import { catalogueMeta } from '../src/docs/component-catalogue-data'
 import { getContract } from '../src/contracts/catalog'
 import { shadcnReferenceRevision as revision } from '../src/contracts/current-reference'
-import snapshot from './content/handbook-snapshot.json'
+import handbookSnapshotData from './content/handbook-snapshot.json'
+import {shadcnSeed,formatOneSnapshot} from './lib/snapshot-seeds'
+const snapshot: any = handbookSnapshotData
+const shadcnPages=shadcnSeed(snapshot).pages
 const previous: Record<string,[number[],number[]]> = {
   button:[[6,8],[4]],input:[[],[5]],checkbox:[[],[6]],switch:[[2],[4]],message:[[2],[]],
 }
 const sourceOnly=process.argv.includes('--source-only')
 const staticOnly=process.argv.includes('--static')
 const packageRoot=path.resolve('src/contracts/libraries/shadcn',revision,'package')
-const components=snapshot.pages.filter(page=>page.component).map(page=>page.component!).sort()
+const components=shadcnPages.filter((page: any)=>page.component).map((page: any)=>page.component!).sort()
 assert.equal(components.length,69)
 const client = new Client({name:'presentation-reader',version:'2'})
 const result:any[]=[]
@@ -133,7 +136,7 @@ async function check(component:string) {
     }
     assert.deepEqual(page.visualComparisons.variants,groups.variants,component+': MCP variants')
     assert.deepEqual(page.visualComparisons.states,groups.states,component+': MCP states')
-    const expectedSteps=componentNextSteps({system:'shadcn',component,pagePath:page.path,contract,implementations:page.implementations,referenceFrameworks:page.referenceFrameworks,documentation:snapshot.pages.map(entry=>({slug:entry.slug,title:entry.title,path:entry.component?'/systems/shadcn/components/'+entry.component:'/systems/shadcn/'+entry.slug.replace(/^shadcn-/, '')}))})
+    const expectedSteps=componentNextSteps({system:'shadcn',component,pagePath:page.path,contract,implementations:page.implementations,referenceFrameworks:page.referenceFrameworks,documentation:shadcnPages.map((entry: any)=>({slug:entry.slug,title:entry.title,path:entry.component?'/systems/shadcn/components/'+entry.component:'/systems/shadcn/'+entry.slug.replace(/^shadcn-/, '')}))})
     assert.deepEqual(page.nextSteps,JSON.parse(JSON.stringify(expectedSteps)),component+': next steps MCP parity')
     assert(page.nextSteps.steps.length>=1&&page.nextSteps.steps.length<=3)
     assert.deepEqual(page.catalogue,catalogueMeta({slug:component,path:page.path,summary:page.summary}))

@@ -22,12 +22,21 @@ async function main() {
     if(tables.rowCount === 0) await applySchemaBaseline(uri)
     payload = await connect(uri,undefined,false)
     if(reference){
-      const existing = await payload.find({collection:'design-systems',where:{slug:{equals:'shadcn'}},limit:1,depth:0})
-      if(existing.docs.length) console.log('shadcn reference already present; existing content preserved.')
+      const snapshot = JSON.parse(await readFile('scripts/content/handbook-snapshot.json','utf8'))
+      let tombstones = new Set<string>()
+      try{
+        const rows = await payload.find({collection:'seed-tombstones',pagination:false,depth:0})
+        tombstones = new Set(rows.docs.map((doc:any)=>doc.systemSlug))
+      }catch{}
+      const seeds = snapshot.format === 2 ? snapshot.systems : [snapshot]
+      const removed = seeds.filter((seed:any)=>tombstones.has(seed.system.slug)).map((seed:any)=>seed.system.slug)
+      const filtered = snapshot.format === 2
+        ? (snapshot.systems.some((seed:any)=>!tombstones.has(seed.system.slug)) ? {...snapshot,systems:snapshot.systems.filter((seed:any)=>!tombstones.has(seed.system.slug))} : null)
+        : (tombstones.has(snapshot.system.slug) ? null : snapshot)
+      if(!filtered) console.log(JSON.stringify({reference:'skipped',deleted:removed}))
       else{
-        const snapshot = JSON.parse(await readFile('scripts/content/handbook-snapshot.json','utf8'))
-        const result = await bootstrap(payload,snapshot,true)
-        console.log(JSON.stringify({reference:'shadcn',...result}))
+        const result = await bootstrap(payload,filtered,true,{skipExisting:true})
+        console.log(JSON.stringify({reference:'handbook',...result,deleted:removed}))
       }
     }
     if(custom)console.log(JSON.stringify({bootstrapFile:true,...await importInitialContent(payload,client,custom)}))

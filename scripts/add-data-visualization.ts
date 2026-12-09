@@ -4,8 +4,11 @@ import {isDeepStrictEqual} from 'node:util'
 import {getPayload} from 'payload'
 import {postgresAdapter} from '@payloadcms/db-postgres'
 import config from '../src/payload.config'
-import snapshot from './content/handbook-snapshot.json'
+import handbookSnapshotData from './content/handbook-snapshot.json'
+const snapshot: any = handbookSnapshotData
+const shadcnPages=shadcnSeed(snapshot).pages
 import {visualizationPages,visualizationCrosslinks} from './content/data-visualization'
+import {shadcnSeed,formatOneSnapshot} from './lib/snapshot-seeds'
 const apply=process.argv.includes('--apply')
 const clean=(v:any):any=>Array.isArray(v)?v.map(clean):v&&typeof v==='object'?Object.fromEntries(Object.entries(v).filter(([k,x])=>!['id','createdAt','updatedAt'].includes(k)&&x!=null).map(([k,x])=>[k,clean(x)])):v
 const c=await config;c.db={...postgresAdapter({push:false,pool:{connectionString:process.env.DATABASE_URI}}),name:'postgres',allowIDOnCreate:false}
@@ -20,7 +23,7 @@ try{
   assert.deepEqual(await p.findByID({collection:'pages',id:current.id,depth:0,draft:false}),current,'Unpublished draft: '+row.slug)
   for(const field of ['title','summary','order','pageType','content'] as const){
    if(isDeepStrictEqual(clean(current[field]),clean(row[field])))continue
-   assert.deepEqual(clean(current[field]),clean(snapshot.pages.find(d=>d.slug===row.slug)?.[field]),'Edited since capture: '+row.slug+' / '+field)
+   assert.deepEqual(clean(current[field]),clean(shadcnPages.find((d: any)=>d.slug===row.slug)?.[field]),'Edited since capture: '+row.slug+' / '+field)
   }
   assert.equal(current.parent,row.parent?bySlug.get(row.parent)?.id:null,'Different parent: '+row.slug)
  }
@@ -31,7 +34,7 @@ try{
   if(existing&&isDeepStrictEqual(clean(existing),clean(block)))continue
   if(existing)assert(replace,'Crosslink edited: '+slug)
   else assert(!replace,'Missing block to replace: '+slug)
-  assert.deepEqual(clean(current.content),clean(snapshot.pages.find(d=>d.slug===slug)?.content),'Content changed since snapshot: '+slug)
+  assert.deepEqual(clean(current.content),clean(shadcnPages.find((d: any)=>d.slug===slug)?.content),'Content changed since snapshot: '+slug)
  }
  console.log(JSON.stringify({mode:apply?'apply':'preview',create:visualizationPages.filter(r=>!bySlug.has(r.slug)).length,crosslinks:visualizationCrosslinks.length,schemaPush:false}))
  if(apply){
@@ -61,7 +64,7 @@ try{
     changed.add(original.id)
    }
    const after=(await p.find({collection:'pages',pagination:false,depth:0,draft:true,sort:'id',req})).docs
-   for(const original of before)if(!changed.has(original.id))assert.deepEqual(after.find(d=>d.id===original.id),original,'Unrelated page changed: '+original.slug)
+   for(const original of before)if(!changed.has(original.id))assert.deepEqual(after.find((d: any)=>d.id===original.id),original,'Unrelated page changed: '+original.slug)
    assert(isDeepStrictEqual((await p.find({collection:'implementations',pagination:false,depth:0,draft:true,sort:'id',req})).docs,implementations))
    await p.db.commitTransaction(transactionID)
    console.log(JSON.stringify({status:'applied',plannedPages:visualizationPages.length,updatedPages:changed.size,unrelatedPagesUnchanged:true,implementationsUnchanged:true}))

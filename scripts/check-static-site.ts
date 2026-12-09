@@ -7,12 +7,15 @@ import { readFile, readdir, stat } from 'node:fs/promises'
 import path from 'node:path'
 import { createHash } from 'node:crypto'
 import { parse } from 'parse5'
-import snapshot from './content/handbook-snapshot.json'
+import handbookSnapshotData from './content/handbook-snapshot.json'
+const snapshot: any = handbookSnapshotData
 
 const root=path.resolve('.runtime/static-site/out'), base=process.env.ARVE_BASE_PATH??'/arve'
 const publication=JSON.parse(await readFile(path.join(root,'publication.json'),'utf8'))
 assert.equal(publication.mcp,false);assert.equal(publication.admin,false)
-assert.equal(publication.pages,snapshot.pages.length)
+import {snapshotSeeds} from './lib/snapshot-seeds'
+const seeds=snapshotSeeds(snapshot)
+assert.equal(publication.pages,seeds.reduce((sum:number,seed:any)=>sum+seed.pages.length,0))
 const html:string[]=[]
 async function walk(dir:string) {for(const entry of await readdir(dir,{withFileTypes:true})){assert(!entry.isSymbolicLink());const name=path.join(dir,entry.name);if(entry.isDirectory())await walk(name);else if(name.endsWith('.html'))html.push(name);assert(!['.env','.git','node_modules'].includes(entry.name))}}
 await walk(root)
@@ -48,11 +51,17 @@ for(const file of html) {
     links++
   }
 }
-const [system]=await snapshotData.systems(), pages=await snapshotData.pages(system)
-for(const page of pages) {
-  const relative=page.slug===snapshot.system.home?'systems/'+snapshot.system.slug:pagePath(system.slug,page,pages).slice(1)
-  const content=await readFile(path.join(root,relative,'index.html'),'utf8')
-  assert(content.includes('<h1'),relative)
+const systems=await snapshotData.systems()
+let verifiedPages=0,verifiedComponents=0
+for(const system of systems){
+  const pages=await snapshotData.pages(system)
+  for(const page of pages) {
+    const relative=page.id===system.home?'systems/'+system.slug:pagePath(system.slug,page,pages).slice(1)
+    const content=await readFile(path.join(root,relative,'index.html'),'utf8')
+    assert(content.includes('<h1'),relative)
+    verifiedPages++
+    if(page.component)verifiedComponents++
+  }
 }
 for(const [name,expected]of Object.entries(publication.assets)) {
   const bytes=await readFile(path.join(root,name))
@@ -89,4 +98,4 @@ for(const skill of await authoringSkills())for(const source of skill.files){
   assert.equal(original,source.content,'Skill source changed during publication: '+source.name)
   skillFiles++
 }
-console.log(JSON.stringify({status:'PASS',html:html.length,skillFiles,handbookPages:snapshot.pages.length,components:snapshot.pages.filter(p=>p.component).length,internalLinks:links,verifiedAssets:Object.keys(publication.assets).length,basePath:base,backend:false}))
+console.log(JSON.stringify({status:'PASS',html:html.length,skillFiles,handbookPages:verifiedPages,components:verifiedComponents,systems:systems.length,internalLinks:links,verifiedAssets:Object.keys(publication.assets).length,basePath:base,backend:false}))

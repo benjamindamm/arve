@@ -4,6 +4,16 @@
 
 ## [Unreleased]
 
+### Hinzugefügt
+- Container-Images nach dem Release: eigener Workflow baut AMD64/ARM64 nativ, prüft den Erststart und veröffentlicht nach GHCR und Docker Hub. Der Quellen-Release bleibt unabhängig und wiederholbar.
+- Design-Systeme lassen sich als Ganzes löschen: Seiten inklusive Versionen, Implementierungen, Contract-Bindings, Modulkonfiguration, Medien und Benutzerrechte in einer Transaktion; Bestätigung per Systemkennung und Audit-Marke.
+- Gelöschte Referenzsysteme werden beim Neustart nicht wieder angelegt. `npm run reference:restore -- --system <slug>` stellt sie ausdrücklich wieder her.
+- Referenz-Seed für mehrere Systeme; shadcn und weitere Systeme teilen sich Format, Rechte und Löschweg.
+- Bootstrap 5.3.9 als zweites Referenzsystem **ohne UI Contracts**: 34 Seiten, 14 offline gebündelte Beispiele, eigene Suche und MCP-Ausgabe. Belegt die Optionalität der Contract-Dateien.
+
+### Hinweise zum Betrieb
+- Bestehende Datenbanken additiv migrieren: `db:seed-tombstones` (mit `--apply`).
+
 ## [0.4.0] - 2026-12-08
 
 ### Hinzugefügt

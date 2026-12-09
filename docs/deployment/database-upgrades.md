@@ -21,6 +21,9 @@ Neue, leere Datenbanken erhalten das vollständige Schema beim Erststart. Besteh
 | Paket-Beispielblock | `npm run db:extension-example` | `npm run db:extension-example -- --apply` |
 | Contract-Dateisätze (DB) | `npm run db:contract-asset-sets` | `npm run db:contract-asset-sets -- --apply` |
 | URL-Embeds und erlaubte Origins | `npm run db:external-embeds` | `npm run db:external-embeds -- --apply` |
+| Versionierte Seitendarstellungen | `npm run db:presentation-pilot` | `npm run db:presentation-pilot -- --apply` |
+| Suchmetadaten | `npm run db:search-metadata` | `npm run db:search-metadata -- --apply` |
+| Löschmarken für Referenzsysteme | `npm run db:seed-tombstones` | `npm run db:seed-tombstones -- --apply` |
 
 Nur fehlende Erweiterungen anwenden. Bei älteren Installationen zuerst die redaktionellen Statusfelder, danach Rechte und Freigaben ergänzen. Gibt es mehrere Benutzer und noch keinen Administrator, benötigt die Freigabe-Migration ausdrücklich `--administrator=ID`. Bestehende Inhalte und Veröffentlichungen bleiben erhalten; es werden keine historischen Freigaben erfunden.
 

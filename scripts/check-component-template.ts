@@ -4,7 +4,10 @@ import path from 'node:path'
 import { pathToFileURL } from 'node:url'
 import { createHash } from 'node:crypto'
 import { componentTemplateCoverage } from '../src/docs/component-standard'
-import snapshot from './content/handbook-snapshot.json'
+import handbookSnapshotData from './content/handbook-snapshot.json'
+import {shadcnSeed,formatOneSnapshot} from './lib/snapshot-seeds'
+const snapshot: any = handbookSnapshotData
+const shadcnPages=shadcnSeed(snapshot).pages
 
 // Intentionally checks only explicitly documented reference pages, not all 69
 // source-reference stubs. Add an alignment document to review another component.
@@ -14,7 +17,7 @@ const root=process.cwd()
 assert(/^[a-z][a-z0-9-]*$/.test(alignment.library))
 assert(/^[a-z][a-z0-9-]*$/.test(alignment.component))
 assert(/^[a-f0-9]{64}$/.test(alignment.revision))
-const page=snapshot.pages.find(page=>page.component===alignment.component)
+const page=shadcnPages.find((page: any)=>page.component===alignment.component)
 assert(page?.contract && page.contract.library===alignment.library && page.contract.revision===alignment.revision,'Published snapshot is bound to a different contract')
 const {release}=await import(pathToFileURL(path.resolve('scripts/content/page-reworks',alignment.component+'.ts')).href)
 const coverage=componentTemplateCoverage(release.content)

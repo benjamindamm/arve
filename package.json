@@ -85,6 +85,7 @@
     "check:docker-config": "node --test docker/database-uri.test.mjs",
     "check:reference:start": "node --env-file-if-exists=.env --import tsx scripts/setup-reference.integration.ts",
     "bootstrap:validate": "node --env-file-if-exists=.env --import tsx scripts/validate-bootstrap.ts",
+    "reference:restore": "node --env-file-if-exists=.env --import tsx scripts/restore-reference-system.ts",
     "check:bootstrap": "node --import tsx --test scripts/bootstrap-format.test.ts",
     "check:bootstrap:db": "node --env-file-if-exists=.env --import tsx scripts/initial-content.integration.ts",
     "system:export": "node --env-file-if-exists=.env --import tsx scripts/export-system.ts",
@@ -105,7 +106,9 @@
     "check:page-tree": "node --import tsx --test src/admin/page-tree-model.test.ts",
     "check:page-tree:db": "node --env-file-if-exists=.env --import tsx scripts/page-tree.integration.ts",
     "db:presentation-pilot": "node --env-file-if-exists=.env --import tsx scripts/migrate-presentation-pilot.ts",
-    "db:search-metadata": "node --env-file-if-exists=.env --import tsx scripts/migrate-search-metadata.ts"
+    "db:search-metadata": "node --env-file-if-exists=.env --import tsx scripts/migrate-search-metadata.ts",
+    "db:seed-tombstones": "node --env-file-if-exists=.env --import tsx scripts/migrate-seed-tombstones.ts",
+    "check:deletion:db": "node --env-file-if-exists=.env --import tsx scripts/system-deletion.integration.ts"
   },
   "dependencies": {
     "@base-ui/react": "1.9.0",

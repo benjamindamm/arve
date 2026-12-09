@@ -27,7 +27,9 @@ test('optional connector fields land in sources, without duplicates or moved dat
  assert(refs.includes('contract'));assert(refs.includes('contractPicker'));assert(refs.indexOf('contract')<refs.indexOf('demo'))
 })
 test('existing reference import survives unnamed editor wrappers unchanged',()=>{
- const source=JSON.parse(readFileSync('scripts/content/handbook-snapshot.json','utf8'))
+ const raw=JSON.parse(readFileSync('scripts/content/handbook-snapshot.json','utf8'))
+ const shadcn=raw.format===2?raw.systems.find((entry:any)=>entry.system.slug==='shadcn'):{system:raw.system,pages:raw.pages,implementations:raw.implementations,contractRevision:raw.contractRevision}
+ const source={format:1,sourceCommit:raw.sourceCommit,capturedAt:raw.capturedAt,contractRevision:shadcn.contractRevision,system:shadcn.system,pages:shadcn.pages,implementations:shadcn.implementations,media:raw.media}
  const value=validateBootstrap(source)
  assert.equal(value.pages.length,132)
  assert(value.pages.some(p=>p.content?.length))

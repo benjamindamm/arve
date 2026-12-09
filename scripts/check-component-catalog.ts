@@ -8,10 +8,13 @@ import {blockAnchor} from '../src/docs/content-outline'
 import {componentSections,componentTemplateCoverage} from '../src/docs/component-standard'
 import {editorialContent,type ComponentEditorial} from '../src/docs/component-editorial'
 import {shadcnReferenceRevision as revision} from '../src/contracts/current-reference'
-import snapshot from './content/handbook-snapshot.json'
+import handbookSnapshotData from './content/handbook-snapshot.json'
+import {shadcnSeed,formatOneSnapshot} from './lib/snapshot-seeds'
+const snapshot: any = handbookSnapshotData
+const shadcnPages=shadcnSeed(snapshot).pages
 
 const root=process.cwd(), selected=process.argv.indexOf('--component')
-const wanted=snapshot.pages.filter(p=>p.component&&p.component!=='button').map(p=>p.component!).sort()
+const wanted=shadcnPages.filter((p: any)=>p.component&&p.component!=='button').map((p: any)=>p.component!).sort()
 const files=(await readdir('scripts/content/component-docs')).filter(f=>f.endsWith('.json'))
 const progress=JSON.parse(await readFile('docs/handbook/component-catalog/progress.json','utf8'))
 const slugs=selected>=0?[process.argv[selected+1]]:process.argv.includes('--all')?wanted:Object.entries(progress.components).filter(([,v])=>['reviewed','published'].includes((v as any).status)).map(([slug])=>slug).sort()
@@ -22,7 +25,7 @@ for(const slug of slugs){
  assert(wanted.includes(slug),'Unknown component '+slug)
  const doc=JSON.parse(await readFile('scripts/content/component-docs/'+slug+'.json','utf8')) as ComponentEditorial
  assert.equal(doc.format,1);assert.equal(doc.library,'shadcn');assert.equal(doc.revision,revision);assert.equal(doc.component,slug)
- assert.equal(doc.title,snapshot.pages.find(p=>p.component===slug)!.title,'Do not rename component identity')
+ assert.equal(doc.title,shadcnPages.find((p: any)=>p.component===slug)!.title,'Do not rename component identity')
  assert(doc.summary.trim()&&doc.summary.length<360,slug+': concise summary')
  assert.deepEqual(doc.sections.map(s=>s.key),componentSections.map(s=>s.key),slug)
  for(const section of doc.sections){
@@ -64,7 +67,7 @@ for(const slug of slugs){
  assert(componentTemplateCoverage(content).every(s=>s.blocks.length===1))
  assert.equal(new Set(content!.map(blockAnchor)).size,9,slug+': unique section links')
  if(process.argv.includes('--snapshot')||process.argv.includes('--published')){
-  const page=snapshot.pages.find(p=>p.component===slug)!
+  const page=shadcnPages.find((p: any)=>p.component===slug)!
   assert(page.contract?.revision===revision&&page.summary?.trim(),slug+': published reference')
   assert(componentTemplateCoverage(page.content as unknown as Page['content']).every(section=>section.blocks.length===1),slug+': published sections')
   if(process.argv.includes('--snapshot')){assert.deepEqual(clean(page.content),clean(content),slug+': snapshot');assert.equal(page.summary,doc.summary)}

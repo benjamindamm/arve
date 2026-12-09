@@ -1,6 +1,7 @@
 import { PageTreeSystemLink as PageTreeSystemLink_087e841efbdd7f91b456b8ca12a0d508 } from '../../../../src/admin/page-tree-links'
 import { ProfilePanel as ProfilePanel_3bed6858acb826c75da51325e17efa80 } from '../../../../src/admin/profile-panel'
 import { SystemExportField as SystemExportField_5493df07fb7f9e3e834cf2cb222826b5 } from '../../../../src/admin/system-export-field'
+import { SystemDeletePanel as SystemDeletePanel_e05ba3d5f1f74a4a0a5094197f61492a } from '../../../../src/admin/system-delete-panel'
 import { EditorialStatusField as EditorialStatusField_d247806c897a7d2012b48a5fb735f47e } from '../../../../src/admin/editorial-status-field'
 import { ColorField as ColorField_d0bb169f1e37ab7bd3c917a8f70894f2 } from '../../../../src/admin/color-field'
 import { EditorRowLabel as EditorRowLabel_2a21d4b0a4d8b596b4b8b18049f7716f } from '../../../../src/admin/editor-row-label'
@@ -46,6 +47,7 @@ export const importMap = {
   "/src/admin/page-tree-links#PageTreeSystemLink": PageTreeSystemLink_087e841efbdd7f91b456b8ca12a0d508,
   "/src/admin/profile-panel#ProfilePanel": ProfilePanel_3bed6858acb826c75da51325e17efa80,
   "/src/admin/system-export-field#SystemExportField": SystemExportField_5493df07fb7f9e3e834cf2cb222826b5,
+  "/src/admin/system-delete-panel#SystemDeletePanel": SystemDeletePanel_e05ba3d5f1f74a4a0a5094197f61492a,
   "/src/admin/editorial-status-field#EditorialStatusField": EditorialStatusField_d247806c897a7d2012b48a5fb735f47e,
   "/src/admin/color-field#ColorField": ColorField_d0bb169f1e37ab7bd3c917a8f70894f2,
   "/src/admin/editor-row-label#EditorRowLabel": EditorRowLabel_2a21d4b0a4d8b596b4b8b18049f7716f,

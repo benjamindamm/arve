@@ -4,7 +4,10 @@ import {pagePath} from '../src/docs/systems'
 import {snapshotData} from '../src/docs/snapshot-data'
 import {canonicalHandbookHref,isLayoutRedirect,legacyLayoutHrefs} from '../src/docs/handbook-paths'
 import {prepareTemplate} from './lib/system-template'
-import snapshot from './content/handbook-snapshot.json'
+import handbookSnapshotData from './content/handbook-snapshot.json'
+import {shadcnSeed,formatOneSnapshot} from './lib/snapshot-seeds'
+const snapshot: any = handbookSnapshotData
+const shadcnPages=shadcnSeed(snapshot).pages
 test('canonical layout paths follow CMS ancestry and remain independent of titles',async()=>{
  const [system]=await snapshotData.systems(),pages=await snapshotData.pages(system)
  const main=pages.find(p=>p.slug==='shadcn-main-sidebar')!
@@ -25,7 +28,7 @@ test('each compatibility address has a real canonical target; query and fragment
  assert.equal(canonicalHandbookHref('https://example.org/main-sidebar'),'https://example.org/main-sidebar')
 })
 test('copying the reference preserves layout hierarchy in a different system',()=>{
- const copy=prepareTemplate(snapshot,'acme','Acme')
+ const copy=prepareTemplate(formatOneSnapshot(snapshot),'acme','Acme')
  const ids=new Map(copy.pages.map((p:any,i:number)=>[p.slug,i+1]))
  const pages=copy.pages.map((p:any)=>({...p,id:ids.get(p.slug),parent:p.parent?ids.get(p.parent):null}))
  const main=pages.find((p:any)=>p.slug==='acme-main-sidebar')!
@@ -36,7 +39,7 @@ test('data visualization keeps its hierarchy when copied to another system',asyn
  const entries=original.filter(p=>p.slug.startsWith('shadcn-datenvisualisierung'))
  assert.equal(entries.length,7)
  for(const page of entries.filter(p=>p.parent))assert(pagePath('shadcn',page,original).startsWith('/systems/shadcn/datenvisualisierung/'))
- const copy=prepareTemplate(snapshot,'acme','Acme')
+ const copy=prepareTemplate(formatOneSnapshot(snapshot),'acme','Acme')
  const ids=new Map(copy.pages.map((p:any,i:number)=>[p.slug,i+1]))
  const pages=copy.pages.map((p:any)=>({...p,id:ids.get(p.slug),parent:p.parent?ids.get(p.parent):null}))
  const palette=pages.find((p:any)=>p.slug==='acme-datenvisualisierung-chart-paletten')!

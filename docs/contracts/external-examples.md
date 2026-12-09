@@ -46,7 +46,9 @@ Der Host rendert nur über die registrierte Render-URL, in einem separaten ifram
 docker compose -f compose.examples.yaml up --build
 ```
 
-Der Container dient unter `http://127.0.0.1:3022` (nur Referenz, nicht Teil des Arve-Produktionsdeployments). Das Manifest liegt unter `extension-packages/dev.arve.shadcn-examples/1.0.0/manifest.json` (69 Einträge, maximal 100 sind erlaubt) und wird beim Start der Anwendung read-only eingelesen. Alle Einträge teilen sich eine Render-Seite mit `?entry=<komponente>`; die exakte Version bleibt ein Pfadsegment. Lokale HTTP-Origins sind ausschliesslich für Entwicklung erlaubt; im Zielumfeld gilt HTTPS, und der Betreiber ersetzt Manifest-URLs und `frame-ancestors` durch die eigene Beispiel-Origin.
+Der Container dient unter `http://127.0.0.1:3022` (nur Referenz, nicht Teil des Arve-Produktionsdeployments). Das Manifest liegt unter `extension-packages/dev.arve.shadcn-examples/1.0.0/manifest.json` (69 Einträge, maximal 100 sind erlaubt) und wird beim Start der Anwendung read-only eingelesen.
+
+Für das zweite Referenzsystem liefert `examples/bootstrap-examples` 14 Beispiele aus Bootstrap 5.3.9 auf `http://127.0.0.1:3023`. Das Manifest `dev.arve.bootstrap-examples@1.0.0` nutzt dasselbe Protokoll; die Assets werden offline gebündelt und nicht von einem CDN geladen. Alle Einträge teilen sich eine Render-Seite mit `?entry=<komponente>`; die exakte Version bleibt ein Pfadsegment. Lokale HTTP-Origins sind ausschliesslich für Entwicklung erlaubt; im Zielumfeld gilt HTTPS, und der Betreiber ersetzt Manifest-URLs und `frame-ancestors` durch die eigene Beispiel-Origin.
 
 ## Beispiel-Origin absichern
 

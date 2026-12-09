@@ -76,6 +76,7 @@ export interface Config {
     pages: Page;
     implementations: Implementation;
     media: Media;
+    'seed-tombstones': SeedTombstone;
     'contract-bindings': ContractBinding;
     'contract-asset-sets': ContractAssetSet;
     'payload-kv': PayloadKv;
@@ -94,6 +95,7 @@ export interface Config {
     pages: PagesSelect<false> | PagesSelect<true>;
     implementations: ImplementationsSelect<false> | ImplementationsSelect<true>;
     media: MediaSelect<false> | MediaSelect<true>;
+    'seed-tombstones': SeedTombstonesSelect<false> | SeedTombstonesSelect<true>;
     'contract-bindings': ContractBindingsSelect<false> | ContractBindingsSelect<true>;
     'contract-asset-sets': ContractAssetSetsSelect<false> | ContractAssetSetsSelect<true>;
     'payload-kv': PayloadKvSelect<false> | PayloadKvSelect<true>;
@@ -933,6 +935,28 @@ export interface Implementation {
   _status?: ('draft' | 'published') | null;
 }
 /**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "seed-tombstones".
+ */
+export interface SeedTombstone {
+  id: number;
+  systemSlug: string;
+  systemName?: string | null;
+  deletedAt: string;
+  deletedBy?: string | null;
+  counts?:
+    | {
+        [k: string]: unknown;
+      }
+    | unknown[]
+    | string
+    | number
+    | boolean
+    | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
  * Optional: Installierte Bibliothek für ein Handbuch bereitstellen. Erst eine ausdrückliche Auswahl auf einer Seite stellt die Verknüpfung her. Änderungen am Standard verändern keine bestehenden Seiten.
  *
  * This interface was referenced by `Config`'s JSON-Schema
@@ -1005,6 +1029,10 @@ export interface PayloadLockedDocument {
     | ({
         relationTo: 'media';
         value: number | Media;
+      } | null)
+    | ({
+        relationTo: 'seed-tombstones';
+        value: number | SeedTombstone;
       } | null)
     | ({
         relationTo: 'contract-bindings';
@@ -1717,6 +1745,19 @@ export interface MediaSelect<T extends boolean = true> {
   height?: T;
   focalX?: T;
   focalY?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "seed-tombstones_select".
+ */
+export interface SeedTombstonesSelect<T extends boolean = true> {
+  systemSlug?: T;
+  systemName?: T;
+  deletedAt?: T;
+  deletedBy?: T;
+  counts?: T;
+  updatedAt?: T;
+  createdAt?: T;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
