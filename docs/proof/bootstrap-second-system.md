@@ -50,7 +50,11 @@ Bootstrap-Seiten tragen weder `contract` noch `contractAssets`; es gibt keine Co
 
 Jedes System ist gleichberechtigt; es gibt keinen Referenzschutz und kein „letztes System“-Verbot.
 
-### 6. Statik und MCP
+### 6. Auswahl beim Erststart
+
+`ARVE_REFERENCE_SYSTEMS` steuert, welche Referenzsysteme eine leere Datenbank erhält: `none`, `shadcn`, `bootstrap`, `both` oder eine kommagetrennte Liste. `none` legt das vollständige Schema ohne Inhalte an; der Kunde beginnt mit einem eigenen System. Die Auswahl wirkt nur beim Erststart und belebt gelöschte Systeme nicht wieder.
+
+### 7. Statik und MCP
 
 Der statische Export liest den Snapshot ohne Datenbank. `check:static` prüft beide Systeme, ihre Seiten, internen Links und Assets; `check:mcp:static` vergleicht die statische MCP-Ausgabe mit der veröffentlichten Auflösung.
 

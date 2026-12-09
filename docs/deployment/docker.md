@@ -18,7 +18,7 @@ Portal: `http://127.0.0.1:3010/`. Redaktion: `/admin`. MCP über Streamable HTTP
 
 Die Compose-Datei startet einen eigenen PostgreSQL-Dienst ohne veröffentlichten Datenbankport. Sie ist unabhängig von `compose.yaml`, das weiterhin die Datenbank für die lokale Entwicklung bereitstellt.
 
-Beim ersten Start wird eine **leere** Datenbank eingerichtet und die Referenz importiert. Vorhandene Systeme bleiben unverändert; fehlende Referenzsysteme werden ergänzt, absichtlich gelöschte bleiben gelöscht. Bestehende Datenbankschemata werden beim Start nicht automatisch migriert. Bei Fehlern bricht der Start ab; die Anwendung startet erst nach erfolgreicher Einrichtung.
+Beim ersten Start wird eine **leere** Datenbank eingerichtet. `ARVE_REFERENCE_SYSTEMS` bestimmt, welche Referenzsysteme angelegt werden: `none`, `shadcn`, `bootstrap` oder `both`. Ohne Wert bleibt das bisherige Verhalten (shadcn) erhalten. Vorhandene Systeme bleiben unverändert; fehlende ausgewählte Systeme werden ergänzt, absichtlich gelöschte bleiben gelöscht. Bestehende Datenbankschemata werden beim Start nicht automatisch migriert. Bei Fehlern bricht der Start ab; die Anwendung startet erst nach erfolgreicher Einrichtung.
 
 Das erste unter `/admin` angelegte Konto wird Administrator. Für einen öffentlichen Betrieb zuerst den Administrator einrichten und Arve über einen HTTPS-Reverse-Proxy bereitstellen. Standardmässig ist der veröffentlichte Port nur auf dem Docker-Host erreichbar.
 
@@ -51,7 +51,8 @@ Die Werte stehen in `.env.docker`. Diese Datei gehört nicht ins Repository oder
 | `DATABASE_URI` | Vollständige Verbindungsadresse; hat Vorrang vor Einzelwerten | Optional |
 | `ARVE_PORT` | Veröffentlichter Port der Compose-Anwendung | `3010` |
 | `ARVE_BIND_ADDRESS` | Veröffentlichte Host-Adresse | `127.0.0.1` |
-| `ARVE_BOOTSTRAP_REFERENCE` | `0` deaktiviert die automatische Referenzeinrichtung vollständig | `1` |
+| `ARVE_REFERENCE_SYSTEMS` | Referenzsysteme beim Erststart: `none`, `shadcn`, `bootstrap`, `both` oder kommagetrennte Kennungen | `both` im Beispiel; ohne Wert gilt die historische Umschaltung |
+| `ARVE_BOOTSTRAP_REFERENCE` | Historische Umschaltung, nur wenn `ARVE_REFERENCE_SYSTEMS` leer ist: `0` deaktiviert die Referenz | `1` |
 | `ARVE_EXTENSION_PACKAGES` | Doppelpunktgetrennte, read-only gemountete Verzeichnisse für externe Beispielpakete | leer |
 
 Einzelwerte werden für die Verbindungsadresse korrekt kodiert, auch wenn das Passwort Sonderzeichen enthält. Eine selbst gesetzte `DATABASE_URI` muss bereits korrekt URL-kodiert sein und kann beispielsweise `?sslmode=require` enthalten. Ohne automatischen Erstaufbau muss die Datenbank vorher eingerichtet sein.
@@ -93,7 +94,7 @@ services:
 
 `ARVE_EXTENSION_PACKAGES` kann mehrere, doppelpunktgetrennte Verzeichnisse nennen. Jedes Verzeichnis enthält `<paket-id>/<version>/manifest.json`. Das Manifestformat und die Header-Regeln für die Beispiel-Origin stehen in [Externe Beispiele](../contracts/external-examples.md). Fehlt ein gepinntes Paket, bleibt die gespeicherte Textalternative sichtbar; es gibt keinen Latest-Fallback.
 
-Die mitgelieferten Referenzen `dev.arve.shadcn-examples@1.0.0` (69 shadcn-Beispiele, Port 3022) und `dev.arve.bootstrap-examples@1.0.0` (14 Bootstrap-Beispiele, Port 3023) laufen nur für Entwicklung und Abnahme als separate Container:
+Die mitgelieferten Referenzen `dev.arve.shadcn-examples@1.0.0` (69 shadcn-Beispiele, Port 3022) und `dev.arve.bootstrap-examples@1.0.0` (14 Bootstrap-Beispiele, Port 3023) laufen als separate Container. Der Release-Workflow veröffentlicht sie zusätzlich als `ghcr.io/benjamindamm/arve-shadcn-examples` und `-bootstrap-examples` (sowie auf Docker Hub). Lokal bauen:
 
 ```sh
 docker compose -f compose.examples.yaml up --build

@@ -16,6 +16,7 @@ services:
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-reference_local_password}
       PAYLOAD_SECRET: ${PAYLOAD_SECRET:-reference-local-secret-change-me-123456}
       ARVE_BOOTSTRAP_REFERENCE: '1'
+      ARVE_REFERENCE_SYSTEMS: both
       ARVE_EXTENSION_PACKAGES: /extension-packages
     ports:
       - '127.0.0.1:3010:3010'

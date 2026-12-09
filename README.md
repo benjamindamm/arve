@@ -44,7 +44,7 @@ printf '\nPAYLOAD_SECRET=%s\nPOSTGRES_PASSWORD=%s\n' "$(openssl rand -hex 32)" "
 docker compose --env-file .env.docker -f compose.production.yaml up -d --build --wait
 ```
 
-Datenbankname, Benutzer, Passwort, Host und Port lassen sich in `.env.docker` einstellen. Für eine bestehende Datenbank ist alternativ `DATABASE_URI` möglich. Beim ersten Start richtet Arve die shadcn-Referenz in der neuen Datenbank ein. Ein bereits vorhandenes System wird erhalten. Datenbank und hochgeladene Dateien liegen in dauerhaften Volumes.
+Mit `ARVE_REFERENCE_SYSTEMS` lässt sich beim ersten Start wählen, ob keine, shadcn, Bootstrap oder beide Referenzsysteme angelegt werden. Datenbankname, Benutzer, Passwort, Host und Port lassen sich in `.env.docker` einstellen. Für eine bestehende Datenbank ist alternativ `DATABASE_URI` möglich. Beim ersten Start richtet Arve die gewählten Referenzsysteme in der neuen Datenbank ein. Ein bereits vorhandenes System wird erhalten. Datenbank und hochgeladene Dateien liegen in dauerhaften Volumes.
 
 | Einstieg | Adresse |
 | --- | --- |

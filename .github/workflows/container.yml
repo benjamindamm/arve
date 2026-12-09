@@ -101,6 +101,66 @@ jobs:
         run: |
           docker logout ghcr.io || true
           docker logout docker.io || true
+  examples:
+    if: github.event_name == 'workflow_dispatch' || startsWith(github.event.release.tag_name, 'arve-v')
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: shadcn-examples
+            context: examples/shadcn-examples
+          - name: bootstrap-examples
+            context: examples/bootstrap-examples
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      DOCKERHUB_TOKEN: ${{ secrets.DOCKERHUB_TOKEN }}
+      GHCR_IMAGE: ghcr.io/${{ github.repository_owner }}/arve-${{ matrix.name }}
+      DOCKERHUB_IMAGE: docker.io/bndamm/arve-${{ matrix.name }}
+    steps:
+      - name: Resolve released version
+        id: version
+        run: |
+          raw="${{ inputs.version || github.event.release.tag_name }}"
+          raw="${raw#arve-v}"
+          printf '%s' "$raw" | grep -Eq '^[0-9]+\.[0-9]+\.[0-9]+$'
+          echo "version=$raw" >> "$GITHUB_OUTPUT"
+          echo "tag=arve-v$raw" >> "$GITHUB_OUTPUT"
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ steps.version.outputs.tag }}
+          persist-credentials: false
+      - uses: docker/setup-qemu-action@v3
+      - uses: docker/setup-buildx-action@v3
+      - name: Refuse to overwrite a versioned example image
+        env:
+          VERSION: ${{ steps.version.outputs.version }}
+          REGISTRY_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          test -n "$DOCKERHUB_TOKEN"
+          echo "$REGISTRY_TOKEN" | docker login ghcr.io -u "$GITHUB_ACTOR" --password-stdin
+          for image in "$GHCR_IMAGE" "$DOCKERHUB_IMAGE"; do
+            if docker manifest inspect "$image:$VERSION" > /dev/null 2>&1; then
+              echo "$image:$VERSION already exists; refusing to overwrite." >&2
+              exit 1
+            fi
+          done
+      - name: Build and publish both architectures
+        env:
+          VERSION: ${{ steps.version.outputs.version }}
+          CONTEXT: ${{ matrix.context }}
+        run: |
+          echo "$DOCKERHUB_TOKEN" | docker login docker.io -u bndamm --password-stdin
+          docker buildx build --platform linux/amd64,linux/arm64 \
+            -t "$GHCR_IMAGE:$VERSION" -t "$GHCR_IMAGE:latest" \
+            -t "$DOCKERHUB_IMAGE:$VERSION" -t "$DOCKERHUB_IMAGE:latest" \
+            --push "$CONTEXT"
+      - name: Sign out of registries
+        if: always()
+        run: |
+          docker logout ghcr.io || true
+          docker logout docker.io || true
+
   publish:
     needs: build
     if: github.event_name == 'workflow_dispatch' || startsWith(github.event.release.tag_name, 'arve-v')

@@ -56,6 +56,7 @@ Der Quellen-Release und die Container-Images sind entkoppelt. Nach der Veröffen
 - baut AMD64 und ARM64 nativ aus dem Tag,
 - prüft Erststart, JSON-Import, MCP und Neustart,
 - veröffentlicht geprüfte Multi-Arch-Images unter `ghcr.io/benjamindamm/arve:X.Y.Z` und `docker.io/bndamm/arve:X.Y.Z`, zusätzlich `latest`.
+- baut und veröffentlicht die Beispiel-Origins `arve-shadcn-examples` und `arve-bootstrap-examples` mit derselben Version.
 
 GHCR nutzt das eingebaute `GITHUB_TOKEN`; Docker Hub benötigt das Repository-Secret `DOCKERHUB_TOKEN` (PAT für `bndamm` mit **Read & Write**). Fehlt das Secret, schlägt nur der Image-Lauf fehl, nicht der Quellen-Release.
 

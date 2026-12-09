@@ -6,6 +6,8 @@
 
 ### Hinzugefügt
 - Container-Images nach dem Release: eigener Workflow baut AMD64/ARM64 nativ, prüft den Erststart und veröffentlicht nach GHCR und Docker Hub. Der Quellen-Release bleibt unabhängig und wiederholbar.
+- Referenzauswahl beim Erststart: `ARVE_REFERENCE_SYSTEMS=none|shadcn|bootstrap|both` (auch als Liste). Neue Installationen starten mit beiden Systemen zur Orientierung; `none` erzeugt eine leere, aber vollständig eingerichtete Datenbank.
+- Der Container-Workflow veröffentlicht zusätzlich die Beispiel-Origins `arve-shadcn-examples` und `arve-bootstrap-examples` für AMD64 und ARM64.
 - Design-Systeme lassen sich als Ganzes löschen: Seiten inklusive Versionen, Implementierungen, Contract-Bindings, Modulkonfiguration, Medien und Benutzerrechte in einer Transaktion; Bestätigung per Systemkennung und Audit-Marke.
 - Gelöschte Referenzsysteme werden beim Neustart nicht wieder angelegt. `npm run reference:restore -- --system <slug>` stellt sie ausdrücklich wieder her.
 - Referenz-Seed für mehrere Systeme; shadcn und weitere Systeme teilen sich Format, Rechte und Löschweg.

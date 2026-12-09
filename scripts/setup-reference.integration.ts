@@ -11,7 +11,7 @@ const target=new URL(uri);target.pathname='/'+name
 const client=new pg.Client({connectionString:uri});await client.connect()
 try {
  await client.query('CREATE DATABASE "'+name+'"')
- const run=()=>spawnSync(process.execPath,['--import','tsx','scripts/setup-reference.ts'],{env:{...process.env,NODE_ENV:'production',DATABASE_URI:target.toString(),ARVE_BOOTSTRAP_REFERENCE:'1',ARVE_BOOTSTRAP_FILE:''},encoding:'utf8'})
+ const run=()=>spawnSync(process.execPath,['--import','tsx','scripts/setup-reference.ts'],{env:{...process.env,NODE_ENV:'production',DATABASE_URI:target.toString(),ARVE_BOOTSTRAP_REFERENCE:'1',ARVE_REFERENCE_SYSTEMS:'both',ARVE_BOOTSTRAP_FILE:''},encoding:'utf8'})
  const first=run();assert.equal(first.status,0,first.stdout+first.stderr);assert.match(first.stdout,new RegExp('"create":'+pageCount))
  const db=new pg.Client({connectionString:target.toString()});await db.connect()
  try {
@@ -20,5 +20,18 @@ try {
   const counts=await db.query('SELECT _status, COUNT(*) FROM pages GROUP BY _status'); assert.deepEqual(counts.rows,[{_status:'published',count:String(pageCount)}])
   const edited=await db.query('SELECT summary FROM pages WHERE slug=$1',['shadcn-interaktion']);assert.equal(edited.rows[0]?.summary,'Editorial change survives restart')
  } finally {await db.end()}
+ const noneName='handbook_bootstrap_none_'+Date.now()+'_'+process.pid
+ const noneTarget=new URL(uri);noneTarget.pathname='/'+noneName
+ await client.query('CREATE DATABASE "'+noneName+'"')
+ try {
+  const none=spawnSync(process.execPath,['--import','tsx','scripts/setup-reference.ts'],{env:{...process.env,NODE_ENV:'production',DATABASE_URI:noneTarget.toString(),ARVE_REFERENCE_SYSTEMS:'none',ARVE_BOOTSTRAP_REFERENCE:'1',ARVE_BOOTSTRAP_FILE:''},encoding:'utf8'})
+  assert.equal(none.status,0,none.stdout+none.stderr);assert.match(none.stdout,/Reference setup disabled/)
+  const empty=new pg.Client({connectionString:noneTarget.toString()});await empty.connect()
+  try{
+   const systems=await empty.query('SELECT COUNT(*) FROM design_systems');assert.equal(systems.rows[0].count,'0')
+   const pages=await empty.query('SELECT COUNT(*) FROM pages');assert.equal(pages.rows[0].count,'0')
+   const tables=await empty.query("SELECT COUNT(*) FROM information_schema.tables WHERE table_schema='public'");assert(Number(tables.rows[0].count)>50)
+  }finally{await empty.end()}
+ } finally {await client.query('DROP DATABASE IF EXISTS "'+noneName+'" WITH (FORCE)')}
  console.log('PASS: production first start installs all reference pages; restart preserves editorial changes.')
 } finally {await client.query('DROP DATABASE IF EXISTS "'+name+'" WITH (FORCE)');await client.end()}

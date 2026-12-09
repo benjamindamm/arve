@@ -6,12 +6,15 @@ import { bootstrap, connect } from './bootstrap-handbook'
 import {BootstrapFormatError,readBootstrapFile} from './lib/bootstrap-format'
 import {applySchemaBaseline} from './lib/schema-baseline'
 import {importInitialContent} from './lib/initial-content'
+import {resolveReferenceSystems} from '../src/modules/reference-selection'
 async function main() {
   // File and relation validation always happen before the first database access.
   const custom=process.env.ARVE_BOOTSTRAP_FILE?await readBootstrapFile(process.env.ARVE_BOOTSTRAP_FILE):undefined
-  const reference=process.env.ARVE_BOOTSTRAP_REFERENCE !== '0'
-  if(!reference&&!custom) { console.log('Reference setup disabled.'); return }
-  assert(!(reference&&custom?.snapshot.system.slug==='shadcn'),'Custom shadcn import requires ARVE_BOOTSTRAP_REFERENCE=0.')
+  const snapshot=JSON.parse(await readFile('scripts/content/handbook-snapshot.json','utf8'))
+  const available=snapshot.format===2?snapshot.systems.map((seed:any)=>seed.system.slug):[snapshot.system.slug]
+  const selected=resolveReferenceSystems(process.env.ARVE_REFERENCE_SYSTEMS,process.env.ARVE_BOOTSTRAP_REFERENCE,available)
+  const reference=selected.length>0
+  assert(!(reference&&custom&&selected.includes(custom.snapshot.system.slug)),'Custom import duplicates a selected reference system; deselect it with ARVE_REFERENCE_SYSTEMS.')
   const uri = process.env.DATABASE_URI; assert(uri,'DATABASE_URI required')
   const client = new pg.Client({connectionString:uri}); await client.connect()
   let payload: any
@@ -22,24 +25,23 @@ async function main() {
     if(tables.rowCount === 0) await applySchemaBaseline(uri)
     payload = await connect(uri,undefined,false)
     if(reference){
-      const snapshot = JSON.parse(await readFile('scripts/content/handbook-snapshot.json','utf8'))
       let tombstones = new Set<string>()
       try{
         const rows = await payload.find({collection:'seed-tombstones',pagination:false,depth:0})
         tombstones = new Set(rows.docs.map((doc:any)=>doc.systemSlug))
       }catch{}
-      const seeds = snapshot.format === 2 ? snapshot.systems : [snapshot]
+      const seeds = (snapshot.format === 2 ? snapshot.systems : [snapshot]).filter((seed:any)=>selected.includes(seed.system.slug))
       const removed = seeds.filter((seed:any)=>tombstones.has(seed.system.slug)).map((seed:any)=>seed.system.slug)
-      const filtered = snapshot.format === 2
-        ? (snapshot.systems.some((seed:any)=>!tombstones.has(seed.system.slug)) ? {...snapshot,systems:snapshot.systems.filter((seed:any)=>!tombstones.has(seed.system.slug))} : null)
-        : (tombstones.has(snapshot.system.slug) ? null : snapshot)
-      if(!filtered) console.log(JSON.stringify({reference:'skipped',deleted:removed}))
+      const remaining = seeds.filter((seed:any)=>!tombstones.has(seed.system.slug))
+      const filtered = remaining.length ? (snapshot.format === 2 ? {...snapshot,systems:remaining} : snapshot) : null
+      if(!filtered) console.log(JSON.stringify({reference:'skipped',selected,deleted:removed}))
       else{
         const result = await bootstrap(payload,filtered,true,{skipExisting:true})
-        console.log(JSON.stringify({reference:'handbook',...result,deleted:removed}))
+        console.log(JSON.stringify({reference:'handbook',selected,...result,deleted:removed}))
       }
     }
     if(custom)console.log(JSON.stringify({bootstrapFile:true,...await importInitialContent(payload,client,custom)}))
+    if(!reference&&!custom)console.log('Reference setup disabled; empty schema prepared.')
   } finally {
     if(payload) await payload.destroy()
     await client.query('SELECT pg_advisory_unlock(198734, 1001)')
