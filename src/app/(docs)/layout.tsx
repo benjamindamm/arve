@@ -1,4 +1,3 @@
-import './product-ui.css'
 import '../../docs/component-specimen.css'
 import { SiteAnchor } from '../../docs/site-anchor'
 import type { Metadata } from 'next'
