@@ -180,7 +180,8 @@ curl -s -o /dev/null -w '%{http_code}\n' \
 | `Method not found` bei `prompts/list` | Alte Bridge-Version | 0.6.1+ installieren |
 | Server läuft, Tools fehlen in der Session | Tool-Liste wurde beim Sessionstart eingefroren | Neue Session; MCP-Server vorher starten |
 | Log: `Stopped` nach dem Start | Bridge-Prozess wurde beendet | Container prüfen, MCP neu starten; direkte HTTP-Verbindung testen |
-| Nur ein Teil der Tools sichtbar | Tool-Picker/Agent-Modus begrenzt | Alle Arve-Tools aktivieren |
+| Nur ein Teil der Tools sichtbar | Tool-Picker/Agent-Modus begrenzt | Alle Arve-Tools einzeln aktivieren |
+| Server sichtbar und aktiviert, Agent findet trotzdem keine Tools | Nur der Server, nicht die einzelnen Tools aktiviert; oder andere MCP-Server verbrauchen das Tool-Budget | `arve` aufklappen und alle 16 Tools aktivieren; andere MCP-Server testweise deaktivieren; neue Session |
 | Doppelte oder fehlende Einträge | Konkurrierende Client-Konfigurationen | User-/Workspace-Konfiguration bereinigen |
 
 ## Grenzen
