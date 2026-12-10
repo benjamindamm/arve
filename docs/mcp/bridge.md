@@ -149,6 +149,52 @@ claude mcp add --transport http arve http://127.0.0.1:3010/mcp
 oder eine `.mcp.json` mit `mcpServers`. Nicht die VS-Code-`mcp.json` und die
 Agent-Konfiguration vermischen.
 
+## Minimaler Gegentest ohne Arve
+
+Wenn unklar ist, ob der Client oder Arve das Problem ist, zuerst einen
+abhängigkeitsfreien MCP-Server mit genau einem Tool testen:
+
+```text
+docs/mcp/minimal-mcp-server.mjs
+```
+
+Das Skript nutzt nur Node.js und bietet `ping` → `pong`.
+
+VS Code:
+
+```json
+{
+  "servers": {
+    "minimal": {
+      "type": "stdio",
+      "command": "/absoluter/pfad/zu/node",
+      "args": ["/absoluter/pfad/zu/minimal-mcp-server.mjs"]
+    }
+  }
+}
+```
+
+Cursor und andere `mcpServers`-Clients:
+
+```json
+{
+  "mcpServers": {
+    "minimal": {
+      "command": "/absoluter/pfad/zu/node",
+      "args": ["/absoluter/pfad/zu/minimal-mcp-server.mjs"]
+    }
+  }
+}
+```
+
+Ergebnis:
+
+- **`ping` erscheint und funktioniert** → MCP im Client funktioniert. Das
+  Problem liegt an den Arve-Tools, der Bridge oder deren Konfiguration.
+- **`ping` erscheint auch nicht** → der Client übergibt generell keine
+  MCP-Tools an das Modell. Ursache ist der Client, seine Version oder eine
+  Firmen-/Copilot-Policy – nicht Arve.
+
 ## Was die Bridge weiterleitet
 
 - `tools/list` und `tools/call`
