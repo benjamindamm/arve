@@ -86,6 +86,57 @@ Wichtig:
 - Keine doppelten `arve`-Einträge in User- und Workspace-Konfiguration.
 - Nach Änderungen den MCP-Server neu starten.
 
+## IDE und Agent sind zwei Tool-Registries
+
+VS Code kann einen MCP-Server erkennen, während der Chat-Agent eine eigene
+Tool-Liste verwendet. Das ist die häufigste Ursache für „Server läuft, 16 Tools
+discovered, aber der Agent sieht keine Tools“.
+
+Prüfe in dieser Reihenfolge:
+
+1. **Gleiches Fenster und gleicher Workspace?** Ein Workspace-`mcp.json` gilt
+   nicht in einem anderen VS-Code-Fenster oder einem anderen Ordner.
+2. **Welcher Agent?** GitHub Copilot Chat, Claude Code, Cline, Continue und
+   andere Clients haben unterschiedliche MCP-Konfigurationen. Die VS-Code-
+   MCP-Liste ist nicht automatisch die Tool-Liste jeder Chat-Erweiterung.
+3. **Tool-Picker:** Im Chat über das Tools-Symbol prüfen, ob `arve` aktiviert
+   ist. Fehlt der Eintrag dort, liest der Agent eine andere Registry.
+4. **Session neu starten:** Nach Serverstart/-neustart eine neue Chat-Session
+   öffnen; die Tool-Liste wird oft beim Sessionstart eingefroren.
+5. **Direktverbindung testen:** Wenn die stdio-Bridge Probleme macht, den
+   HTTP-Endpunkt direkt eintragen. Damit entfällt der lokale Prozess.
+
+Beispiele für die verbreitetsten Schemas:
+
+VS Code / GitHub Copilot Chat:
+
+```json
+{
+  "servers": {
+    "arve": { "type": "http", "url": "http://127.0.0.1:3010/mcp" }
+  }
+}
+```
+
+Claude Desktop, Cursor und generische `mcpServers`-Clients:
+
+```json
+{
+  "mcpServers": {
+    "arve": { "type": "http", "url": "http://127.0.0.1:3010/mcp" }
+  }
+}
+```
+
+Claude Code verwendet seine eigene Projekt-/Benutzerkonfiguration, z. B.:
+
+```sh
+claude mcp add --transport http arve http://127.0.0.1:3010/mcp
+```
+
+oder eine `.mcp.json` mit `mcpServers`. Nicht die VS-Code-`mcp.json` und die
+Agent-Konfiguration vermischen.
+
 ## Was die Bridge weiterleitet
 
 - `tools/list` und `tools/call`
@@ -128,6 +179,7 @@ curl -s -o /dev/null -w '%{http_code}\n' \
 | `Unknown option: --remote-url` | Alte Paketversion | 0.6.1+ installieren |
 | `Method not found` bei `prompts/list` | Alte Bridge-Version | 0.6.1+ installieren |
 | Server läuft, Tools fehlen in der Session | Tool-Liste wurde beim Sessionstart eingefroren | Neue Session; MCP-Server vorher starten |
+| Log: `Stopped` nach dem Start | Bridge-Prozess wurde beendet | Container prüfen, MCP neu starten; direkte HTTP-Verbindung testen |
 | Nur ein Teil der Tools sichtbar | Tool-Picker/Agent-Modus begrenzt | Alle Arve-Tools aktivieren |
 | Doppelte oder fehlende Einträge | Konkurrierende Client-Konfigurationen | User-/Workspace-Konfiguration bereinigen |
 
