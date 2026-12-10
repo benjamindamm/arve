@@ -7,6 +7,8 @@ description: Erarbeite oder prüfe eine UX-Handbuchseite zu Laden und Fortschrit
 
 Die Seite hilft entscheiden, **was lädt, wo es sichtbar wird und was währenddessen möglich bleibt**. Spinner, Skeleton und Fortschrittsbalken sind mögliche Bausteine; ihre Aufzählung allein erklärt keinen Ladeablauf.
 
+Schreibe alltagsnah: „Lass die bisherigen Einträge stehen“ statt „Kontext beim partiellen Nachladen erhalten“. Nenne konkret, was gesperrt wird und was weiter nutzbar bleibt. Einmal als Beispiel kennzeichnen genügt; die Texte an den Anzeigen dürfen danach wie verständliche Produktrückmeldungen klingen. Keine Erzählung über „lokale Ergebnisfälle“, „belegte Mengenbezüge“ oder den Prüfablauf vor die Gestaltung stellen.
+
 Kläre Zielsystem und Auftrag: vorhandene Regeln dokumentieren, Lücken prüfen oder einen ausdrücklich delegierten Entwurf ausarbeiten. Lies vorhandene Lade-, Feedback- und relevante Komponentenseiten gezielt. Trenne Bibliotheksfunktion, Systemregel und lokale Beispielentscheidung. Fehlende Angaben bleiben offen; weder ein Backdrop noch eine vollständige Interaktionssperre ist vorausgesetzt.
 
 ## Entscheidungen erarbeiten

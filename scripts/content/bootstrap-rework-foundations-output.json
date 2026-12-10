@@ -6,10 +6,10 @@
       "template": {
         "notes": "",
         "foundation": {
-          "purpose": "Wähle zuerst die Bedeutung: Handlung, Rückmeldung, Text oder Fläche. Die Standardpalette von Bootstrap 5.3.9 ist die Grundlage; sie definiert keine eigene Marke und keine Chartpalette.",
+          "purpose": "Wähle Farbe nach ihrer Aufgabe: Handlung hervorheben, Rückmeldung erklären oder Text und Flächen unterscheiden. Bootstraps Standardpalette definiert weder deine Marke noch eine Chartpalette.",
           "roles": "Primary hebt die führende Handlung hervor, secondary eine unterstützende. Erfolg, Warnung, Fehler und Information brauchen jeweils erklärenden Text. Grundfläche und Inhaltsfläche werden über body-/secondary-/tertiary-bg unterschieden, nicht über Statusfarben. Auswahl, Fokus und Hover bleiben verschiedene Zustände.",
           "source": "Die Farbproben zeigen unveränderte Bootstrap-Werte. Für Hinweise stehen pro Rolle text-emphasis, bg-subtle und border-subtle bereit; diese drei Werte gemeinsam einsetzen. Im Dark Mode wechseln die zugehörigen Werte über data-bs-theme=\"dark\". Eigene Markenfarben sind ein Theme-Entwurf und verlangen neue Paarprüfungen.",
-          "accessibility": "Die Vergleiche unten nennen Anwendung, Vordergrund, Hintergrund und Rechenergebnis. Bei Bildern, Transparenz oder Fokus-Schatten zuerst die wirksame Mischfarbe bestimmen. Status nie ausschliesslich durch Farbe vermitteln. Rot als destruktive Handlung ist keine allgemeine Regel für negative Datenwerte; Diagramme brauchen eine eigene Zuordnung."
+          "accessibility": "Prüfe Vordergrund und Hintergrund gemeinsam; die Vergleiche nennen die Werte und das Kontrastergebnis. Bei Bildern, Transparenz und Fokus-Schatten zählt die tatsächlich sichtbare Mischfarbe. Ergänze farbige Status immer durch Text. Diagramme brauchen eine eigene Zuordnung: Ein negativer Datenwert ist nicht automatisch ein Fehler."
         }
       }
     },
@@ -18,10 +18,10 @@
       "template": {
         "notes": "",
         "foundation": {
-          "purpose": "Typografie macht Titel, Inhalt und ergänzende Hinweise unterscheidbar. Dieses Handbuch nutzt Bootstraps Systemschrift-Stack; es lädt keine eigene Hausschrift.",
-          "roles": "Nutze die Überschriftenhierarchie für die Dokumentstruktur und die passende Grösse für ihre Gewichtung. Ein grosser Display-Stil ist keine zusätzliche h1. Fliesstext trägt längere Erklärungen; lead eignet sich für einen kurzen Einstieg, small für tatsächlich ergänzende Angaben. Wichtige Einschränkungen nicht durch kleine, blasse Schrift verstecken.",
+          "purpose": "Mache Seitentitel, Lesetext und ergänzende Hinweise durch Grösse und Gewicht unterscheidbar. Verwende dafür Bootstraps Systemschrift-Stack; eine eigene Hausschrift wird hier nicht geladen.",
+          "roles": "Wähle die Überschriftenebene nach der Dokumentstruktur, die Schriftgrösse nach dem gewünschten Gewicht. Ein Display-Stil erzeugt keine zusätzliche h1. Nutze lead für einen kurzen Einstieg und small für ergänzende Angaben. Wichtige Einschränkungen bleiben ebenso gut lesbar wie der Haupttext.",
           "source": "Bootstrap: Basis 1 rem, Zeilenhöhe 1,5; Überschriften Gewicht 500 und Zeilenhöhe 1,2. RFS verkleinert grosse Werte unterhalb seines 1200-px-Breakpoints; h5 und h6 bleiben im Standard bei 1,25 beziehungsweise 1 rem. Die Proben zeigen feste Endwerte, keine RFS-Simulation. Die sichtbaren Schnitte hängen von der lokal verfügbaren Systemschrift ab; die Beispiele sind deutsch und prüfen keine weitere Sprachfassung.",
-          "accessibility": "Text darf umbrechen und mit Browserzoom wachsen. Die Lesebreite von 65 ch in der Probe ist eine Empfehlung dieses Handbuchs, keine Bootstrap-Vorgabe. Trunkierung nur bei entbehrlichen Ausschnitten; vollständigen Inhalt über eine erreichbare Detailansicht anbieten. Ein title-Attribut allein ist dafür kein verlässlicher Ersatz. Schriftgrössen nicht als alleinigen Zugänglichkeitsnachweis werten."
+          "accessibility": "Lass Text umbrechen und mit Browserzoom wachsen. Die Probe empfiehlt 65 ch Lesebreite; Bootstrap gibt diesen Wert nicht vor. Kürze nur entbehrliche Ausschnitte und biete den vollständigen Inhalt in einer erreichbaren Detailansicht an. Ein title-Attribut allein reicht dafür nicht. Eine Schriftgrösse allein sichert noch keine gute Lesbarkeit."
         }
       }
     },
@@ -30,8 +30,8 @@
       "template": {
         "notes": "",
         "foundation": {
-          "purpose": "Abstand zeigt, was zusammengehört. Halte Beschriftung, Feld und Hilfe eng beieinander; trenne Feldgruppen deutlicher und verschiedene Themen mit mehr Weissraum.",
-          "roles": "Die Anwendungsprobe kombiniert Werte der Bootstrap-Skala zu einer Empfehlung dieses Handbuchs: 8 px von Beschriftung zu Feld, 4 px von Feld zu Hilfe, 16 px zwischen Feldgruppen, 24 px zum Nachbarbereich. Innenabstand hält Inhalt vom Rand fern; er wird nicht zusätzlich als äusserer Abstand gezählt. Eine kompakte Tabelle braucht nicht dieselbe Dichte wie ein Formular.",
+          "purpose": "Halte Label, Feld und Hilfe nah beieinander. Trenne Feldgruppen deutlicher und neue Themen mit mehr Weissraum. So zeigt Abstand, was zusammengehört.",
+          "roles": "Das Formularbeispiel empfiehlt Werte aus der Bootstrap-Skala: 8 px zwischen Label und Feld, 4 px zur Hilfe, 16 px zwischen Feldgruppen und 24 px zum Nachbarbereich. Innenabstand hält Inhalt vom Rand fern; zähle ihn nicht nochmals als Aussenabstand. Eine kompakte Tabelle braucht weniger Raum als ein Formular.",
           "source": "Bootstrap leitet die Utility-Stufen 0 bis 5 von $spacer: 1rem ab. Der Index ist keine Pixelzahl; 3 bedeutet 1 rem, 5 bedeutet 3 rem. Bei 16-px-Wurzelschrift ergeben sich die beschrifteten Beispielwerte. Raster-Gutter werden unter Container und Grid erklärt.",
           "accessibility": "Wenig Platz ist kein Grund, alle Klickziele zu verkleinern. Sichtbare Form, aktive Fläche und Abstand zum nächsten Ziel getrennt prüfen. WCAG 2.2 AA, 2.5.8 nennt 24 × 24 CSS-px oder zulässige Abstands-/weitere Ausnahmen; das ist keine pauschale Mindesthöhe für jedes Element. Textvergrösserung darf Hilfe und Aktionen nicht überlagern."
         }
@@ -42,10 +42,10 @@
       "template": {
         "notes": "",
         "foundation": {
-          "purpose": "Nutze zuerst Ausrichtung und Weissraum. Eine Kontur fasst eine Gruppe, eine abgesetzte Fläche hebt sie aus dem Umfeld, eine Überlagerung unterbricht oder ergänzt den aktuellen Kontext.",
-          "roles": "Radius und Schatten vermitteln keine Bedienbarkeit. Bootstrap bietet mehrere Radien und drei Schatten-Utilities; wähle eine zusammenhängende Kombination, statt jede Fläche anders zu runden. Gleiche Fläche und gleicher Inhalt im Vergleich machen die Wirkung von Kontur und Schatten sichtbar. Verbundene Buttons erhalten aussen runde, innen gemeinsame Kanten.",
+          "purpose": "Ordne Inhalte zuerst mit Ausrichtung und Weissraum. Ergänze eine Kontur, wenn eine Gruppe klar begrenzt sein soll, oder eine abgesetzte Fläche, wenn sie hervorstechen soll. Überlagerungen eignen sich für vorübergehende Ergänzungen und Unterbrechungen.",
+          "roles": "Rundung und Schatten machen eine Fläche nicht bedienbar. Wähle aus Bootstraps Radien und drei Schatten-Utilities wenige zusammenpassende Ausführungen. Vergleiche Kontur und Schatten bei gleichem Inhalt und gleicher Fläche. Verbundene Buttons teilen sich die inneren Kanten; nur die Aussenkanten werden gerundet.",
           "source": "Standardradius: 0,375 rem; kleine Variante: 0,25 rem; grosse Variante: 0,5 rem. Bootstrap trennt den Komponenten-Stapel von Schatten: Dropdown 1000, Modal 1055, Tooltip 1080 sind z-index-Werte, keine visuellen Höhenstufen. Ein eigener Stacking Context kann diese Reihenfolge begrenzen.",
-          "accessibility": "Ein Schatten ersetzt weder die sichtbare Fokusmarkierung noch die benötigte Feldkontur. Die Probe erklärt ausschliesslich die Darstellung; Fokusfalle, Escape und Rückkehr gehören zu Modal beziehungsweise Offcanvas. Überlagerungen bleiben innerhalb des Beispiels und dürfen benachbarte Erläuterungen nicht verdecken."
+          "accessibility": "Ersetze Fokusring und nötige Feldkontur nicht durch einen Schatten. Für Fokusfalle, Escape und Fokusrückkehr gelten die Regeln von Modal und Offcanvas. Die Überlagerung in der Probe bleibt innerhalb des Beispiels, damit sie keine Erläuterungen verdeckt."
         }
       }
     },
@@ -54,8 +54,8 @@
       "template": {
         "notes": "",
         "foundation": {
-          "purpose": "Icons erleichtern das Wiedererkennen einer Handlung oder eines Status. Ein mehrdeutiges Motiv braucht Text; ein bekanntes Motiv ist nicht automatisch für jede Zielgruppe selbsterklärend.",
-          "roles": "Text und Icon benennen dieselbe Handlung, etwa „Herunterladen“. Ein Statuszeichen ergänzt eine Aussage wie „Gespeichert“, statt allein Erfolg zu versprechen. Ohne sichtbaren Text benötigt die Schaltfläche einen zugänglichen Namen und ausreichend aktive Fläche. Die Probe zeigt Original-SVGs aus Bootstrap Icons, keine nachgezeichneten Ersatzzeichen.",
+          "purpose": "Ergänze Handlungen und Status durch wiedererkennbare Zeichen. Füge bei mehrdeutigen Motiven Text hinzu; auch ein verbreitetes Icon ist nicht für jede Zielgruppe selbsterklärend.",
+          "roles": "Kombiniere Text und Icon zur selben Handlung, etwa „Herunterladen“. Ergänze ein Statuszeichen durch „Gespeichert“, sobald der Erfolg bestätigt ist. Ein Button ohne sichtbaren Text braucht einen zugänglichen Namen und genügend aktive Fläche. Die Probe nutzt Original-SVGs aus Bootstrap Icons.",
           "source": "Bootstrap Icons 1.13.2 ist eine getrennte MIT-lizenzierte Bibliothek. Sie ist nicht in Bootstrap-CSS enthalten. Die Probe verwendet eine kleine SVG-Auswahl aus dem offiziellen Paket. Outline und Fill sind unterschiedliche Zeichenvarianten; es gibt keinen globalen Strichstärkenregler wie bei einer Stroke-Iconfamilie. Neue Motive zuerst im Originalkatalog suchen. Eine eigene Erweiterung benötigt dokumentierte Herkunft und dieselbe Prüfung im Gebrauch.",
           "accessibility": "Dekorative SVGs neben sichtbarem Text werden ausgeblendet. Icon-only-Aktionen behalten einen Namen auch ohne Tooltip. Vergleiche 16, 20 und 24 px im Textzusammenhang; diese Auswahl ist eine Handbuchempfehlung und keine universelle Grösse. Bei eigener Farbgebung gilt das Kontrastziel für das tatsächliche Symbol gegen seine Fläche."
         }
@@ -66,8 +66,8 @@
       "template": {
         "notes": "",
         "foundation": {
-          "purpose": "Animation erklärt eine Veränderung. Ein gedrückter Button bestätigt eine Eingabe, ein geöffnetes Panel zeigt einen Zusammenhang, ein Spinner nur laufende Verarbeitung. Keine dieser Bewegungen belegt einen fachlichen Erfolg.",
-          "roles": "Bedienreaktion: Farb-/Schattenwechsel am Auslöser. Räumlicher Wechsel: Inhalt wird aufgeklappt oder ein Dialog eingeblendet. Verarbeitung: Spinner mit lesbarem Status, bis ein echtes Ergebnis vorliegt. Diese Bedeutungen bestimmen die Wahl; „Mikroanimation“ beschreibt lediglich den kleinen Umfang.",
+          "purpose": "Zeige durch Bewegung, was sich verändert: Ein Button reagiert auf Betätigung, ein Panel öffnet Inhalt, ein Spinner begleitet die Verarbeitung. Zeige Erfolg erst, wenn das Ergebnis bestätigt ist.",
+          "roles": "Nutze Farb- oder Schattenwechsel für eine Bedienreaktion, Aufklappen oder Einblenden für neuen Inhalt und einen Spinner mit lesbarem Status für Verarbeitung. „Mikroanimation“ sagt nur, wie klein die Bewegung ist; wähle sie nach ihrer Aufgabe.",
           "source": "Bootstrap 5.3.9 verwendet komponentenspezifische Rezepte, keine universelle Zeitskala: Button-Farbe 150 ms ease-in-out, Collapse-Höhe 350 ms ease, Offcanvas-Transform 300 ms ease-in-out. Die Vergleichsprobe verwendet zusätzlich 150/300/600 ms als beschriftete Analysewerte, nicht als neue System-Tokens.",
           "accessibility": "Die laufende Probe startet nur auf Auftrag. Bei reduzierter Bewegung bleibt derselbe Zielinhalt direkt erreichbar. Bootstrap reduziert viele Übergänge, stoppt aber nicht jede Automatik: Spinner werden im Standard langsamer, ein Carousel kann weiterwechseln. Die Demonstration ergänzt deshalb einen ruhigen Verarbeitungsstatus. Auto-Inhalte brauchen eine echte Pause; Fokus und Lesereihenfolge dürfen nicht vom Animationsende abhängen."
         }
@@ -78,8 +78,8 @@
       "template": {
         "notes": "",
         "foundation": {
-          "purpose": "Schon vor dem ersten Klick muss erkennbar sein, was bedienbar ist. Textlinks erhalten ein erkennbares Linksignal, Buttons eine Aktionsfläche. Das Aussehen allein bestimmt weder Navigation noch Handlung.",
-          "roles": "Ein Link öffnet ein Ziel und darf wie ein Button aussehen. Ein Button führt eine Handlung aus und darf dezent gestaltet sein. Hover zeigt die Zeigerposition; Fokus das aktuelle Tastaturziel; Auswahl einen bleibenden Wert. Einfügemarke und Textmarkierung gehören zur Texteingabe. Diese Signale nicht gegenseitig ersetzen.",
+          "purpose": "Mache Bedienbarkeit vor dem ersten Klick sichtbar: unterstreiche Textlinks und gib Buttons eine erkennbare Aktionsfläche. Ob ein Element navigiert oder etwas ausführt, entscheidet sein Verhalten.",
+          "roles": "Ein Link öffnet ein Ziel, auch wenn er wie ein Button aussieht. Ein Button führt eine Handlung aus, auch als dezenter Text. Unterscheide Hover am Mauszeiger, Fokus am Tastaturziel und bleibende Auswahl. Einfügemarke und Textmarkierung zeigen die Bearbeitung im Text; sie ersetzen keinen Fokusring.",
           "source": "Bootstrap liefert komponentenabhängige Fokusrezepte, keine überall identische Ringfarbe oder -breite. Native disabled-Felder und -Buttons verlassen die Tab-Reihenfolge. aria-disabled kennzeichnet nur den Zustand und unterbindet keine Aktion; bei fokussierbaren Alternativen muss die Anwendung Maus und Tastatur selbst sperren.",
           "accessibility": "Tab folgt der logischen Reihenfolge, Enter aktiviert einen Link, Enter oder Leertaste einen nativen Button. Escape richtet sich nach der Komponente: Ein Modal kann schliessen, eine unveränderte Eingabe wird dadurch nicht global verworfen. Nach einem Dialog kehrt der Fokus sinnvoll zurück. Unterstreichung, Kontur und Text sichern Erkennbarkeit auch ohne Hover und Farbe."
         }

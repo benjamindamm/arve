@@ -23,6 +23,8 @@ Beantworte am konkreten Element:
 
 In Arve diese Fragen mit den bestehenden Abschnittsschlüsseln `usage`, `example`, `anatomy`, `variants`, `states`, `labels`, `keyboard`, `semantics`, `sources` verbinden. Die Schlüssel strukturieren die Seite; nicht zu jeder Frage lange Texte schreiben. Unbekanntes offen lassen.
 
+Schreibe die konkrete Gestaltungsregel zuerst: Was soll die Person einsetzen, sehen oder tun? Erkläre danach nur die nötige Begründung. Ein Abschnitt ohne eigene Aussage darf leer bleiben; die Vorlage ist kein Auftrag, denselben Hinweis neunmal umzuformulieren. Herkunft und Prüfgrenzen einmal passend einordnen, statt jeden Absatz mit „die Referenz“, „belegt“ oder „keine allgemeine Freigabe“ zu beginnen.
+
 ## Zeigen statt wiederholen
 
 Für Arve die [Komponentenproben im CMS](references/cms-component-specimens.md) nutzen. Werte und Inhalte gehören dem Zielsystem. Varianten bei gleichem Zustand, Zustände derselben Variante vergleichen. Relevante Kombinationen wie Fehler mit Fokus sichtbar machen. Aussagen neben der Probe auf die Entscheidung begrenzen; dargestellte Werte nicht nochmals als Fliesstext wiederholen.

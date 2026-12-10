@@ -34,6 +34,8 @@ Eine spezialisierte Pattern-Seite zu **Laden und Fortschritt** kann den mitgelie
 
 ## Arbeitsablauf für eine Seite
 
+Für die Texte gilt [verständlich schreiben](plain-language.md): konkrete Entscheidungen erklären, passende Beispiele zeigen und Wiederholungen streichen. Die festen Felder geben die Struktur vor; sie verlangen keine langen Texte für jede Frage.
+
 1. Seitentyp und Kapitel bestimmen.
 2. Den zugeordneten `SKILL.md` lesen, bevor Inhalte entstehen.
 3. Quellen und bestehende Entscheidungen sammeln; fehlende Entscheidungen mit der zuständigen Person klären.

@@ -12,6 +12,7 @@ import { arveRegistry } from '../../../../../modules/native'
 import { resolvePresentationCards } from '../../../../../docs/presentation-cards'
 import { ColorPage } from '../../../../../docs/color-page'
 import { FoundationsOverview } from '../../../../../docs/foundations-overview'
+import { PatternCatalogue } from '../../../../../docs/pattern-catalogue'
 import { ComponentCatalogue } from '../../../../../docs/component-catalogue'
 import { HandbookOutline } from '../../../../../docs/handbook-outline'
 import { HandbookContext } from '../../../../../docs/handbook-context'
@@ -113,6 +114,9 @@ export default async function SectionPage({ params }: { params: Promise<{ system
         {dataVisualization?<DataVisualizationGuide content={page.content}/> :guide?<LayoutGuide content={page.content} system={system}/>:componentCatalogue ? <>
           <ComponentCatalogue entries={catalogueEntries??[]} categories={catalogueCategories}/>
           {(readTemplate(page.pageType,page.template).length>0||!!page.content?.length)&&<details className="component-section"><summary>Hinweise zu Einsatz und Quellen</summary><TemplateContent system={system} sections={readTemplate(page.pageType,page.template)} blocks={page.content}/></details>}
+        </> : patternCatalog ? <>
+          <PatternCatalogue content={page.content} guides={find(documentation.tree)?.children?.filter(entry=>entry.kind!=='layout-example')??[]}/>
+          {(page.content?.some(block=>block.blockType!=='workflowStudy')||readTemplate(page.pageType,page.template).length>0)&&<details className="component-section"><summary>Einordnung und Quellen</summary><TemplateContent system={system} sections={readTemplate(page.pageType,page.template)} blocks={page.content?.filter(block=>block.blockType!=='workflowStudy'&&block.blockName!=='catalog-intro'&&block.blockName!=='worked-topics')}/></details>}
         </> : foundationsOverview ? <FoundationsOverview content={page.content} cards={presentationCards} /> : colorPage ? <ColorPage content={page.content} system={system} /> : <>
         <TemplateContent system={system} sections={readTemplate(page.pageType, page.template)} blocks={contentLayout ? undefined : page.content} />
         <DesignResourceLinks system={system} section={section} />
@@ -122,7 +126,7 @@ export default async function SectionPage({ params }: { params: Promise<{ system
           <details><summary>Quelle und Stand</summary><Content system={system} blocks={page.content?.slice(-1)} /></details>
         </> : null}
         </>}
-        {!foundationsOverview && !componentCatalogue && children.length > 0 && (
+        {!foundationsOverview && !componentCatalogue && !patternCatalog && children.length > 0 && (
           <ul className="component-index">
             {children.map((child) => (
               <li key={child.slug}><Link href={child.path}><strong>{child.title}</strong>{child.summary && ' · ' + child.summary}</Link></li>

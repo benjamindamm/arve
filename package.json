@@ -21,7 +21,7 @@
     "check:component-template": "node --import tsx scripts/check-component-template.ts",
     "check:component-catalog": "node --import tsx scripts/check-component-catalog.ts --all --published --report",
     "check:mcp:protocol": "node --import tsx --test --test-timeout=20000 scripts/mcp-protocol.test.ts",
-    "check:mcp:unit": "node --import tsx scripts/mcp-reads.test.ts && node --import tsx scripts/mcp-library-skills.test.ts && node --import tsx --test src/docs/documentation-search.test.ts src/docs/mcp-navigation.test.ts",
+    "check:mcp:unit": "node --import tsx scripts/mcp-reads.test.ts && node --import tsx scripts/mcp-library-skills.test.ts && node --import tsx --test src/docs/documentation-search.test.ts src/docs/mcp-navigation.test.ts src/docs/pattern-catalog.test.ts",
     "reference:export": "node --import tsx scripts/system-template.ts export",
     "reference:import": "node --env-file-if-exists=.env --import tsx scripts/system-template.ts import",
     "reference:setup": "node --env-file-if-exists=.env --import tsx scripts/setup-reference.ts",

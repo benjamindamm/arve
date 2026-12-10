@@ -101,12 +101,12 @@
       event.preventDefault();if(busy||uncertain)return
       checked=true
       if(validate().length){summary.focus();return}
-      lock(true);text('form-result','Wird lokal geprüft …');submit.textContent='Wird gespeichert …'
+      lock(true);text('form-result','Wird gespeichert …');submit.textContent='Wird gespeichert …'
       setTimeout(()=>{
         uncertain=outcome.value==='unknown';lock(false);submit.textContent='Kontaktadresse speichern'
         const result=byId('form-result');result.replaceChildren()
-        const p=document.createElement('p');p.textContent=outcome.value==='success'?'Lokaler Ergebnisfall: Die Speicherung ist bestätigt.':outcome.value==='error'?'Lokaler Ergebnisfall: Speicherung fehlgeschlagen. Deine Eingaben bleiben erhalten; nach Korrektur ist ein neuer Versuch möglich.':'Lokaler Ergebnisfall: Ergebnis ungeklärt. Vor einer echten Wiederholung muss der fachliche Status geklärt werden.';result.append(p)
-        if(uncertain){const reset=document.createElement('button');reset.type='button';reset.className='btn btn-outline-secondary';reset.textContent='Neue lokale Simulation beginnen';reset.addEventListener('click',()=>{uncertain=false;submit.disabled=false;result.textContent='Neue Simulation; daraus folgt keine sichere Wiederholung in einer echten Anwendung.'});result.append(reset)}
+        const p=document.createElement('p');p.textContent=outcome.value==='success'?'Kontaktadresse gespeichert.':outcome.value==='error'?'Die Kontaktadresse wurde nicht gespeichert. Deine Eingaben bleiben erhalten. Versuche es erneut.':'Es fehlt die Speicherbestätigung. Prüfe zuerst, ob die Änderung angekommen ist, bevor du erneut speicherst.';result.append(p)
+        if(uncertain){const reset=document.createElement('button');reset.type='button';reset.className='btn btn-outline-secondary';reset.textContent='Beispiel zurücksetzen';reset.addEventListener('click',()=>{uncertain=false;submit.disabled=false;result.textContent='Das Beispiel ist zurückgesetzt. In einer Anwendung musst du vor dem Wiederholen den Speicherstatus prüfen.'});result.append(reset)}
       },650)
     })
     on('form-cancel','click',()=>{
@@ -115,7 +115,7 @@
       byId('discard-confirm').hidden=false;byId('discard-yes').focus()
     })
     on('discard-no','click',()=>{byId('discard-confirm').hidden=true;cancel.focus()})
-    on('discard-yes','click',()=>{form.reset();checked=false;uncertain=false;lock(false);fields.forEach(f=>{f.classList.remove('is-invalid');f.removeAttribute('aria-invalid');f.removeAttribute('aria-describedby');byId(f.id+'-error').hidden=true});summary.hidden=true;byId('discard-confirm').hidden=true;text('form-result','Die lokalen Eingaben wurden verworfen.');fields[0].focus()})
+    on('discard-yes','click',()=>{form.reset();checked=false;uncertain=false;lock(false);fields.forEach(f=>{f.classList.remove('is-invalid');f.removeAttribute('aria-invalid');f.removeAttribute('aria-describedby');byId(f.id+'-error').hidden=true});summary.hidden=true;byId('discard-confirm').hidden=true;text('form-result','Deine Eingaben wurden verworfen.');fields[0].focus()})
   }
   function search() {
     const rows=[{id:'V-104',title:'Kontaktadresse ändern',status:'open'},{id:'V-105',title:'Unterlagen ergänzen',status:'open'},{id:'V-106',title:'Zugang erneuern',status:'closed'}]
@@ -138,12 +138,12 @@
   function feedback() {
     on('feedback-start','click',()=>{
       const button=byId('feedback-start'),select=byId('feedback-outcome');button.disabled=true;select.disabled=true
-      text('feedback-value','Lokaler Entwurf: geändert');text('feedback-result','Wird verarbeitet …')
+      text('feedback-value','Entwurf: geändert');text('feedback-result','Wird verarbeitet …')
       const selected=select.value
       setTimeout(()=>{
-        text('feedback-value',selected==='success'?'Gespeicherter Stand: Änderung bestätigt':'Gespeicherter Stand: nicht als geändert bestätigt')
-        text('feedback-result',{success:'Die Änderung wurde bestätigt. Der neue Stand bleibt sichtbar.',warning:'Vor dem Abschluss fehlt eine Bestätigung. Prüfe die Angaben; es wurde noch kein Erfolg gemeldet.',error:'Die Änderung wurde nicht gespeichert. Der lokale Entwurf bleibt für eine Korrektur erhalten.',unknown:'Es liegt noch kein bestätigtes Ergebnis vor. Vor einer echten Wiederholung zuerst den fachlichen Status klären.'}[selected])
-        button.disabled=false;select.disabled=false;button.textContent='Neue lokale Simulation starten'
+        text('feedback-value',selected==='success'?'Gespeicherter Stand: Änderung bestätigt':'Bisheriger Stand: noch nicht aktualisiert')
+        text('feedback-result',{success:'Die Änderung wurde bestätigt. Der neue Stand bleibt sichtbar.',warning:'Prüfe die Angaben und bestätige die Änderung. Sie ist noch nicht abgeschlossen.',error:'Die Änderung wurde nicht gespeichert. Deine Eingabe bleibt erhalten.',unknown:'Es fehlt die Speicherbestätigung. Prüfe vor einem neuen Versuch, ob die Änderung angekommen ist.'}[selected])
+        button.disabled=false;select.disabled=false;button.textContent='Weiteren Fall ausprobieren'
       },650)
     })
   }
@@ -177,7 +177,7 @@
       on('local-toggle','click',()=>{const button=byId('local-toggle'),pressed=button.getAttribute('aria-pressed')!=='true';button.setAttribute('aria-pressed',String(pressed));button.textContent=pressed?'Hinweis gemerkt':'Hinweis merken';text('interaction-status',pressed?'Auswahl bleibt bestehen, wenn der Fokus weiterzieht.':'Auswahl aufgehoben.')})
       on('aria-disabled-button','click',event=>{event.preventDefault();text('interaction-status','Aktion gesperrt: Die fachliche Prüfung steht aus.')})
     }
-    if(id==='toast')on('demo-toast-button','click',()=>{text('toast-saved-state','Notiz: lokal gespeichert');bootstrap.Toast.getOrCreateInstance(byId('demo-toast')).show()})
+    if(id==='toast')on('demo-toast-button','click',()=>{text('toast-saved-state','Notiz: gespeichert (Beispiel)');bootstrap.Toast.getOrCreateInstance(byId('demo-toast')).show()})
     if(id==='modal')byId('demo-modal')?.addEventListener('shown.bs.modal',()=>byId('demo-modal').querySelector('[data-bs-dismiss="modal"]')?.focus())
     if(id==='offcanvas')for(const link of root.querySelectorAll('.offcanvas a'))link.addEventListener('click',()=>bootstrap.Offcanvas.getOrCreateInstance(byId('demo-offcanvas')).hide())
     if(id==='scrollspy'){
@@ -193,8 +193,8 @@
       const update=()=>{text('progress-description',`${count} von 5 Dateien geprüft`);byId('demo-progress').setAttribute('aria-valuenow',String(count));byId('demo-progress').querySelector('.progress-bar').style.width=`${count*20}%`;byId('progress-step').disabled=count===5;text('progress-status',count===5?'Lokale Probe abgeschlossen. Es wurden keine echten Dateien geprüft.':'')}
       on('progress-step','click',()=>{count=Math.min(5,count+1);update()});on('progress-reset','click',()=>{count=0;update()});update()
     }
-    if(id==='spinners')on('spinner-start','click',()=>{const button=byId('spinner-start');button.disabled=true;byId('inline-spinner').hidden=false;text('spinner-status','Dokument wird lokal geladen …');setTimeout(()=>{text('spinner-status','Lokale Ladeprobe abgeschlossen.');byId('inline-spinner').hidden=true;button.disabled=false},1000)})
-    if(id==='placeholders')for(const button of root.querySelectorAll('[data-load-case]'))button.addEventListener('click',()=>{const kind=button.dataset.loadCase;byId('placeholder-card').setAttribute('aria-busy',String(kind==='loading'));byId('placeholder-body').innerHTML=kind==='loading'?'<div class="placeholder-glow" aria-hidden="true"><span class="placeholder col-8"></span><span class="placeholder col-12"></span><span class="placeholder col-7"></span></div>':kind==='success'?'<h3 class="h5">Adressänderung</h3><p>Der Vorgang ist zur Prüfung bereit.</p>':'<h3 class="h5">Vorgang nicht geladen</h3><p>Wähle „Laden zeigen“, um den lokalen Fall erneut vorzuführen.</p>';text('placeholder-status',kind==='loading'?'Vorgang wird geladen.':kind==='success'?'Lokaler Inhalt geladen.':'Der lokale Fehlerfall ist sichtbar.')})
+    if(id==='spinners')on('spinner-start','click',()=>{const button=byId('spinner-start');button.disabled=true;byId('inline-spinner').hidden=false;text('spinner-status','Dokument wird geladen …');setTimeout(()=>{text('spinner-status','Dokument geladen.');byId('inline-spinner').hidden=true;button.disabled=false},1000)})
+    if(id==='placeholders')for(const button of root.querySelectorAll('[data-load-case]'))button.addEventListener('click',()=>{const kind=button.dataset.loadCase;byId('placeholder-card').setAttribute('aria-busy',String(kind==='loading'));byId('placeholder-body').innerHTML=kind==='loading'?'<div class="placeholder-glow" aria-hidden="true"><span class="placeholder col-8"></span><span class="placeholder col-12"></span><span class="placeholder col-7"></span></div>':kind==='success'?'<h3 class="h5">Adressänderung</h3><p>Der Vorgang ist zur Prüfung bereit.</p>':'<h3 class="h5">Vorgang nicht geladen</h3><p>Wähle „Laden zeigen“ für einen neuen Versuch.</p>';text('placeholder-status',kind==='loading'?'Vorgang wird geladen.':kind==='success'?'Vorgang geladen.':'Der Vorgang konnte nicht geladen werden.')})
   }
   window.handbookExamples={bind}
 })()

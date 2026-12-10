@@ -6,15 +6,15 @@
       "template": {
         "notes": "",
         "component": {
-          "usage": "Eine Schaltfläche löst eine Handlung aus, etwa „Änderungen speichern“. Ein adressierbares Ziel bleibt ein Link, auch wenn es wie ein Button gestaltet ist. Empfehlung dieses Handbuchs: eine klar führende Aktion pro Handlungskontext.",
+          "usage": "Nutze einen Button für eine Handlung wie „Änderungen speichern“ und einen Link für ein adressierbares Ziel. Hebe pro Handlungskontext eine führende Aktion hervor; das ist eine Empfehlung dieses Handbuchs.",
           "example": "Vergleiche Hauptaktion, unterstützende Aktion, Kontur und Textvariante. Darunter stehen Standardgrösse, kleine und grosse Ausführung sowie ein begründet deaktivierter Button. Alle Vergleichsaktionen bleiben lokal.",
-          "anatomy": "Beschriftung, optionale ergänzende Grafik und aktive Fläche bilden die Einheit. Der Text nennt die Folge. Ein Icon neben Text bleibt dekorativ; ein Icon-only-Button braucht einen zugänglichen Namen.",
+          "anatomy": "Beschriftung, optionale Grafik und aktive Fläche bilden eine Einheit. Benenne die Folge im Text. Ein ergänzendes Icon bleibt dekorativ; ein Button nur mit Icon braucht einen zugänglichen Namen.",
           "variants": "Gefüllt für die führende Handlung, Kontur oder Text für weniger Gewicht. Secondary bedeutet unterstützend, nicht zwingend gleich wichtig. Danger kennzeichnet eine destruktive Folge; Rot allein erklärt sie nicht. Grösse richtet sich nach Kontext und Eingabeart, nicht nach Wichtigkeit.",
           "states": "Hover, Fokus und Gedrückt sind kurzfristig; ein Toggle bleibt ausgewählt und benötigt aria-pressed. Native disabled-Buttons sind nicht bedienbar und fehlen in der Tab-Reihenfolge. Für eine laufende Aktion nennt die Anwendung den Status und verhindert doppelte Auslösung; Bootstrap stellt keine Speicherlogik bereit.",
           "labels": "„Adresse speichern“ ist genauer als „OK“. Wichtige Folgen wie „Konto löschen“ ausdrücklich benennen. Den Grund einer nicht verfügbaren Aktion neben dem Button erklären, nicht ausschliesslich im Tooltip.",
           "keyboard": "Tab erreicht verfügbare Buttons; Enter und Leertaste aktivieren sie. Für andere Eingaben nicht automatisch ebenfalls eine Button-Rolle verwenden. Sichtbaren Fokus nicht ersatzlos entfernen.",
           "semantics": "Native button-Elemente mit type=\"button\" für lokale Aktionen und type=\"submit\" für Formularabschluss. Ein a-Element mit .btn bleibt Navigation. .disabled oder aria-disabled allein verhindert auf Links keine Tastaturaktion.",
-          "sources": "Bootstrap 5.3.9 · scss/_buttons.scss. Aussagen zu zusätzlichen Anwendungsregeln sind im jeweiligen Abschnitt als Empfehlung oder Demo-Ergänzung benannt. Das Beispiel ist eine lokale Bedienprobe, keine allgemeine Produktfreigabe."
+          "sources": "Bootstrap 5.3.9 · scss/_buttons.scss. Ergänzende Handbuchempfehlungen und Demo-Funktionen sind im Text benannt; das Beispiel verarbeitet nur lokale Daten."
         }
       }
     },
@@ -23,15 +23,15 @@
       "template": {
         "notes": "",
         "component": {
-          "usage": "Für eng verwandte Aktionen wie „Linksbündig“, „Zentriert“, „Rechtsbündig“. Unabhängige Hauptaktionen brauchen keine gemeinsame Hülle. Eine visuelle Gruppe legt noch keine Auswahlsemantik fest.",
+          "usage": "Bündle eng verwandte Aktionen wie „Linksbündig“, „Zentriert“ und „Rechtsbündig“. Lass unabhängige Hauptaktionen getrennt. Lege zusätzlich fest, ob die Gruppe Aktionen auslöst oder eine Auswahl speichert.",
           "example": "Eine benannte Aktionsgruppe steht neben einer Radiogruppe zur Wahl eines Zeitraums. So wird der Unterschied zwischen mehreren Aktionen und genau einer Auswahl sichtbar.",
-          "anatomy": "Verbundene Aussenkanten fassen Buttons zusammen. Mehrere Gruppen können eine Werkzeugleiste bilden; der Abstand zwischen Gruppen muss ihre Aufgabe unterscheidbar machen.",
+          "anatomy": "Gemeinsame Aussenkanten halten die Buttons zusammen. Trenne Gruppen einer Werkzeugleiste durch Abstand, damit ihre unterschiedlichen Aufgaben erkennbar bleiben.",
           "variants": "Horizontal, vertikal sowie gemeinsame kleine oder grosse Ausführung. Ein Auswahlzustand wird über Checkboxen, Radios oder aria-pressed geführt – nicht durch die Gruppenklasse.",
           "states": "Ein Toggle kann gedrückt bleiben, während der Fokus weiterzieht. Native deaktivierte Optionen bleiben nicht fokussierbar. Den Ausfall einer ganzen Gruppe an der Gruppe erklären.",
           "labels": "Gruppe benennen, etwa „Textausrichtung“. Einzelaktionen brauchen zusätzlich einen eigenen verständlichen Namen.",
           "keyboard": "Normale Buttons bleiben einzeln per Tab erreichbar. Native Radiogruppen verwenden die native Pfeiltastenbedienung. Bootstrap macht aus einer .btn-group keine Toolbar mit eigenem Roving-Tabindex.",
           "semantics": "role=\"group\" oder eine native Optionsgruppe nach Inhalt wählen. Gruppierung ersetzt weder Label noch Auswahlrolle.",
-          "sources": "Bootstrap 5.3.9 · scss/_button-group.scss. Aussagen zu zusätzlichen Anwendungsregeln sind im jeweiligen Abschnitt als Empfehlung oder Demo-Ergänzung benannt. Das Beispiel ist eine lokale Bedienprobe, keine allgemeine Produktfreigabe."
+          "sources": "Bootstrap 5.3.9 · scss/_button-group.scss. Ergänzende Handbuchempfehlungen und Demo-Funktionen sind im Text benannt; das Beispiel verarbeitet nur lokale Daten."
         }
       }
     },
@@ -40,15 +40,15 @@
       "template": {
         "notes": "",
         "component": {
-          "usage": "Für kurze ergänzende Kennzeichnungen wie „Entwurf“ oder „3 ungelesene Nachrichten“. Kein Ersatz für eine wichtige Meldung und keine interaktive Filterfläche.",
+          "usage": "Kennzeichne Status oder Anzahl direkt am zugehörigen Inhalt, etwa „Entwurf“ oder „3 ungelesene Nachrichten“. Für wichtige Rückmeldungen brauchst du eine Meldung, für interaktive Filter einen Button.",
           "example": "Vergleiche einen Status an einem Vorgang mit einem Zähler in einer beschrifteten Aktion. Text und Zahl erklären jeweils, was die Marke ergänzt.",
-          "anatomy": "Kurzer Inhalt in einer kleinen Fläche, unmittelbar am Bezugsobjekt. Der umgebende Text bleibt auch ohne Badge sinnvoll.",
+          "anatomy": "Platziere den kurzen Text in einer kleinen Fläche unmittelbar am Bezugsobjekt. Der umgebende Inhalt bleibt auch ohne Badge verständlich.",
           "variants": "Eckig gerundet oder pillenförmig. Kontextfarben folgen der Bedeutung; die Pillenform macht aus dem Badge keinen auswählbaren Chip.",
           "states": "Ein geänderter Zähler ist eine Datenänderung, kein Hover-Zustand. Nur bei relevantem Anlass ruhig ankündigen; nicht jede Hintergrundaktualisierung unterbrechen.",
           "labels": "„3 ungelesen“ statt einer losgelösten „3“. Ein Status benötigt verständliche Worte statt nur eine farbige Fläche.",
           "keyboard": "Ein statisches Badge erhält keinen eigenen Tab-Stopp. Ist eine Filteraktion vorgesehen, eine echte Schaltfläche mit eigener Regel verwenden.",
           "semantics": "Der Status ist Teil der Information. Nur rein dekorative Wiederholungen vor Assistenztechnik ausblenden; nicht den einzigen Status verstecken.",
-          "sources": "Bootstrap 5.3.9 · scss/_badge.scss. Aussagen zu zusätzlichen Anwendungsregeln sind im jeweiligen Abschnitt als Empfehlung oder Demo-Ergänzung benannt. Das Beispiel ist eine lokale Bedienprobe, keine allgemeine Produktfreigabe."
+          "sources": "Bootstrap 5.3.9 · scss/_badge.scss. Ergänzende Handbuchempfehlungen und Demo-Funktionen sind im Text benannt; das Beispiel verarbeitet nur lokale Daten."
         }
       }
     },
@@ -57,15 +57,15 @@
       "template": {
         "notes": "",
         "component": {
-          "usage": "Für Information, Warnung, Fehler oder Erfolg zur aktuellen Aufgabe. Ein Alert kann dauerhaft stehen; ein Toast ist die leichtere, vorübergehende Alternative. Feldfehler gehören zusätzlich an das Feld.",
+          "usage": "Halte wichtige Information, Warnung, Fehler oder Erfolg zur aktuellen Aufgabe im Seitenfluss. Nutze Toast für entbehrliche kurze Bestätigungen. Zeige Feldfehler zusätzlich am betroffenen Feld.",
           "example": "Vier beschriftete Bedeutungen stehen im selben Kontext. Ein optional schliessbarer Hinweis demonstriert, dass Entfernen eine bewusste Aktion ist.",
-          "anatomy": "Kurze Kernaussage, nötige Erklärung und gegebenenfalls eine passende Aktion. Ein Schliessen-Knopf hat Abstand zum Text und einen zugänglichen Namen.",
+          "anatomy": "Beginne mit der Kernaussage. Ergänze nur nötige Erklärung und eine passende Aktion. Gib dem optionalen Schliessen-Knopf Abstand zum Text und einen zugänglichen Namen.",
           "variants": "Bootstrap liefert acht Farbvarianten. Dieses Handbuch zeigt vier semantische Fälle, ohne jede Palette zu einem neuen Meldungstyp zu erklären.",
           "states": "Information im Seitenfluss bleibt lesbar. Ein Fehler verschwindet nicht durch einen Timer. Ein geschlossener Hinweis ist nicht automatisch fachlich erledigt. Entfernt Schliessen das fokussierte Element, muss die Anwendung ein sinnvolles Folgeziel setzen.",
           "labels": "Problem und Konsequenz benennen: „Die Adresse konnte nicht gespeichert werden. Deine Eingaben bleiben erhalten.“ „Ein Fehler ist aufgetreten“ allein hilft nicht.",
           "keyboard": "Interaktive Links und Schliessen sind per Tab erreichbar. Statischer Hinweistext bekommt keinen zusätzlichen Tab-Stopp.",
           "semantics": "Eine statisch vorhandene Information muss nicht als alert unterbrechen. Dynamische dringende Fehler können role=\"alert\", normale Rückmeldungen role=\"status\" verwenden. Die CSS-Klasse legt diese Entscheidung nicht fest.",
-          "sources": "Bootstrap 5.3.9 · js/src/alert.js. Aussagen zu zusätzlichen Anwendungsregeln sind im jeweiligen Abschnitt als Empfehlung oder Demo-Ergänzung benannt. Das Beispiel ist eine lokale Bedienprobe, keine allgemeine Produktfreigabe."
+          "sources": "Bootstrap 5.3.9 · js/src/alert.js. Ergänzende Handbuchempfehlungen und Demo-Funktionen sind im Text benannt; das Beispiel verarbeitet nur lokale Daten."
         }
       }
     },
@@ -74,15 +74,15 @@
       "template": {
         "notes": "",
         "component": {
-          "usage": "Für kurze Bestätigungen, deren Ergebnis auch an anderer Stelle nachvollziehbar ist. Keine kritische Fehlermeldung, notwendige Entscheidung oder einzige Bestätigung eines folgenreichen Vorgangs darin verstecken.",
+          "usage": "Bestätige kurz eine Handlung, deren Ergebnis auch in der Ansicht erkennbar bleibt. Zeige kritische Fehler, nötige Entscheidungen und die einzige Bestätigung folgenreicher Vorgänge dauerhaft an anderer Stelle.",
           "example": "„Notiz gespeichert“ erscheint nach einer lokalen Aktion. Die aktualisierte Ansicht bleibt als Ergebnis erhalten. Die Bestätigung kann geschlossen oder erneut vorgeführt werden.",
-          "anatomy": "Knappe Meldung und optionaler Schliessen-Knopf in einem konsistenten Bereich. Ein Stapel darf keine Aktionen dauerhaft verdecken.",
+          "anatomy": "Platziere Meldung und optionalen Schliessen-Knopf an einem wiederkehrenden Ort. Begrenze Stapel so, dass sie keine Aktionen dauerhaft verdecken.",
           "variants": "Automatisch ausblendend oder bis zum Schliessen sichtbar. Bootstrap verwendet standardmässig 5000 ms; das ist ein technischer Default, keine allgemeine ausreichende Lesezeit.",
           "states": "Nur nach bestätigtem Erfolg anzeigen. Bootstrap pausiert den Timer bei Hover und Fokus im Toast; nach dem Verlassen läuft er weiter. Wesentliche Information zusätzlich im Seitenfluss halten. Bei reduzierter Bewegung entfällt der Übergang, nicht die Meldung.",
           "labels": "„Notiz gespeichert“ benennt Objekt und Ergebnis. Ein optionaler Rückgängig-Weg braucht eine tatsächlich unterstützte Wiederherstellung; die Demo verspricht diese Funktion nicht.",
           "keyboard": "Fokus bleibt am Auslöser. Den Toast nicht automatisch fokussieren; ein optionaler Schliessen-Knopf bleibt erreichbar.",
-          "semantics": "Ein vor der Meldung vorhandener Live-Bereich erlaubt eine ruhige Ansage. Für normale Bestätigungen status/polite verwenden; eine Toast-Klasse garantiert keine passende Ansage.",
-          "sources": "Bootstrap 5.3.9 · js/src/toast.js. Aussagen zu zusätzlichen Anwendungsregeln sind im jeweiligen Abschnitt als Empfehlung oder Demo-Ergänzung benannt. Das Beispiel ist eine lokale Bedienprobe, keine allgemeine Produktfreigabe."
+          "semantics": "Lege den Live-Bereich vor dem Anzeigen der Meldung an. Nutze für normale Bestätigungen status/polite; die Toast-Klasse allein sorgt nicht für eine passende Ansage.",
+          "sources": "Bootstrap 5.3.9 · js/src/toast.js. Ergänzende Handbuchempfehlungen und Demo-Funktionen sind im Text benannt; das Beispiel verarbeitet nur lokale Daten."
         }
       }
     },
@@ -91,15 +91,15 @@
       "template": {
         "notes": "",
         "component": {
-          "usage": "Für eigenständige Gruppen wie eine Vorgangszusammenfassung mit Detailweg. Wo Überschrift, Abstand und Ausrichtung genügen, ist eine zusätzliche Card unnötig.",
+          "usage": "Fasse eine eigenständige Inhaltsgruppe wie einen Vorgang mit Detailweg zusammen. Verzichte auf eine Card, wenn Überschrift, Abstand und Ausrichtung bereits genügen.",
           "example": "Ein Vorgang zeigt Titel, Status, Kurztext und einen echten Detail-Link. Daneben wird dieselbe Inhaltsgruppe ohne zusätzliche Hülle gezeigt.",
-          "anatomy": "Titel und Inhalt bilden den Kern. Kopf, Bild, Liste, Aktion und Fuss sind nur bei zusätzlichem Nutzen vorhanden. Der Titel erhält die im Dokument passende Überschriftenebene.",
+          "anatomy": "Beginne mit Titel und Inhalt. Ergänze Kopf, Bild, Liste, Aktion oder Fuss nur bei zusätzlichem Nutzen. Wähle die Überschriftenebene passend zum Dokument.",
           "variants": "Mit Kontur, ohne Kontur oder mit abgesetztem Kopf. Gleiche Rundung ist keine Aussage über Klickbarkeit. Eine Bildhöhe wird nur für tatsächlich vergleichbare Bilder vereinheitlicht.",
           "states": "Laden, leer und Fehler betreffen den Inhalt und brauchen eigene Rückmeldung. Auswahl ist eine zusätzliche Funktion, kein eingebauter Card-Zustand. Sie braucht eine echte Auswahlsemantik.",
           "labels": "Aktionen benennen Ziel und Gegenstand. Bei mehreren „Details“-Links den zugänglichen Namen um den Vorgang ergänzen.",
           "keyboard": "Interaktive Teile bleiben getrennt erreichbar. Keine ganze Card als Button um weitere Links oder Buttons herum bauen.",
           "semantics": "Eine Card ist kein eigenes Landmark. Ein echter Link führt zum Detail; ein stretched-link darf zusätzliche interaktive Elemente nicht verdecken.",
-          "sources": "Bootstrap 5.3.9 · scss/_card.scss. Aussagen zu zusätzlichen Anwendungsregeln sind im jeweiligen Abschnitt als Empfehlung oder Demo-Ergänzung benannt. Das Beispiel ist eine lokale Bedienprobe, keine allgemeine Produktfreigabe."
+          "sources": "Bootstrap 5.3.9 · scss/_card.scss. Ergänzende Handbuchempfehlungen und Demo-Funktionen sind im Text benannt; das Beispiel verarbeitet nur lokale Daten."
         }
       }
     },
@@ -108,15 +108,15 @@
       "template": {
         "notes": "",
         "component": {
-          "usage": "Für Datensätze mit gemeinsamen Merkmalen, bei denen Zeilen oder Spalten verglichen werden. Eine einfache Aufzählung braucht keine Tabelle. Für wenige Aufgabenattribute kann mobil eine Detailansicht geeigneter sein.",
+          "usage": "Nutze Tabellen, um Datensätze mit gemeinsamen Merkmalen zeilen- oder spaltenweise zu vergleichen. Für einfache Aufzählungen genügt eine Liste. Zeige mobil bei Bedarf wenige wichtige Attribute mit einem Weg zum Detail.",
           "example": "Eine beschriftete Vorgangstabelle zeigt Status und rechtsbündige Beträge. Ein langer Titel macht Umbruch sichtbar; die Tabelle scrollt bei Platzmangel innerhalb ihres Bereichs.",
-          "anatomy": "Caption benennt den Inhalt; Kopfzellen ordnen die Werte. Zahlen mit gleicher Einheit stehen an einer gemeinsamen Kante. Aktionen beziehen sich eindeutig auf eine Zeile.",
+          "anatomy": "Benenne den Inhalt mit einer Caption und ordne Werte durch Kopfzellen zu. Richte Zahlen gleicher Einheit an einer gemeinsamen Kante aus. Zeige deutlich, zu welcher Zeile eine Aktion gehört.",
           "variants": "Gestreift, mit Zeilen-Hover oder kompakt. Hover ist eine Lesehilfe, kein Beleg für eine klickbare Zeile. .table-responsive stellt horizontalen Scrollraum bereit, keine automatische mobile Inhaltsauswahl.",
           "states": "Keine Daten, keine Treffer, Laden und Ladefehler getrennt erklären. Die leere Ansicht nennt den passenden nächsten Schritt. Bootstrap liefert weder Sortierung noch Sticky-Kopf oder Pagination automatisch.",
           "labels": "Einheiten in Spaltenüberschriften nennen. Fehlende Werte nicht als Null darstellen; eine verständliche Legende erklärt „Nicht verfügbar“.",
           "keyboard": "Links und explizite Zeilenaktionen bleiben per Tab erreichbar. Eine statische Datentabelle braucht keine Pfeiltastennavigation wie ein interaktives Grid. Hinzugefügte Sortierung benötigt eigene Buttons und Tests.",
-          "semantics": "table, th und scope erhalten die Tabellenbeziehungen. Sortierung nur mit tatsächlicher Funktion und aria-sort kennzeichnen. Eine gezeichnete Tabelle bestätigt keine Screenreader-Prüfung.",
-          "sources": "Bootstrap 5.3.9 · scss/_tables.scss. Aussagen zu zusätzlichen Anwendungsregeln sind im jeweiligen Abschnitt als Empfehlung oder Demo-Ergänzung benannt. Das Beispiel ist eine lokale Bedienprobe, keine allgemeine Produktfreigabe."
+          "semantics": "Erhalte die Beziehungen mit table, th und scope. Kennzeichne Sortierung nur bei vorhandener Funktion mit aria-sort. Prüfe die Ausgabe zusätzlich mit Assistenztechnik; eine sichtbare Tabelle zeigt diese Bedienung nicht.",
+          "sources": "Bootstrap 5.3.9 · scss/_tables.scss. Ergänzende Handbuchempfehlungen und Demo-Funktionen sind im Text benannt; das Beispiel verarbeitet nur lokale Daten."
         }
       }
     },
@@ -125,15 +125,15 @@
       "template": {
         "notes": "",
         "component": {
-          "usage": "Für zusammengehörige Einträge, deren Inhalte untereinander gelesen werden. Vergleich über viele Merkmale gehört eher in eine Tabelle. Eine einfache Aufzählung braucht keine List-Group-Gestaltung.",
+          "usage": "Ordne zusammengehörige Einträge mit Status oder Detailweg untereinander an. Für den Vergleich vieler Merkmale eignet sich eine Tabelle. Eine schlichte Aufzählung braucht keine List-Group-Gestaltung.",
           "example": "Vergleiche eine statische Statusliste mit einer Aktionsliste aus echten Links. Der aktuelle Eintrag bleibt erkennbar, während der Tastaturfokus weitergeht.",
-          "anatomy": "Eintrag mit Titel und optionaler Zusatzinformation. Status und Zähler stehen am zugehörigen Eintrag; eine erkennbare Aktionsfläche unterscheidet bedienbare Zeilen von reiner Information.",
+          "anatomy": "Gib jedem Eintrag einen Titel und bei Bedarf Zusatzinformation. Platziere Status und Zähler direkt daran. Mache bei bedienbaren Zeilen die Aktionsfläche erkennbar.",
           "variants": "Mit Rahmen, bündig in einer Card oder nummeriert. Eine horizontale Variante eignet sich nur für kurze Einträge; bei wenig Platz folgt wieder eine lesbare Liste.",
           "states": "Aktuell ist nicht dasselbe wie ausgewählt oder fokussiert. Native deaktivierte Buttons sperren die Aktion; .disabled auf einem Link reicht dafür nicht. Ein leeres Ergebnis braucht eine erklärende Meldung.",
           "labels": "Eintragstitel benennen den Gegenstand. Ein Zähler erklärt, was gezählt wird. Keine einzige lange unstrukturierte Linkbeschriftung aus Titel, Hilfe und Status bilden.",
           "keyboard": "Links und Buttons sind einzeln erreichbar. Eine List Group ist kein Listbox-Widget und erhält nicht allein wegen ihres Aussehens Pfeiltastennavigation.",
           "semantics": "Für Information ul/li, für Ziele echte Links und für Handlungen Buttons verwenden. aria-current kennzeichnet ein aktuelles Navigationsziel; Auswahl benötigt ihre eigene Semantik.",
-          "sources": "Bootstrap 5.3.9 · scss/_list-group.scss. Aussagen zu zusätzlichen Anwendungsregeln sind im jeweiligen Abschnitt als Empfehlung oder Demo-Ergänzung benannt. Das Beispiel ist eine lokale Bedienprobe, keine allgemeine Produktfreigabe."
+          "sources": "Bootstrap 5.3.9 · scss/_list-group.scss. Ergänzende Handbuchempfehlungen und Demo-Funktionen sind im Text benannt; das Beispiel verarbeitet nur lokale Daten."
         }
       }
     },
@@ -142,15 +142,15 @@
       "template": {
         "notes": "",
         "component": {
-          "usage": "Für die Hauptwege einer Website oder Anwendung. Lokale Ansichten innerhalb einer Aufgabe gehören in Tabs oder eine sekundäre Navigation. Branding darf die Wege nicht verdrängen.",
+          "usage": "Zeige die Hauptwege einer Website oder Anwendung. Nutze Tabs oder sekundäre Navigation für lokale Ansichten innerhalb einer Aufgabe. Halte die Wege auch neben dem Branding gut erreichbar.",
           "example": "Marke, drei benannte Ziele und ein aktueller Bereich. Bei schmaler Vorschau öffnet der Umschalter die Wege im Seitenfluss; es handelt sich nicht um einen modalen Dialog.",
-          "anatomy": "Benannter Navigationsbereich, Ziel-Links und optionaler Collapse-Schalter. Der Schalter beschreibt den gesteuerten Bereich und seinen Öffnungszustand.",
+          "anatomy": "Benenne den Navigationsbereich und verwende Links für die Ziele. Ergänze bei Platzmangel einen Collapse-Schalter, der den gesteuerten Bereich und seinen Öffnungszustand beschreibt.",
           "variants": "Expand-Varianten legen den Umbruchpunkt fest; Hintergrund und Text müssen zusammenpassen. Ein Offcanvas-Menü ist eine gesonderte Overlay-Variante mit anderen Fokusregeln.",
           "states": "Aktueller Link bleibt markiert. Die einfache Collapse-Variante schliesst nicht automatisch per Escape und bindet den Fokus nicht. Die Anwendung muss solche Ergänzungen bei Bedarf ausdrücklich liefern. Lange Zieltexte umbrechen oder führen zu einem früheren Umbruch.",
           "labels": "Kurze Bereichsnamen verwenden; der Schalter heisst beispielsweise „Navigation öffnen“. Bei mehreren nav-Bereichen einen unterscheidbaren Namen geben.",
           "keyboard": "Native Links bleiben per Tab erreichbar; der Umschalter reagiert auf Enter und Leertaste. Eine eingeblendete Navigation im Seitenfluss erzeugt keine Fokusfalle.",
           "semantics": "nav und aria-current am tatsächlichen aktuellen Ziel. aria-expanded und aria-controls am Collapse-Schalter stimmen mit dem gezeigten Bereich überein.",
-          "sources": "Bootstrap 5.3.9 · js/src/collapse.js. Aussagen zu zusätzlichen Anwendungsregeln sind im jeweiligen Abschnitt als Empfehlung oder Demo-Ergänzung benannt. Das Beispiel ist eine lokale Bedienprobe, keine allgemeine Produktfreigabe."
+          "sources": "Bootstrap 5.3.9 · js/src/collapse.js. Ergänzende Handbuchempfehlungen und Demo-Funktionen sind im Text benannt; das Beispiel verarbeitet nur lokale Daten."
         }
       }
     },
@@ -159,15 +159,15 @@
       "template": {
         "notes": "",
         "component": {
-          "usage": "Eine Nav-Leiste kann Navigation oder Tabs darstellen. Navigation wechselt das Ziel, Tabs den sichtbaren Bereich derselben Aufgabe. Tabs sind weder Fortschrittsanzeige noch Ersatz für eine verständliche Hauptnavigation.",
+          "usage": "Wähle Links für andere Ziele und Tabs für gleichrangige Ansichten derselben Aufgabe. Stelle mit Tabs weder Fortschritt noch die gesamte Hauptnavigation dar.",
           "example": "Drei lokale Tabs wechseln Übersicht, Details und Verlauf. Eine getrennte einfache Nav-Zeile zeigt echte Ziele. Gestaltung und Semantik werden bewusst auseinandergehalten.",
-          "anatomy": "Tabliste, Reiter und jeweils ein zugehöriges Panel. Eine sichtbare Auswahl und ein unabhängiger Fokusring machen den aktuellen Zustand verständlich.",
+          "anatomy": "Verbinde jeden Reiter mit seinem Panel. Zeige die aktive Auswahl unabhängig vom Fokusring, damit sie beim Weiterbewegen des Fokus erkennbar bleibt.",
           "variants": "Reiter, Pills oder unterstrichene Darstellung sind visuelle Varianten. Erst das Tab-JavaScript und die zugehörige Semantik machen daraus ein Tab-Widget.",
           "states": "Im Beispiel ist genau ein Tab aktiv; Wechsel erhalten den Fokus am Reiter. Ein deaktivierter Tab erklärt seine Nichtverfügbarkeit. Ohne JavaScript sind button-basierte Panels nicht automatisch navigierbare Links; eine No-JS-Alternative muss separat gestaltet werden.",
           "labels": "Kurze, unterscheidbare Inhaltstitel statt abstrakter Nummern. Panels erhalten ihre Namen über die zugehörigen Reiter.",
           "keyboard": "Bootstrap-Tab-Plugin: Pfeiltasten wechseln Reiter, Home/End wählen die Ränder; Tab führt aus der Reitergruppe. Ein Panel ohne fokussierbaren Inhalt erhält tabindex=\"0\", damit der Inhalt erreichbar bleibt.",
           "semantics": "Nur echte Tabs nutzen tablist, tab und tabpanel mit verknüpften IDs. Normale Navigationslinks erhalten diese Rollen nicht.",
-          "sources": "Bootstrap 5.3.9 · js/src/tab.js. Aussagen zu zusätzlichen Anwendungsregeln sind im jeweiligen Abschnitt als Empfehlung oder Demo-Ergänzung benannt. Das Beispiel ist eine lokale Bedienprobe, keine allgemeine Produktfreigabe."
+          "sources": "Bootstrap 5.3.9 · js/src/tab.js. Ergänzende Handbuchempfehlungen und Demo-Funktionen sind im Text benannt; das Beispiel verarbeitet nur lokale Daten."
         }
       }
     },
@@ -176,15 +176,15 @@
       "template": {
         "notes": "",
         "component": {
-          "usage": "Für mehrstufige Inhaltsstrukturen. Zeigt den strukturellen Ort, nicht die Besuchshistorie. Für das Zurückkehren zu gefilterten Ergebnissen ist eine bewusst zustandserhaltende Zurück-Aktion hilfreicher.",
+          "usage": "Zeige in mehrstufigen Inhalten den strukturellen Ort und die übergeordneten Ziele. Für die Rückkehr zu gefilterten Ergebnissen verwende einen Weg, der Suchbegriff und Filter erhält; der Breadcrumb zeigt keine Besuchshistorie.",
           "example": "Übersicht → Dokumente → Jahresbericht. Die ersten Ebenen sind Links, der aktuelle Ort ist Text. Ein längerer Titel zeigt den Umbruch statt abgeschnittene notwendige Information.",
-          "anatomy": "Benannter nav-Bereich mit geordneter Folge. Dekorative Trennzeichen bilden keine zusätzliche Beschriftung.",
+          "anatomy": "Fasse die geordnete Folge in einem benannten nav-Bereich zusammen. Halte die Trennzeichen dekorativ, damit sie nicht Teil der Beschriftung werden.",
           "variants": "Trennzeichen können der Gestaltung folgen. Kürzung der Hierarchie ist eine Anwendungsentscheidung und muss die übersprungenen Ziele erreichbar halten.",
           "states": "Die aktuelle Seite bleibt eindeutig. Schmal darf der Pfad umbrechen; wichtige Titel nicht allein in einem Hover-Tooltip verfügbar machen.",
           "labels": "Echte Seitentitel oder verständliche verkürzte Namen verwenden. Der Navigationsbereich erhält einen Namen wie „Pfad“.",
           "keyboard": "Nur die verlinkten Ebenen sind Tab-Ziele. Das aktuelle Textelement erhält keinen künstlichen Tab-Stopp.",
           "semantics": "aria-current=\"page\" kennzeichnet den aktuellen Eintrag. Trennzeichen sind dekorativ und werden nicht als eigener Inhalt vorgelesen.",
-          "sources": "Bootstrap 5.3.9 · scss/_breadcrumb.scss. Aussagen zu zusätzlichen Anwendungsregeln sind im jeweiligen Abschnitt als Empfehlung oder Demo-Ergänzung benannt. Das Beispiel ist eine lokale Bedienprobe, keine allgemeine Produktfreigabe."
+          "sources": "Bootstrap 5.3.9 · scss/_breadcrumb.scss. Ergänzende Handbuchempfehlungen und Demo-Funktionen sind im Text benannt; das Beispiel verarbeitet nur lokale Daten."
         }
       }
     },
@@ -193,15 +193,15 @@
       "template": {
         "notes": "",
         "component": {
-          "usage": "Für lange, sinnvoll seitenweise lesbare Ergebnisse. Wenige Einträge vollständig zeigen. Pagination ersetzt keine Suche und sagt ohne Kontext nichts über den Gesamtbestand aus.",
+          "usage": "Teile lange Ergebnislisten in sinnvoll lesbare Seiten. Zeige wenige Einträge vollständig. Halte Suche und Filter zusätzlich bereit; Seitenzahlen allein erklären nicht den Gesamtbestand.",
           "example": "Zurück, benannte Seitenzahlen und Weiter; erste und letzte Seite zeigen unterschiedliche nicht verfügbare Wege. Die lokale Auswahl aktualisiert auch den angezeigten Ergebnisbereich.",
-          "anatomy": "Benannter Navigationsbereich mit erreichbaren Seiten und markiertem aktuellem Ort. Bei vielen Seiten eine begrenzte Nachbarschaft statt einer endlosen Zahlenreihe zeigen.",
+          "anatomy": "Benenne die Navigation und markiere die aktuelle Seite. Zeige bei vielen Seiten nur eine begrenzte Nachbarschaft mit den nötigen Vor- und Zurückwegen.",
           "variants": "Kleine oder grosse Ausführung ändert die Geometrie. Auf schmalen Flächen bleiben aktueller Ort und die wichtigsten Wege erhalten; Kürzung ist keine eingebaute Bootstrap-Logik.",
           "states": "Auf der ersten Seite ist Zurück, auf der letzten Weiter nicht verfügbar. Eine Anwendung erhält Filter und Suchbegriff beim Wechsel. Ladefehler behalten den bisherigen Ergebnisstand und nennen einen Wiederholungsweg.",
           "labels": "„Seite 2“ ist klarer als nur „2“ für Assistenztechnik. Pfeile ergänzen, ersetzen aber nicht den Namen Zurück oder Weiter.",
           "keyboard": "Native Links navigieren zu echten Seiten; die lokale Simulation verwendet Buttons für den lokalen Wechsel. Nicht verfügbare Ziele sind nicht nur farblich abgeschwächt. Nach dem Wechsel einen verständlichen Ergebnisbezug erhalten.",
           "semantics": "aria-current=\"page\" kennzeichnet die aktuelle Seite. Bootstrap-CSS berechnet weder Seitenzahl noch Ergebnisabruf; diese Funktionen gehören zur Anwendung.",
-          "sources": "Bootstrap 5.3.9 · scss/_pagination.scss. Aussagen zu zusätzlichen Anwendungsregeln sind im jeweiligen Abschnitt als Empfehlung oder Demo-Ergänzung benannt. Das Beispiel ist eine lokale Bedienprobe, keine allgemeine Produktfreigabe."
+          "sources": "Bootstrap 5.3.9 · scss/_pagination.scss. Ergänzende Handbuchempfehlungen und Demo-Funktionen sind im Text benannt; das Beispiel verarbeitet nur lokale Daten."
         }
       }
     },
@@ -210,15 +210,15 @@
       "template": {
         "notes": "",
         "component": {
-          "usage": "Für unabhängige Zusatzinformationen wie häufige Fragen. Informationen, die für die aktuelle Entscheidung zwingend gelesen werden müssen, bleiben sichtbar. Für nur einen optionalen Bereich reicht Collapse.",
+          "usage": "Lass optionale, gleichrangige Inhalte wie FAQ-Antworten einzeln öffnen. Halte entscheidungsrelevante Angaben sichtbar. Für einen einzigen Zusatzbereich genügt Collapse.",
           "example": "Zwei verständlich benannte Fragen. Ein Vergleich erlaubt mehrere offene Antworten; der andere schliesst beim Öffnen einer Antwort die vorherige.",
-          "anatomy": "Überschrift mit Button und eindeutig zugeordnetem Bereich. Der ganze Überschrift-Button ist bedienbar; das Pfeilsymbol ist kein separates Ziel.",
+          "anatomy": "Setze einen Button in die passende Überschrift und verbinde ihn mit dem Antwortbereich. Die gesamte Überschrift-Schaltfläche ist bedienbar; das Pfeilsymbol erhält kein eigenes Ziel.",
           "variants": "Rahmenlos für die Einbettung in eine vorhandene Fläche. Mit data-bs-parent bleibt höchstens ein Bereich offen; ohne diese Bindung können mehrere offen sein.",
           "states": "Offen und geschlossen bleiben am Button erkennbar. Fokus bleibt beim Öffnen auf dem Auslöser; Inhalt wächst im Seitenfluss. Ausgeblendeter Inhalt ist ohne JavaScript nicht automatisch erreichbar; bei entsprechendem Bedarf eine sichtbare Alternative liefern.",
           "labels": "Die Überschrift sagt, welche Information sich öffnet. Ein zusätzliches „Mehr“ ist bei einer eindeutigen Frage unnötig.",
           "keyboard": "Tab erreicht die Überschrift-Buttons; Enter und Leertaste schalten. Bootstrap ergänzt hier keine allgemeine Pfeiltastensteuerung wie bei Tabs.",
           "semantics": "Passende Überschriftenebene, aria-expanded und aria-controls am Button. Der Bereich ist kein Dialog und benötigt keine Fokusfalle.",
-          "sources": "Bootstrap 5.3.9 · js/src/collapse.js. Aussagen zu zusätzlichen Anwendungsregeln sind im jeweiligen Abschnitt als Empfehlung oder Demo-Ergänzung benannt. Das Beispiel ist eine lokale Bedienprobe, keine allgemeine Produktfreigabe."
+          "sources": "Bootstrap 5.3.9 · js/src/collapse.js. Ergänzende Handbuchempfehlungen und Demo-Funktionen sind im Text benannt; das Beispiel verarbeitet nur lokale Daten."
         }
       }
     },
@@ -227,15 +227,15 @@
       "template": {
         "notes": "",
         "component": {
-          "usage": "Für einen zusammenhängenden Zusatz, der nicht immer gebraucht wird. Kein Ersatz für eine notwendige Anleitung oder Fehlermeldung. Mehrere gleichrangige Abschnitte können ein Accordion bilden.",
+          "usage": "Blende einen optionalen Zusatz im Seitenfluss ein. Lass notwendige Anleitungen und Fehlermeldungen sichtbar. Für mehrere gleichrangige Abschnitte eignet sich ein Accordion.",
           "example": "„Lieferdetails anzeigen“ öffnet Zusatzinformation direkt unter dem Auslöser. Die Beschriftung bleibt auf den Gegenstand bezogen, der Zustand wird zusätzlich sichtbar.",
-          "anatomy": "Auslöser und Panel sind per ID verbunden. Inhalt benötigt genügend Raum zum Wachsen; die Höhe wird nicht auf einen kurzen Beispieltext festgeschrieben.",
+          "anatomy": "Verbinde Auslöser und Panel über ihre IDs. Lass den Inhalt nach unten wachsen, statt die Höhe auf den kurzen Beispieltext zu begrenzen.",
           "variants": "Vertikales oder ausdrücklich gestaltetes horizontales Aufklappen. Ein Auslöser kann mehrere Bereiche steuern, wenn deren Zusammenhang verständlich bleibt; nicht zur unbemerkten Massenänderung nutzen.",
           "states": "Beim Öffnen bleibt der Fokus am Auslöser. Während der Transition verwirft Bootstrap weitere Methodenaufrufe; die Anwendung darf nicht bei jedem Klick neue widersprechende Zustände stapeln. Reduzierte Bewegung entfernt den Übergang, nicht den Inhalt.",
           "labels": "Der Name benennt den Inhalt statt nur „Öffnen“. Ein Zustandswechsel muss nicht durch eine vollständig wechselnde Beschriftung erklärt werden.",
           "keyboard": "Ein nativer Button reagiert auf Enter und Leertaste. Normales Collapse schliesst nicht global auf Escape; Fokus darf beim Schliessen nicht in einem verborgenen Bereich verbleiben.",
           "semantics": "aria-expanded am Auslöser und aria-controls mit korrektem Ziel. Verborgener Inhalt ist nicht fokussierbar. Keine Dialogrolle für einen Bereich im Seitenfluss.",
-          "sources": "Bootstrap 5.3.9 · js/src/collapse.js. Aussagen zu zusätzlichen Anwendungsregeln sind im jeweiligen Abschnitt als Empfehlung oder Demo-Ergänzung benannt. Das Beispiel ist eine lokale Bedienprobe, keine allgemeine Produktfreigabe."
+          "sources": "Bootstrap 5.3.9 · js/src/collapse.js. Ergänzende Handbuchempfehlungen und Demo-Funktionen sind im Text benannt; das Beispiel verarbeitet nur lokale Daten."
         }
       }
     },
@@ -244,15 +244,15 @@
       "template": {
         "notes": "",
         "component": {
-          "usage": "Für mehrere verwandte Aktionen mit erkennbarem Oberbegriff, etwa „Weitere Aktionen“. Häufige Hauptaktionen bleiben direkt sichtbar. Ein Dropdown kann unterschiedliche Inhalte tragen; die CSS-Klasse allein definiert kein ARIA-Menü.",
+          "usage": "Bündle selten benötigte, verwandte Aktionen unter einem Namen wie „Weitere Aktionen“. Halte die Hauptaktion direkt sichtbar. Wähle die Semantik nach dem Inhalt; die Dropdown-Klasse erzeugt kein ARIA-Menü.",
           "example": "Ein Auslöser öffnet drei lokale Aktionen; ein nicht verfügbarer Eintrag erklärt seinen Grund. Die ausgewählte Aktion erzeugt eine sichtbare Rückmeldung statt ins Leere zu führen.",
-          "anatomy": "Auslöser, zugeordnete Menüfläche und echte Links oder Buttons. Trenner gliedern inhaltlich verschiedene Gruppen, nicht willkürliche Listenlängen.",
+          "anatomy": "Verbinde den Auslöser mit einer Fläche aus echten Links oder Buttons. Setze Trenner zwischen inhaltlichen Gruppen statt nach einer beliebigen Anzahl von Einträgen.",
           "variants": "Ausrichtung und Öffnungsrichtung folgen dem verfügbaren Platz. Eine geteilte Schaltfläche trennt Hauptaktion und zusätzliche Auswahl; beide benötigen eigene klare Namen.",
           "states": "Klick oder Tastatur öffnet, Escape schliesst und fokussiert den Auslöser. Das Standard-AutoClose schliesst bei Auswahl beziehungsweise Klick ausserhalb; abweichende Optionen ausdrücklich dokumentieren. Normale Navigation nach Linkwahl führt zum neuen Ziel statt blind zum alten Auslöser zurück.",
           "labels": "Aktionen als konkrete Verben formulieren. Ein reiner Dreipunkt-Auslöser braucht einen zugänglichen Namen.",
           "keyboard": "Das Plugin unterstützt Pfeil hoch/runter sowie Escape. Enter oder Leertaste aktivieren einen Button. Verfügbare Inhalte bleiben nativ erreichbar; keine fremde Menüsemantik auf ein eingebettetes Formular übertragen.",
           "semantics": "Bei einem echten menu-Widget dessen vollständige Rolle und Bedienung umsetzen. Ein Standard-Dropdown ist nicht automatisch ein vollständiges ARIA-Menü.",
-          "sources": "Bootstrap 5.3.9 · js/src/dropdown.js. Aussagen zu zusätzlichen Anwendungsregeln sind im jeweiligen Abschnitt als Empfehlung oder Demo-Ergänzung benannt. Das Beispiel ist eine lokale Bedienprobe, keine allgemeine Produktfreigabe."
+          "sources": "Bootstrap 5.3.9 · js/src/dropdown.js. Ergänzende Handbuchempfehlungen und Demo-Funktionen sind im Text benannt; das Beispiel verarbeitet nur lokale Daten."
         }
       }
     },
@@ -261,15 +261,15 @@
       "template": {
         "notes": "",
         "component": {
-          "usage": "Für eine kurze Entscheidung, die den aktuellen Ablauf unterbricht. Längere Bearbeitung gehört eher auf eine eigene Seite; zusätzliche Erläuterung meist in den Seitenfluss. Ein Dialog allein ist keine Bestätigung fachlicher Notwendigkeit.",
+          "usage": "Nutze einen Dialog für eine kurze Entscheidung, die den Ablauf unterbrechen muss. Verlege längere Bearbeitung auf eine eigene Seite und zusätzliche Erläuterungen in den Seitenfluss.",
           "example": "„Entwurf veröffentlichen?“ zeigt Folge, Abbrechen und eine eindeutig benannte Abschlussaktion. Alle Aktionen sind lokal; das Beispiel veröffentlicht nichts.",
-          "anatomy": "Sichtbarer Titel, knapper Inhalt, Aktionen und gegebenenfalls ein Schliessen-Knopf. Die Aktionsreihenfolge ist eine lokale Handbuchempfehlung, kein durch CSS erzwungenes Verhalten.",
+          "anatomy": "Zeige einen sichtbaren Titel, knappen Inhalt und die nötigen Aktionen. Ergänze bei Bedarf einen Schliessen-Knopf. Die Aktionsreihenfolge im Beispiel ist eine Handbuchempfehlung; CSS legt sie nicht fest.",
           "variants": "Grössen, scrollbarer Dialogkörper und responsive Vollbildvarianten. Für lange Inhalte bleibt die Überschrift beziehungsweise der Abschluss erreichbar; nicht jede mobile Ansicht muss Vollbild werden.",
           "states": "Beim Öffnen aktiviert Bootstrap die Fokusfalle. Ein sinnvoller Anfangsfokus innerhalb des Inhalts ist Aufgabe der Anwendung; autofocus im versteckten Modal genügt nicht. Escape und Backdrop-Schliessen sind Standardoptionen, können aber geändert werden. Ein statischer Backdrop braucht einen verständlichen verbleibenden Weg.",
           "labels": "Titel nennt die Entscheidung, Aktion ihre Folge. „Veröffentlichen“ statt „Ja“. Abbrechen darf keine verdeckten Änderungen übernehmen.",
           "keyboard": "Tab bleibt im geöffneten Modal. Escape schliesst im dokumentierten Standardfall. Nach dem Schliessen über den Data-API-Auslöser kehrt der Fokus zurück; programmatisches Öffnen braucht eine eigene Rückkehrregel.",
           "semantics": "aria-labelledby verbindet Titel und Dialog. aria-modal kennzeichnet den modalen Zustand, ersetzt aber keine vollständige Prüfung des Hintergrundzugangs. Kritische Information nicht ausschliesslich in aria-describedby verstecken.",
-          "sources": "Bootstrap 5.3.9 · js/src/modal.js. Aussagen zu zusätzlichen Anwendungsregeln sind im jeweiligen Abschnitt als Empfehlung oder Demo-Ergänzung benannt. Das Beispiel ist eine lokale Bedienprobe, keine allgemeine Produktfreigabe."
+          "sources": "Bootstrap 5.3.9 · js/src/modal.js. Ergänzende Handbuchempfehlungen und Demo-Funktionen sind im Text benannt; das Beispiel verarbeitet nur lokale Daten."
         }
       }
     },
@@ -278,15 +278,15 @@
       "template": {
         "notes": "",
         "component": {
-          "usage": "Für sekundäre Navigation oder Filter, die nicht ständig Platz belegen sollen. Eine verpflichtende Entscheidung passt eher in einen Dialog. Responsive Offcanvas-Varianten können bei grosser Breite zum normalen Seitenbereich werden.",
+          "usage": "Öffne Navigation oder Filter vorübergehend, wenn sie nicht ständig Platz benötigen. Für eine verpflichtende Entscheidung eignet sich ein Dialog. Responsive Offcanvas-Varianten können bei mehr Platz zum normalen Seitenbereich werden.",
           "example": "Eine links einblendende Navigation mit Titel, Schliessen und drei echten lokalen Zielen. Der Auslöser bleibt als Rückkehrpunkt erhalten.",
-          "anatomy": "Titel und Inhalt bilden die Fläche; der Schliessen-Knopf ist im Overlay-Rezept immer sichtbar. Ein Backdrop trennt den temporär modalen Zustand vom Hintergrund.",
+          "anatomy": "Benenne die Fläche mit einem Titel und halte im Overlay den Schliessen-Knopf sichtbar. Trenne den vorübergehend modalen Zustand durch einen Backdrop vom Hintergrund.",
           "variants": "Start, Ende, oben oder unten. scroll- und backdrop-Optionen ändern das Verhalten; Aussagen zum Fokus gelten daher nicht pauschal für jede Kombination.",
           "states": "Das Beispiel nutzt den Bootstrap-Standard mit Backdrop und gesperrtem Body-Scroll. Das Plugin hält dabei den Fokus in der Fläche; Escape schliesst. Beim Wechsel zu einer nicht modalen, dauerhaft sichtbaren Variante gelten normale Seitenflussregeln.",
           "labels": "Titel und Schalter benennen den Bereich, etwa „Navigation“. Ziele behalten dieselben Namen wie im breiten Rahmen.",
           "keyboard": "Im modalen Beispiel bleibt Tab in der geöffneten Fläche. Schliessen kehrt zum erreichbaren Auslöser zurück. Bei programmatischer Steuerung muss die Anwendung diesen Bezug erhalten.",
           "semantics": "Das temporäre Overlay erhält Dialogsemantik; eine dauerhaft sichtbare Navigation dagegen nav. Ein hoher z-index ersetzt keine semantische Zustandsänderung.",
-          "sources": "Bootstrap 5.3.9 · js/src/offcanvas.js. Aussagen zu zusätzlichen Anwendungsregeln sind im jeweiligen Abschnitt als Empfehlung oder Demo-Ergänzung benannt. Das Beispiel ist eine lokale Bedienprobe, keine allgemeine Produktfreigabe."
+          "sources": "Bootstrap 5.3.9 · js/src/offcanvas.js. Ergänzende Handbuchempfehlungen und Demo-Funktionen sind im Text benannt; das Beispiel verarbeitet nur lokale Daten."
         }
       }
     },
@@ -295,15 +295,15 @@
       "template": {
         "notes": "",
         "component": {
-          "usage": "Für kurze, entbehrliche Erläuterung. Pflichtinformation gehört sichtbar in den Seitenfluss. Interaktive Auswahlen oder Formulare besser als passend geführtes Disclosure oder Dialog umsetzen; Bootstrap-Popover führt den Fokus nicht.",
+          "usage": "Zeige kurze, entbehrliche Erläuterungen am Auslöser. Halte Pflichtinformation im Seitenfluss. Für Formulare oder interaktive Auswahl nutze ein Disclosure oder einen Dialog mit passender Fokusführung; Bootstrap-Popover bietet diese nicht.",
           "example": "Ein fokussierbarer Button öffnet Titel und kurzen Text. Die lokale Demo ergänzt Escape ausdrücklich; bei Fokusverlust wird der Hinweis geschlossen.",
-          "anatomy": "Auslöser mit verständlichem Namen und eine zugeordnete kleine Textfläche. Der eingeblendete Text bleibt knapp genug, um als Beschreibung verstanden zu werden.",
+          "anatomy": "Benenne den Auslöser verständlich und ordne ihm eine kurze Textfläche zu. Beschränke den Text so, dass er als ergänzende Beschreibung nutzbar bleibt.",
           "variants": "Positionen richten sich nach verfügbarem Raum. Trigger click, hover oder focus sind Konfigurationen, keine austauschbaren Bedienmodelle. Reines Hover ohne Alternative ist ungeeignet.",
-          "states": "Bootstrap stellt Escape-Schliessen nicht automatisch bereit. Die Demo ergänzt diesen Weg und fokussiert nicht den Hinweis. Ein Klick ausserhalb schliesst hier über Fokusverlust; daraus folgt keine allgemeine Light-Dismiss-Garantie für jede Konfiguration.",
+          "states": "Escape-Schliessen ergänzt die Demo selbst und lässt den Fokus am Auslöser. Ein Klick ausserhalb schliesst hier durch Fokusverlust. Für andere Konfigurationen musst du diesen Schliessweg gesondert vorsehen.",
           "labels": "Der Button erklärt auch ohne eingeblendeten Text seine Handlung. Titel und Inhalt sollen sich nicht wortgleich wiederholen.",
           "keyboard": "Der Auslöser muss nativ fokussierbar sein. Escape ist eine Anwendungsergänzung dieser Demo. Keine interaktiven Elemente in eine Beschreibung packen, die im DOM an anderer Stelle erscheinen kann.",
           "semantics": "Bootstrap verbindet die Hinweisfläche über aria-describedby mit dem Auslöser. Das ist keine Dialogsemantik und keine automatische Tastaturführung durch weitere Controls.",
-          "sources": "Bootstrap 5.3.9 · js/src/popover.js. Aussagen zu zusätzlichen Anwendungsregeln sind im jeweiligen Abschnitt als Empfehlung oder Demo-Ergänzung benannt. Das Beispiel ist eine lokale Bedienprobe, keine allgemeine Produktfreigabe."
+          "sources": "Bootstrap 5.3.9 · js/src/popover.js. Ergänzende Handbuchempfehlungen und Demo-Funktionen sind im Text benannt; das Beispiel verarbeitet nur lokale Daten."
         }
       }
     },
@@ -312,15 +312,15 @@
       "template": {
         "notes": "",
         "component": {
-          "usage": "Für entbehrliche Erläuterungen an einem bereits verständlichen Auslöser. Kein Ersatz für Label, Fehlermeldung oder sichtbare Hilfe. Touch braucht denselben wesentlichen Inhalt ohne Hover.",
+          "usage": "Ergänze einen bereits verständlichen Auslöser durch eine kurze Erläuterung. Zeige Label, Fehler und notwendige Hilfe dauerhaft. Wesentliche Inhalte müssen auf Touchgeräten ohne Hover erreichbar sein.",
           "example": "Zwei benannte Buttons zeigen eine kurze Ergänzung bei Fokus und Hover. Die Demo ergänzt Escape-Schliessen und behandelt den schwebenden Text als ruhige Zusatzinformation.",
-          "anatomy": "Auslöser und kurze Textbeschreibung. Der Tooltip enthält keine weiteren Controls; benötigte Aktionen bleiben ausserhalb.",
+          "anatomy": "Ordne dem Auslöser eine kurze Textbeschreibung zu. Halte weitere Bedienelemente ausserhalb des Tooltips.",
           "variants": "Position richtet sich nach dem verfügbaren Raum. Keine Varianten nach Meldungsdringlichkeit; Warnung oder Fehler benötigt eine eigene passende Rückmeldung.",
           "states": "Bootstrap öffnet standardmässig bei hover/focus, implementiert aber nicht allein die vollständige hier empfohlene Escape-Bedienung. Die Demo ergänzt Escape und hält einen per Zeiger erreichten Tooltip bis zum Verlassen offen. Reduzierte Bewegung entfernt den Übergang.",
           "labels": "Kurz und zusätzlich zum vorhandenen Namen. Einen Button „Hilfe“ nicht nur mit demselben Wort im Tooltip wiederholen.",
           "keyboard": "Fokus am Auslöser zeigt den Text. Escape schliesst ohne Aktivierung oder Fokuswechsel. Der Tooltip selbst erhält keinen Tab-Stopp.",
           "semantics": "Die Beschreibung gehört zum Auslöser, dessen zugänglicher Name auch ohne Tooltip bestehen bleibt. Doppelte Ansagen vermeiden; Bedeutung nicht ausschliesslich über title oder einen versteckten Hinweis vermitteln.",
-          "sources": "Bootstrap 5.3.9 · js/src/tooltip.js. Aussagen zu zusätzlichen Anwendungsregeln sind im jeweiligen Abschnitt als Empfehlung oder Demo-Ergänzung benannt. Das Beispiel ist eine lokale Bedienprobe, keine allgemeine Produktfreigabe."
+          "sources": "Bootstrap 5.3.9 · js/src/tooltip.js. Ergänzende Handbuchempfehlungen und Demo-Funktionen sind im Text benannt; das Beispiel verarbeitet nur lokale Daten."
         }
       }
     },
@@ -329,15 +329,15 @@
       "template": {
         "notes": "",
         "component": {
-          "usage": "Für gleichrangige zusätzliche Inhalte, die nacheinander gezeigt werden können. Kritische Angaben und die einzige Hauptaktion gehören nicht in verdeckte Folien. Eine statische Liste ist oft besser erfassbar.",
+          "usage": "Zeige optionale, gleichrangige Inhalte nacheinander. Halte kritische Angaben und die Hauptaktion ausserhalb verdeckter Folien. Wähle eine statische Liste, wenn sie leichter zu überblicken ist.",
           "example": "Drei Folien mit Zurück, Weiter, benannten Direktzielen und Start/Pause. Die Demo startet manuell; Automatik wird nur bewusst aktiviert.",
-          "anatomy": "Folienbereich, sichtbare Position und erreichbare Steuerung. Inhalte und Bedienelemente behalten beim Wechsel ihren Raum, damit nichts unvorhersehbar springt.",
+          "anatomy": "Zeige die aktuelle Position und halte alle Steuerungen erreichbar. Reserviere beim Wechsel genügend Raum für Inhalt und Bedienung, damit nichts unerwartet springt.",
           "variants": "Manueller Wechsel ist die Handbuchempfehlung. Optionaler automatischer Wechsel braucht eine echte Pause. slide und fade sind Darstellungsvarianten, keine unterschiedliche Informationshierarchie.",
           "states": "Bootstrap reduziert den Übergang bei prefers-reduced-motion, stoppt dadurch aber nicht automatisch das Weiterblättern. Die Demo ergänzt ruhigen Betrieb ohne Automatik bei dieser Präferenz sowie Pause bei Fokus. Eine bewusste Pause bleibt bis zum erneuten Start erhalten.",
           "labels": "Direktziele nennen „Folie 1: Übersicht“ statt nur einen Punkt. Start/Pause zeigt den tatsächlichen Automatikzustand; die aktuelle Position bleibt lesbar.",
           "keyboard": "Steuerbuttons sind per Tab erreichbar. Das Carousel unterstützt links/rechts im passenden Kontext; Texteingaben dürfen diese Tasten weiter selbst verwenden. Ein automatischer Lauf pausiert bei Fokus innerhalb der Demo.",
-          "semantics": "Bereich verständlich benennen, aktives Direktziel markieren und verborgene Folien nicht fokussierbar machen. Die Probe ist kein Nachweis allgemeiner Eignung von Carousels.",
-          "sources": "Bootstrap 5.3.9 · js/src/carousel.js. Aussagen zu zusätzlichen Anwendungsregeln sind im jeweiligen Abschnitt als Empfehlung oder Demo-Ergänzung benannt. Das Beispiel ist eine lokale Bedienprobe, keine allgemeine Produktfreigabe."
+          "semantics": "Benenne den Bereich, markiere das aktive Direktziel und halte verborgene Folien aus der Fokusreihenfolge. Ob ein Carousel zur Aufgabe passt, muss unabhängig von der Probe entschieden werden.",
+          "sources": "Bootstrap 5.3.9 · js/src/carousel.js. Ergänzende Handbuchempfehlungen und Demo-Funktionen sind im Text benannt; das Beispiel verarbeitet nur lokale Daten."
         }
       }
     },
@@ -346,15 +346,15 @@
       "template": {
         "notes": "",
         "component": {
-          "usage": "Für lange Inhalte mit klaren Abschnitten und echten Sprungzielen. Kurze Seiten brauchen keine zusätzliche Inhaltsnavigation. Eine aktive Markierung ist kein Lesefortschritt und kein Tastaturfokus.",
+          "usage": "Markiere in langen Dokumenten den aktuell sichtbaren Abschnitt neben echten Sprunglinks. Verzichte auf die Zusatznavigation bei kurzen Seiten. Die Markierung zeigt den Ort, weder Lesefortschritt noch Tastaturfokus.",
           "example": "Drei benannte Sprungziele stehen neben einem begrenzten Dokumentausschnitt. Beim Scrollen wechselt die aktuelle Markierung; die Links funktionieren unabhängig davon.",
-          "anatomy": "Navigation und beobachteter Inhaltsbereich sind eindeutig verbunden. Ein Ziel braucht genügend oberen Abstand, wenn ein fester Kopf es sonst verdecken würde.",
+          "anatomy": "Verbinde Navigation und beobachteten Inhaltsbereich eindeutig. Gib Sprungzielen genügend oberen Abstand, wenn ein fester Kopf sie sonst verdeckt.",
           "variants": "Navigation kann oben oder seitlich stehen. Ein eigener Scrollbereich wird hier nur zur Demonstration verwendet; produktive Seiten benötigen dafür eine Aufgabenbegründung.",
           "states": "Aktiver Abschnitt verändert nur die Ortsmarkierung. Das Plugin verschiebt nicht fortlaufend den Fokus. Bei dynamisch ergänzten Inhalten muss die Anwendung die Beobachtung aktualisieren.",
           "labels": "Sprunglinks entsprechen den Abschnittstiteln. Lange Titel bleiben lesbar und werden nicht durch knappe technische Kennungen ersetzt.",
           "keyboard": "Sprunglinks sind per Tab erreichbar; der scrollbare Demonstrationsbereich erhält einen Namen und Tastaturzugang. Scrollposition und Fokus sind unterschiedliche Dinge.",
           "semantics": "nav benennt die Inhaltsnavigation. Der aktuelle Abschnitt muss für Assistenztechnik erkennbar werden; die Demo ergänzt aria-current zur aktiven Klasse. Ohne JavaScript bleiben native Ankerziele erhalten.",
-          "sources": "Bootstrap 5.3.9 · js/src/scrollspy.js. Aussagen zu zusätzlichen Anwendungsregeln sind im jeweiligen Abschnitt als Empfehlung oder Demo-Ergänzung benannt. Das Beispiel ist eine lokale Bedienprobe, keine allgemeine Produktfreigabe."
+          "sources": "Bootstrap 5.3.9 · js/src/scrollspy.js. Ergänzende Handbuchempfehlungen und Demo-Funktionen sind im Text benannt; das Beispiel verarbeitet nur lokale Daten."
         }
       }
     },
@@ -363,15 +363,15 @@
       "template": {
         "notes": "",
         "component": {
-          "usage": "Für einen Vorgang mit bekanntem Umfang, etwa bearbeitete Dateien von einer Gesamtmenge. Für unbekannte Dauer einen lesbaren Verarbeitungsstatus verwenden. Prozentwerte nicht erfinden, um Wartezeit beruhigender wirken zu lassen.",
+          "usage": "Zeige Fortschritt, wenn der Gesamtumfang bekannt ist, etwa die Zahl zu prüfender Dateien. Nutze bei unbekanntem Umfang einen lesbaren Verarbeitungsstatus. Erfinde keine Prozentwerte zur Beruhigung.",
           "example": "Eine lokale Schrittfolge aktualisiert Zähler und Balken gemeinsam. Eine statisch beschriftete gestapelte Variante erklärt eine Zusammensetzung, nicht mehrere konkurrierende Verarbeitungen.",
-          "anatomy": "Beschreibung, aktueller Wert, Minimum und Maximum. Sichtbarer Text bleibt auch bei sehr kurzem Balken ausserhalb lesbar.",
+          "anatomy": "Nenne Vorgang, aktuellen Wert sowie Minimum und Maximum. Platziere den lesbaren Wert ausserhalb des Balkens, damit er auch bei kleinem Fortschritt Platz hat.",
           "variants": "Einfach, gestapelt oder mit Streifen. Animation ist keine zusätzliche Fortschrittsinformation. Farben eines Stapels brauchen eine eindeutige Textzuordnung.",
           "states": "Läuft: echter bekannter Wert. Unterbrochen oder fehlgeschlagen: Ursache und nächster Schritt. 100 % bedeutet zunächst den erreichten Umfang; Erfolg erst nach fachlich bestätigtem Abschluss. Die lokale Demo verändert keine Dateien.",
           "labels": "„3 von 5 Dateien geprüft“ ist konkreter als „60 %“. Einheit und Zweck am Bereich nennen.",
           "keyboard": "Der Balken selbst ist keine Eingabe und kein Tab-Ziel. Die Demo steuert ihren Verlauf über getrennte benannte Buttons.",
           "semantics": "role=\"progressbar\" mit Name und konsistenten aria-valuenow/min/max. Einen unbestimmten Vorgang nicht mit einem erfundenen aria-valuenow versehen. Nicht jeden Prozentpunkt als neue dringende Ansage ausgeben.",
-          "sources": "Bootstrap 5.3.9 · scss/_progress.scss. Aussagen zu zusätzlichen Anwendungsregeln sind im jeweiligen Abschnitt als Empfehlung oder Demo-Ergänzung benannt. Das Beispiel ist eine lokale Bedienprobe, keine allgemeine Produktfreigabe."
+          "sources": "Bootstrap 5.3.9 · scss/_progress.scss. Ergänzende Handbuchempfehlungen und Demo-Funktionen sind im Text benannt; das Beispiel verarbeitet nur lokale Daten."
         }
       }
     },
@@ -380,15 +380,15 @@
       "template": {
         "notes": "",
         "component": {
-          "usage": "Für einen tatsächlich laufenden Vorgang ohne bekannten Umfang. Lange Wartezeiten brauchen zusätzliche Erklärung und gegebenenfalls Abbruch, nicht nur einen grösseren Spinner. Bei bekanntem Umfang passt Progress.",
+          "usage": "Begleite eine laufende Verarbeitung ohne bekannten Umfang mit einem Spinner und Text. Erkläre längere Wartezeiten und biete bei Bedarf einen Abbruch an. Bei messbarem Umfang passt eine Fortschrittsanzeige.",
           "example": "Spinner mit „Wird geladen“ und eine lokale Aktionsschaltfläche. Eine ruhige Alternative zeigt denselben Verarbeitungsstatus ohne Drehung.",
-          "anatomy": "Visuelles Zeichen und lesbarer Status. Das Zeichen ist kein Prozentwert und darf keine feste verbleibende Dauer suggerieren.",
+          "anatomy": "Kombiniere das visuelle Zeichen mit einem lesbaren Status. Gib dadurch weder einen Prozentwert noch eine feste Restdauer vor.",
           "variants": "Drehend oder wachsend, jeweils in normaler und kleiner Ausführung. Die Wahl folgt dem Kontext; kleiner bedeutet nicht weniger wichtig.",
           "states": "Start nur bei echter Verarbeitung; nach Erfolg oder Fehler endet die Anzeige. Bootstrap verlangsamt Spinner bei reduzierter Bewegung, stoppt sie aber nicht vollständig. Die Demo zeigt deshalb zusätzlich eine ausdrücklich lokale statische Alternative.",
           "labels": "Den Vorgang benennen, etwa „Dokument wird geladen“. Einen bereits sichtbaren Status nicht zusätzlich doppelt im versteckten Text wiederholen.",
           "keyboard": "Der Spinner erhält keinen Fokus. Ein vorhandener Abbruch ist eine eigene Aktion und bleibt erreichbar; die Demo behauptet keinen produktiven Abbruch.",
           "semantics": "Ein status-Bereich trägt den Text. Dekoratives Spinner-Markup wird ausgeblendet, wenn der Status bereits zugänglich benannt ist.",
-          "sources": "Bootstrap 5.3.9 · scss/_spinners.scss. Aussagen zu zusätzlichen Anwendungsregeln sind im jeweiligen Abschnitt als Empfehlung oder Demo-Ergänzung benannt. Das Beispiel ist eine lokale Bedienprobe, keine allgemeine Produktfreigabe."
+          "sources": "Bootstrap 5.3.9 · scss/_spinners.scss. Ergänzende Handbuchempfehlungen und Demo-Funktionen sind im Text benannt; das Beispiel verarbeitet nur lokale Daten."
         }
       }
     },
@@ -397,15 +397,15 @@
       "template": {
         "notes": "",
         "component": {
-          "usage": "Für bereits bekannte Inhaltsformen wie Titel und kurze Textzeilen einer Card. Nicht für unbekannten Fortschritt oder als Ersatz für eine Fehlermeldung. Ein Platzhalter beweist nicht, dass Daten verfügbar sind.",
+          "usage": "Reserviere während des Ladens Raum für eine bekannte Inhaltsform, etwa Titel und Text einer Card. Nutze für Fehler eine Meldung und für Fortschritt eine passende Anzeige. Ein Platzhalter sagt nicht, ob Daten verfügbar sind.",
           "example": "Eine lokale Card wechselt ausdrücklich zwischen Laden, geladener Information und Fehler. Der spätere Titel und Text behalten einen vergleichbaren Raum.",
-          "anatomy": "Dekorative Flächen bilden die grobe Struktur ab. Nicht jede spätere Textzeile muss präzise vorhergesagt werden; unnötiges Flackern vermeiden.",
+          "anatomy": "Bilde die grobe Struktur mit dekorativen Flächen ab. Sage nicht jede spätere Zeile exakt voraus und vermeide unnötiges Flackern.",
           "variants": "Statisch, glow oder wave. Bewegung ist optional. Auswahl und reale Links entstehen erst mit dem tatsächlichen Inhalt.",
           "states": "Geladen ersetzt den Platzhalter durch Inhalt; Fehler bietet Erklärung und Wiederholung. Im Beispiel sind diese Fälle bewusst simuliert. Bei reduzierter Bewegung werden die Bootstrap-Platzhalteranimationen abgeschaltet.",
           "labels": "Ein gemeinsamer Status wie „Vorgang wird geladen“ genügt. Keine künstliche Liste sprechender „Platzhalter“-Elemente erzeugen.",
           "keyboard": "Dekorative Platzhalter bekommen keine Tab-Stopps und keine leeren Links. Fokus bleibt beim auslösenden Element und wird nicht beim Austausch der Card verschluckt.",
           "semantics": "Die Platzhalterflächen sind aria-hidden. Ein separater Status erklärt den Vorgang; aria-busy kann den betroffenen Inhaltsbereich kennzeichnen.",
-          "sources": "Bootstrap 5.3.9 · scss/_placeholders.scss. Aussagen zu zusätzlichen Anwendungsregeln sind im jeweiligen Abschnitt als Empfehlung oder Demo-Ergänzung benannt. Das Beispiel ist eine lokale Bedienprobe, keine allgemeine Produktfreigabe."
+          "sources": "Bootstrap 5.3.9 · scss/_placeholders.scss. Ergänzende Handbuchempfehlungen und Demo-Funktionen sind im Text benannt; das Beispiel verarbeitet nur lokale Daten."
         }
       }
     },
@@ -414,15 +414,15 @@
       "template": {
         "notes": "",
         "component": {
-          "usage": "Für Text, E-Mail, Passwort und geeignete native Zahl-/Datumsfelder. Für eine kleine feste Auswahl eignen sich Radios oder Select. Ein Platzhalter ersetzt kein sichtbares Label.",
+          "usage": "Erfasse Text, E-Mail, Passwort oder geeignete native Zahlen- und Datumswerte. Für feste Optionen nutze Radios oder Select. Halte das sichtbare Label auch dann bereit, wenn ein Platzhalter das Format zeigt.",
           "example": "Ein normales Feld mit Hilfe steht neben Fehler, nur lesbarem und deaktiviertem Zustand. Eine längere Notiz zeigt, dass Text und Hilfe wachsen dürfen.",
-          "anatomy": "Label, Eingabe und bei Bedarf Hilfe oder Fehlermeldung. Breite richtet sich nach dem erwarteten Inhalt; nicht jedes Feld füllt eine breite Seite. Textarea-Zeilen sind ein Ausgangsmass, kein starres Inhaltslimit.",
+          "anatomy": "Halte Label, Eingabe und nötige Hilfe oder Fehler zusammen. Richte die Breite am erwarteten Inhalt aus. Lass eine Textarea über ihr Ausgangsmass hinaus wachsen; die Zeilenzahl ist kein Inhaltslimit.",
           "variants": "Klein und gross verändern Geometrie und Schrift. Einzeilig und mehrzeilig sind unterschiedliche Eingabeaufgaben. Valid/invalid sind Rückmeldungszustände, keine dekorativen Farbvarianten.",
           "states": "Readonly lässt den Text weiterhin auswählen und kopieren; disabled verhindert Eingabe und entfernt das Feld aus der Tab-Reihenfolge. Die .is-invalid-Klasse färbt nur die Darstellung: aria-invalid und zugeordnete Fehlermeldung müssen ergänzt werden. Prüfzeitpunkte stehen im Formularpattern.",
           "labels": "Kurzes eindeutiges Label, Formatregel nur bei Bedarf. Geeignete autocomplete- und inputmode-Werte unterstützen Eingabe; inputmode ist keine Validierung. Fehler nennt Ursache und Korrektur statt nur „Ungültig“.",
           "keyboard": "Native Eingabebedienung erhalten. Escape ist kein globales Zurücksetzen; Enter in einer Textarea erzeugt einen Zeilenumbruch. Einfügemarke bleibt unabhängig vom Fokusrahmen sichtbar.",
           "semantics": "Label-for und ID verbinden die Eingabe; Hilfe und Fehler über aria-describedby. Pflichtangaben werden sichtbar erklärt und passend ausgezeichnet. Readonly und disabled nicht nur durch Farbe imitieren.",
-          "sources": "Bootstrap 5.3.9 · scss/forms/_form-control.scss. Aussagen zu zusätzlichen Anwendungsregeln sind im jeweiligen Abschnitt als Empfehlung oder Demo-Ergänzung benannt. Das Beispiel ist eine lokale Bedienprobe, keine allgemeine Produktfreigabe."
+          "sources": "Bootstrap 5.3.9 · scss/forms/_form-control.scss. Ergänzende Handbuchempfehlungen und Demo-Funktionen sind im Text benannt; das Beispiel verarbeitet nur lokale Daten."
         }
       }
     },
@@ -431,15 +431,15 @@
       "template": {
         "notes": "",
         "component": {
-          "usage": "Für eine bekannte feste Liste. Wenige gleichrangige Möglichkeiten sind als Radios oft schneller erfassbar. Eine grosse durchsuchbare Sammlung verlangt eine gesonderte Combobox; Bootstrap-Select liefert diese Suche nicht.",
+          "usage": "Biete eine feste Optionsliste zur Auswahl an. Zeige wenige gleichrangige Möglichkeiten als Radios, wenn der direkte Überblick hilft. Für grosse durchsuchbare Sammlungen brauchst du eine Combobox; Bootstrap-Select enthält keine Suche.",
           "example": "Standardauswahl, grössere Ausführung, Fehler und deaktivierte Auswahl. Ein erklärter Anfangszustand verhindert eine versehentlich bereits getroffene Fachentscheidung.",
-          "anatomy": "Sichtbares Label, native Auswahl mit Pfeil und eigener Innenfläche sowie optionale Hilfe. Lange Optionen brauchen Prüfung im Zielbrowser; der geöffnete native Picker wird vom Betriebssystem gestaltet.",
+          "anatomy": "Beschrifte die native Auswahl sichtbar und ergänze bei Bedarf Hilfe. Plane Platz für Pfeil und Wert. Prüfe lange Optionen im Zielbrowser; den geöffneten Picker gestaltet das Betriebssystem.",
           "variants": "Klein, Standard, gross sowie size/multiple bei begründetem Bedarf. Native Mehrfachauswahl ist auf Desktop und Mobile unterschiedlich und benötigt eine ausdrücklich erklärte Aufgabe.",
           "states": "Eine Aufforderung wie „Bitte wählen“ hat einen leeren Wert und ist keine echte Kategorie. Disabled und ungültig sind getrennte Zustände. Einzelne Optionen können nicht verfügbar sein; den Grund nach Möglichkeit verständlich nennen.",
           "labels": "Label benennt das Merkmal, etwa „Land“. Die Aufforderung ersetzt das Label nicht. Erforderliche Auswahl vor dem Absenden erkennbar machen.",
           "keyboard": "Native Tastaturbedienung nicht durch eigene Keydown-Logik überschreiben. Auswahl und Öffnen unterscheiden sich je Browser und Plattform; keine universelle einzelne Taste versprechen.",
           "semantics": "Native select/option erhalten die Rolle. aria-describedby verknüpft Hilfe oder Fehler; aria-invalid ergänzt den tatsächlichen Fehlerzustand. Der dekorative CSS-Pfeil braucht keinen eigenen Namen.",
-          "sources": "Bootstrap 5.3.9 · scss/forms/_form-select.scss. Aussagen zu zusätzlichen Anwendungsregeln sind im jeweiligen Abschnitt als Empfehlung oder Demo-Ergänzung benannt. Das Beispiel ist eine lokale Bedienprobe, keine allgemeine Produktfreigabe."
+          "sources": "Bootstrap 5.3.9 · scss/forms/_form-select.scss. Ergänzende Handbuchempfehlungen und Demo-Funktionen sind im Text benannt; das Beispiel verarbeitet nur lokale Daten."
         }
       }
     },
@@ -448,15 +448,15 @@
       "template": {
         "notes": "",
         "component": {
-          "usage": "Checkboxen erlauben unabhängige Auswahl, Radios genau eine Wahl innerhalb einer Gruppe. Ein Switch vermittelt eine ein-/ausgeschaltete Einstellung. Ob sie sofort oder beim Speichern wirksam wird, muss die Anwendung ausdrücklich erklären.",
+          "usage": "Nutze Checkboxen für unabhängige Optionen, Radios für genau eine Wahl in einer Gruppe und Switches für Ein/Aus-Einstellungen. Erkläre, ob die Änderung sofort oder erst beim Speichern wirkt.",
           "example": "Mehrere Interessen, eine Zahlungsart und eine benannte Benachrichtigungseinstellung. Ein deaktivierter Fall nennt seinen Grund. Ein unbestimmtes Kontrollkästchen erklärt eine teilweise Auswahl.",
-          "anatomy": "Native Eingabe und anklickbares Label bilden die Option. Eine gemeinsame Frage erhält fieldset und legend. Für unabhängige Optionen ist nicht künstlich eine Pflichtwahl zu erfinden.",
+          "anatomy": "Verbinde die native Eingabe mit einem anklickbaren Label. Fasse eine gemeinsame Frage mit fieldset und legend zusammen. Mache aus unabhängigen Optionen keine künstliche Pflichtwahl.",
           "variants": "Checkbox, Radio und Switch sind unterschiedliche Aufgaben. Inline-Anordnung nur für kurze Labels mit ausreichendem Abstand. Der unbestimmte Zustand einer Checkbox wird über die DOM-Eigenschaft gesetzt, nicht als dritter normaler Wert gespeichert.",
           "states": "Ausgewählt, nicht ausgewählt, teilweise ausgewählt und nicht verfügbar klar unterscheiden. Eine ausgegraute Option ist nicht automatisch schreibgeschützt. Auswahl bleibt sichtbar, wenn der Fokus weiterzieht.",
           "labels": "Label benennt eine positive, verständliche Option. Ein Switch trägt etwa „E-Mail-Benachrichtigungen“ statt einer wechselnden Frage. Fehler einer Gruppe steht bei der gemeinsamen Frage.",
           "keyboard": "Leertaste schaltet eine Checkbox. In nativen Radiogruppen bewegen Pfeiltasten die Auswahl; Tab wechselt zur Gruppe beziehungsweise weiter. Ein Switch auf Checkbox-Basis behält native Eingabebedienung.",
           "semantics": "Native input-Typen erhalten Auswahl und Gruppenzugehörigkeit. Für Switch role=\"switch\" verwenden; keine widersprüchlichen separaten aria-checked-Werte neben checked pflegen.",
-          "sources": "Bootstrap 5.3.9 · scss/forms/_form-check.scss. Aussagen zu zusätzlichen Anwendungsregeln sind im jeweiligen Abschnitt als Empfehlung oder Demo-Ergänzung benannt. Das Beispiel ist eine lokale Bedienprobe, keine allgemeine Produktfreigabe."
+          "sources": "Bootstrap 5.3.9 · scss/forms/_form-check.scss. Ergänzende Handbuchempfehlungen und Demo-Funktionen sind im Text benannt; das Beispiel verarbeitet nur lokale Daten."
         }
       }
     },
@@ -465,15 +465,15 @@
       "template": {
         "notes": "",
         "component": {
-          "usage": "Für einen Wert mit fester Ergänzung, etwa Betrag mit CHF. Erklärende Hilfe steht besser unter dem Feld. Eine Währungsauswahl ist eine eigene Eingabe, kein blosses dekoratives Präfix.",
+          "usage": "Verbinde eine Eingabe mit ihrer festen Einheit, etwa einen Betrag mit CHF, oder einer unmittelbar zugehörigen Aktion. Platziere ausführliche Hilfe unter dem Feld. Eine wählbare Währung braucht eine eigene Eingabe.",
           "example": "Ein beschrifteter Betrag mit CHF-Zusatz und eine Suche mit zugehörigem Button. Der Zusatz wird gezielt in die Beschreibung einbezogen.",
-          "anatomy": "Feld und Zusatz teilen eine Kontur, behalten aber ihre Aufgaben. Das sichtbare Label steht ausserhalb der Gruppe. Mehrere Eingaben benötigen jeweils einen eigenen Namen.",
+          "anatomy": "Fasse Feld und Zusatz mit einer Kontur zusammen, ohne ihre Aufgaben zu vermischen. Setze das sichtbare Label ausserhalb der Gruppe. Benenne mehrere Eingaben jeweils einzeln.",
           "variants": "Vor- oder nachgestellte Einheit, Text oder echte Aktion. Verbundene Radien sind Geometrie; ein angehängter Button bleibt eine separate Aktion.",
           "states": "Fehler bezieht sich auf den Wert und wird ausserhalb der engen Zusatzfläche erklärt. Bei wenig Platz darf eine Aktion in eine neue Zeile wechseln, statt Eingabe und Text unlesbar zu machen. Floating Labels benötigen ihre eigene vorgeschriebene Struktur.",
           "labels": "Einheit und Hilfe ergänzen das Label, ersetzen es nicht. Eine Bedeutung wie „CHF“ nicht ausblenden, wenn sie ohne Zusatz verloren ginge.",
           "keyboard": "Tab erreicht Feld und zugehörigen Button in Lesereihenfolge. Ein reiner Textzusatz erhält keinen Tab-Stopp.",
           "semantics": "Label eindeutig zuordnen. aria-describedby kann die feste Einheit und zusätzliche Hilfe verbinden; die Einheit nicht unbemerkt als Teil des gespeicherten Rohwerts ausgeben.",
-          "sources": "Bootstrap 5.3.9 · scss/forms/_input-group.scss. Aussagen zu zusätzlichen Anwendungsregeln sind im jeweiligen Abschnitt als Empfehlung oder Demo-Ergänzung benannt. Das Beispiel ist eine lokale Bedienprobe, keine allgemeine Produktfreigabe."
+          "sources": "Bootstrap 5.3.9 · scss/forms/_input-group.scss. Ergänzende Handbuchempfehlungen und Demo-Funktionen sind im Text benannt; das Beispiel verarbeitet nur lokale Daten."
         }
       }
     },
@@ -482,15 +482,15 @@
       "template": {
         "notes": "",
         "component": {
-          "usage": "Für Werte, deren ungefähre Lage oder Veränderung wichtig ist, etwa Lautstärke. Bei exakten Beträgen ein Zahlenfeld ergänzen oder stattdessen verwenden. Wenige diskrete Optionen passen oft besser zu Radios.",
+          "usage": "Lass Werte wie Lautstärke über ihre Lage im Bereich einstellen. Für exakte Beträge ergänze ein Zahlenfeld oder verwende es allein. Für wenige diskrete Optionen eignen sich oft Radios.",
           "example": "Ein Regler von 0 bis 100 zeigt Wert und Einheit unmittelbar an. Eine zweite Ausführung ist begründet deaktiviert. Die Werte sind lokale Beispieldaten.",
-          "anatomy": "Label, Regler mit min/max/step und sichtbarer aktueller Wert. Der Griff ist keine Aussage über die gesamte aktive Fläche.",
+          "anatomy": "Zeige Label, aktuellen Wert und einen Regler mit min/max/step. Prüfe die tatsächlich aktive Fläche getrennt von der sichtbaren Grösse des Griffs.",
           "variants": "Kontinuierlich wirkende oder explizit gestufte Auswahl. Bootstrap gestaltet den nativen range-Input, liefert aber keine beschrifteten Skalenpunkte oder gekoppelte Zahleneingabe automatisch.",
           "states": "Ziehen und Tastatur aktualisieren denselben Wert. Ein deaktivierter Regler bleibt mit aktuellem Wert erklärbar. Ein unpassender Bereich ist eine Produktregel, keine eingebaute Bootstrap-Fehlermeldung.",
           "labels": "Zweck und Einheit nennen, etwa „Lautstärke in Prozent“. Den aktuellen Wert nicht nur als frei schwebendes Tooltip zeigen.",
           "keyboard": "Native Pfeiltasten ändern den Wert; Home und End wählen die Grenzen nach Browserkonvention. Sichtbaren Fokus beibehalten und bei Zusatzlogik nicht die native Bedienung verschlucken.",
           "semantics": "Native input-range mit Label und korrekten Grenzen. Bei nicht numerischer Bedeutung aria-valuetext ergänzen; Doppelansagen des gleichen Werts vermeiden.",
-          "sources": "Bootstrap 5.3.9 · scss/forms/_form-range.scss. Aussagen zu zusätzlichen Anwendungsregeln sind im jeweiligen Abschnitt als Empfehlung oder Demo-Ergänzung benannt. Das Beispiel ist eine lokale Bedienprobe, keine allgemeine Produktfreigabe."
+          "sources": "Bootstrap 5.3.9 · scss/forms/_form-range.scss. Ergänzende Handbuchempfehlungen und Demo-Funktionen sind im Text benannt; das Beispiel verarbeitet nur lokale Daten."
         }
       }
     },
@@ -499,15 +499,15 @@
       "template": {
         "notes": "",
         "component": {
-          "usage": "Für kurze eindeutige Beschriftungen in kompakten Formularen. Bei langen Labels, ausführlicher Hilfe oder komplexen Gruppen ist ein Label oberhalb klarer. Die Platzersparnis ist kein Grund, notwendigen Text zu kürzen.",
+          "usage": "Nutze kurze, eindeutige Labels innerhalb kompakter Felder. Setze lange Beschriftungen, ausführliche Hilfe und komplexe Gruppen oberhalb oder neben die Eingabe. Kürze keine nötigen Angaben nur für mehr Platz.",
           "example": "Leeres und gefülltes Feld sowie eine Textarea zeigen die Labelposition. Ein Fehler bleibt darunter lesbar; automatische Befüllung darf den Labelbezug nicht verdecken.",
           "anatomy": "Input und anschliessendes Label liegen in .form-floating. Textinputs benötigen einen nichtleeren placeholder für die CSS-Erkennung; er ist keine zusätzliche Anleitung. Selects haben eine abweichende, immer schwebende Beschriftung.",
           "variants": "Textfeld, Textarea und geeigneter Select. input-group-Kombinationen brauchen die dokumentierte Verschachtelung. Nicht jede native Eingabeart erhält automatisch dieselbe Unterstützung.",
           "states": "Leer, fokussiert und gefüllt dürfen Label und Wert nicht überlagern. Validationstext steht ausserhalb des engen Feldinneren. Readonly und disabled bleiben echte Attribute, keine rein optische Position.",
-          "labels": "Das sichtbare Label enthält die Aufgabe. Hilfe, Format und Pflichtkennzeichnung ergänzen nur die tatsächlich notwendige Information.",
+          "labels": "Benenne im sichtbaren Label die Eingabe. Ergänze Hilfe, Format und Pflichtkennzeichnung nur dort, wo die Person diese Information braucht.",
           "keyboard": "Native Eingabebedienung bleibt erhalten. Bei Zoom und Tastaturfokus muss der Wert trotz bewegter Beschriftung lesbar bleiben.",
           "semantics": "Echte label-for-Verknüpfung bleibt erforderlich. Ein kleiner werdendes Label ist kein Ersatz für einen Namen; Placeholder allein genügt nicht.",
-          "sources": "Bootstrap 5.3.9 · scss/forms/_floating-labels.scss. Aussagen zu zusätzlichen Anwendungsregeln sind im jeweiligen Abschnitt als Empfehlung oder Demo-Ergänzung benannt. Das Beispiel ist eine lokale Bedienprobe, keine allgemeine Produktfreigabe."
+          "sources": "Bootstrap 5.3.9 · scss/forms/_floating-labels.scss. Ergänzende Handbuchempfehlungen und Demo-Funktionen sind im Text benannt; das Beispiel verarbeitet nur lokale Daten."
         }
       }
     }

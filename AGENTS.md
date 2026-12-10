@@ -9,7 +9,7 @@ Bearbeite den konkreten Nutzerauftrag. Plane, implementiere und veröffentliche 
 | Projekt verstehen oder starten | [README](README.md), danach nur die verlinkte Anleitung zur Aufgabe |
 | Module, Plugins, Inhaltsblöcke und Erweiterbarkeit | [OpenSpec-Übersicht](openspec/README.md), dann den beauftragten Entwurf |
 | Bootstrap-Referenz überarbeiten oder übernehmen | [Bootstrap-Referenz pflegen](docs/handbook/authoring/bootstrap-reference.md); aktive Quelle `scripts/content/bootstrap-editorial.ts`, nicht die historischen Erstfassungen |
-| Handbuchinhalte erstellen oder überarbeiten | [Seitentypen und Autoren-Skills](docs/handbook/authoring/page-types-and-skills.md), dann den passenden `SKILL.md` |
+| Handbuchinhalte erstellen oder überarbeiten | [Seitentypen und Autoren-Skills](docs/handbook/authoring/page-types-and-skills.md), [verständlich schreiben](docs/handbook/authoring/plain-language.md), dann den passenden `SKILL.md` |
 | Seitenstruktur, Skills, globale Leitfäden | [Kanonischer Seitenaufbau](docs/contracts/canonical-page-structure.md) |
 | Betrieb, Rechte, Veröffentlichungen | [Betrieb](docs/operations.md) |
 | Export und Erstimport | [Systemexport](docs/deployment/system-export.md), [Erstimport](docs/deployment/initial-content-import.md) |

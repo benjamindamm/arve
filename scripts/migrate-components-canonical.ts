@@ -11,6 +11,8 @@ const mappings: Record<string, Record<string, string>> = {
 function textOf(node: any): string {
   if (!node || typeof node !== 'object') return ''
   if (node.type === 'text') return node.text ?? ''
+  if (node.type === 'link' || node.type === 'autolink') return (node.children ?? []).map(textOf).join('')
+  if (node.type === 'linebreak') return '\n'
   const children = Array.isArray(node.children) ? node.children : []
   if (node.type === 'listitem') return '- ' + children.map(textOf).join('')
   if (node.type === 'list') return children.map(textOf).join('\n') + '\n\n'

@@ -20,6 +20,8 @@ Kläre Zielsystem, Aufgabe und Auftrag: Bestand dokumentieren, prüfen oder eine
 
 Diese Fragen sind immer zu klären; eine ausdrücklich offene Entscheidung ist eine zulässige Antwort. Sie sind keine sichtbaren Pflichtüberschriften und benötigen keine Nummerierung.
 
+Formuliere für Lesende die konkrete Handlung und ihre Folge. „Die Fehlermeldung steht unter dem Feld“ hilft mehr als „Rückmeldungen im Kontext einordnen“. Autorenfragen, Rechercheablauf und Prüfprotokoll gehören nicht als Erzählung auf die fertige Seite. Eine wichtige Grenze einmal erklären; keine wiederholten Absätze über den Status der Beispiele.
+
 ## Bedingte Vertiefungen
 
 Nur bei tatsächlichem Bedarf aktivieren: mehrstufige Abläufe, asynchrone Verarbeitung, Mehrfachauslösung, unbekanntes Ergebnis, Entwürfe/Wiederaufnahme, Berechtigungen, konkurrierende Änderungen, irreversible Folgen, native Unterschiede. Unbekannten Bedarf nicht als „nicht relevant“ ausgeben. Keine Funktionen, Zuständigkeiten oder Wiederherstellungswege erfinden.

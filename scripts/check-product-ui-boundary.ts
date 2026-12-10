@@ -11,6 +11,7 @@ export const allowedImporters = new Set([
   'src/docs/copy-text-button.tsx',
   'src/docs/copy-value.tsx',
   'src/docs/component-catalogue.tsx',
+  'src/docs/pattern-catalogue.tsx',
   'src/docs/editorial-page.tsx',
   'src/docs/handbook-navigation.tsx',
   'src/docs/scroll-area.tsx',

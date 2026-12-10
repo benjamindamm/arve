@@ -11,6 +11,7 @@
 - Die Docker-Veröffentlichung liefert zusätzlich die Bootstrap-Handbuchbeispiele und die Ladepattern-Proben als separate Images.
 
 ### Verbessert
+- Beide Referenzhandbücher Seite für Seite sprachlich überarbeitet: konkrete Gestaltungsregeln, kürzere Erklärungen und verständlichere Beispiele. Die UX-Pattern-Übersicht bietet Suche, Fachseiten und gruppierte Abläufe; Schritte und Beobachtungsgrenzen sind gezielt aufklappbar.
 - Alle bisherigen 50 Bootstrap-Seiten nach Autoren-Skills neu ausgearbeitet: klare Quellen, visuelle Proben, lokale Pattern-Abläufe und versioniertes Beispielpaket 1.1.0. Die Referenz enthält jetzt 51 Bootstrap- und 119 shadcn-Seiten.
 - Komponentenkatalog mit funktionierenden Kategorien und Suchvorschlägen aus dem jeweiligen Bestand. Mobiler Einstieg, Layoutvergleiche, Feldskizzen und responsive Typografie sind übersichtlicher.
 - Autoren-Skills unterscheiden Struktur und Gegenprüfung von konkreten Systemwerten und Seitentexten. Neue Beispiele bleiben auch ohne Einbettung als Textalternative lesbar.
