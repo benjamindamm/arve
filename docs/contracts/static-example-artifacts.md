@@ -4,6 +4,26 @@ Diese Anleitung beschreibt, wie ein Beispiel-Paket seinen Container-Inhalt als s
 
 Der Weg ist für jedes Paket gleich. Das Paket besitzt die Build-Wahrheit in seinem Dockerfile; Arve baut das Image, extrahiert den Web-Root und liefert dieselben Bytes live und statisch aus.
 
+## Warum so gebaut
+
+- **Das Dockerfile ist die einzige Build-Wahrheit.** Arve kennt weder Vite noch Bootstrap noch ein künftiges Framework. Das Paket baut seinen Web-Root; Arve extrahiert ihn nur.
+- **Build once, serve everywhere.** Dieselben Bytes bedienen den CMS-Container, GitHub Pages und einen späteren CDN-Host. Es gibt keinen zweiten, host-spezifischen Build.
+- **Statisch ist der Default für reine Client-Beispiele.** shadcn und Bootstrap brauchen im Betrieb keinen Server. Ein laufender Container wäre nur eine zweite Zustellungsart für dieselben Dateien.
+- **Der Container ist Build-Umgebung und Origin, kein Renderer.** Er startet nicht, wenn Arve das Artefakt extrahiert. Im Betrieb kann er durch einen Static-Host ersetzt werden.
+- **Same-origin zuerst.** Unter `/examples/…` gibt es keine `frame-ancestors`-/CSP-Probleme und keine zusätzliche Origin. Eine separate Beispiel-Origin bleibt möglich, braucht aber Header.
+- **Versionen sind unveränderlich.** Jede Paketversion hat ihr eigenes Verzeichnis; ein Update erzeugt eine neue Version, keinen stillen „latest“-Wechsel.
+- **Die Ausnahme ist explizit.** Ein Paket ohne `static` bleibt extern. Das ist für echte Serverbeispiele (SSR, API, Auth, DB) richtig und kein Sonderweg pro Framework.
+
+### Wann welcher Weg
+
+| Fall | Weg |
+| --- | --- |
+| Nur das veröffentlichte Handbuch lesen | Statische Dateien, kein Node/Payload |
+| CMS + DB, Beispiele sollen sichtbar sein | Vorab gebaute Artefakte + `ARVE_EXAMPLE_PUBLIC_BASE` |
+| Beispiele auf eigener Origin/CDN | Static-Host + `frame-ancestors` |
+| Beispiel braucht echten Server | Kein `static`, externer Dienst/Container |
+| Redaktion/Referenz lokal | `compose.reference.yaml` mit Beispiel-Containern |
+
 ## 1. Vertrag im Manifest
 
 Jedes Paket liegt unter `extension-packages/<paket-id>/<version>/manifest.json`. Optional ergänzt es:
@@ -210,6 +230,8 @@ ARVE_BASE_PATH=/arve npm run build:examples
 
 Ergebnis: `.runtime/examples/<paket-id>/<version>/`.
 
+Ein normaler Arve-`docker build` kann diese Artefakte **nicht** selbst erzeugen: `build:examples` ruft `docker build` auf, und im Docker-Build steht kein Docker-Daemon zur Verfügung. Die Artefakte entstehen deshalb in CI oder einem separaten Build-Schritt und werden danach in den Container gemountet oder kopiert.
+
 ### 7.2 Artefakte und Manifeste in den Arve-Container geben
 
 Die Produktions-Compose-Datei startet keine Beispiel-Container. Mit dem Override
@@ -244,7 +266,19 @@ Die Dateien werden von Arve selbst unter `/examples/...` ausgeliefert. Das ifram
 ist damit same-origin; es braucht keine separate Beispiel-Origin und keine
 `frame-ancestors`-Header.
 
-### 7.3 Separater Static-Host statt Mount
+### 7.3 Bestehende Container-Installation umstellen
+
+1. `ARVE_BASE_PATH='' npm run build:examples` ausführen (bzw. `/arve`, wenn Arve unter einem Unterpfad läuft).
+2. `compose.static-examples.yaml` zusätzlich zur Produktions-Compose verwenden.
+3. Die bisherigen Beispiel-Container aus dem Produktions-Stack entfernen oder stoppen.
+4. Prüfen:
+   ```sh
+   curl -I https://arve.firma.example/examples/dev.arve.shadcn-examples/1.0.0/index.html?entry=button
+   curl -I https://arve.firma.example/examples/dev.arve.bootstrap-examples/1.0.0/index.html?entry=button
+   ```
+5. Im Browser eine Komponentenseite öffnen und prüfen, ob das iframe lädt und die Höhe übernimmt.
+
+### 7.4 Separater Static-Host statt Mount
 
 Wer die Beispiele nicht aus dem Arve-Container ausliefern will, setzt eine
 absolute HTTPS-Basis und lässt den `public/examples`-Mount weg:
@@ -255,9 +289,19 @@ ARVE_EXAMPLE_PUBLIC_BASE=https://examples.firma.example
 
 Dann muss der Static-Host die Artefakte unter
 `https://examples.firma.example/<paket-id>/<version>/...` ausliefern und die
-Arve-Origin als Rahmen erlauben (`frame-ancestors`).
+Arve-Origin als Rahmen erlauben (`frame-ancestors`). Beispiel für nginx:
 
-### 7.4 Grenzen
+```nginx
+server {
+  server_name examples.firma.example;
+  root /srv/arve-static;
+  add_header Content-Security-Policy "frame-ancestors https://arve.firma.example" always;
+  add_header X-Content-Type-Options "nosniff" always;
+  location / { try_files $uri $uri/ =404; }
+}
+```
+
+### 7.5 Grenzen
 
 - Nur Pakete mit `static` werden umgeschrieben. Pakete ohne `static` bleiben
   externe Iframes und brauchen weiterhin einen erreichbaren Dienst.

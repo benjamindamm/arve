@@ -55,6 +55,8 @@ Mit `ARVE_REFERENCE_SYSTEMS` lässt sich beim ersten Start wählen, ob keine, sh
 
 Beim ersten Besuch unter `/admin` ein Konto anlegen. Dieses Konto wird Administrator. Veröffentlichte Inhalte sind öffentlich lesbar; mehrere Systeme bilden keine getrennten privaten Mandanten.
 
+Die shadcn- und Bootstrap-Beispiele können ohne separate Beispiel-Container direkt vom Arve-Container ausgeliefert werden. Anleitung: [Statische Beispiel-Artefakte](docs/contracts/static-example-artifacts.md).
+
 [Docker-Deployment, externe Datenbank und Updates](docs/deployment/docker.md)
 
 [Eigene Seiten beim ersten Deployment aus JSON importieren](docs/deployment/initial-content-import.md)
@@ -86,6 +88,7 @@ Die [Autoren-Skills](.agents/skills/README.md) führen Agenten durch die inhaltl
 | Aufgabe | Anleitung |
 | --- | --- |
 | Handbuch ohne Anwendungsserver veröffentlichen, etwa auf GitHub Pages | [Statische Website](docs/deployment/github-pages.md) |
+| shadcn-/Bootstrap-Beispiele ohne separate Container ausliefern | [Statische Beispiel-Artefakte](docs/contracts/static-example-artifacts.md) |
 | Agenten mit der statischen Veröffentlichung verbinden | [Eigenständiges MCP-Paket](packages/arve-mcp/README.md) |
 | Präzise Komponenten-Contracts, Assets und Bibliotheks-Skills ergänzen | [UI Contracts anbinden](docs/contracts/connector-usage.md) |
 | Versionen pflegen und Releases erstellen | [Versionen und Releases](docs/releases.md) |

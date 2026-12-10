@@ -105,6 +105,8 @@ docker compose -f compose.examples.yaml up --build
 
 Er dient unter `http://127.0.0.1:3022` und ist **nicht** Teil des Arve-Produktionsdeployments. Im Zielumfeld hostet der Betreiber seine eigene Beispiel-Origin per HTTPS; Manifest-URLs und `frame-ancestors` werden entsprechend ersetzt.
 
+Für die Redaktion und die lokale Referenz ist der Container-Weg praktisch. Für eine Produktionsinstallation ist der statische Weg der Default: Die Beispiele werden einmal gebaut und vom Arve-Container oder einem Static-Host ausgeliefert. Siehe den nächsten Abschnitt.
+
 URL-Embeds brauchen **keinen** Paket-Mount. Die erlaubten Origins werden im CMS unter **Erweiterungen → Erlaubte Beispiel-Origins** gepflegt; die Sperrliste bleibt separat.
 
 ## Statische Beispiele im CMS-Betrieb
