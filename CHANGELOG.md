@@ -4,6 +4,11 @@
 
 ## [Unreleased]
 
+## [0.6.0] - 2026-12-10
+
+### Hinzugefügt
+- Das MCP-Paket unterstützt den Live-Betrieb: `--remote-url` bzw. `ARVE_MCP_URL` verbindet es als stdio-Bridge mit dem laufenden Arve-Endpunkt `/mcp` und leitet Tools, Resources und Prompts weiter. Der statische, release-gepinnte Modus bleibt der Standard.
+
 ## [0.5.1] - 2026-12-10
 
 ### Behoben
