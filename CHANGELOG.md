@@ -4,7 +4,12 @@
 
 ## [Unreleased]
 
+## [0.5.0] - 2026-12-10
+
 ### Hinzugefügt
+- Statische Beispiel-Artefakte: shadcn und Bootstrap werden aus ihren Dockerfiles gebaut, als Web-Root extrahiert und same-origin unter `/examples/<paket-id>/<version>/` ausgeliefert. GitHub Pages und der CMS-Container nutzen dieselben Bytes; `check:static` verbietet lokale Iframe-Origins für Pakete mit `static`.
+- CMS-Betrieb ohne Beispiel-Container: `ARVE_EXAMPLE_PUBLIC_BASE` schreibt Pakete mit `static` auf vorab gebaute Artefakte um; `compose.static-examples.yaml` mountet Manifeste und Dateien read-only. Eine separate HTTPS-Origin bleibt möglich.
+- Produkt-UI auf Tailwind v4 und Base UI: gemeinsame Bausteine für Button, Input, Field, Badge, Dialog, Tabs, Toggle und ScrollArea; Kapitel-Dialog, Katalogsuche, Kopieren, Editorial-Badge, Site-Menü und Portalrahmen migriert. `check:product-ui-boundary` sichert die Grenze zu Inhaltsrenderern und Admin.
 - Container-Images nach dem Release: eigener Workflow baut AMD64/ARM64 nativ, prüft den Erststart und veröffentlicht nach GHCR und Docker Hub. Der Quellen-Release bleibt unabhängig und wiederholbar.
 - Referenzauswahl beim Erststart: `ARVE_REFERENCE_SYSTEMS=none|shadcn|bootstrap|both` (auch als Liste). Neue Installationen starten mit beiden Systemen zur Orientierung; `none` erzeugt eine leere, aber vollständig eingerichtete Datenbank.
 - Der Container-Workflow veröffentlicht zusätzlich die Beispiel-Origins `arve-shadcn-examples` und `arve-bootstrap-examples` für AMD64 und ARM64.
@@ -15,7 +20,7 @@
 - Seitenfelder für Strukturrollen, Kapitelrollen, URL-Bildung und freie Autoren-Skill-Bindung; additive Migration `db:page-structure-roles`.
 - Kanonische Seitenhierarchie: eine Startseite, Kapitel unter der Startseite, Grundlagen-Kapitel für Bootstrap, URL-Bildung über `pathMode`; bestehende URLs bleiben stabil (`db:page-hierarchy`).
 - Kanonischer Abschnittsrenderer mit Pilot für shadcn- und Bootstrap-Button; Systemstand jetzt im festen Fuss „Quelle und Stand“ statt im Header.
-- Komponenteninhalte in die kanonischen Abschnitte migriert (99 Seiten); alte Blöcke bleiben vorerst als Rückfall erhalten, Bootstrap bleibt Entwurf.
+- Komponenteninhalte in die kanonischen Abschnitte migriert (99 Seiten); alte Blöcke bleiben vorerst als Rückfall erhalten. Bootstrap ist als zweites Referenzsystem mit 50 Seiten veröffentlicht.
 - Komponentenkatalog aus CMS-Daten: Kategorien als Sammlung, Katalogbeschreibung/Suchbegriffe/Miniaturform pro Seite; derselbe Katalog für shadcn und Bootstrap.
 - Globale Arve-Leitfäden aus dem Code: 14 allgemeine Leitfäden unter `/handbuch/wissen`, zweite Sidebar-Sektion „Arbeitshilfen aus Arve“ auf System- und Abschnittsseiten, Verweise pro System kuratiert.
 - Alte System-URLs der allgemeinen Leitfäden leiten mit 307 auf `/handbuch/wissen/...` um; die Altseiten sind aus dem öffentlichen Bestand genommen.
@@ -42,6 +47,8 @@
 
 ### Hinweise zum Betrieb
 - Bestehende Datenbanken additiv migrieren: `db:seed-tombstones` (mit `--apply`).
+- Die in den Einträgen genannten weiteren `db:*`-Migrationen vor dem Update anwenden; der Container führt sie nicht automatisch aus.
+- Mit dem Release werden die Container-Images für Arve und die Beispiel-Origins veröffentlicht. `latest` zeigt danach auf diese Version.
 
 ## [0.4.0] - 2026-12-08
 
