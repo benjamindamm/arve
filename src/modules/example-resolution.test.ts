@@ -57,7 +57,7 @@ test('the package version segment is not duplicated in static URLs', () => {
   assert.equal((resolved.content as any[])[0].exampleRenderUrl, '/arve/examples/acme-examples/1.0.0/button.html?entry=button')
 })
 
-test('the live CMS can use a root-relative examples base', () => {
+test('static URL rewriting stays independent of live base validation', () => {
   const [resolved] = resolveExampleBlocks(pages as any, {allowed: [], blocked: [], packages: [referencePackage], staticExamplesBase: '/examples'})
   assert.equal((resolved.content as any[])[0].exampleRenderUrl, '/examples/acme-examples/1.0.0/render')
 })
@@ -68,7 +68,8 @@ test('the live CMS can use an absolute examples origin', () => {
 })
 
 test('the live examples base is validated', () => {
-  assert.equal(normalizeExamplesBase('/examples/'), '/examples')
+  assert.throws(() => normalizeExamplesBase('/examples/'))
+  assert.equal(normalizeExamplesBase('http://127.0.0.1:3024/examples/'), 'http://127.0.0.1:3024/examples')
   assert.equal(normalizeExamplesBase('https://arve.example.com/examples/'), 'https://arve.example.com/examples')
   assert.throws(() => normalizeExamplesBase('//evil.example/examples'))
   assert.throws(() => normalizeExamplesBase('http://arve.example.com/examples'))

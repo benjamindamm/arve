@@ -4,51 +4,67 @@ import {StreamableHTTPClientTransport} from '@modelcontextprotocol/sdk/client/st
 import {Server} from '@modelcontextprotocol/sdk/server/index.js'
 import {StdioServerTransport} from '@modelcontextprotocol/sdk/server/stdio.js'
 import {
-  CallToolRequestSchema,
-  GetPromptRequestSchema,
-  ListPromptsRequestSchema,
-  ListResourcesRequestSchema,
-  ListToolsRequestSchema,
-  ReadResourceRequestSchema,
+  CallToolRequestSchema, GetPromptRequestSchema, ListPromptsRequestSchema,
+  ListResourcesRequestSchema, ListResourceTemplatesRequestSchema, ListToolsRequestSchema,
+  ReadResourceRequestSchema, ToolListChangedNotificationSchema,
+  ResourceListChangedNotificationSchema, PromptListChangedNotificationSchema,
   type ServerCapabilities,
 } from '@modelcontextprotocol/sdk/types.js'
 
-/**
- * Live bridge: expose a remote Arve HTTP MCP endpoint as a local stdio MCP server.
- *
- * `toolsOnly` matches clients such as GitHub Copilot that work with tools-only
- * servers and can reject or hide a server that also advertises resources.
- */
+/** Mirror supported features only. Tools-only is an opt-in compatibility profile,
+ * not a claim that a particular client rejects resources. */
+export function createRemoteProxy(remote: Client, options: {toolsOnly?: boolean} = {}) {
+  const advertised = remote.getServerCapabilities()
+  const capabilities: ServerCapabilities = {}
+  if (advertised?.tools) capabilities.tools = {listChanged: advertised.tools.listChanged === true}
+  if (!options.toolsOnly && advertised?.resources) capabilities.resources = {listChanged: advertised.resources.listChanged === true}
+  if (!options.toolsOnly && advertised?.prompts) capabilities.prompts = {listChanged: advertised.prompts.listChanged === true}
+  const server = new Server({name: 'arve', version: arveVersion}, {capabilities, instructions: remote.getInstructions()})
+  if (capabilities.tools) {
+    server.setRequestHandler(ListToolsRequestSchema, (request, extra) => remote.listTools(request.params, {signal:extra.signal}))
+    server.setRequestHandler(CallToolRequestSchema, (request, extra) => remote.callTool(request.params, undefined, {signal:extra.signal}))
+    if (capabilities.tools.listChanged) remote.setNotificationHandler(ToolListChangedNotificationSchema, () => server.sendToolListChanged())
+  }
+  if (capabilities.resources) {
+    server.setRequestHandler(ListResourcesRequestSchema, (request, extra) => remote.listResources(request.params, {signal:extra.signal}))
+    server.setRequestHandler(ListResourceTemplatesRequestSchema, (request, extra) => remote.listResourceTemplates(request.params, {signal:extra.signal}))
+    server.setRequestHandler(ReadResourceRequestSchema, (request, extra) => remote.readResource(request.params, {signal:extra.signal}))
+    if (capabilities.resources.listChanged) remote.setNotificationHandler(ResourceListChangedNotificationSchema, () => server.sendResourceListChanged())
+  }
+  if (capabilities.prompts) {
+    server.setRequestHandler(ListPromptsRequestSchema, (request, extra) => remote.listPrompts(request.params, {signal:extra.signal}))
+    server.setRequestHandler(GetPromptRequestSchema, (request, extra) => remote.getPrompt(request.params, {signal:extra.signal}))
+    if (capabilities.prompts.listChanged) remote.setNotificationHandler(PromptListChangedNotificationSchema, () => server.sendPromptListChanged())
+  }
+  return server
+}
+
+/** Expose an HTTP MCP endpoint through local stdio. stdout is protocol-only. */
 export async function startRemoteProxy(remoteUrl: string, options: {toolsOnly?: boolean} = {}) {
   const url = new URL(remoteUrl)
   if (!['http:', 'https:'].includes(url.protocol)) throw Error('--remote-url must use http:// or https://.')
-
+  if (url.username || url.password) throw Error('--remote-url must not contain credentials.')
   const remote = new Client({name: 'arve-mcp-bridge', version: arveVersion}, {capabilities: {}})
-  await remote.connect(new StreamableHTTPClientTransport(url))
-
-  const remoteCapabilities = remote.getServerCapabilities()
-  const toolsOnly = options.toolsOnly === true
-  const capabilities: ServerCapabilities = toolsOnly ? {tools: {}} : {tools: {}, resources: {}, prompts: {}}
-
-  const server = new Server({name: 'arve', version: arveVersion}, {capabilities})
-  server.setRequestHandler(ListToolsRequestSchema, request => remote.listTools(request.params))
-  server.setRequestHandler(CallToolRequestSchema, request => remote.callTool(request.params))
-
-  if (!toolsOnly) {
-    if (remoteCapabilities?.resources) {
-      server.setRequestHandler(ListResourcesRequestSchema, request => remote.listResources(request.params))
-      server.setRequestHandler(ReadResourceRequestSchema, request => remote.readResource(request.params))
-    } else {
-      server.setRequestHandler(ListResourcesRequestSchema, () => ({resources: []}))
-    }
-    if (remoteCapabilities?.prompts) {
-      server.setRequestHandler(ListPromptsRequestSchema, request => remote.listPrompts(request.params))
-      server.setRequestHandler(GetPromptRequestSchema, request => remote.getPrompt(request.params))
-    } else {
-      server.setRequestHandler(ListPromptsRequestSchema, () => ({prompts: []}))
-    }
+  let server: Server | undefined
+  let closing = false
+  const close = async () => {
+    if (closing) return
+    closing = true
+    process.off('SIGINT', stop); process.off('SIGTERM', stop)
+    await Promise.allSettled([server?.close(), remote.close()])
   }
-
-  await server.connect(new StdioServerTransport())
-  console.error(`Arve MCP: live bridge ${url.href} (${Object.keys(capabilities).join(', ')})`)
+  const stop = () => { void close() }
+  try {
+    await remote.connect(new StreamableHTTPClientTransport(url))
+    server = createRemoteProxy(remote, options)
+    server.onclose = stop
+    remote.onclose = stop
+    process.once('SIGINT', stop); process.once('SIGTERM', stop)
+    await server.connect(new StdioServerTransport())
+    // No URL query values in logs; they may contain deployment-specific credentials.
+    console.error(`Arve MCP: bridge ${arveVersion}; remote ${remote.getServerVersion()?.version ?? 'unknown'}; ${url.origin}${url.pathname}; ${options.toolsOnly ? 'tools-only' : 'supported features'}`)
+  } catch (error) {
+    await close()
+    throw error
+  }
 }

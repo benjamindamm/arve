@@ -28,6 +28,8 @@ Verbindlich für **alle** dokumentierten Design-Systeme: shadcn, Bootstrap und j
 
 Die Abschnittsnamen sind die Datenfelder; die sichtbaren Titel dürfen redaktionell formuliert werden. Die Reihenfolge und die Feldbedeutung sind verbindlich.
 
+Eine spezialisierte Pattern-Seite zu **Laden und Fortschritt** kann den mitgelieferten [`arve-loading-handbook`](../../../.agents/skills/arve-loading-handbook/SKILL.md) per Seiten-Override verwenden. Sie behält dieselben fünf Pattern-Felder; Fragen und Beispiele zu Ladeumfang, Inhaltsform und Sperren erzeugen keinen neuen Seitentyp. Bestandsabgleich und empfohlene Einordnung: [Ladezustände im Handbuch](loading-review.md).
+
 **Vererbung und Bindung:** Das Kapitel kann einen Standard-Skill hinterlegen. „Grundlagen > Farben“ erbt dann den Farb-Skill, „Komponenten“ den Komponenten-Skill, „Datenvisualisierung“ den Datenvisualisierungs-Skill. Die Seite zeigt im Admin, ob der Skill geerbt, überschrieben oder bewusst nicht gebunden ist. Ein Override ist nur für installierte Skills möglich; eine fehlende Bindung blockiert nichts.
 
 ## Arbeitsablauf für eine Seite
@@ -66,7 +68,11 @@ Datenbank-Skills werden wie mitgelieferte Skills exportiert und über MCP sowie 
 
 ## Stand Bootstrap
 
-Die bisherigen Bootstrap-Seiten (50 Seiten, 30 Komponenten) sind **ohne diese Skill-Zuordnung** entstanden und gelten als vorläufig. Sie sind kein Muster für weitere Systeme. Bis zur Neuarbeitung bleiben sie als **Entwurf** (nicht veröffentlicht); im Admin sind sie sichtbar. Die Neuarbeitung erfolgt nach der Strukturmigration Seite für Seite über die geerbten Skills und Quellen; bisherige Texte sind nur Platzhalter.
+Die Bootstrap-Referenz enthält 51 Seiten mit kanonischer Struktur und thematisch zugeordneten Autoren-Skills. Ihre gemeinsame redaktionelle Quelle ist `scripts/content/bootstrap-editorial.ts`; `reference:revise-bootstrap -- --apply` übernimmt sie in den Seed. Die Neuüberarbeitung ist als „Zur Prüfung“ gekennzeichnet und ersetzt keine allgemeine Produktfreigabe.
+
+Grundlagen verwenden allgemeine CMS-Proben und ergänzende versionierte Beispiele. Layouts zeigen beschriftete Schemata; Komponenten konkrete Bedienproben; Patterns lokale Simulationen ohne Backend. Quellen, Bootstrap-Standard und Handbuchempfehlungen werden getrennt benannt. Für eine bestehende Datenbank schreibt `scripts/apply-bootstrap-rework.ts --apply` ausschliesslich Entwürfe, keine Veröffentlichungen.
+
+Details, Pflegebefehle und begrenzte Nachweise: [Bootstrap-Referenz pflegen](bootstrap-reference.md).
 
 ## Durchsetzung im Produkt
 

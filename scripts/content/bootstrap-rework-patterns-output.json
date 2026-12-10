@@ -2,55 +2,106 @@
   "system": "bootstrap",
   "pages": [
     {
-      "slug": "bootstrap-feedback",
-      "template": {
-        "pattern": {
-          "task": "Nach einer Aktion weiss die Person, was geschehen ist, ob es geklappt hat und was als Nächstes zu tun ist. Die Rückmeldung erscheint nahe der auslösenden Stelle.",
-          "usage": "Für kurze Rückmeldungen zu einer ausgelösten Aktion: Erfolg, Warnung, Fehler und laufender Vorgang. Ein Ergebnis, das nachvollziehbar bleiben muss, steht in der Ansicht selbst und nicht nur in einem Hinweis, der wieder verschwindet. Ein Fehler an einem Eingabewert gehört an das betroffene Feld.",
-          "flow": "Die Aktion startet, und die Schaltfläche zeigt den laufenden Zustand. Danach erscheint das Ergebnis als Erfolg, Teilerfolg oder Fehler. Bei Erfolg genügt eine kurze Bestätigung, bei einem Fehler nennt die Meldung die konkrete Korrektur.",
-          "states": "Erfolg erscheint als kurze Bestätigung zusammen mit der aktualisierten Ansicht. Eine Warnung nennt eine Handlungsoption, ein Fehler steht als Meldung oder am Feld und wird nicht automatisch ausgeblendet. Während eine Aktion läuft, ist sie gesperrt und trägt einen erklärenden Text.",
-          "accessibility": "Bestätigungen mit role=\"status\", Fehler mit role=\"alert\". Farbe wird durch Symbol und Text ergänzt. Der Fokus bleibt am Ort der Aktion, ausser ein Fehler verlangt die Korrektur."
-        },
-        "notes": "Überarbeitet aus den vorhandenen Abschnitten dieser Seite. Ein Beispiel mit den Zuständen Erfolg, Warnung und Fehler fehlt; die Aussagen sind deshalb nicht durch eine Vorschau belegt."
-      }
-    },
-    {
       "slug": "bootstrap-formulare-validierung",
       "template": {
+        "notes": "",
         "pattern": {
-          "task": "Eine Person erfasst Daten, erkennt Pflichtangaben und korrigiert Fehler ohne Verlust bereits eingegebener Werte. Das Formular nennt vor dem Absenden, was passiert.",
-          "usage": "Für Aufgaben, in denen Angaben erfasst und vor dem Absenden geprüft werden. Zweck und Umfang stehen vor den Feldern, Pflichtangaben und Formatregeln vor dem jeweiligen Feld. Zusammengehörige Angaben bilden eine Gruppe mit eigener Überschrift.",
-          "flow": "Zuerst nennt das Formular Zweck und Umfang und ordnet die Felder in benannte Gruppen. Pflichtfelder und Formatregeln sind vor dem Feld erklärt. Beim Absenden wird geprüft, Fehler erscheinen am Feld, und bei Erfolg bestätigt das Formular den nächsten Schritt.",
-          "states": "Fehler erscheinen nach dem Absenden oder beim Verlassen des Feldes und nennen Feld, Problem und Korrektur. Bestehen mehrere Fehler gleichzeitig, verlinkt eine Zusammenfassung am Formularkopf die betroffenen Felder. Während des Sendens ist die primäre Schaltfläche gesperrt und zeigt den laufenden Zustand; Netzwerkfehler behalten die Eingaben.",
-          "accessibility": "Sichtbare Labels, aria-describedby für Hilfe und Fehler, aria-invalid für fehlerhafte Felder. Die Fehlerzusammenfassung erhält den Fokus, wenn sie erscheint. Enter im letzten Feld löst nicht ungewollt eine destruktive Aktion aus."
-        },
-        "notes": "Überarbeitet aus den vorhandenen Abschnitten dieser Seite. Ein Beispiel mit Absenden, Feldfehlern und Korrektur fehlt; die Prüfzeitpunkte und die Fokusführung sind damit nicht belegt."
-      }
-    },
-    {
-      "slug": "bootstrap-navigation",
-      "template": {
-        "pattern": {
-          "task": "Eine Person erkennt, wo sie sich befindet, welche Bereiche es gibt und wie sie zurückkommt. Die Navigation bleibt auf allen Seiten gleich.",
-          "usage": "Für Haupt- und Nebenwege über mehrere Seiten. Die Hauptnavigation zeigt höchstens eine Ebene gleichzeitig; für tiefe Hierarchien ergänzt ein Breadcrumb den Weg. Auf kleinen Bildschirmen wird dieselbe Navigation klappbar und behält ihren Zustand.",
-          "flow": "Die Hauptnavigation zeigt jeweils eine Ebene, der aktuelle Bereich ist markiert. Ein Breadcrumb ordnet tiefe Hierarchien ein. Auf kleinen Bildschirmen lässt sich die Navigation aufklappen, ohne dass der Zustand verloren geht.",
-          "states": "Aktiver Link, Fokus, geöffnetes Menü und deaktivierter Bereich sind unterscheidbar. Ein geöffnetes Menü verdeckt keine Inhalte dauerhaft. Nach dem Wechsel ist der neue Ort sofort erkennbar.",
-          "accessibility": "Landmarks (nav) mit Namen, konsistente Reihenfolge, Tastaturbedienung. Der Toggler beschreibt seinen Zustand. Escape schliesst temporäre Menüs, wenn sie den Inhalt überlagern."
-        },
-        "notes": "Überarbeitet aus den vorhandenen Abschnitten dieser Seite. Ein Beispiel für breite und schmale Ansicht mit geöffnetem Menü fehlt; die Zustands- und Fokusaussagen sind nicht durch eine Vorschau belegt."
+          "task": "Eine Person erfasst eine Kontaktadresse und kann Fehler korrigieren, ohne gültige Angaben erneut einzutippen. Abschluss ist eine bestätigte Speicherung, nicht allein ein fehlerfreies Feld.",
+          "usage": "Nutze ein Formular für zusammengehörige Angaben mit einer gemeinsamen Abschlussaktion. Sofort wirksame Einstellungen brauchen einen klar anderen Ablauf. Das Beispiel ist eine lokale Simulation ohne Datenübermittlung; Bootstrap liefert Feldgestaltung, aber keine Speicher- oder Geschäftslogik.",
+          "flow": "Das Beispiel prüft erstmals beim Absenden. Fehler werden am Feld und in einer verlinkten Übersicht genannt; nach der ersten Fehlermeldung wird das betroffene Feld bei weiterer Eingabe erneut geprüft. Gültige Werte bleiben erhalten. Nach erfolgreicher Prüfung lässt sich bestätigter Erfolg, bestätigter Fehler oder ein noch ungeklärtes Ergebnis simulieren.",
+          "states": "Leer: Pflichtangabe ist vor der Eingabe erkennbar. Fehler: konkreter Korrekturhinweis. Läuft: keine zweite Übermittlung. Bestätigt fehlgeschlagen: Eingaben bleiben zur Korrektur erhalten. Ergebnis ungeklärt: nicht blind erneut senden; zunächst den fachlichen Status klären. Abbrechen setzt nur nach sichtbarer Bestätigung lokale Änderungen zurück.",
+          "accessibility": "Fehler werden über aria-describedby dem Feld zugeordnet und mit aria-invalid markiert. Die Fehlerübersicht erhält beim misslungenen Absenden den Fokus; ihr Link führt zur Eingabe. Erfolg wird ruhig angekündigt. Dieselbe Aufgabe muss mit Tastatur und in schmaler Ansicht ohne Verlust der Hilfe lösbar bleiben."
+        }
       }
     },
     {
       "slug": "bootstrap-suchen-filtern",
       "template": {
+        "notes": "",
         "pattern": {
-          "task": "Eine Person findet einen Eintrag in einer grösseren Menge und erkennt, welche Filter aktiv sind. Suche und Filter wirken zusammen, ohne die Übersicht zu verlieren.",
-          "usage": "Für das Wiederfinden eines Eintrags in einer grösseren Menge. Das Suchfeld trägt ein sichtbares Label und nennt seine Reichweite, etwa Titel, Inhalt oder Nummer. Sekundäre Filter bleiben standardmässig eingeklappt.",
-          "flow": "Das Suchfeld ist beschriftet und benennt, was durchsucht wird. Bei Bedarf kommen sekundäre Filter hinzu, die zunächst eingeklappt sind. Die Ergebnisse zeigen ihre Anzahl und die aktiven Filter; ohne Treffer nennt die Ansicht den Suchbegriff und bietet das Zurücksetzen der Filter an.",
-          "states": "Die Suche startet nach kurzer Eingabepause oder explizit und springt nicht bei jedem Zeichen. Ladezustand und Ergebnisanzahl sind sichtbar. Ein entfernter Filter aktualisiert die Ergebnisse ohne Seitenwechsel.",
-          "accessibility": "Das Suchfeld ist als search typisiert und beschriftet. Ergebnisänderungen werden höflich angekündigt, ohne den Fokus zu verschieben. Filter sind per Tastatur erreichbar, aktive Filter haben einen entfernbaren Namen."
+          "task": "Eine Person findet einen Vorgang und erkennt jederzeit, wie Suchbegriff und Filter die Ergebnismenge begrenzen. Nach einem Detailbesuch kehrt sie zu derselben Auswahl zurück.",
+          "usage": "Suche eignet sich für bekannte Begriffe, Filter für Merkmale wie Status. Wenige leicht überblickbare Einträge brauchen kein Suchformular. Bootstrap bietet Eingaben und Listen, aber keine Suchlogik. Das lokale Beispiel durchsucht ausschliesslich eine kleine fiktive Vorgangsliste.",
+          "flow": "In der Probe startet die Suche bewusst über „Suchen“ oder Enter. Der Statusfilter wirkt mit dem Suchbegriff zusammen. Ergebnisanzahl und aktive Kriterien bleiben sichtbar. Ein Detail lässt sich öffnen und schliessen, ohne Kriterien zu verlieren. „Zurücksetzen“ stellt alle Einträge wieder her.",
+          "states": "Ohne Suche werden alle Einträge gezeigt. Kein Treffer nennt die aktiven Kriterien und bietet ihr Zurücksetzen an. Die lokale Probe braucht keinen Ladezustand; bei einer echten asynchronen Suche veraltete Antworten verwerfen und Fehler getrennt von null Treffern anzeigen. Ein Fehler darf die letzte gültige Auswahl nicht unbemerkt löschen.",
+          "accessibility": "Das Suchfeld hat ein sichtbares Label und eine erklärte Reichweite. Ergebnisänderungen werden als Status angekündigt; der Fokus bleibt bei Suche und Filter. Beim Zurückkehren aus dem Detail erhält der zugehörige Ergebnisauslöser den Fokus. Keine vorausgesetzte Hover-Bedienung auf schmalen Ansichten."
+        }
+      }
+    },
+    {
+      "slug": "bootstrap-feedback",
+      "template": {
+        "notes": "",
+        "pattern": {
+          "task": "Nach einer Handlung erkennt die Person, ob die Verarbeitung noch läuft, die Änderung bestätigt ist oder sie eingreifen muss. Rückmeldung steht nahe der Handlung und benennt deren Ergebnis.",
+          "usage": "Ein Toast eignet sich für eine entbehrliche Bestätigung, eine Meldung im Seitenfluss für bleibende Information und eine Feldmeldung für einen Eingabefehler. Ein Dialog ist nur nötig, wenn eine Entscheidung den Ablauf tatsächlich unterbrechen muss. Die Probe simuliert Ergebnisse; sie verarbeitet keine produktiven Daten.",
+          "flow": "Wähle vor dem Start den Ergebnisfall und löse „Änderung speichern“ aus. Die Probe zeigt Verarbeitung und danach die passende Rückmeldung. Bei Erfolg ändert sich auch der dargestellte Stand; bei Fehler bleibt der Entwurf erhalten. Die Auswahl ist während eines Laufs gesperrt, damit gewählter Fall und Ergebnis zusammenpassen.",
+          "states": "Erfolg: bestätigten Zielstand nennen. Warnung: Folgen und echte Handlungsoption erklären. Fehler: Ursache und Korrekturweg nennen. Unklarer Ausgang: weder Erfolg noch Scheitern behaupten; keine vermeintlich sichere Wiederholung anbieten. Eine laufende Anzeige oder abgelaufene Animation ist kein Speicherbeleg.",
+          "accessibility": "Normale Rückmeldungen nutzen einen ruhigen Statusbereich. Dringende Fehler werden nur dann als alert angekündigt, wenn sie aktuelle Aufmerksamkeit verlangen. Nicht jede Fehlermeldung ist automatisch dringend. Fokus bleibt bei der Aufgabe; wichtige Hinweise verschwinden nicht allein durch einen Timer."
+        }
+      }
+    },
+    {
+      "slug": "bootstrap-navigation",
+      "template": {
+        "notes": "",
+        "pattern": {
+          "task": "Eine Person erkennt den aktuellen Bereich und gelangt zu einem anderen Ziel oder zurück zur vorherigen Arbeit. Navigation und lokale Aktion sind optisch und semantisch unterscheidbar.",
+          "usage": "Hauptnavigation verbindet Bereiche, Breadcrumb zeigt Hierarchie, Tabs wechseln Ansichten innerhalb einer Aufgabe. Nicht dieselben Ziele mehrfach auf derselben Ebene anbieten. Dieses Handbuch empfiehlt kurze, stabile Hauptwege; Bootstrap erzwingt weder eine bestimmte Hierarchietiefe noch ein Navigationsmodell.",
+          "flow": "Die Probe wechselt zwischen drei lokalen Ansichten. Breite Ansichten zeigen die Wege direkt; schmale öffnen sie über einen benannten Schalter. Nach Auswahl schliesst die mobile Navigation, der neue Seitentitel erhält den Fokus und der aktuelle Link wird markiert. Browser-Zurück stellt die vorherige Ansicht wieder her.",
+          "states": "Aktueller Ort bleibt markiert, während der Tastaturfokus weiterzieht. Ein temporäres Menü lässt sich ohne Zielwechsel schliessen; Fokus kehrt zum Schalter zurück. Nicht verfügbare Bereiche nennen den Grund. Vor dem Verlassen ungespeicherter Eingaben gehört die Entscheidung zum Formularablauf, nicht pauschal zu jedem Link.",
+          "accessibility": "Navigationsbereiche erhalten unterscheidbare Namen. aria-current kennzeichnet den aktuellen Ort; aria-expanded den Zustand des mobilen Schalters. Native Links behalten ihre Ziele. Das Beispiel ergänzt Escape und Fokusführung selbst – eine einfache Bootstrap-Collapse-Navigation erledigt das nicht automatisch."
+        }
+      }
+    },
+    {
+      "slug": "bootstrap-laden-und-fortschritt",
+      "template": {
+        "notes": "",
+        "overview": {
+          "purpose": "",
+          "start": "",
+          "examples": "",
+          "boundaries": "",
+          "sources": ""
         },
-        "notes": "Überarbeitet aus den vorhandenen Abschnitten dieser Seite. Ein Beispiel mit Treffern, keinem Treffer und zurückgenommenem Filter fehlt; Ankündigung und Fokusverhalten sind nicht durch eine Vorschau belegt."
+        "foundation": {
+          "purpose": "",
+          "roles": "",
+          "source": "",
+          "accessibility": ""
+        },
+        "guide": {
+          "task": "",
+          "example": "",
+          "rules": "",
+          "states": "",
+          "sources": ""
+        },
+        "layout": {
+          "purpose": "",
+          "regions": "",
+          "grid": "",
+          "responsive": "",
+          "accessibility": ""
+        },
+        "pattern": {
+          "task": "Zeige, welcher Inhalt noch fehlt und was währenddessen möglich bleibt. Die Ladeanzeige gehört zur betroffenen Aufgabe; ihre Grösse darf keinen Umfang versprechen, den der spätere Inhalt nicht hat.",
+          "usage": "Bekannte Text- oder Cardstruktur: Placeholder bilden den späteren Inhalt grob ab. Bei Bild oder Grafik zuerst das passende Format freihalten; ein lokaler Spinner kann den Abruf ergänzen. Im Aktionsbutton den Spinner neben der Beschriftung platzieren. Progress nur mit verlässlichem Mengenbezug einsetzen.\n\nEin Overlay ist keine Standardantwort auf eine langsame Card. Unabhängige Bereiche bleiben nutzbar; nur abhängige Aktionen werden während derselben Anfrage gesperrt. Ein globaler Backdrop ist hier auf den Wechsel eines ganzen Arbeitsbereichs begrenzt.",
+          "flow": "Wähle einen Ladebereich und starte die lokale Probe. Zeige danach gezielt Inhalt oder Fehler. Bootstrap-Placeholder und Spinner stehen im selben reservierten Bereich wie das Ergebnis; die Buttonbreite bleibt beim Beschriftungswechsel erhalten.\n\nDie Notiz neben einem lokal ladenden Bereich bleibt bedienbar. Die globale Variante sperrt dagegen die gesamte Beispielansicht einschliesslich Tastaturbedienung. Diese Sperr- und Abschlusslogik ergänzt die Bootstrap-Bausteine; sie wird nicht vom Spinner geliefert.",
+          "states": "Erstaufruf: bekannte Struktur und passenden Raum reservieren. Aktualisierung: den bisherigen Stand nach Möglichkeit lesbar lassen und als solchen kennzeichnen; Aktionen auf veralteten Daten gesondert beurteilen. Nachladen: bestehende Einträge und Leseposition erhalten.\n\nLeeres Ergebnis und Abruffehler beenden das Laden mit eigener Rückmeldung. Bei Teilantworten bleiben fertige Bereiche nutzbar. Veraltete Antworten dürfen neuere Kriterien nicht überschreiben. Dauert es ungewöhnlich lange, einen tatsächlich verfügbaren Ausweg nennen. Eine fehlende Speicherbestätigung ist kein sicherer Fehler: nicht ungeprüft erneut senden.",
+          "accessibility": "Der Status nennt den betroffenen Vorgang, ohne den Fokus auf den Loader zu versetzen. Dekorative Ladeflächen bleiben ohne Tabstopp und eigene Ansagen; ein gemeinsamer Status liegt ausserhalb des beschäftigten Inhaltsbereichs. aria-busy kennzeichnet Aktualisierung und sperrt keine Aktion.\n\nEine echte Sperre muss Maus und Tastatur betreffen, nicht nur die Fläche verdunkeln. Abbruch nur anbieten, wenn seine Wirkung geklärt ist. Bei reduzierter Bewegung bleibt der Zustand ohne Drehen oder Pulsieren verständlich. Schmale Ansicht, lange Beschriftungen und Austausch im eingebetteten Portal prüfen."
+        },
+        "component": {
+          "usage": "",
+          "example": "",
+          "anatomy": "",
+          "variants": "",
+          "states": "",
+          "labels": "",
+          "keyboard": "",
+          "semantics": "",
+          "sources": ""
+        }
       }
     }
   ]

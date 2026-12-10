@@ -1,3 +1,4 @@
+/** Historical first-pass prose. Active reference: bootstrap-editorial.ts. Retained for provenance; not used by the current writer. */
 import {md, text, type ContentPage} from './page-content'
 
 export const bootstrapFoundations: ContentPage[] = [

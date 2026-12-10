@@ -22,7 +22,7 @@ function notFound(message: string) {
 
 export function createHandbookServer(provider:HandbookProvider,baseUrl:string){
   const {findContractPages,getLibrarySkill,listLibrarySkills,compactLibrarySkills,getComponentPage,listSystems,documentationTree,getDocumentationPage,searchDocumentationDetailed,componentFile,authoringSkills,colorReviewHtml}=provider
-  const server=new McpServer({name:'arve',version:arveVersion})
+  const server=new McpServer({name:'arve',version:arveVersion},{instructions:'Arve is a read-only UX and design-system handbook. Start with list_design_systems, then use list_documentation_tree or search_documentation for the selected system. Read pages with get_documentation_page and components with get_component_page. Follow returned read/next calls and snapshot pins for details. Contract libraries and authoring skills are optional, separate sources. Only published content is available; compact responses are excerpts, not complete rules.'})
   registerColorReview(server,colorReviewHtml)
   registerAuthoringSkillsFrom(server,authoringSkills as any)
   const slug = z.string().regex(/^[a-z][a-z0-9-]{0,79}$/)
@@ -219,5 +219,8 @@ export function createHandbookServer(provider:HandbookProvider,baseUrl:string){
     } catch (error) { return readError(error) }
   })
 
+ // The inventory is fixed for this server instance. Stateless HTTP has no
+ // background notification stream; content changes are tracked by snapshot pins.
+ server.server.registerCapabilities({tools:{listChanged:false},resources:{listChanged:false,subscribe:false}})
  return server
 }

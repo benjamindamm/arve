@@ -4,53 +4,53 @@
     {
       "slug": "bootstrap-container-und-grid",
       "template": {
+        "notes": "",
         "layout": {
-          "purpose": "Das Raster ordnet Inhalte in zwölf Spalten; Container begrenzen die Breite und halten seitlichen Abstand. Nicht jede Anordnung braucht ein Raster: Oft genügen Flexbox oder freier Raum.",
-          "regions": "Zeilen bündeln Spalten und bilden die Grundbausteine der Anordnung. Der Container umschliesst den Seiteninhalt und gibt ihm seitlichen Abstand.",
-          "grid": "Das Raster hat zwölf Spalten und 1.5 rem Zwischenraum. Die Breakpoints liegen bei 576, 768, 992, 1200 und 1400 px; die Containerbreiten wachsen von 540 über 720, 960 und 1140 auf 1320 px, darunter nutzt der Container die volle Breite mit 0.75 rem Innenabstand. Der Zwischenraum lässt sich für das ganze Raster oder nur für eine Richtung verändern.",
-          "responsive": "Spalten werden von der schmalen Ansicht aus festgelegt: eine Spalte auf kleinen, zwei auf mittleren und drei auf grossen Bildschirmen. Der Inhalt bestimmt den Umbruch, nicht nur die Spaltenzahl. Sehr breite Zeilen brauchen eine Lesbarkeitsgrenze; ein Container oder eine eigene maximale Breite verhindert zu lange Zeilen.",
-          "accessibility": "Die Reihenfolge im DOM bleibt die Lesereihenfolge; eine visuelle Umsortierung darf die logische Folge nicht verändern. Abstände und Spalten bleiben bei 200 % Zoom und in schmaler Ansicht erhalten."
-        },
-        "notes": ""
-      }
-    },
-    {
-      "slug": "bootstrap-dashboard",
-      "template": {
-        "layout": {
-          "purpose": "Ein Dashboard beantwortet eine wiederkehrende Frage mit wenigen Kennzahlen und dem Weg zu Details. Es ist keine Sammlung aller möglichen Diagramme.",
-          "regions": "Zeitraum und Filter stehen zuerst, damit alle Werte denselben Bezug haben. Darunter folgen drei bis fünf Kernkennzahlen mit Einheit, Zeitraum und Veränderung sowie ein Hauptdiagramm oder eine Tabelle für den Verlauf. Jede Kennzahl führt zu ihren Details, statt als Zahl ohne Kontext stehen zu bleiben.",
-          "grid": "",
-          "responsive": "Kennzahlen stehen auf grossen Bildschirmen nebeneinander, auf kleinen untereinander. Diagramme behalten eine lesbare Mindesthöhe. Tabellen scrollen innerhalb ihres Bereichs oder wechseln in eine reduzierte Darstellung.",
-          "accessibility": "Kennzahlen nennen Text und Einheit, nicht nur eine Farbe. Diagramme erhalten eine Textzusammenfassung oder eine Tabelle. Filter sind beschriftet, Änderungen werden angekündigt, und Aktualisierungen verschieben den Fokus nicht."
-        },
-        "notes": ""
-      }
-    },
-    {
-      "slug": "bootstrap-formular-layout",
-      "template": {
-        "layout": {
-          "purpose": "Das Formular-Layout ordnet Felder, Hilfe und Aktionen so, dass die Ausfüllreihenfolge klar ist. Einspaltig ist der Regelfall; zwei Spalten sind nur für kurze, zusammengehörige Felder sinnvoll.",
-          "regions": "Felder stehen in Gruppen mit Überschrift. Die Aktionsleiste steht am Ende der Gruppe, nicht schwebend über dem Inhalt.",
-          "grid": "Zugehörige kurze Felder teilen sich eine Zeile in einem Raster mit einheitlichem Abstand, etwa Postleitzahl und Ort. Lange Texte und Auswahlen bleiben einspaltig.",
-          "responsive": "Unterhalb von md werden alle Felder einspaltig. Die Aktionsleiste bleibt erreichbar und wird von der Tastatur nicht abgeschnitten. Hilfetexte umbrechen, statt abgeschnitten zu werden.",
-          "accessibility": "Die Reihenfolge im DOM entspricht der visuellen Reihenfolge. Gruppen sind über fieldset und legend oder über Überschriften verbunden. Die primäre Aktion ist per Tastatur erreichbar und nennt ihr Ergebnis."
-        },
-        "notes": ""
+          "purpose": "Container begrenzen die verfügbare Breite; das Raster verteilt sie auf Inhalte. Nutze Spalten, wenn mehrere Bereiche tatsächlich nebeneinander gebraucht werden. Für eine kurze Textfolge genügt oft ein einzelner begrenzter Bereich.",
+          "regions": "Ein Container umfasst den Inhalt, eine row bündelt col-Bereiche. In der Probe sind drei gleichrangige Themen angeordnet. Sie bleiben auch in schmaler Ansicht in derselben Lesereihenfolge. Eine freie letzte Rasterzelle muss nicht mit zusätzlichem Inhalt gefüllt werden.",
+          "grid": "Bootstrap hat zwölf Rasterspalten. Die Standard-Gutter betragen insgesamt 1,5 rem zwischen zwei Spalten. Container-Maximalbreiten: sm 540, md 720, lg 960, xl 1140 und xxl 1320 CSS-px. Unter 576 px ist .container mit seitlichem Innenraum fluid. Die Probe ist ein Schema; sie bildet nicht jede Containerstufe massstäblich nach.",
+          "responsive": "Das lokale Schema richtet sich nach dem verfügbaren Inhaltsbereich: unter 48 rem eine Spalte, ab 48 rem drei. Bootstrap-md und -xl beziehen sich dagegen auf den Viewport. Wer das Rezept mit col-Klassen umsetzt, muss den Platz nach Abzug von Navigation und Seitenrändern gesondert prüfen; die gleichen Zahlen sind nicht die gleiche Regel.",
+          "accessibility": "Die DOM-Reihenfolge trägt auch die schmale Ansicht. Visuelles Umsortieren erzeugt keine neue Tastaturreihenfolge. Bei Zoom und langen Überschriften prüfen, ob Regionen wachsen und alle Inhalte erreichbar bleiben. Eine nötige breite Tabelle scrollt lokal; der ganze Seitenrahmen darf nicht unbemerkt überlaufen."
+        }
       }
     },
     {
       "slug": "bootstrap-seitenlayout",
       "template": {
+        "notes": "",
         "layout": {
-          "purpose": "Das Seitenlayout legt fest, wo Navigation, Hauptinhalt und ergänzende Bereiche liegen. Es gilt für alle Seiten eines Typs und bleibt beim Wechsel stabil.",
-          "regions": "Der Kopfbereich trägt Marke und Hauptnavigation und bleibt auf jeder Seite gleich. Der Hauptinhalt enthält eine h1 und die primäre Aufgabe; ein optionaler sekundärer Bereich nimmt Filter, Metadaten oder Verlauf auf. Der Fussbereich trägt rechtliche Hinweise und seltene Links.",
-          "grid": "",
-          "responsive": "Der sekundäre Bereich wandert unter den Hauptinhalt, bevor er diesem den Platz nimmt. Unterhalb von lg wird die Navigation klappbar. Der Hauptinhalt bleibt zuerst lesbar; nichts Wichtiges steht ausschliesslich in der Seitenleiste.",
-          "accessibility": "header, main, nav und footer strukturieren die Seite, und es gibt genau ein main. Skip-Links führen direkt zum Inhalt. Die Fokusreihenfolge folgt der sichtbaren Reihenfolge."
-        },
-        "notes": ""
+          "purpose": "Der Rahmen bleibt beim Seitenwechsel wiedererkennbar. Er ordnet Navigation, Seitentitel, Hauptaufgabe und optionale Ergänzungen. Ein zweiter Bereich ist nur sinnvoll, wenn er den Hauptinhalt ergänzt.",
+          "regions": "Kopf und Navigation führen zum aktuellen Bereich. Der Hauptinhalt enthält Titel und Aufgabe; die Sidebar zeigt dazugehörigen Kontakt und Unterlagen. Die Aktion gehört zum Hauptinhalt. Fehlen Zusatzinformationen, entfällt die Sidebar vollständig. Der Fuss enthält selten benötigte Verweise.",
+          "grid": "Das lokale Schema teilt die Fläche bei maximaler Breite ungefähr im Verhältnis 2:1, mit 1,5 rem Trennung. Die Zusatzinfos bleiben im Rezept 23,25 rem breit; der Hauptinhalt erhält den übrigen Platz. Das ist keine exakte col-8/col-4-Umsetzung. Ein weiter Hauptbereich macht Fliesstext nicht automatisch vollbreit.",
+          "responsive": "Ab 62 rem verfügbarer Inhaltsbreite steht die Sidebar daneben, darunter folgt sie dem Hauptinhalt. Das ist eine lokale Containergrenze, nicht Bootstrap-lg (992 CSS-px Viewportbreite). Lange Zusatzinhalte wachsen ohne feste Höhe. Das Schema zeigt die Reihenfolge, keine funktionierende mobile Navigation; Sticky ist keine Voraussetzung.",
+          "accessibility": "Ein benannter nav-Bereich und genau ein main strukturieren die Seite. Ein Sprunglink führt am Rahmen vorbei zur Hauptaufgabe. Fokus- und Lesereihenfolge bleiben Kopf → Hauptinhalt → Ergänzungen. Eine mobile Überlagerungsnavigation benötigt eigene Öffnen-/Schliessen-Regeln; das statische Schema beweist diese Bedienung nicht."
+        }
+      }
+    },
+    {
+      "slug": "bootstrap-dashboard",
+      "template": {
+        "notes": "",
+        "layout": {
+          "purpose": "Dieses Rezept ordnet eine Übersicht für wiederkehrende Entscheidungen. Ein Dashboard ist eine Anwendung des Rasters, keine eigene Bootstrap-Komponente. Für die Suche nach einem einzelnen Datensatz ist eine Liste meist direkter.",
+          "regions": "Zuerst stehen Zeitraum und aktive Filter. Danach folgen wenige Kennzahlen mit Einheit und Bezugszeitraum. Ein Hauptbereich erklärt Verlauf oder Zusammensetzung; ein Detailweg bleibt sichtbar. Die Probe zeigt fiktive Service-Anfragen, keine produktiven Messwerte; eine Textzusammenfassung vertritt hier das Diagramm.",
+          "grid": "Kennzahlen sind gleichrangige Bereiche im Bootstrap-Raster. Ihre Anzahl folgt der Aufgabe; drei in der Probe sind keine Systemvorgabe. Der Hauptbereich nutzt die volle Inhaltsbreite, während erläuternder Text begrenzt bleibt. Kartenrahmen sind optional.",
+          "responsive": "Das lokale Schema stapelt Kennzahlen unter 48 rem verfügbarer Inhaltsbreite. Die Grenze ist keine Bootstrap-Viewport-Stufe; bei längeren Werten muss sie überprüft werden. Diagramme behalten ihre Aussage, nicht zwingend dieselben Details. Tabellen dürfen lokal scrollen oder einen klar beschrifteten Detailweg anbieten. Wesentliche Werte nicht allein wegen kleiner Breite verbergen.",
+          "accessibility": "Kennzahlen nennen Einheit und Zeitraum im Text. Veränderungen brauchen Richtung und Wert statt nur Rot oder Grün. Ein Diagramm benötigt eine verständliche Zusammenfassung beziehungsweise Datentabelle. Aktualisierte Filter behalten den Fokus; erst die vollständige Umsetzung kann deren Ansage belegen."
+        }
+      }
+    },
+    {
+      "slug": "bootstrap-formular-layout",
+      "template": {
+        "notes": "",
+        "layout": {
+          "purpose": "Eine klare Feldfolge ist wichtiger als die Ausnutzung jeder Spalte. Nutze eine Spalte als Ausgangspunkt. Zwei kurze, eng zusammengehörige Angaben können sich bei ausreichendem Platz eine Zeile teilen.",
+          "regions": "Einführung und Pflichtangaben stehen vor den Feldern. Label, Eingabe und Hilfe bilden jeweils eine Einheit; mehrere Einheiten ergeben eine benannte Gruppe. Rückmeldungen stehen am betroffenen Feld oder vor dem Formular. Die Abschlussaktion folgt der gesamten bearbeiteten Aufgabe.",
+          "grid": "Bootstrap stellt .row, .col-* und Gutter bereit, entscheidet aber nicht über Feldzusammenhänge. Die Probe begrenzt das Formular auf 40 rem und zeigt Feldpaare im Verhältnis 1:2. Diese Lesebreite ist eine Handbuchempfehlung. Postleitzahl und Ort dürfen gemeinsam stehen; eine lange Nachricht erhält die volle Feldbreite.",
+          "responsive": "Im lokalen Rezept stehen Postleitzahl und Ort ab 30 rem Formularbreite nebeneinander; darunter stapeln sie sich. Das ist eine Containerregel, keine Bootstrap-Viewport-Stufe. Hilfen und Fehlermeldungen wachsen nach unten. Aktionsbeschriftungen dürfen umbrechen; eine Bildschirmtastatur darf den Abschluss nicht dauerhaft verdecken. Keine feste Formularhöhe und keine zusätzlichen inneren Scrollbereiche.",
+          "accessibility": "Sichtbare Labels gehören zu den Eingaben. Gruppierung mit fieldset/legend nutzen, wenn eine gemeinsame Frage mehrere Optionen umfasst; gewöhnliche Textfelder brauchen nicht für jedes Feld ein eigenes fieldset. Prüfzeitpunkt und Fehlerfokus werden im Pattern Formulare und Validierung festgelegt."
+        }
       }
     }
   ]

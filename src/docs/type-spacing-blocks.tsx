@@ -7,9 +7,9 @@ export function TypographySpecimen(block:TypographyData){
   return <section className="typography-specimen"><h2>{block.title}</h2>{block.description&&<p>{block.description}</p>}
     <p className="specimen-note">Angeforderte Schrift: <code>{block.fontFamily}</code>. Die Probe lädt keine Schriftdatei.</p>
     {!valid?<p>Werte für die Schriftprobe ergänzen oder korrigieren.</p>:block.mode==='composition'?<>
-      <div className="type-composition" style={{fontFamily:block.fontFamily,gap:(block.gapRem??1)+'rem'}}>{block.samples.map((row,i)=><p key={i} className="type-sample" style={sampleStyle(row)}>{row.sample}</p>)}</div>
+      <div lang="de" className="type-composition" style={{fontFamily:block.fontFamily,gap:(block.gapRem??1)+'rem'}}>{block.samples.map((row,i)=><p key={i} className="type-sample" style={sampleStyle(row)}>{row.sample}</p>)}</div>
       <details className="type-recipe-details"><summary>Textrollen und Werte ({block.samples.length})</summary><dl className="type-recipe-list">{block.samples.map((row,i)=><div key={i}><dt>{row.role}</dt><dd>{recipe(row)}{row.usage&&<span>{row.usage}</span>}</dd></div>)}</dl></details>
-    </>:<ul className="type-sample-list">{block.samples.map((row,i)=><li key={i}><h3>{row.role}</h3><div className="type-sample-area" style={{fontFamily:block.fontFamily}}><p className="type-sample" style={sampleStyle(row)}>{row.sample}</p></div><div className="type-sample-meta"><p>{recipe(row)}</p>{row.usage&&<p>{row.usage}</p>}</div></li>)}</ul>}
+    </>:<ul className="type-sample-list">{block.samples.map((row,i)=><li key={i}><h3>{row.role}</h3><div lang="de" className="type-sample-area" style={{fontFamily:block.fontFamily}}><p className="type-sample" style={sampleStyle(row)}>{row.sample}</p></div><div className="type-sample-meta"><p>{recipe(row)}</p>{row.usage&&<p>{row.usage}</p>}</div></li>)}</ul>}
     <p className="specimen-note">Die verfügbare Schrift und ihre Schnitte hängen von Projekt und Gerät ab. rem und ch sind relative Einheiten.{block.source&&<> {block.source}</>}</p>
   </section>
 }

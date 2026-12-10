@@ -5,6 +5,8 @@ import path from 'node:path'
 import {getPayload} from 'payload'
 import config from '../src/payload.config'
 import {exportSystem} from './lib/export-system'
+import {projectModuleContent} from '../src/modules/content-state'
+import {snapshotModuleState} from '../src/modules/publication-state'
 
 const {values}=parseArgs({options:{
   slug:{type:'string'},
@@ -33,7 +35,7 @@ try{
     try{const {loadPackagesFromEnv}=await import('../src/modules/package-intake');packages=await loadPackagesFromEnv()}catch{packages=[]}
   }
   // Resolution is pinned at capture time: the static site reflects the export moment, not the live allowlist.
-  seed.pages=resolveExampleBlocks(seed.pages,{allowed,blocked,packages})
+  seed.pages=resolveExampleBlocks(projectModuleContent(seed.pages,snapshotModuleState(seed)),{allowed,blocked,packages})
   await mkdir(path.dirname(out),{recursive:true})
   await writeFile(out,JSON.stringify(snapshot,null,2)+'\n')
   const exampleBlocks=blocks.filter((block:any)=>block.blockType==='extensionExample'||block.blockType==='externalEmbed').length

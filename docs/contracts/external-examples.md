@@ -39,7 +39,7 @@ Der Editor zeigt eine **Live-Vorschau** mit den Entwurfs-Props im selben isolier
 
 ## Host und Sandbox
 
-Der Host rendert nur über die registrierte Render-URL, in einem separaten iframe mit `allow-scripts allow-same-origin`, ohne Popups, Top-Level-Navigation oder Downloads. `ready`, `init` und `height` werden mit Origin-, Source-, Instanz- und Schema-Prüfung verarbeitet. Der Frame wiederholt `ready`, bis `init` ankommt; ein schneller lokaler Ladevorgang darf den einmaligen Handshake nicht verlieren. Bei deaktiviertem Modul, gesperrter Origin, Timeout oder Fehler bleibt die gespeicherte Textalternative lesbar.
+Im CMS muss die Beispiel-Origin von der Arve-Origin verschieden sein; root-relative Live-Basen sind nicht zulässig. Die Browser-Hosts starten vor dieser Prüfung keinen Frame. Der Host rendert nur über die registrierte Render-URL, in einem separaten iframe mit `allow-scripts allow-same-origin`, ohne Popups, Top-Level-Navigation oder Downloads. `ready`, `init` und `height` werden mit Origin-, Source-, Instanz- und Schema-Prüfung verarbeitet. Der Frame wiederholt `ready`, bis `init` ankommt; ein schneller lokaler Ladevorgang darf den einmaligen Handshake nicht verlieren. Bei deaktiviertem Modul, gesperrter Origin, Timeout oder Fehler bleibt die gespeicherte Textalternative lesbar.
 
 ## Referenzimplementierung
 
@@ -102,3 +102,5 @@ Die Bytes landen unter `.runtime/examples/<id>/<version>/` und werden als `examp
 - Fehlende oder inkompatible Versionen führen zur Alternative, nie zu einer stillen anderen Version.
 - Aufbewahrung und Hosting der Beispiel-Assets liegen beim Paketbetreiber.
 - Overlays, native Plattformen und Authentifizierungsflüsse brauchen eine eigene Prüfung.
+
+Paketbeispiele werden verzögert geladen. Die Handshake-Frist beginnt erst, wenn das Beispiel sichtbar wird; eine bereits vorher eingegangene Bereitschaftsmeldung verhindert einen späteren Fehlalarm.

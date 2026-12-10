@@ -16,14 +16,14 @@ export function staticExampleRenderUrl(binding: {packageId: string; packageVersi
   return exampleRenderUrlAtBase(binding, entry, `${basePath.replace(/\/+$/, '')}/examples`)
 }
 
-/** Validate a deployment-provided examples base. Paths must be root-relative; origins must be HTTPS. */
+/** Live CMS examples need a separate HTTPS origin (loopback HTTP is local development only). */
 export function normalizeExamplesBase(value: string) {
   const trimmed = value.trim()
   if (!trimmed) throw Error('ARVE_EXAMPLE_PUBLIC_BASE ist leer.')
-  if (trimmed.startsWith('/') && !trimmed.startsWith('//')) return trimmed.replace(/\/+$/, '')
   let url: URL
   try { url = new URL(trimmed) } catch { throw Error('ARVE_EXAMPLE_PUBLIC_BASE ist weder ein Pfad noch eine gültige URL.') }
-  if (url.protocol !== 'https:') throw Error('ARVE_EXAMPLE_PUBLIC_BASE muss HTTPS oder ein root-relativer Pfad sein.')
+  const local = ['localhost','127.0.0.1','[::1]'].includes(url.hostname)
+  if (url.protocol !== 'https:' && !(local && url.protocol === 'http:')) throw Error('ARVE_EXAMPLE_PUBLIC_BASE braucht eine separate HTTPS-Origin (localhost: HTTP erlaubt).')
   if (url.username || url.password || url.search || url.hash || !url.pathname) throw Error('ARVE_EXAMPLE_PUBLIC_BASE darf keine Zugangsdaten, Query, Fragment oder leeren Pfad enthalten.')
   return url.href.replace(/\/+$/, '')
 }

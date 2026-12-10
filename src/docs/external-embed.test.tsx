@@ -5,12 +5,9 @@ import {ExternalEmbed} from './external-embed'
 
 const base = {url: 'https://storybook.example/story', title: 'Story', height: 480, alternativeTitle: 'Titel', alternativeText: 'Lesbare Alternative'}
 
-test('URL embeds render in the sandboxed host', () => {
+test('SSR never starts an iframe before validating the browser origin', () => {
   const html = renderToStaticMarkup(ExternalEmbed({...base, embedState: 'enabled'}))
-  assert.match(html, /<iframe/)
-  assert.match(html, /sandbox="allow-scripts allow-same-origin"/)
-  assert.match(html, /src="https:\/\/storybook\.example\/story"/)
-  assert.match(html, /Beispiel in neuem Tab öffnen/)
+  assert.doesNotMatch(html, /<iframe/)
   assert.match(html, /Lesbare Alternative/)
 })
 

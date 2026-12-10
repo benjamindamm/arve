@@ -1,0 +1,18 @@
+server {
+  listen 80;
+  server_name _;
+  root /usr/share/nginx/html;
+
+  add_header X-Content-Type-Options nosniff always;
+  add_header Referrer-Policy origin always;
+  add_header Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=()" always;
+  add_header Content-Security-Policy "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; frame-ancestors ${ARVE_EXAMPLE_FRAME_ANCESTOR};" always;
+
+  location /${ARVE_EXAMPLE_VERSION}/ {
+    alias /usr/share/nginx/html/;
+  }
+
+  location = / {
+    return 302 /${ARVE_EXAMPLE_VERSION}/index.html?entry=button;
+  }
+}

@@ -26,6 +26,8 @@ Lies die [Seitenkomposition](references/page-composition.md), bevor du den sicht
 - **Rezept:** Auslöser, veränderte Eigenschaften, räumlicher Bezug, Dauer/Verlauf und Verhalten bei erneuter Eingabe. Verzögerung, Wiederholung und Zusammenspiel nur ergänzen, wenn sie vorkommen. Parameter sollen eine Auswahl ermöglichen, nicht bloss Zahlen sammeln. Animationsende und fachlicher Erfolg bleiben getrennt.
 - **Reduktion und Bedienung:** Inhalt, Orientierung, Rückmeldung und Zugang zu Aktionen erhalten. Eine kürzere Dauer oder ein ausgeblendeter Spinner allein ist keine gleichwertige Alternative. Fokus und Zustände aus Komponenten/Patterns beziehen. Lokaler Vorschauschalter, tatsächliche Systempräferenz und native Umsetzung sind unterschiedliche Dinge.
 
+Prüfe Reduktion getrennt für Übergang, laufenden Indikator und automatische Inhaltswechsel. Ein Framework kann einen Übergang abschalten, einen Spinner nur verlangsamen und eine automatische Folienfolge unverändert fortsetzen. Keine dieser Wirkungen aus dem Namen einer Präferenz ableiten. Ergänzte Pausen oder ruhige Alternativen als Anwendungsrezept kennzeichnen und gegen die laufende Probe prüfen.
+
 ## Prüfen, ohne Text aufzublähen
 
 Nutze die [Fachfragen ANM-01–17](references/animation-questions.md) als interne Abdeckungsprüfung: vorhandene Fundstelle, konkrete Lücke oder begründete Nichtanwendbarkeit. Sie sind keine sichtbare Gliederung und verlangen weder einen Absatz pro ID noch pro Rolle wiederholte Allgemeinregeln. Bedingte Themen nur bei tatsächlichem Bedarf vertiefen. Offene Entscheidungen zusammenführen; keine fehlenden Rezepte zur Vollständigkeit erfinden.

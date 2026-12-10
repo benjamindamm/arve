@@ -1,0 +1,72 @@
+/* Handbuchproben auf unverändertem Bootstrap-CSS. Lokale Rezepte sind beschriftet. */
+body { background:#fff; color:#212529; }
+.demo-frame { max-width:48rem; margin-inline:auto; }
+.demo-row { display:flex; flex-wrap:wrap; gap:.75rem; align-items:center; }
+.demo-frame > h2 { margin-bottom:1.5rem; }
+.demo-frame > h3 { margin-top:2rem; }
+.demo-frame p { overflow-wrap:anywhere; }
+.demo-frame .form-select { padding-inline-end:2.5rem; }
+.demo-frame a { text-underline-offset:.15em; }
+.demo-frame a:not(.btn):focus-visible, .workshop-nav a:focus-visible { outline:3px solid #0a58ca; outline-offset:3px; }
+.demo-frame [aria-disabled="true"] { opacity:.65; }
+.demo-frame .btn-link { min-height:2.5rem; }
+.shape-context { padding:1.5rem; background:#f8f9fa; }
+.shape-sample { position:relative; padding:1rem; min-height:10rem; background:#fff; }
+.sample-caption { display:block; font-size:.875rem; margin-bottom:1rem; color:#495057; }
+.shape-overlay-demo { position:relative; isolation:isolate; min-height:14rem; padding:1rem; background:#f8f9fa; overflow:hidden; }
+.shape-menu { position:absolute; inset-block-start:3.25rem; inset-inline-end:1rem; width:min(17rem,calc(100% - 2rem)); padding:1rem; }
+.demo-icon { width:1.25em; height:1.25em; vertical-align:-.2em; flex-shrink:0; }
+.icon-action { min-width:2.75rem; min-height:2.75rem; }
+.icon-comparison { display:flex; flex-wrap:wrap; gap:1.5rem; }
+.icon-comparison > span { display:flex; gap:.5rem; align-items:center; flex-wrap:wrap; }
+.icon-comparison small { color:#495057; }
+.motion-stage { border:1px solid #ced4da; border-radius:.375rem; padding:1rem; min-height:10rem; }
+.motion-target { padding:.75rem; margin-block-start:1rem; border-radius:.375rem; border:1px solid #6c757d; color:#212529; background:#f8f9fa; transform-origin:top; }
+.search-input { flex:1 1 12rem; min-width:0; }
+.workshop-nav { display:flex; flex-wrap:wrap; gap:1rem; margin-block-start:.75rem; }
+.workshop-nav [aria-current="page"] { font-weight:600; text-decoration-thickness:2px; }
+#workshop-nav-toggle { display:none; }
+#placeholder-card { min-height:9rem; }
+.carousel-control-prev-icon,.carousel-control-next-icon { filter:invert(1); }
+.scrollspy-demo { align-items:flex-start; }
+.scrollspy-demo > [data-bs-spy] { min-width:0; }
+@media(max-width:40rem) {
+ #root { padding:1rem!important; }
+ .shape-context { padding:1rem; }
+ .scrollspy-demo { flex-direction:column; }
+ #workshop-nav-toggle { display:inline-block; }
+ .workshop-nav { display:none; flex-direction:column; }
+ .workshop-nav.is-open { display:flex; }
+}
+@media(prefers-reduced-motion:reduce) {
+ /* Lokale Ergänzung: ruhige Verarbeitung statt nur verlangsamter Spinner. */
+ .spinner-border,.spinner-grow { animation:none!important; opacity:1; }
+ .motion-target { transition:none!important; animation:none!important; }
+}
+
+.tooltip { pointer-events:auto; }
+
+.state-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:1.5rem; }
+.state-grid figure { margin:0; padding:.25rem; }
+.state-grid figcaption { font-size:.875rem; margin-block-start:.75rem; }
+.illustrated-hover { background:var(--bs-btn-hover-bg); border-color:var(--bs-btn-hover-border-color); }
+.illustrated-focus { box-shadow:var(--bs-btn-focus-box-shadow); }
+.illustrated-active { background:var(--bs-btn-active-bg); border-color:var(--bs-btn-active-border-color); }
+
+.responsive-type-comparison,.form-layout-comparison { display:grid; grid-template-columns:minmax(0,1fr); gap:1.5rem; }
+.responsive-type-comparison figure,.form-layout-comparison figure { margin:0; min-width:0; }
+.responsive-type-comparison figcaption,.form-layout-comparison figcaption { font-size:.875rem; font-weight:600; margin-bottom:.75rem; }
+.type-application { border-top:1px solid #ced4da; padding-block:1rem; }
+.type-application p { hyphens:auto; overflow-wrap:break-word; }
+.type-application .fixed-title { font-size:2.5rem; line-height:1.2; font-weight:500; margin-bottom:.5rem; }
+.form-sketch-body { display:grid; gap:1.25rem; border:1px solid #ced4da; border-radius:.375rem; padding:1rem; max-width:40rem; }
+.form-sketch-body h3,.form-sketch-body p { margin:0; }
+.sketch-field { display:grid; align-content:start; gap:.375rem; min-width:0; }
+.sketch-field strong { font-size:.875rem; }
+.sketch-input { border:1px solid #adb5bd; border-radius:.375rem; padding:.5rem; background:#fff; color:#212529; overflow-wrap:anywhere; }
+.sketch-invalid { border-color:#dc3545; }
+.sketch-textarea { min-height:5rem; color:#6c757d; }
+.sketch-field-pair { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,2fr); gap:1rem; }
+.is-narrow .sketch-field-pair { grid-template-columns:minmax(0,1fr); }
+.sketch-action { justify-self:start; padding:.5rem .75rem; border-radius:.375rem; color:#fff; background:#0d6efd; }
+@media(min-width:60rem) { .responsive-type-comparison { grid-template-columns:repeat(2,minmax(0,1fr)); } }

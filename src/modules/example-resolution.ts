@@ -23,6 +23,11 @@ export function resolveExampleBlocks<T extends {content?: any[] | null}>(pages: 
   return pages.map(page => {
     if (!Array.isArray(page.content)) return page
     return {...page, content: page.content.map((block: any) => {
+      if (block.moduleState && block.moduleState !== 'enabled') {
+        if (block.blockType === 'extensionExample') return {...block, exampleState: block.moduleState, exampleRenderUrl: null}
+        if (block.blockType === 'externalEmbed') return {...block, embedState: block.moduleState}
+        return block
+      }
       if (block.blockType === 'extensionExample') {
         const resolution = resolvePackageBinding(packages, {packageId: block.packageId, packageVersion: block.packageVersion, entryId: block.entryId}, input.blocked)
         const loaded = packages.find(candidate => candidate.manifest.id === block.packageId && candidate.manifest.version === block.packageVersion)

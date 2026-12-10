@@ -11,7 +11,7 @@ Die Bridge ist ein lokaler **stdio-MCP-Server**, der einen laufenden Arve-HTTP-M
 | Nur statische Website, kein Server | `--base-url` (statischer Modus) |
 | Beides in einem Paket | `--remote-url` oder `--base-url`, nie beides |
 
-Die Bridge ist **kein** statischer Leser. Sie verbindet sich mit dem echten MCP-Server und leitet Tools, Resources und Prompts weiter.
+Die Bridge ist **kein** statischer Leser. Sie verbindet sich mit dem MCP-Server und leitet dessen unterstützte Tools, Resources und Prompts weiter. Nicht angebotene Funktionen werden nicht beworben.
 
 ## Installieren
 
@@ -45,7 +45,7 @@ Die Bridge läuft, bis der Client den stdio-Prozess beendet. Sie schreibt eine
 Statuszeile nach stderr:
 
 ```text
-Arve MCP: live bridge http://localhost:3010/mcp (tools, resources, prompts)
+Arve MCP: bridge 0.6.2; remote 0.6.2; http://localhost:3010/mcp; supported features
 ```
 
 ## Client-Konfiguration
@@ -89,8 +89,7 @@ Wichtig:
 ## IDE und Agent sind zwei Tool-Registries
 
 VS Code kann einen MCP-Server erkennen, während der Chat-Agent eine eigene
-Tool-Liste verwendet. Das ist die häufigste Ursache für „Server läuft, 16 Tools
-discovered, aber der Agent sieht keine Tools“.
+Tool-Liste verwendet. Das kann „Server läuft, Tools fehlen im Chat“ erklären, ist ohne Client-Log aber keine gesicherte Diagnose.
 
 Entscheidend ist die **App, in der der Agent läuft**, nicht das Fenster, in dem
 eine `mcp.json` offen ist:
@@ -197,10 +196,10 @@ Ergebnis:
 
 ## Tools-only für Copilot und ähnliche Clients
 
-Der Arve-Server bietet auch `resources` an. Manche Clients – insbesondere GitHub
-Copilot – erwarten für MCP-Server jedoch ein reines Tool-Profil und blenden den
-Server aus, sobald zusätzliche Capabilities beworben werden. BrowserOS neo ist
-ein Beispiel für einen tools-only-Server.
+Der Arve-Server bietet auch `resources` an. `--tools-only` ist ein optionales
+Kompatibilitätsprofil für Clients, die ausschliesslich Tools nutzen sollen.
+Fehlende Resource-Unterstützung bedeutet nicht, dass ein Client deshalb die
+Tools ablehnt. Der Modus ist keine nachgewiesene Lösung für Copilot-Probleme.
 
 Die Bridge kann deshalb nur Tools anbieten:
 
@@ -226,15 +225,18 @@ In diesem Modus:
 - bleiben alle 16 Arve-Tools verfügbar,
 - werden `resources` und `prompts` nicht weitergeleitet.
 
-Das ist der bevorzugte Modus für GitHub Copilot, wenn der Server zwar erkannt,
-aber nicht an den Agenten übergeben wird. Der normale Bridge-Modus bleibt für
-Clients sinnvoll, die Resources (z. B. die Farbvergleichs-App) nutzen können.
+Bevorzugt den HTTP-Endpunkt direkt verwenden, wenn der Client ihn unterstützt.
+Die Bridge ist für stdio-Clients gedacht. Der normale Modus erhält Resources
+(z. B. die Farbvergleichs-App); Tools-only behält dieselben Tooldefinitionen und
+Textantworten, bietet aber keine Resource-Aufrufe an.
 
 ## Was die Bridge weiterleitet
 
 - `tools/list` und `tools/call`
-- `resources/list` und `resources/read`, sofern der Server Resources anbietet
-- `prompts/list`, sofern der Server Prompts anbietet; sonst eine leere Liste
+- `resources/list`, `resources/templates/list` und `resources/read`, sofern angeboten
+- `prompts/list` und `prompts/get`, sofern angeboten
+- Listenänderungsbenachrichtigungen, wenn der Zielserver sie unterstützt
+- Abbruchsignale laufender Anfragen sowie Initialisierungsanweisungen
 
 Der Live-Server bietet derzeit 16 Tools. Die Bridge ist read-only; sie kann keine
 CMS-Inhalte ändern oder veröffentlichen.
@@ -245,10 +247,10 @@ CMS-Inhalte ändern oder veröffentlichen.
 2. Bridge bzw. MCP-Server im Client starten.
 3. Danach eine neue Chat-/Agent-Session öffnen.
 
-Viele Clients legen die Tool-Liste beim Start einer Session fest. Wird die Bridge
-erst danach gestartet oder der Container neu erstellt, sieht die laufende Session
-die Tools nicht mehr. Dann den MCP-Server neu starten und eine neue Session
-öffnen. Zusätzlich im Tool-Picker des Clients prüfen, ob `arve` aktiviert ist.
+Die Übernahme und Aktualisierung der Tools hängt vom Client ab. Nach Änderungen
+den MCP-Server und bei Bedarf die Chat-Sitzung neu starten. Im Tool-Picker prüfen,
+ob Arves einzelne Tools für diese Sitzung aktiviert sind. Das Lesen einer
+Konfigurationsdatei durch den Agenten beweist keine MCP-Verbindung.
 
 ## Prüfen
 
@@ -270,12 +272,28 @@ curl -s -o /dev/null -w '%{http_code}\n' \
 | --- | --- | --- |
 | `Connection refused` / `fetch failed` | Container nicht erreichbar | Container/Port prüfen; `initialize` mit `curl` testen |
 | `Unknown option: --remote-url` | Alte Paketversion | 0.6.1+ installieren |
-| `Method not found` bei `prompts/list` | Alte Bridge-Version | 0.6.1+ installieren |
-| Server läuft, Tools fehlen in der Session | Tool-Liste wurde beim Sessionstart eingefroren | Neue Session; MCP-Server vorher starten |
+| `Method not found` bei `prompts/list` | Keine Prompt-Capability angeboten oder veraltete Bridge | Initialisierung prüfen; nur beworbene Funktionen aufrufen |
+| Server läuft, Tools fehlen in der Session | Möglicherweise veralteter Tool-Cache oder Sitzungsfilter | Neue Session; MCP-Server vorher starten |
 | Log: `Stopped` nach dem Start | Bridge-Prozess wurde beendet | Container prüfen, MCP neu starten; direkte HTTP-Verbindung testen |
 | Nur ein Teil der Tools sichtbar | Tool-Picker/Agent-Modus begrenzt | Alle Arve-Tools einzeln aktivieren |
 | Server sichtbar und aktiviert, Agent findet trotzdem keine Tools | Nur der Server, nicht die einzelnen Tools aktiviert; oder andere MCP-Server verbrauchen das Tool-Budget | `arve` aufklappen und alle 16 Tools aktivieren; andere MCP-Server testweise deaktivieren; neue Session |
 | Doppelte oder fehlende Einträge | Konkurrierende Client-Konfigurationen | User-/Workspace-Konfiguration bereinigen |
+
+## Protokollnachweis
+
+`npm run check:mcp:protocol` prüft mit dem SDK die HTTP-Initialisierung, Tool-Erkennung,
+Aufrufe, Fehlerfälle und Origin-Prüfung sowie Bridge-Funktionen und Abbruchweitergabe.
+Es prüft keine Copilot-Sitzung. Servererreichbarkeit, `tools/list` und die Übergabe
+an das Chatmodell sind getrennte Nachweise. Unterschiedliche Remote- und
+Bridge-Versionen stehen ausdrücklich im Startlog.
+
+Die Implementierung nutzt den vorhandenen SDK-1.x-Vertrag (Streamable HTTP,
+JSON-Antworten, zustandslos). GET und DELETE liefern 405; Browser-Origins werden
+auf allen angebotenen Methoden geprüft. Der feste Toolkatalog bewirbt keine
+Listenänderungen. Die Einführung eines neuen Protokoll-/SDK-Majors erfolgt separat.
+
+Referenz: [MCP-Transport](https://modelcontextprotocol.io/specification/2025-11-25/basic/transports)
+und [Tools](https://modelcontextprotocol.io/specification/2025-11-25/server/tools).
 
 ## Grenzen
 

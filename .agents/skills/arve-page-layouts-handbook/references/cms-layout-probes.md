@@ -38,6 +38,8 @@ Der Block führt Sticky, eigene Scrollbereiche oder Navigation nicht aus.
 | `narrowGapRem` | Bereichsabstand der schmalen Anordnung |
 | `showNarrow` | Gegenüberstellung anzeigen; bei ungeklärtem Umbruch ausschalten |
 
+Der Block kennt nur eine Grenze der verfügbaren Inhaltsbreite. Viewport-Breakpoints oder mehrere Zwischenstufen lassen sich damit nicht unverändert behaupten. Entweder eine passende Inhaltsregel dokumentieren und als lokale Entscheidung kennzeichnen oder eine andere Probe verwenden.
+
 Die Masse sind relative Web-Werte. Native pt/dp benötigen ihren eigenen Bezug.
 Eine Main+Sidebar-Grenze darf den benötigten Platz aus Hauptinhalt, Sidebar und
 Trennung nicht unterschreiten. Spaltenzahl, Breiten und Umbruch nicht zur

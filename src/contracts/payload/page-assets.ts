@@ -1,7 +1,9 @@
 import {APIError, type CollectionBeforeChangeHook, type CollectionConfig, type Endpoint, type Field, type PayloadRequest} from 'payload'
-import {isAdministrator, relationID} from '../../access/permissions'
+import {hasSystemRole, isAdministrator, relationID} from '../../access/permissions'
 import {buildAssetSet, type AssetFileInput, type StoredAssetFile} from '../page-assets'
 import {componentManifest, componentManifestBytes, isContractField, validateFieldUploads, type ContractFieldKey} from '../structured-assets'
+import {assetSetBelongsToSystem} from '../asset-set-access'
+import {publishedModuleState} from '../../modules/publication-state'
 
 export const contractAssetStatuses = [
   {value: 'complete', label: 'Vollständige Contract-Struktur'},
@@ -29,7 +31,22 @@ export const ContractAssetSets: CollectionConfig = {
     delete: () => false,
   },
   indexes: [{fields: ['page', 'revision'], unique: true}],
+  hooks: {beforeChange:[async ({data,originalDoc,req}) => {
+    const existing = relationID(originalDoc?.designSystem)
+    if (existing !== undefined) {
+      if (data.designSystem != null && relationID(data.designSystem) !== existing) throw new APIError('Die Systemzuordnung eines Dateisatzes ist unveränderlich.',403)
+      data.designSystem = existing
+      return data
+    }
+    const source = relationID(data.page ?? originalDoc?.page)
+    const page = source ? await req.payload.findByID({collection:'pages',id:source,depth:0,draft:true,overrideAccess:true,disableErrors:true,req}) : undefined
+    const system = relationID(page?.designSystem)
+    if (system === undefined || data.designSystem != null && relationID(data.designSystem) !== system) throw new APIError('Ein neuer Dateisatz benötigt eine Ursprungsseite im zugeordneten System.',400)
+    data.designSystem = system
+    return data
+  }]},
   fields: [
+    {name:'designSystem',label:'Design-System',type:'relationship',relationTo:'design-systems',index:true,admin:{readOnly:true,description:'Dauerhafte Zuordnung, unabhängig von der Ursprungsseite.'}},
     {name: 'page', type: 'relationship', relationTo: 'pages', index: true, admin: {readOnly: true, description: 'Ursprungsseite des Uploads. Eine Seite kann denselben Satz nach dem Duplizieren weiterverwenden.'}},
     {name: 'component', type: 'text', required: true, index: true, admin: {readOnly: true}},
     {name: 'label', type: 'text', admin: {readOnly: true}},
@@ -59,9 +76,8 @@ export const pageContractAssetFields: Field[] = [
 ]
 
 /**
- * A page may only reference an existing, non-empty set. Assets are immutable,
- * so this check is sufficient for drafts and publications; the page version
- * carries the pin.
+ * A pin may be reused by a duplicate inside the same system, never to expose
+ * another system's draft files. Trusted imports create their own local sets.
  */
 export const validatePageContractAssets: CollectionBeforeChangeHook = async ({data, originalDoc, req}) => {
   const value = Object.hasOwn(data, 'contractAssets') ? data.contractAssets : originalDoc?.contractAssets
@@ -73,7 +89,18 @@ export const validatePageContractAssets: CollectionBeforeChangeHook = async ({da
   })
   if (!set) throw new APIError('Der verknüpfte Contract-Dateisatz ist nicht verfügbar.', 400)
   if (!Array.isArray(set.files) || !set.files.length) throw new APIError('Der verknüpfte Contract-Dateisatz enthält keine Dateien.', 400)
+  const system = relationID(data.designSystem ?? originalDoc?.designSystem)
+  if (system === undefined || !await assetSetBelongsToSystem(req.payload, set, system, req)) {
+    throw new APIError('Contract-Dateisätze müssen aus demselben Design-System stammen. Für ein anderes System die Dateien kopieren oder importieren.', 403)
+  }
+  if (req.user && !hasSystemRole(req.user, system, 'author')) throw new APIError('Keine Berechtigung für diesen Contract-Dateisatz.', 403)
+  if (id !== relationID(originalDoc?.contractAssets) && !(req.context as any)?.arveModuleMigration && !(req.context as any)?.arveReferenceSeed) await requireContractModule(req,system)
   return data
+}
+
+async function requireContractModule(req: PayloadRequest, system: number) {
+  const state = await publishedModuleState(req.payload,system)
+  if (state.modules.find(module => module.moduleId === 'arve.ui-contracts')?.state !== 'enabled') throw new APIError('UI Contracts ist für dieses System nicht aktiv.',403)
 }
 
 function requireAdministrator(req: PayloadRequest) {
@@ -147,6 +174,7 @@ export const contractAssetUpload: Endpoint = {
     requireAdministrator(req)
     const page = await loadComponentPage(req, pageFromQuery(req))
     const request = req as PayloadRequest & {formData?: () => Promise<FormData>}
+    await requireContractModule(req,relationID(page.designSystem)!)
     if (typeof request.formData !== 'function') throw new APIError('Der Upload konnte nicht gelesen werden.', 400)
     const form = await request.formData()
     const uploaded = form.getAll('files').filter((value): value is File => typeof value === 'object' && value !== null && 'arrayBuffer' in value)

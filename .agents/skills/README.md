@@ -16,6 +16,7 @@ Die [Autoren-Skills](./) helfen, ein eigenes Design-System inhaltlich auszuarbei
 | Inhaltsanordnung innerhalb von Abschnitten und Cards | [arve-content-layouts-handbook](./arve-content-layouts-handbook/SKILL.md) |
 | Datenvisualisierung, semantische Chart-Archetypen und Paletten | [arve-data-visualization-handbook](./arve-data-visualization-handbook/SKILL.md) |
 | UX-Patterns, etwa Formulare und Validierung | [arve-pattern-handbook](./arve-pattern-handbook/SKILL.md) |
+| Laden und Fortschritt: Bereich, Platzstabilität und Bedienbarkeit | [arve-loading-handbook](./arve-loading-handbook/SKILL.md) |
 
 Für die Arbeit mit vorhandenen Komponenten-Contracts gibt es ergänzend [arve-ui-contracts](./arve-ui-contracts/SKILL.md).
 

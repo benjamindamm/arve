@@ -4,13 +4,16 @@ import {transactionLock} from './transaction-lock'
 import {createHash} from 'node:crypto'
 import {APIError,type CollectionBeforeOperationHook,type CollectionBeforeChangeHook,type CollectionAfterChangeHook,type GroupField} from 'payload'
 import {hasSystemRole,componentSystem,relationID,isAdministrator,systemIDs} from './permissions'
-const fields={pages:['title','designSystem','parent','system','slug','pageType','structureRole','chapterRole','pathMode','authoringSkillMode','authoringSkill','catalogue','presentation','searchMetadata','template','order','summary','externalLinks','homeTemplate','editorialNote','editorialOwner','component','contract','demo','content'],implementations:['name','componentPage','platform','releaseStatus','packageName','packageVersion','owner','contexts','contract','verification'],'system-module-configurations':['designSystem','modules']}
+const fields={pages:['title','designSystem','parent','system','slug','pageType','structureRole','chapterRole','pathMode','authoringSkillMode','authoringSkill','catalogue','presentation','searchMetadata','template','order','summary','externalLinks','homeTemplate','editorialNote','editorialOwner','component','contract','contractAssets','demo','content'],implementations:['name','componentPage','platform','releaseStatus','packageName','packageVersion','owner','contexts','contract','verification'],'system-module-configurations':['designSystem','modules']}
 function canonical(value:any):any{
  if(Array.isArray(value))return value.map(canonical)
  if(value&&typeof value==='object')return Object.fromEntries(Object.keys(value).sort().filter(k=>k!=='blockId'&&value[k]!=null).map(k=>[k,canonical(value[k])]))
  return value??null
 }
-export function contentHash(collection:'pages'|'implementations'|'system-module-configurations',data:any){return createHash('sha256').update(JSON.stringify(canonical(Object.fromEntries(fields[collection].map(k=>[k,k==='externalLinks'&&!data[k]?.length?undefined:['designSystem','parent','componentPage'].includes(k)?relationID(data[k]):k==='homeTemplate'?mapHomeTargets(data[k],relationID):data[k]]))))).digest('hex')}
+export function contentHash(collection:'pages'|'implementations'|'system-module-configurations',data:any){
+ const keys=fields[collection]
+ return createHash('sha256').update(JSON.stringify(canonical(Object.fromEntries(keys.map(k=>[k,k==='externalLinks'&&!data[k]?.length?undefined:['designSystem','parent','componentPage','contractAssets'].includes(k)?relationID(data[k]):k==='homeTemplate'?mapHomeTargets(data[k],relationID):data[k]]))))).digest('hex')
+}
 export const publicationField:GroupField={name:'publication',label:'Freigabe dieser Fassung',type:'group',access:{read:async({req,doc})=>{if(!req.user)return false;if(isAdministrator(req.user))return true;if(!doc)return systemIDs(req.user,'author').length>0;return hasSystemRole(req.user,doc.designSystem??await componentSystem(req,doc.componentPage),'author')}},admin:{position:'sidebar',readOnly:true,description:'Änderungen zuerst als Entwurf speichern, dann zur Prüfung geben. Ein Herausgeber setzt „Geprüft“ und speichert den Entwurf, bevor er ihn veröffentlicht.'},fields:[
  {name:'contentHash',type:'text',label:'Inhalts-Hash'},
  {name:'reviewedHash',type:'text',label:'Freigegebener Inhalts-Hash'},
@@ -30,7 +33,7 @@ export const capturePublicationIntent:CollectionBeforeOperationHook=async({args,
   }
   if(a.req.user&&operation==='update'&&!id)throw new APIError('Bitte jedes Dokument einzeln speichern.',400)
   if(id)await transactionLock(a.req,a.collection.config.slug==='pages'?198735:a.collection.config.slug==='system-module-configurations'?198737:198736,Number(id))
-  a.req.context[intentKey(a.collection.config.slug,id)]={draft:a.draft===true,operation}
+  a.req.context[intentKey(a.collection.config.slug,id)]={draft:a.draft===true,operation,reviewRequested:operation!=='restoreVersion'&&Object.hasOwn(a.data??{},'editorialStatus')&&a.data.editorialStatus==='checked'}
  }
  return args
 }
@@ -54,8 +57,13 @@ export const enforcePublication:CollectionBeforeChangeHook=async({data,originalD
  let state=data[stateField]??originalDoc?.[stateField]??'draft'
  if(changed){state=['clarify','review'].includes(state)?state:'draft';metadata.reviewedHash=null;metadata.reviewedBy=null;metadata.reviewedAt=null;metadata.publishedBy=null;metadata.publishedAt=null}
  else if(state==='checked'&&(originalDoc?.[stateField]!=='checked'||metadata.reviewedHash!==hash)){
-  if(!publisher)throw new APIError('Nur Herausgeber dürfen eine Fassung freigeben.',403)
-  metadata.reviewedHash=hash;metadata.reviewedBy=req.user.email??String(req.user.id);metadata.reviewedAt=new Date().toISOString()
+  const staleReview = originalDoc?.editorialStatus === 'checked' && originalDoc?.publication?.reviewedHash !== contentHash(kind,originalDoc)
+  if (intent?.reviewRequested && !staleReview) {
+   if(!publisher)throw new APIError('Nur Herausgeber dürfen eine Fassung freigeben.',403)
+   metadata.reviewedHash=hash;metadata.reviewedBy=req.user.email??String(req.user.id);metadata.reviewedAt=new Date().toISOString()
+  } else {
+   state='draft';metadata.reviewedHash=null;metadata.reviewedBy=null;metadata.reviewedAt=null;metadata.publishedBy=null;metadata.publishedAt=null
+  }
  }
  if(!publisher&&state==='checked'&&originalDoc?.[stateField]!=='checked')throw new APIError('Nur Herausgeber dürfen eine Fassung freigeben.',403)
  const publishing=data._status==='published'||(!intent?.draft&&data._status==null&&originalDoc?._status==='published')

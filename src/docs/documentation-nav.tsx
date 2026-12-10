@@ -46,7 +46,8 @@ function quickEntries(tree: Entry[], current?: string): Entry[] {
 export function DocumentationNav({ system, tree, current, guidance=[] }: { system: string; tree: Entry[]; current?: string; guidance?: Pick<GlobalGuidanceEntry,'id'|'slug'|'title'>[] }) {
   const home = '/systems/' + encodeURIComponent(system)
   const links = <><Link href={home} aria-current={home === current ? 'page' : undefined}>Übersicht</Link>
-    <Branch entries={tree} current={current} /></>
+    <Branch entries={tree} current={current} />
+    {!!guidance.length&&<div className="handbook-dialog-guidance"><p>Arbeitshilfen aus Arve</p><ul>{guidance.map(entry=><li key={entry.id}><Link href={guidancePath(entry)}>{entry.title}</Link></li>)}</ul></div>}</>
   const chapters: { path: string; title: string; context: string; summary?: string; editorial?: Editorial }[] = []
   function collect(entries: Entry[], context = 'Handbuch') {
     entries.forEach(entry => { chapters.push({ path: entry.path, title: entry.title, context, summary: entry.summary, editorial: entry.editorial }); collect(entry.children ?? [], context === 'Handbuch' ? entry.title : context + ' / ' + entry.title) })

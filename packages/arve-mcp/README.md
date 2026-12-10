@@ -4,7 +4,7 @@ Read a published Arve UX handbook through MCP — either from a **static website
 
 Arve and this package share one version and one `arve-vX.Y.Z` release. See the [release guide](../../docs/releases.md). The examples below use the shared Arve release `0.6.2`.
 
-Client configs differ (`mcpServers` vs `servers`), and many clients snapshot the tool list at session start. See [Die Arve-MCP-Bridge nutzen](../../docs/mcp/bridge.md) for the bridge, start order and troubleshooting.
+Client configs differ (`mcpServers` vs `servers`), and tool activation/caching is client-specific. See [Die Arve-MCP-Bridge nutzen](../../docs/mcp/bridge.md) for the bridge, start order and troubleshooting.
 
 ## Two modes
 
@@ -69,7 +69,7 @@ ARVE_MCP_URL=http://localhost:3010/mcp arve-mcp
 
 Live mode is included in the package and the source build (`npm run build:mcp`). It reads the current published state; it does not use a pinned static release and is not offline-capable. Arve must be reachable at the configured URL.
 
-For clients that only handle tools (for example GitHub Copilot), add `--tools-only`:
+To intentionally expose tools without resources/prompts, add `--tools-only`. This optional compatibility profile is not a verified fix for Copilot tool discovery:
 
 ```json
 {

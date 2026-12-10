@@ -29,18 +29,18 @@ test('both reference systems: import, idempotence, bindings, categories, guidanc
   const payload = await open('both')
   try {
     const first = await bootstrap(payload, snapshot, true)
-    assert.equal(first.pages.create, 168)
+    assert.equal(first.pages.create, 170)
     const second = await bootstrap(payload, snapshot, true)
     assert.equal(second.pages.create, 0)
-    assert.equal(second.pages.unchanged, 168)
+    assert.equal(second.pages.unchanged, 170)
 
     const systems = (await payload.find({collection: 'design-systems', pagination: false, depth: 0})).docs
     assert.deepEqual(systems.map((system: any) => system.slug).sort(), ['bootstrap', 'shadcn'])
     const shadcnSystem = systems.find((system: any) => system.slug === 'shadcn')!
     const bootstrapSystem = systems.find((system: any) => system.slug === 'bootstrap')!
-    assert.equal(await count(payload, 'pages', {and: [{designSystem: {equals: shadcnSystem.id}}, {_status: {equals: 'published'}}]}), 118)
-    assert.equal(await count(payload, 'pages', {and: [{designSystem: {equals: bootstrapSystem.id}}, {_status: {equals: 'draft'}}]}), 50)
-    assert.equal(await count(payload, 'pages', {and: [{designSystem: {equals: bootstrapSystem.id}}, {_status: {equals: 'published'}}]}), 0)
+    assert.equal(await count(payload, 'pages', {and: [{designSystem: {equals: shadcnSystem.id}}, {_status: {equals: 'published'}}]}), 119)
+    assert.equal(await count(payload, 'pages', {and: [{designSystem: {equals: bootstrapSystem.id}}, {_status: {equals: 'draft'}}]}), 0)
+    assert.equal(await count(payload, 'pages', {and: [{designSystem: {equals: bootstrapSystem.id}}, {_status: {equals: 'published'}}]}), 51)
     assert.deepEqual(shadcnSystem.guidance, shadcn.system.guidance)
     assert.deepEqual(bootstrapSystem.guidance, bootstrapSeed.system.guidance)
 
@@ -49,7 +49,8 @@ test('both reference systems: import, idempotence, bindings, categories, guidanc
     assert.equal(button._status, 'published')
     const bootstrapButton = (await payload.find({collection: 'pages', where: {slug: {equals: 'bootstrap-button'}}, depth: 1, limit: 1})).docs[0] as any
     assert.equal(bootstrapButton.catalogue.category.key, 'write')
-    assert.equal(bootstrapButton._status, 'draft')
+    assert.equal(bootstrapButton._status, 'published')
+    assert.equal(bootstrapButton.editorialStatus, 'review')
     const chapter = (await payload.find({collection: 'pages', where: {slug: {equals: 'shadcn-komponenten'}}, depth: 0, limit: 1})).docs[0] as any
     assert.equal(chapter.chapterRole, 'component')
     const implementation = (await payload.find({collection: 'implementations', pagination: false, depth: 0})).docs[0] as any
@@ -150,17 +151,19 @@ test('both reference systems: import, idempotence, bindings, categories, guidanc
   }
 })
 
-test('only bootstrap: 50 drafts, nothing published, capture reimports skills and guidance', async () => {
+test('explicit draft-only bootstrap: 51 drafts remain unpublished through capture and reimport', async () => {
   const payload = await open('bootstrap')
   try {
-    const result = await bootstrap(payload, snapshot, true, {systems: ['bootstrap']})
-    assert.equal(result.pages.create, 50)
+    const drafts = structuredClone(snapshot)
+    for (const page of drafts.systems.find((seed: any) => seed.system.slug === 'bootstrap').pages) page._status = 'draft'
+    const result = await bootstrap(payload, drafts, true, {systems: ['bootstrap']})
+    assert.equal(result.pages.create, 51)
     const systems = (await payload.find({collection: 'design-systems', pagination: false, depth: 0})).docs
     assert.deepEqual(systems.map((system: any) => system.slug), ['bootstrap'])
-    assert.equal(await count(payload, 'pages', {_status: {equals: 'draft'}}), 50)
+    assert.equal(await count(payload, 'pages', {_status: {equals: 'draft'}}), 51)
     assert.equal(await count(payload, 'pages', {_status: {equals: 'published'}}), 0)
     const {snapshot: captured} = await captureHandbookSnapshot(payload, {allowlist: ['bootstrap'], sourceCommit: 'f'.repeat(40), capturedAt: '2026-01-03T00:00:00.000Z'})
-    assert.equal(captured.systems[0].pages.length, 50)
+    assert.equal(captured.systems[0].pages.length, 51)
     assert.equal(captured.systems[0].pages.every((page: any) => page._status === 'draft'), true)
     assert.deepEqual(captured.systems[0].system.guidance, bootstrapSeed.system.guidance)
     const again = await bootstrap(payload, captured, true)
@@ -170,12 +173,12 @@ test('only bootstrap: 50 drafts, nothing published, capture reimports skills and
   }
 })
 
-test('only shadcn imports 118 published pages; format 1 reads through the same seed view', async () => {
+test('only shadcn imports 119 published pages; format 1 reads through the same seed view', async () => {
   const payload = await open('shadcn')
   try {
     const result = await bootstrap(payload, snapshot, true, {systems: ['shadcn']})
-    assert.equal(result.pages.create, 118)
-    assert.equal(await count(payload, 'pages', {_status: {equals: 'published'}}), 118)
+    assert.equal(result.pages.create, 119)
+    assert.equal(await count(payload, 'pages', {_status: {equals: 'published'}}), 119)
     assert.equal(await count(payload, 'pages', {_status: {equals: 'draft'}}), 0)
   } finally {
     await payload.destroy()
@@ -183,7 +186,7 @@ test('only shadcn imports 118 published pages; format 1 reads through the same s
   const formatOne = {format: 1, sourceCommit: snapshot.sourceCommit, capturedAt: snapshot.capturedAt, contractRevision: shadcn.contractRevision, system: shadcn.system, pages: shadcn.pages, implementations: shadcn.implementations, media: []}
   const normalized = seedSystems(formatOne)
   assert.equal(normalized.length, 1)
-  assert.equal(normalized[0].pages.length, 118)
+  assert.equal(normalized[0].pages.length, 119)
   assert.equal(normalized[0].pages[0].template.notes, '')
   assert.equal(normalized[0].system.guidance.length, shadcn.system.guidance.length)
 })

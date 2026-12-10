@@ -55,6 +55,8 @@ Grenzfälle nach Aufgabe wählen: lange Sidebar, mehrzeilige Titel, viele Cards,
 
 Führe die PGL-IDs mit Anwendbarkeit, Antwort/Fundstelle oder Lücke, Herkunft, fachlichem Stand und tatsächlichem Nachweis. Die Autorenmatrix ist keine vorgeschriebene Seitenstruktur. Offene Werte, fehlende Plattformentscheidung und fehlender Prüfnachweis sind unterschiedliche Lücken.
 
+Gleiche Zahlen, Bezugsgrösse und Zwischenstufen zwischen Text und Grafik ab. Ein Viewport-Breakpoint darf nicht als Inhaltsbreite erscheinen; ein Zwei-Zustands-Schema belegt keine zusätzliche mittlere Stufe. Zeigt ein Schema die behandelte Entscheidung nicht, die betroffenen Elemente konkret darstellen: Bei Feldanordnungen etwa Feldpaar, Hilfe und Abschluss statt einer Textliste im Hauptbereich. Passt der vorhandene Baustein nicht, eine geeignetere Darstellung wählen oder die Grenze offen benennen.
+
 Vollziehe einen begrenzten Entwurf mit der Anleitung nach: passende Anordnung wählen, Regionen zuordnen, Reihenfolge bei weniger Platz festlegen und einen relevanten Grenzfall behandeln. Ist eine Entscheidung nur durch stillschweigend erfundene Regeln möglich, fehlt eine Antwort. Berichte nur tatsächlich ausgeführte Prüfungen; keine allgemeine Freigabe aus einer Desktop- und einer Mobilgrafik.
 
 Nach einer Anwendung oder einem Review prüfen, ob eine Erkenntnis auch den Skill oder seine Fragen präzisieren muss. Übertragbare Entscheidungskriterien in die Anleitung übernehmen; konkrete Beispielwerte und lokale Korrekturen im Anwendungsprotokoll halten. Eine einzelne Umsetzung nicht zur universellen Pflicht erheben.

@@ -17,7 +17,7 @@ Usage:
 Environment: ARVE_BASE_URL or ARVE_MCP_URL.
 Static mode reads arve-data/current.json from a static site; it is offline and pinned to a release.
 Live mode bridges stdio to a running Arve HTTP MCP endpoint; it reads the current published state.
---tools-only hides resources/prompts for clients that only handle tools (for example GitHub Copilot).
+--tools-only hides resources/prompts as an optional compatibility profile.
 Use exactly one mode. Read-only; no CMS editing.
 `);process.exit(0)
 }

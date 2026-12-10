@@ -28,7 +28,11 @@ Bei fehlender Antwort ist eine Übermittlung weder sicher gescheitert noch best�
 
 Für Formulare lies zusätzlich [Formularfragen](references/forms.md). Für eingebettete UI in Agentendialogen lies die [Interaktionsfragen](references/agent-interaction.md). Andere Patterns erhalten nur die für ihren Fall erforderliche Vertiefung. Ein Formularthema muss nicht jeden Such-, Berechtigungs- oder Offlinefall behandeln.
 
+Für eine eigene Seite zu Ladeabläufen nutze den [Autoren-Skill Laden und Fortschritt](../arve-loading-handbook/SKILL.md). Er vertieft Ladebereich, passende Anzeige, Platzstabilität und erlaubte Interaktionen, ohne die Komponentenseiten zu duplizieren. Eine beiläufige Laderückmeldung in einem anderen Pattern benötigt nicht automatisch das gesamte Vertiefungsthema.
+
 ## Darstellung und Übernahme
+
+Gib den Abschnitten unterschiedliche Aufgaben: Aufgabe nennt Ziel und Abschluss, Einsatz die Auswahlentscheidung, Ablauf die konkreten Schritte und Komponenten, Zustände die abweichenden Folgen, Barrierefreiheit die Erreichbarkeit und Prüfpunkte. Derselbe Einstieg gehört nicht in jeden Abschnitt. Bei einer Frameworkreferenz ausdrücklich trennen, welche Bausteine die Bibliothek liefert und welche Ablaufentscheidung das Handbuch beziehungsweise die Anwendung ergänzt. Eine Quellendokumentation für Felder belegt keine Such-, Speicher- oder Wiederholungslogik.
 
 Zeige früh einen verständlichen Ablauf mit Beispielinhalt, kurzen Beschriftungen und einer echten Entscheidung oder Korrektur. Eine Legende oder Zustandsliste ersetzt den Ablauf nicht. Interaktive Beispiele sind hilfreich, aber keine Pflicht: statische Vergleiche können genügen, wenn Auslöser und Folge sichtbar werden. Simulationen klar als solche kennzeichnen; Bedienelemente sollen entsprechend ihrem Erscheinungsbild funktionieren oder erkennbar nur abgebildet sein.
 

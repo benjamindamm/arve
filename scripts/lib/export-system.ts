@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict'
 import {mapHomeTargets} from '../../src/docs/system-home-template'
 import {BootstrapFormatError,validateBootstrap,type Snapshot3} from './bootstrap-format'
+import {assetSetBelongsToSystem} from '../../src/contracts/asset-set-access'
 
 const clean=(v:any):any=>Array.isArray(v)?v.map(clean):v&&typeof v==='object'?Object.fromEntries(Object.entries(v).filter(([key,value])=>!['id','createdAt','updatedAt'].includes(key)&&value!=null).map(([key,value])=>[key,clean(value)])):v
 const pick=(v:any,fields:string[])=>clean(Object.fromEntries(fields.filter(key=>v[key]!=null).map(key=>[key,v[key]])))
@@ -24,7 +25,7 @@ export async function exportSystem(payload:any,identity:string|number,state:'lat
     const {docs:pages}=await payload.find({collection:'pages',where:{and:[{designSystem:{equals:system.id}},...(!draft?[{_status:{equals:'published'}}]:[])]},draft,depth:0,pagination:false,sort:'slug',req})
     assert(pages.length,'No pages in the selected export state.')
     const assetSets=new Map<number,any>()
-    for(const page of pages){const setID=id(page.contractAssets);if(typeof setID==='number'&&!assetSets.has(setID)){const set=await payload.findByID({collection:'contract-asset-sets',id:setID,depth:0,overrideAccess:true,disableErrors:true,req});assert(set,'Contract asset set unavailable for page '+page.slug);assetSets.set(setID,set)}}
+    for(const page of pages){const setID=id(page.contractAssets);if(typeof setID==='number'&&!assetSets.has(setID)){const set=await payload.findByID({collection:'contract-asset-sets',id:setID,depth:0,overrideAccess:true,disableErrors:true,req});assert(set,'Contract asset set unavailable for page '+page.slug);assert(await assetSetBelongsToSystem(payload,set,system.id,req),'Contract asset set belongs to another system or has no valid origin: '+page.slug);assetSets.set(setID,set)}}
     const byID=new Map(pages.map((page:any)=>[page.id,page.slug]))
     const resolve=(value:any)=>{const slug=byID.get(id(value));assert(slug,'A referenced page is missing from the selected export state.');return slug}
     assert(system.home,'Choose a home page for this system before exporting.')

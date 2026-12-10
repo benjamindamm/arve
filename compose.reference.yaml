@@ -42,6 +42,14 @@ services:
       ARVE_EXAMPLE_FRAME_ANCESTOR: ${ARVE_REFERENCE_ORIGIN:-http://127.0.0.1:3010}
     ports:
       - '127.0.0.1:3023:80'
+  loading-examples:
+    build: ./examples/loading-patterns
+    init: true
+    environment:
+      ARVE_EXAMPLE_VERSION: 1.0.0
+      ARVE_EXAMPLE_FRAME_ANCESTOR: ${ARVE_REFERENCE_ORIGIN:-http://127.0.0.1:3010}
+    ports:
+      - '127.0.0.1:3025:80'
   postgres:
     image: postgres:16-alpine
     restart: unless-stopped

@@ -19,10 +19,10 @@ try{
  await p.update({collection:'system-module-configurations',id:config.id,data:{editorialStatus:'checked'},...call(publisher,{draft:true})})
  await p.update({collection:'system-module-configurations',id:config.id,data:{_status:'published'},...call(publisher)})
  const snapshot:any=await exportSystem(p,'portable-a','published')
- assert.equal(snapshot.format,2)
- assert.equal(snapshot.moduleConfiguration.published,true)
- assert(snapshot.moduleConfiguration.revision,'Published revision required')
- assert.deepEqual(snapshot.moduleConfiguration.modules,[{moduleId:'arve.color-specimens',moduleVersion:'0.3.0',moduleApiVersion:1,enabled:true}])
+ assert.equal(snapshot.format,3)
+ assert.equal(snapshot.systems[0].moduleConfiguration.published,true)
+ assert(snapshot.systems[0].moduleConfiguration.revision,'Published revision required')
+ assert.deepEqual(snapshot.systems[0].moduleConfiguration.modules,[{moduleId:'arve.color-specimens',moduleVersion:'0.3.0',moduleApiVersion:1,enabled:true}])
  const preparedCopy=prepareTemplate(snapshot,'portable-b','Portable B')
  const report=await importTemplate(p,preparedCopy,true)
  assert.equal(report.status,'draft')
@@ -33,13 +33,13 @@ try{
  assert.equal(imported.docs[0].modules[0].moduleId,'arve.color-specimens')
  assert.equal(imported.docs[0].publication?.publishedAt??null,null,'Import must not fabricate a publication')
  const unknownCopy=structuredClone(snapshot)
- unknownCopy.moduleConfiguration.modules=[{moduleId:'com.acme.unknown-examples',moduleVersion:'1.0.0',moduleApiVersion:1,enabled:true}]
+ unknownCopy.systems[0].moduleConfiguration.modules=[{moduleId:'com.acme.unknown-examples',moduleVersion:'1.0.0',moduleApiVersion:1,enabled:true}]
  const preparedUnknown=prepareTemplate(unknownCopy,'portable-c','Portable C')
  await importTemplate(p,preparedUnknown,true)
  const c=await p.find({collection:'design-systems',where:{slug:{equals:'portable-c'}},limit:1})
  const importedUnknown=await p.find({collection:'system-module-configurations',where:{designSystem:{equals:c.docs[0].id}},draft:true,pagination:false,overrideAccess:true})
  assert.equal(importedUnknown.docs[0].modules[0].moduleId,'com.acme.unknown-examples','Unavailable bindings stay stored for later resolution')
- console.log(JSON.stringify({status:'PASS',scope:'isolated Postgres schema',format2:true,publishedSection:true,importAsDraft:true,noFabricatedPublication:true,unavailableBindingsPreserved:true}))
+ console.log(JSON.stringify({status:'PASS',scope:'isolated Postgres schema',format3:true,publishedSection:true,importAsDraft:true,noFabricatedPublication:true,unavailableBindingsPreserved:true}))
 }finally{
  if(p)await p.destroy()
  const c=new pg.Client({connectionString:uri});await c.connect();try{await c.query('DROP SCHEMA IF EXISTS "'+schema+'" CASCADE')}finally{await c.end()}

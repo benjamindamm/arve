@@ -16,6 +16,18 @@ export type PublishedModuleState = {
   modules: PublishedModuleResolution[]
 }
 
+/** Portable exports carry configuration; older captured snapshots may carry the resolved state. */
+export function snapshotModuleState(seed: {moduleConfiguration?: {published: boolean; revision: string | null; modules: ModuleBinding[]}; moduleState?: PublishedModuleState}): PublishedModuleState {
+  if (!seed.moduleConfiguration && seed.moduleState) return seed.moduleState
+  const configuration = seed.moduleConfiguration
+  return {
+    configurationPublished: configuration?.published === true,
+    revision: configuration?.published ? configuration.revision : null,
+    modules: resolveModules({registry: arveRegistry, configurationPublished: configuration?.published === true, bindings: configuration?.modules ?? []})
+      .map(({moduleId,state,reason,binding}) => ({moduleId,state,reason,...(binding ? {moduleVersion:binding.moduleVersion,moduleApiVersion:binding.moduleApiVersion} : {})})),
+  }
+}
+
 /** Shared published resolution for portal, search, MCP and exports. */
 export async function publishedModuleState(payload: Payload, system: number | string): Promise<PublishedModuleState> {
   const configs = await payload.find({collection: 'system-module-configurations' as any, where: {and: [{designSystem: {equals: system}}, {_status: {equals: 'published'}}]}, draft: false, limit: 1, depth: 0, overrideAccess: true})

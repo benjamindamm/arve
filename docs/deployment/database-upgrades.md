@@ -46,3 +46,15 @@ Externe Quellen gehören zur Seitenversion und werden erst nach Veröffentlichun
 Einrichtung, Umgebungswerte und Ausführen der Skripte im Container stehen in der [Docker-Anleitung](docker.md). Der Containerstart selbst führt keine dieser Erweiterungen an einer bestehenden Datenbank aus.
 
 [Zur Redaktion](../operations.md)
+
+## Contract-Dateisätze und Freigabe
+
+Die Dateisatzbindung `contractAssets` gehört zum Seiten-Freigabehash. Ein Wechsel verlangt Entwurf, Prüfung und erneute Veröffentlichung. Bereits veröffentlichte Seiten bleiben lesbar; bei einer alten, noch nicht auf die Dateisatzbindung bezogenen Freigabe den tatsächlichen Dateisatz vor der nächsten Veröffentlichung erneut prüfen. Keine automatischen Freigaben oder direkten Hash-Umschreibungen als Ersatz dafür verwenden. Bereits gespeicherte fremde oder nicht mehr zuordenbare Dateisätze werden auch beim öffentlichen Lesen und beim Export zurückgewiesen. Die Dateien bleiben in der Datenbank erhalten und können von Administratoren geprüft und auf der richtigen Seite neu hochgeladen werden. Dateisätze dürfen innerhalb desselben Systems von duplizierten Seiten wiederverwendet werden; für andere Systeme werden sie über den geprüften Import kopiert.
+
+## Dauerhafte Systemzuordnung der Contract-Dateisätze
+
+Vor dem Start der aktualisierten Anwendung an einer bestehenden Datenbank `npm run db:contract-asset-sets` als Vorschau ausführen, Bericht prüfen und mit `npm run db:contract-asset-sets -- --apply` anwenden. Der Befehl ergänzt jetzt auch `design_system_id` an den Dateisätzen und übernimmt die Zuordnung ausschliesslich aus vorhandenen Ursprungsseiten. Er ist wiederholbar und ändert weder Dateien noch Seiten oder Freigaben.
+
+`unassignedAssetSets` meldet Altdateien ohne belegbare Ursprungsseite. Deren System wird nicht aus möglicherweise fehlerhaften Verknüpfungen geraten. Administratoren prüfen diese Fälle und laden die Dateien gegebenenfalls auf der richtigen Seite neu hoch. Zugeordnete Dateisätze bleiben nach dem Löschen ihrer Ursprungsseite in gültigen Kopien lesbar. Neue Installationen erhalten die Spalte bereits aus der Schema-Baseline.
+
+Alte Freigabehashes werden beim Speichern nicht automatisch auf das neue Format gesetzt: zuerst einen Entwurf speichern, dann ausdrücklich „Geprüft“ setzen und veröffentlichen.

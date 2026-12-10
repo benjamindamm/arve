@@ -54,8 +54,8 @@ Die Werte stehen in `.env.docker`. Diese Datei gehört nicht ins Repository oder
 | `ARVE_REFERENCE_SYSTEMS` | Referenzsysteme beim Erststart: `none`, `shadcn`, `bootstrap`, `both` oder kommagetrennte Kennungen | `both` im Beispiel; ohne Wert gilt die historische Umschaltung |
 | `ARVE_BOOTSTRAP_REFERENCE` | Historische Umschaltung, nur wenn `ARVE_REFERENCE_SYSTEMS` leer ist: `0` deaktiviert die Referenz | `1` |
 | `ARVE_EXTENSION_PACKAGES` | Doppelpunktgetrennte, read-only gemountete Verzeichnisse für externe Beispielpakete | leer |
-| `ARVE_EXAMPLE_PUBLIC_BASE` | Öffentlicher Basispfad vorab gebauter Beispiele, z. B. `/examples` oder eine HTTPS-Origin | leer |
-| `ARVE_STATIC_EXAMPLES_DIRECTORY` | Host-Verzeichnis mit `.runtime/examples`; wird nach `/app/public/examples` gemountet | `./.runtime/examples` |
+| `ARVE_EXAMPLE_PUBLIC_BASE` | Absolute HTTPS-Basis vorab gebauter Beispiele auf einer getrennten Origin; lokal z. B. `http://127.0.0.1:3024/examples` | leer |
+| `ARVE_STATIC_EXAMPLES_DIRECTORY` | Host-Verzeichnis mit `.runtime/examples`; wird im getrennten Static-Host gemountet | `./.runtime/examples` |
 | `ARVE_EXTENSION_PACKAGES_DIRECTORY` | Host-Verzeichnis mit den Paketmanifesten | `./extension-packages` |
 
 Einzelwerte werden für die Verbindungsadresse korrekt kodiert, auch wenn das Passwort Sonderzeichen enthält. Eine selbst gesetzte `DATABASE_URI` muss bereits korrekt URL-kodiert sein und kann beispielsweise `?sslmode=require` enthalten. Ohne automatischen Erstaufbau muss die Datenbank vorher eingerichtet sein.
@@ -129,14 +129,13 @@ Der Override `compose.static-examples.yaml` ergänzt:
 
 - `ARVE_EXTENSION_PACKAGES=/extension-packages` mit Mount
   `./extension-packages:/extension-packages:ro`
-- `ARVE_EXAMPLE_PUBLIC_BASE=/examples`
-- `./.runtime/examples:/app/public/examples:ro`
+- `ARVE_EXAMPLE_PUBLIC_BASE=http://127.0.0.1:3024/examples` (Produktion: eigene HTTPS-Origin)
+- `./.runtime/examples:/usr/share/nginx/html/examples:ro` im getrennten Static-Host
 
 Damit schreibt Arve die Manifest-URLs für Pakete mit `static` auf
-`/examples/<paket-id>/<version>/…` um. Die Dateien kommen aus dem Mount; ein
-separater Beispiel-Container läuft nicht. Das iframe ist same-origin.
+`http://127.0.0.1:3024/examples/<paket-id>/<version>/…` um. Ein separater nginx-Dienst liefert die unveränderten Artefakte aus; die CMS-Origin erhält keinen Beispielcode.
 
-Für einen separaten Static-Host statt des Mounts:
+Für einen vorhandenen HTTPS-Static-Host statt des lokalen nginx-Dienstes:
 
 ```sh
 ARVE_EXAMPLE_PUBLIC_BASE=https://examples.firma.example
@@ -197,7 +196,7 @@ Zusätzlich können [eigene Seiten aus JSON beim Erststart importiert](initial-c
 
 ## Container prüfen
 
-Ein Container-Build ist nicht Teil des Release-Gates. Vor dem eigenen Rollout den lokalen Build und den Erststart prüfen:
+Der separate Container-Workflow baut aus dem Release-Tag und prüft den Erststart vor dem Push. Für einen eigenen Quellbuild dieselben Schritte lokal ausführen:
 
 ```sh
 docker build -t arve:test .
@@ -214,4 +213,4 @@ node scripts/docker-security.mjs arve:test .runtime/container-security
 
 Trivy prüft das Image auf bekannte Betriebssystem- und Paketlücken sowie verdächtige Secrets. **Behebbare HIGH/CRITICAL-Lücken und HIGH/CRITICAL-Secret-Funde blockieren den eigenen Rollout.** Nicht behebbare Funde bleiben im Bericht sichtbar. Ein fehlgeschlagener Scan ist ebenfalls ein Stoppsignal. Der Scanner ist per Digest festgelegt; seine Schwachstellendatenbank wird beim Lauf aktualisiert.
 
-SBOM und Scanbericht entstehen nur beim eigenen Lauf. Der GitHub-Release enthält keine vorgebauten Images, Digests oder SBOMs. Diese Prüfungen ersetzen kein vollständiges Sicherheitsaudit oder die Absicherung der eigenen Infrastruktur. Datenbank, Zugangsdaten und eigene Uploads sind nicht Teil des Images.
+SBOM und Scanbericht entstehen nur beim eigenen Lauf. Versionierte Images werden separat in Docker Hub und GHCR veröffentlicht. SBOM und Sicherheitsbericht werden nicht automatisch an den GitHub-Release angehängt. Diese Prüfungen ersetzen kein vollständiges Sicherheitsaudit oder die Absicherung der eigenen Infrastruktur. Datenbank, Zugangsdaten und eigene Uploads sind nicht Teil des Images.

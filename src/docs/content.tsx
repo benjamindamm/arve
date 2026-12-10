@@ -18,6 +18,9 @@ type ContentBlock = Extract<Block, { blockType: 'text' | 'study' | 'componentStu
 export function Content({ blocks, system }: { blocks?: ContentBlock[] | null; system?: string }) {
   return blocks?.map((block, index) => {
     const key = block.id ?? index
+    if ((block as any).moduleState && (block as any).moduleState !== 'enabled') {
+      return <aside key={key} className="module-content-alternative"><p>Modul {(block as any).moduleState === 'disabled' ? 'deaktiviert' : 'nicht verfügbar'}</p><p style={{whiteSpace:'pre-line'}}>{(block as any).moduleAlternative ?? 'Dieser Inhalt ist derzeit nicht interaktiv verfügbar.'}</p></aside>
+    }
     const Contributed=blockRenderers[block.blockType]
     if(Contributed)return <Contributed key={key} {...block}/>
     if (block.blockType === 'text') {

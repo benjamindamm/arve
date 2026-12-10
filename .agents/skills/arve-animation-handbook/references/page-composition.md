@@ -48,6 +48,6 @@ Bedeutung: ANM-17/03/04. Timing: ANM-05/06. Anwendung: ANM-04/07/08/09. Zusätzl
 
 ## Hinweis für Arve
 
-Die shadcn-Seite verwendet eine spezielle React-Darstellung mit auswählbaren Rollen, Vergleichsspuren und eingeklappten Details. Diese wird derzeit nur für shadcn geladen. Rollen-/Vergleichsdaten liegen teilweise in separaten Dateien. Das Kopieren der CMS-Texte oder das Lesen des Skills übernimmt diese Darstellung nicht.
+Darstellungen sind eine eigene technische Abhängigkeit. Ein Inhaltsexport oder das Lesen des Skills installiert keine Vorschau. Für das gewählte Zielsystem vorhandene CMS-Bausteine, registrierte Darstellungen oder ein versioniertes Beispielpaket verwenden; Werte und Bindungen müssen zum System gehören.
 
-Bei einem neuen System deshalb getrennt prüfen: Sind die Inhalte gut aufgebaut? Und stehen dafür passende Darstellungsmöglichkeiten bereit? Der Skill verbessert den Seitenentwurf. Die Wiederverwendung der Darstellung ist eine eigene technische Aufgabe; weder den shadcn-Renderer blind einschalten noch dessen feste Vergleichswerte zum neuen Systemstandard machen.
+Beim Übertragen getrennt prüfen: Sind die inhaltlichen Fragen beantwortet? Ist der geplante Vergleich tatsächlich sichtbar beziehungsweise bedienbar? Sind dieselben Aussagen auch als Text lesbar? Fehlt eine allgemeine Darstellung, die Lücke gezielt schliessen statt mehr Prosa zu erzeugen oder einen systemspezifischen Renderer einzubauen. Eine CMS-Probe und ein externes Beispiel dürfen denselben Fachinhalt unterschiedlich darstellen; keines ist automatisch ein Implementierungsnachweis des anderen.

@@ -173,3 +173,13 @@
 
  .handbook-preview-toolbar { align-items: flex-start; flex-direction: column; }
 }
+
+/* Small screens retain one chapter control; secondary guidance is in its dialog. */
+@media (max-width: 960px) {
+ .docs-layout.shell { gap: 20px; padding-top: 20px; }
+ .documentation-sidebar .docs-guidance { display:none; }
+ .handbook-chapter-access button { margin-bottom:0; }
+ .handbook-context { margin-bottom:12px; }
+}
+.handbook-dialog-guidance { margin-top:1.5rem; padding-top:1rem; border-top:1px solid var(--border); }
+.handbook-dialog-guidance p { font-size:.8rem; color:var(--muted-foreground); }

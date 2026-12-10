@@ -1,6 +1,6 @@
 {
   "name": "design-system",
-  "version": "0.6.2",
+  "version": "0.7.0",
   "private": true,
   "type": "module",
   "engines": {
@@ -20,6 +20,7 @@
     "preview:static": "node scripts/serve-static-site.mjs",
     "check:component-template": "node --import tsx scripts/check-component-template.ts",
     "check:component-catalog": "node --import tsx scripts/check-component-catalog.ts --all --published --report",
+    "check:mcp:protocol": "node --import tsx --test --test-timeout=20000 scripts/mcp-protocol.test.ts",
     "check:mcp:unit": "node --import tsx scripts/mcp-reads.test.ts && node --import tsx scripts/mcp-library-skills.test.ts && node --import tsx --test src/docs/documentation-search.test.ts src/docs/mcp-navigation.test.ts",
     "reference:export": "node --import tsx scripts/system-template.ts export",
     "reference:import": "node --env-file-if-exists=.env --import tsx scripts/system-template.ts import",
@@ -41,6 +42,8 @@
     "check:publishing:db": "node --env-file-if-exists=.env --import tsx scripts/publication.integration.ts",
     "check:publishing:migration": "node --env-file-if-exists=.env --import tsx scripts/publishing-migration.integration.ts",
     "db:module-configurations": "node --env-file-if-exists=.env --import tsx scripts/migrate-system-module-configurations.ts",
+    "check:modules": "node --import tsx --test src/modules/*.test.ts src/modules/native/*.test.ts src/docs/extension-example-fallback.test.tsx src/docs/external-embed.test.tsx scripts/snapshot-modules.test.ts",
+    "check:review-regressions:db": "node --import tsx scripts/review-regressions.integration.ts",
     "check:module-configurations:db": "node --env-file-if-exists=.env --import tsx scripts/system-module-configurations.integration.ts",
     "db:page-block-ids": "node --env-file-if-exists=.env --import tsx scripts/migrate-page-block-ids.ts",
     "db:profile-chapter-key": "node --env-file-if-exists=.env --import tsx scripts/migrate-profile-chapter-key.ts",
@@ -49,6 +52,7 @@
     "db:contract-asset-sets": "node --env-file-if-exists=.env --import tsx scripts/migrate-contract-asset-sets.ts",
     "db:external-embeds": "node --env-file-if-exists=.env --import tsx scripts/migrate-external-embeds.ts",
     "check:extension-origin-blocks:db": "node --env-file-if-exists=.env --import tsx scripts/extension-origin-blocks.integration.ts",
+    "check:contract-ownership:db": "node --env-file-if-exists=.env --import tsx scripts/contract-asset-ownership.integration.ts",
     "check:contract-asset-sets:db": "node --env-file-if-exists=.env --import tsx scripts/contract-asset-sets.integration.ts",
     "check:extension-example:db": "node --env-file-if-exists=.env --import tsx scripts/extension-example.integration.ts",
     "check:extension-retention:db": "node --env-file-if-exists=.env --import tsx scripts/check-extension-retention.ts",
@@ -91,6 +95,10 @@
     "check:reference:start": "node --env-file-if-exists=.env --import tsx scripts/setup-reference.integration.ts",
     "bootstrap:validate": "node --env-file-if-exists=.env --import tsx scripts/validate-bootstrap.ts",
     "reference:restore": "node --env-file-if-exists=.env --import tsx scripts/restore-reference-system.ts",
+    "reference:revise-bootstrap": "node --import tsx scripts/revise-bootstrap-reference.ts",
+    "check:bootstrap:editorial:db": "node --import tsx scripts/bootstrap-editorial-update.integration.ts",
+    "check:bootstrap:editorial:static": "ARVE_STATIC_EXPORT=1 NEXT_PUBLIC_ARVE_STATIC=1 node --import tsx scripts/check-bootstrap-editorial-static.ts",
+    "check:bootstrap:editorial": "node --import tsx --test scripts/bootstrap-editorial.test.ts scripts/bootstrap-example-height.test.ts",
     "check:bootstrap": "node --import tsx --test scripts/bootstrap-format.test.ts",
     "check:bootstrap:db": "node --env-file-if-exists=.env --import tsx scripts/initial-content.integration.ts",
     "system:export": "node --env-file-if-exists=.env --import tsx scripts/export-system.ts",
@@ -124,7 +132,10 @@
     "db:catalogue-categories": "node --env-file-if-exists=.env --import tsx scripts/migrate-catalogue.ts",
     "db:seed-catalogue": "node --env-file-if-exists=.env --import tsx scripts/seed-catalogue.ts",
     "check:deletion:db": "node --env-file-if-exists=.env --import tsx scripts/system-deletion.integration.ts",
-    "check:seed:db": "node --env-file-if-exists=.env --import tsx --test --test-force-exit scripts/snapshot-format.test.ts scripts/snapshot-skills.test.ts scripts/bootstrap-seed-matrix.test.ts"
+    "check:seed:db": "node --env-file-if-exists=.env --import tsx --test --test-force-exit scripts/snapshot-format.test.ts scripts/snapshot-skills.test.ts scripts/bootstrap-seed-matrix.test.ts",
+    "reference:add-loading": "node --import tsx scripts/add-loading-pages.ts",
+    "check:loading": "node --import tsx --test scripts/loading-pages.test.ts",
+    "check:loading:db": "node --import tsx scripts/loading-page-drafts.integration.ts"
   },
   "dependencies": {
     "@base-ui/react": "1.9.0",

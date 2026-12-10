@@ -55,11 +55,12 @@ export default async function ComponentPage({ params }: {
   return (
     <main id="inhalt" className="shell docs-layout" data-system-theme={designSystem.theme}>
       <DocumentationNav system={system} tree={documentation.tree} current={page.path} guidance={guidanceForSystem(designSystem)} />
-      <EditorialPage componentRelease={componentReleaseOf(designSystem)} className="article component-documentation" externalLinks={page.externalLinks} editorial={page.editorial}>
+      <EditorialPage componentRelease={componentReleaseOf(designSystem)} className="article component-documentation" externalLinks={page.externalLinks} editorial={page.editorial} heading={<>
         <ComponentHashLinks pagePath={page.path}/>
         <HandbookContext system={system} name={designSystem.name} tree={documentation.tree} current={page.path} />
         <h1>{page.title}</h1>
         {page.summary && <p className="lead">{page.summary}</p>}
+      </>}>
         <p className="component-reference-label">Gestaltungsreferenz{demo ? ' · mit lokalem Beispiel zum Ausprobieren' : usesComponentStandard ? ' · mit statischem Beispiel' : ''}</p>
         <nav aria-label="Auf dieser Komponentenseite" className="component-jumps">
           {canonical

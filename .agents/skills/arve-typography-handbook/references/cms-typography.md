@@ -14,6 +14,8 @@ Beispieltexte, Schriften und Rezepte stammen aus dem ausdrücklich gewählten Sy
 - `samples`: pro Text `role`, `sample`, `sizeRem`, `lineHeight` als Faktor,
   `weight`, `letterSpacingEm`; optional `italic`, `maxWidthCh` und `usage`.
 
+Der Block zeigt feste Rezeptwerte; er führt keine responsive Framework-Regel aus. Gehört eine solche Regel zur Anwendung, eine passende zusätzliche Live-Probe oder einen ausdrücklich abgegrenzten Vergleich verwenden. Die Endgrösse allein ist kein Nachweis für das Verhalten bei wenig Platz.
+
 Alle Masse haben eine benannte Einheit. `rem` bezieht sich auf die Root-Schrift,
 `em` bei Laufweite auf die jeweilige Textgrösse, `ch` auf deren Zeichenmetrik.
 Keine fixe Pixelumrechnung ohne benannte Root-Annahme behaupten.

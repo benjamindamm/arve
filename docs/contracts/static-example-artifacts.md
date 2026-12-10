@@ -10,7 +10,7 @@ Der Weg ist für jedes Paket gleich. Das Paket besitzt die Build-Wahrheit in sei
 - **Build once, serve everywhere.** Dieselben Bytes bedienen den CMS-Container, GitHub Pages und einen späteren CDN-Host. Es gibt keinen zweiten, host-spezifischen Build.
 - **Statisch ist der Default für reine Client-Beispiele.** shadcn und Bootstrap brauchen im Betrieb keinen Server. Ein laufender Container wäre nur eine zweite Zustellungsart für dieselben Dateien.
 - **Der Container ist Build-Umgebung und Origin, kein Renderer.** Er startet nicht, wenn Arve das Artefakt extrahiert. Im Betrieb kann er durch einen Static-Host ersetzt werden.
-- **Same-origin zuerst.** Unter `/examples/…` gibt es keine `frame-ancestors`-/CSP-Probleme und keine zusätzliche Origin. Eine separate Beispiel-Origin bleibt möglich, braucht aber Header.
+- **CMS und Beispiele trennen.** Im datenbankgestützten Betrieb laufen Beispiele auf einer anderen Origin als Arve. Nur die rein statische, öffentliche Veröffentlichung ohne CMS darf Beispiele unter `/examples/…` auf derselben Origin ausliefern.
 - **Versionen sind unveränderlich.** Jede Paketversion hat ihr eigenes Verzeichnis; ein Update erzeugt eine neue Version, keinen stillen „latest“-Wechsel.
 - **Die Ausnahme ist explizit.** Ein Paket ohne `static` bleibt extern. Das ist für echte Serverbeispiele (SSR, API, Auth, DB) richtig und kein Sonderweg pro Framework.
 
@@ -232,10 +232,10 @@ Ergebnis: `.runtime/examples/<paket-id>/<version>/`.
 
 Ein normaler Arve-`docker build` kann diese Artefakte **nicht** selbst erzeugen: `build:examples` ruft `docker build` auf, und im Docker-Build steht kein Docker-Daemon zur Verfügung. Die Artefakte entstehen deshalb in CI oder einem separaten Build-Schritt und werden danach in den Container gemountet oder kopiert.
 
-### 7.2 Artefakte und Manifeste in den Arve-Container geben
+### 7.2 Manifeste registrieren und Artefakte separat ausliefern
 
 Die Produktions-Compose-Datei startet keine Beispiel-Container. Mit dem Override
-werden die Manifeste und die fertigen Dateien read-only gemountet:
+werden die Manifeste in Arve und die fertigen Dateien in einen getrennten nginx-Static-Host read-only gemountet:
 
 ```sh
 docker compose --env-file .env.docker \
@@ -248,10 +248,10 @@ Der Override setzt:
 
 ```yaml
 ARVE_EXTENSION_PACKAGES: /extension-packages
-ARVE_EXAMPLE_PUBLIC_BASE: /examples
+ARVE_EXAMPLE_PUBLIC_BASE: http://127.0.0.1:3024/examples
 # Host-Mounts:
 # ./extension-packages      → /extension-packages
-# ./.runtime/examples       → /app/public/examples
+# ./.runtime/examples       → Static-Host: /usr/share/nginx/html/examples
 ```
 
 `ARVE_EXAMPLE_PUBLIC_BASE` ist der öffentliche Basispfad **ohne** Paket-ID. Arve
@@ -259,12 +259,10 @@ schreibt für jedes Paket mit `static` die Render-URL um:
 
 ```text
 Manifest:  http://127.0.0.1:3022/1.0.0/index.html?entry=button
-Live:      /examples/dev.arve.shadcn-examples/1.0.0/index.html?entry=button
+Live:      http://127.0.0.1:3024/examples/dev.arve.shadcn-examples/1.0.0/index.html?entry=button
 ```
 
-Die Dateien werden von Arve selbst unter `/examples/...` ausgeliefert. Das iframe
-ist damit same-origin; es braucht keine separate Beispiel-Origin und keine
-`frame-ancestors`-Header.
+Die Beispiele liegen auf einer getrennten Origin. Lokal trennt Port 3024 sie vom CMS auf Port 3010. In Produktion braucht der Static-Host eine eigene HTTPS-Origin; sein `frame-ancestors` erlaubt die Arve-Origin. Kein Beispielcode wird in die öffentliche Ablage des CMS gemountet. Die Browser-Hosts erzeugen erst nach der Origin-Prüfung ein iframe.
 
 ### 7.3 Bestehende Container-Installation umstellen
 
@@ -273,15 +271,14 @@ ist damit same-origin; es braucht keine separate Beispiel-Origin und keine
 3. Die bisherigen Beispiel-Container aus dem Produktions-Stack entfernen oder stoppen.
 4. Prüfen:
    ```sh
-   curl -I https://arve.firma.example/examples/dev.arve.shadcn-examples/1.0.0/index.html?entry=button
-   curl -I https://arve.firma.example/examples/dev.arve.bootstrap-examples/1.0.0/index.html?entry=button
+   curl -I https://examples.firma.example/examples/dev.arve.shadcn-examples/1.0.0/index.html?entry=button
+   curl -I https://examples.firma.example/examples/dev.arve.bootstrap-examples/1.0.0/index.html?entry=button
    ```
 5. Im Browser eine Komponentenseite öffnen und prüfen, ob das iframe lädt und die Höhe übernimmt.
 
 ### 7.4 Separater Static-Host statt Mount
 
-Wer die Beispiele nicht aus dem Arve-Container ausliefern will, setzt eine
-absolute HTTPS-Basis und lässt den `public/examples`-Mount weg:
+Ein vorhandener Static-Host oder CDN kann den zusätzlichen nginx-Service ersetzen. Die Artefakte bleiben dort von der CMS-Origin getrennt:
 
 ```sh
 ARVE_EXAMPLE_PUBLIC_BASE=https://examples.firma.example
@@ -305,8 +302,7 @@ server {
 
 - Nur Pakete mit `static` werden umgeschrieben. Pakete ohne `static` bleiben
   externe Iframes und brauchen weiterhin einen erreichbaren Dienst.
-- `ARVE_EXAMPLE_PUBLIC_BASE` akzeptiert einen root-relativen Pfad oder eine
-  HTTPS-Origin. Ungültige Werte brechen die Auflösung mit einer klaren Meldung ab.
+- `ARVE_EXAMPLE_PUBLIC_BASE` verlangt eine absolute HTTPS-Basis. HTTP ist nur für localhost erlaubt. Root-relative Basen sind im CMS nicht zulässig. Auch absolute URLs auf der CMS-Origin werden vom Browser-Host gesperrt.
 - Der Basispfad beim Bauen (`ARVE_BASE_PATH`) und der öffentliche Basispfad
   (`ARVE_EXAMPLE_PUBLIC_BASE`) müssen zusammenpassen. Sonst zeigen die
   Asset-URLs im Artefakt auf den falschen Pfad.
@@ -335,3 +331,5 @@ server {
 - [`src/modules/static-example-url.ts`](../../src/modules/static-example-url.ts)
 - [`examples/shadcn-examples`](../../examples/shadcn-examples)
 - [`examples/bootstrap-examples`](../../examples/bootstrap-examples)
+
+Die Same-Origin-Ausnahme gilt ausschliesslich für den mit `NEXT_PUBLIC_ARVE_STATIC=1` gebauten, öffentlichen Export ohne Admin, Datenbank und Sitzung. Solche Artefakte dürfen später nicht unter einer CMS-Origin bereitgestellt werden.

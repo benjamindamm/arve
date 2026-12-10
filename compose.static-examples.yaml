@@ -1,21 +1,12 @@
-# Optional override for compose.production.yaml.
-# Serves prebuilt static examples from the Arve container instead of separate example containers.
-#
-# Build once:
-#   ARVE_BASE_PATH='' npm run build:examples
-#
-# Start:
-#   docker compose --env-file .env.docker \
-#     -f compose.production.yaml -f compose.static-examples.yaml up -d --build --wait
-#
-# The examples are then available same-origin under /examples/<package-id>/<version>/.
-# For a separate static host instead, omit the examples volume and set
-# ARVE_EXAMPLE_PUBLIC_BASE to that HTTPS origin.
+# Optional override: prebuilt examples on a separate origin, never on the CMS origin.
+# Build once: ARVE_BASE_PATH='' npm run build:examples
+# Start: docker compose --env-file .env.docker -f compose.production.yaml -f compose.static-examples.yaml up -d --build --wait
+# Production: put HTTPS proxies in front of Arve and this separate static host.
 services:
   arve:
     environment:
       ARVE_EXTENSION_PACKAGES: /extension-packages
-      ARVE_EXAMPLE_PUBLIC_BASE: ${ARVE_EXAMPLE_PUBLIC_BASE:-/examples}
+      ARVE_EXAMPLE_PUBLIC_BASE: ${ARVE_EXAMPLE_PUBLIC_BASE:-http://127.0.0.1:3024/examples}
     volumes:
       - type: bind
         source: ${ARVE_EXTENSION_PACKAGES_DIRECTORY:-./extension-packages}
@@ -23,9 +14,14 @@ services:
         read_only: true
         bind:
           create_host_path: false
+  static-examples:
+    image: nginx:stable-alpine
+    ports:
+      - '${ARVE_BIND_ADDRESS:-127.0.0.1}:${ARVE_EXAMPLE_PORT:-3024}:80'
+    volumes:
       - type: bind
         source: ${ARVE_STATIC_EXAMPLES_DIRECTORY:-./.runtime/examples}
-        target: /app/public/examples
+        target: /usr/share/nginx/html/examples
         read_only: true
         bind:
           create_host_path: false

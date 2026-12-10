@@ -3,6 +3,7 @@ import pg from 'pg'
 import {createLocalReq} from 'payload'
 import {connect} from './bootstrap-handbook'
 import {profileApplyEndpoint, profileOptionsEndpoint, profilePreviewEndpoint} from '../src/admin/profile-endpoints'
+import {arveRegistry} from '../src/modules/native'
 import {loadProfiles} from '../src/modules/profile-loader'
 const uri=process.env.DATABASE_URI;assert(uri)
 const schema='handbook_bootstrap_profile_endpoints_'+Date.now()+'_'+process.pid
@@ -19,7 +20,7 @@ try{
  const profile=(await loadProfiles('profiles'))[0]
  const options=await (await call(profileOptionsEndpoint,author,`/profiles/options?system=${a.id}`)).json()
  assert(options.profiles.some((entry:any)=>entry.id===profile.id&&entry.version===profile.version))
- assert.equal(options.blocks.length,7)
+ assert.deepEqual([...options.blocks].sort(),arveRegistry.contentBlocks().map(block=>block.slug).sort())
  const preview=await (await call(profilePreviewEndpoint,author,`/profiles/preview?system=${a.id}&id=${profile.id}&version=${profile.version}`)).json()
  assert.equal(preview.preview.counts.new,profile.chapters.length)
  await assert.rejects(call(profileApplyEndpoint,author,`/profiles/apply?system=${a.id}&id=${profile.id}&version=${profile.version}`),/Bestätigung/)

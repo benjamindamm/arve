@@ -907,6 +907,10 @@ export interface Media {
 export interface ContractAssetSet {
   id: number;
   /**
+   * Dauerhafte Zuordnung, unabhängig von der Ursprungsseite.
+   */
+  designSystem?: (number | null) | DesignSystem;
+  /**
    * Ursprungsseite des Uploads. Eine Seite kann denselben Satz nach dem Duplizieren weiterverwenden.
    */
   page?: (number | null) | Page;
@@ -2068,6 +2072,7 @@ export interface ContractBindingsSelect<T extends boolean = true> {
  * via the `definition` "contract-asset-sets_select".
  */
 export interface ContractAssetSetsSelect<T extends boolean = true> {
+  designSystem?: T;
   page?: T;
   component?: T;
   label?: T;

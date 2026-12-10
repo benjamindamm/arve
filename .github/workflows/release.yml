@@ -64,12 +64,35 @@ jobs:
           npm run check:connector:db
           npm run check:external-links:db
           npm run check:component-release
+      - name: Check modules, profiles, examples and portable exports
+        run: |
+          npm run check:modules
+          npm run check:module-configurations:db
+          npm run check:module-enforcement:db
+          npm run check:module-projection:db
+          npm run check:module-portability:db
+          npm run check:module-isolation:db
+          npm run check:contract-module:db
+          npm run check:contract-asset-sets:db
+          npm run check:contract-ownership:db
+          npm run check:profile-application:db
+          npm run check:profile-endpoints:db
+          npm run check:extension-origin-blocks:db
+          npm run check:extension-example:db
+          npm run check:external-embed:db
+          npm run check:admin-export:db
+          npm run check:review-regressions:db
       - name: Check handbook and MCP
         run: |
           npm run check:home-template
           npm run check:reference
+          npm run check:bootstrap:editorial
+          npm run check:loading
+          npm run check:loading:db
+          npm run check:bootstrap:editorial:db
           npm run check:connector
           npm run check:mcp:unit
+          npm run check:mcp:protocol
           npm run check:handbook-paths
           node --import tsx --test scripts/editorial.test.ts src/docs/contrast.test.ts
           node --import tsx scripts/check-foundation-colors.ts
@@ -79,6 +102,7 @@ jobs:
         run: |
           npm run build:static
           npm run check:static
+          npm run check:bootstrap:editorial:static
           npm run check:mcp:static
           npm run pack:mcp
           cp compose.production.yaml .runtime/compose.production.yaml

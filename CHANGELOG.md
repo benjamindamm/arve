@@ -4,10 +4,35 @@
 
 ## [Unreleased]
 
+## [0.7.0] - 2026-12-10
+
+### Hinzugefügt
+- Eigenes Pattern „Laden und Fortschritt“ für shadcn und Bootstrap: Autoren-Skill, acht steuerbare Ladefälle, stabile Inhaltsflächen, lokale und globale Sperren sowie messbarer Fortschritt. Bestehende Datenbanken erhalten die neuen Seiten über einen gezielten Entwurfsimport.
+- Die Docker-Veröffentlichung liefert zusätzlich die Bootstrap-Handbuchbeispiele und die Ladepattern-Proben als separate Images.
+
+### Verbessert
+- Alle bisherigen 50 Bootstrap-Seiten nach Autoren-Skills neu ausgearbeitet: klare Quellen, visuelle Proben, lokale Pattern-Abläufe und versioniertes Beispielpaket 1.1.0. Die Referenz enthält jetzt 51 Bootstrap- und 119 shadcn-Seiten.
+- Komponentenkatalog mit funktionierenden Kategorien und Suchvorschlägen aus dem jeweiligen Bestand. Mobiler Einstieg, Layoutvergleiche, Feldskizzen und responsive Typografie sind übersichtlicher.
+- Autoren-Skills unterscheiden Struktur und Gegenprüfung von konkreten Systemwerten und Seitentexten. Neue Beispiele bleiben auch ohne Einbettung als Textalternative lesbar.
+- MCP-Bridge meldet unterstützte Funktionen korrekt, erhält Initialisierungsanweisungen und leitet Listenänderungen sowie Abbruchsignale weiter. HTTP-Protokoll und Bridge haben eigene Tests; daraus folgt keine belegte Behebung einer Copilot-spezifischen Tool-Erkennung.
+
+### Behoben
+- Eingebettete Formulare können lokale Submit-Handler ausführen. Geöffnete Dropdowns werden vollständig angezeigt; die Handshake-Frist lazy geladener Beispiele beginnt erst bei Sichtbarkeit.
+- Deaktivierte Module zeigen ruhende Inhaltsalternativen. Statische Abrufe erhalten die veröffentlichte Modulkonfiguration aus portablen Exporten.
+
+### Sicherheit
+- Contract-Dateisätze sind dauerhaft einem System zugeordnet. Fremde Dateisätze können nicht mehr über Seitenbindungen veröffentlicht werden; Kopien bleiben nach dem Löschen der Ursprungsseite lesbar.
+- Dateisatzwechsel invalidieren die Freigabe. Alte Freigabehashes erfordern eine ausdrückliche erneute Prüfung; Veröffentlichen erzeugt keine Freigabe.
+- Same-Origin-Beispielcode bleibt auf den datenbankfreien statischen Export begrenzt. Das CMS bindet Beispiele erst nach Origin-Prüfung ein; deaktivierte UI Contracts sperren neue Dateibindungen und Uploads.
+
+### Hinweise zum Betrieb
+- Vor dem Update einer bestehenden Datenbank die additive Dateisatz-Migration prüfen und anwenden: `npm run db:contract-asset-sets`, danach `npm run db:contract-asset-sets -- --apply`. Im Runtime-Image die Skripte direkt mit Node ausführen; siehe [Datenbank-Upgrades](docs/deployment/database-upgrades.md). Dateien, Seiten und Freigaben werden durch die Migration nicht umgeschrieben.
+- Die Referenz-Seeds aktualisieren keine bereits gepflegten Handbuchseiten automatisch. Neue Ladeseiten und überarbeitete Bootstrap-Inhalte werden in bestehenden Installationen bewusst als Entwürfe übernommen; siehe [Ladepattern](docs/handbook/authoring/loading-review.md) und [Bootstrap-Referenz](docs/handbook/authoring/bootstrap-reference.md).
+
 ## [0.6.2] - 2026-12-10
 
 ### Behoben
-- Die Live-Bridge bietet einen `--tools-only`-Modus: Sie bewirbt dann ausschliesslich `tools` und leitet keine Resources/Prompts weiter. Clients wie GitHub Copilot, die ein reines Tool-Server-Profil erwarten, sehen die 16 Arve-Tools dadurch zuverlässig. Der normale Modus bleibt unverändert.
+- Die Live-Bridge bietet einen `--tools-only`-Modus: Sie bewirbt dann ausschliesslich `tools` und leitet keine Resources/Prompts weiter. Der normale Modus bleibt unverändert. Korrektur: Die ursprüngliche Behauptung, dies behebe Copilots Tool-Erkennung zuverlässig, war nicht durch einen Copilot-Test belegt.
 
 ## [0.6.1] - 2026-12-10
 

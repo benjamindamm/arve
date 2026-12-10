@@ -85,7 +85,9 @@ export default async function SectionPage({ params }: { params: Promise<{ system
 
   // A bound presentation wins over system/slug heuristics; unbound pages keep the legacy selection.
   const binding = page.presentation?.key && page.presentation?.version ? arveRegistry.presentation(page.presentation.key, page.presentation.version) : undefined
-  const bound = binding?.renderer
+  const presentationOwner = binding && arveRegistry.definitions.find(module => module.presentations?.includes(binding))
+  const presentationEnabled = !presentationOwner || documentation.moduleState.modules.some(module => module.moduleId === presentationOwner.id && module.state === 'enabled')
+  const bound = presentationEnabled ? binding?.renderer : undefined
   const foundationsOverview = bound === 'foundations-overview'
   const colorPage = bound === 'color-page'
   const patternCatalog = bound === 'pattern-catalog'
@@ -102,12 +104,16 @@ export default async function SectionPage({ params }: { params: Promise<{ system
   return (
     <main id="inhalt" className="shell docs-layout" data-system-theme={designSystem.theme}>
       <DocumentationNav system={system} tree={documentation.tree} current={path} guidance={guidanceForSystem(designSystem)} />
-      <EditorialPage componentRelease={componentReleaseOf(designSystem)} className="article" externalLinks={externalSourcesOf(page)} editorial={editorialOf(page)}>
+      <EditorialPage componentRelease={componentReleaseOf(designSystem)} className="article" externalLinks={externalSourcesOf(page)} editorial={editorialOf(page)} heading={<>
         <HandbookContext system={system} name={designSystem.name} tree={documentation.tree} current={path} />
         <h1>{page.title}</h1>
-        {page.summary && !patternCatalog && <p className="lead">{page.summary}</p>}
+        {page.summary && !patternCatalog && !componentCatalogue && <p className="lead">{page.summary}</p>}
+      </>}>
         {!patternCatalog && !componentCatalogue && !pilot && <HandbookOutline key={path} initiallyCollapsed={dataVisualization||guide||pilot||contentLayout} />}
-        {dataVisualization?<DataVisualizationGuide content={page.content}/> :guide?<LayoutGuide content={page.content} system={system}/>:componentCatalogue ? <ComponentCatalogue entries={catalogueEntries??[]} categories={catalogueCategories}/> : foundationsOverview ? <FoundationsOverview content={page.content} cards={presentationCards} /> : colorPage ? <ColorPage content={page.content} system={system} /> : <>
+        {dataVisualization?<DataVisualizationGuide content={page.content}/> :guide?<LayoutGuide content={page.content} system={system}/>:componentCatalogue ? <>
+          <ComponentCatalogue entries={catalogueEntries??[]} categories={catalogueCategories}/>
+          {(readTemplate(page.pageType,page.template).length>0||!!page.content?.length)&&<details className="component-section"><summary>Hinweise zu Einsatz und Quellen</summary><TemplateContent system={system} sections={readTemplate(page.pageType,page.template)} blocks={page.content}/></details>}
+        </> : foundationsOverview ? <FoundationsOverview content={page.content} cards={presentationCards} /> : colorPage ? <ColorPage content={page.content} system={system} /> : <>
         <TemplateContent system={system} sections={readTemplate(page.pageType, page.template)} blocks={contentLayout ? undefined : page.content} />
         <DesignResourceLinks system={system} section={section} />
         {contentLayout && <ContentLayoutExample system={system} layout={contentLayoutKey!} />}
