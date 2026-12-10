@@ -1,0 +1,49 @@
+/*
+ * Produkt-UI von Arve: Tailwind v4, ausschliesslich im (docs)-Baum geladen.
+ * Kein Preflight, damit bestehende Inhalts- und Print-Stile unverändert bleiben.
+ * Quellenerkennung ist absichtlich auf Produkt-UI-Dateien begrenzt; beim
+ * Migrieren einer weiteren Fläche deren Datei hier ergänzen.
+ */
+@layer theme, base, components, utilities;
+
+@import "tailwindcss/theme.css" layer(theme);
+@import "tailwindcss/utilities.css" layer(utilities) source(none);
+
+@source "../../components/ui/**/*.ts";
+@source "../../components/ui/**/*.tsx";
+@source not "../../components/ui/**/*.test.ts";
+@source not "../../components/ui/**/*.test.tsx";
+@source not "../../components/ui/variant-keys.ts";
+@source "../../docs/arve-workflows.tsx";
+@source "../../docs/handbook-navigation.tsx";
+@source "../../docs/site-menu.tsx";
+@source "../../docs/scroll-area.tsx";
+
+@theme inline {
+  --font-sans: Inter, system-ui, sans-serif;
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-border: var(--border);
+  --color-input: var(--border);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  /* Produkt-Rollen ohne bestehendes semantisches Token. */
+  --color-secondary: #ededf0;
+  --color-secondary-foreground: var(--foreground);
+  --color-accent: var(--muted);
+  --color-accent-foreground: var(--foreground);
+  --color-destructive: #8f2017;
+  --color-destructive-foreground: #fff;
+  --color-card: var(--background);
+  --color-card-foreground: var(--foreground);
+  --color-popover: var(--background);
+  --color-popover-foreground: var(--foreground);
+  --color-ring: var(--ring);
+
+  --radius-sm: 4px;
+  --radius-md: 5px;
+  --radius-lg: 6px;
+}
