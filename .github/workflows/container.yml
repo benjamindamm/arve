@@ -8,6 +8,10 @@ on:
         description: Released Arve version without the arve-v prefix, for example 0.4.0
         required: true
         type: string
+      skip_examples:
+        description: Skip example images that are already published
+        type: boolean
+        default: false
 permissions:
   contents: read
   packages: write
@@ -86,9 +90,11 @@ jobs:
           for target in "$GHCR_IMAGE" "$DOCKERHUB_IMAGE"; do
             candidate="$target:$suffix"
             docker tag arve:release-test "$candidate"
-            docker push "$candidate"
+            push=$(docker push "$candidate" 2>&1)
+            digest=$(printf '%s\n' "$push" | awk '/digest:/{print $3}' | tail -1)
+            test -n "$digest"
             name=$(printf '%s' "$target" | tr '/:.' '___')
-            docker image inspect "$candidate" --format '{{index .RepoDigests 0}}' > ".runtime/image-refs/$name-$ARCH.txt"
+            echo "$target@$digest" > ".runtime/image-refs/$name-$ARCH.txt"
           done
       - uses: actions/upload-artifact@v6
         with:
@@ -102,7 +108,7 @@ jobs:
           docker logout ghcr.io || true
           docker logout docker.io || true
   examples:
-    if: github.event_name == 'workflow_dispatch' || startsWith(github.event.release.tag_name, 'arve-v')
+    if: ${{ (github.event_name == 'workflow_dispatch' && !inputs.skip_examples) || startsWith(github.event.release.tag_name, 'arve-v') }}
     strategy:
       fail-fast: false
       matrix:
