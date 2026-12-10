@@ -1,5 +1,7 @@
 # Static Bootstrap reference examples, served at /<version>/… without runtime dependencies.
 FROM node:22-alpine AS build
+# Kept for the shared static-artifact contract; this package uses relative asset URLs.
+ARG ARVE_EXAMPLE_BASE=
 WORKDIR /app
 COPY package.json package-lock.json ./
 RUN npm ci --ignore-scripts
