@@ -92,6 +92,18 @@ VS Code kann einen MCP-Server erkennen, während der Chat-Agent eine eigene
 Tool-Liste verwendet. Das ist die häufigste Ursache für „Server läuft, 16 Tools
 discovered, aber der Agent sieht keine Tools“.
 
+Entscheidend ist die **App, in der der Agent läuft**, nicht das Fenster, in dem
+eine `mcp.json` offen ist:
+
+- **VS Code / GitHub Copilot Chat:** `mcp.json` mit `servers` (User oder
+  Workspace).
+- **Cursor:** `~/.cursor/mcp.json` oder `<workspace>/.cursor/mcp.json` mit
+  `mcpServers`.
+- **Claude Code:** eigene `.mcp.json` bzw. `claude mcp add`.
+- **Cline, Continue, Roo:** jeweils eigene MCP-Einstellungen.
+
+Eine VS-Code-`mcp.json` wird von Cursor nicht gelesen – und umgekehrt.
+
 Prüfe in dieser Reihenfolge:
 
 1. **Gleiches Fenster und gleicher Workspace?** Ein Workspace-`mcp.json` gilt
