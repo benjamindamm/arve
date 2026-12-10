@@ -91,7 +91,10 @@ jobs:
             candidate="$target:$suffix"
             docker tag arve:release-test "$candidate"
             push=$(docker push "$candidate" 2>&1)
-            digest=$(printf '%s\n' "$push" | awk '/digest:/{print $3}' | tail -1)
+            digest=$(printf '%s\n' "$push" | sed -n 's/.*digest: \(sha256:[a-f0-9]*\).*/\1/p' | tail -1)
+            if [ -z "$digest" ]; then
+              digest=$(docker buildx imagetools inspect "$candidate" --format '{{.Manifest.Digest}}' | tr -d '"')
+            fi
             test -n "$digest"
             name=$(printf '%s' "$target" | tr '/:.' '___')
             echo "$target@$digest" > ".runtime/image-refs/$name-$ARCH.txt"
