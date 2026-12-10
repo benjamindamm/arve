@@ -49,9 +49,9 @@ Der Host rendert nur über die registrierte Render-URL, in einem separaten ifram
 docker compose -f compose.examples.yaml up --build
 ```
 
-Der Container dient unter `http://127.0.0.1:3022` (nur Referenz, nicht Teil des Arve-Produktionsdeployments). Das Manifest liegt unter `extension-packages/dev.arve.shadcn-examples/1.0.0/manifest.json` (69 Einträge, maximal 100 sind erlaubt) und wird beim Start der Anwendung read-only eingelesen.
+Der Container dient unter `http://127.0.0.1:3022` (nur Referenz, nicht Teil des Arve-Produktionsdeployments). Das Manifest liegt unter `extension-packages/dev.arve.shadcn-examples/1.0.0/manifest.json` (69 Einträge, maximal 100 sind erlaubt) und wird beim Start der Anwendung read-only eingelesen. Für die statische Ausgabe deklariert es `static.image`; der Build extrahiert den nginx-Webroot und liefert ihn same-origin unter `/examples/dev.arve.shadcn-examples/1.0.0/` aus.
 
-Für das zweite Referenzsystem liefert `examples/bootstrap-examples` 30 Beispiele aus Bootstrap 5.3.9 auf `http://127.0.0.1:3023`. Das Manifest `dev.arve.bootstrap-examples@1.0.0` nutzt dasselbe Protokoll; die Assets werden offline gebündelt und nicht von einem CDN geladen. Alle Einträge teilen sich eine Render-Seite mit `?entry=<komponente>`; die exakte Version bleibt ein Pfadsegment. Lokale HTTP-Origins sind ausschliesslich für Entwicklung erlaubt; im Zielumfeld gilt HTTPS, und der Betreiber ersetzt Manifest-URLs und `frame-ancestors` durch die eigene Beispiel-Origin.
+Für das zweite Referenzsystem liefert `examples/bootstrap-examples` 30 Beispiele aus Bootstrap 5.3.9 auf `http://127.0.0.1:3023`. Das Manifest `dev.arve.bootstrap-examples@1.0.0` nutzt dasselbe Protokoll; die Assets werden offline gebündelt und nicht von einem CDN geladen. Alle Einträge teilen sich eine Render-Seite mit `?entry=<komponente>`; die exakte Version bleibt ein Pfadsegment. Auch Bootstrap deklariert `static.image` und wird ohne laufenden Container unter `/examples/dev.arve.bootstrap-examples/1.0.0/` ausgeliefert. Lokale HTTP-Origins sind ausschliesslich für Entwicklung erlaubt; im Zielumfeld gilt HTTPS, und der Betreiber ersetzt Manifest-URLs und `frame-ancestors` durch die eigene Beispiel-Origin.
 
 ## Beispiel-Origin absichern
 
@@ -71,6 +71,8 @@ Mehrere Arve-Origins sind wiederholbar oder über `ARVE_PUBLIC_ORIGINS` (Komma/L
 Die Header müssen auf der Beispiel-Origin gesetzt werden; Arve kann fremde Antwortheader nicht setzen. Die Host-`frame-src`-Direktive wird in die bestehende Arve-CSP eingefügt, nicht als vollständige Policy verwendet. Beispiel-Origins müssen HTTPS sein; `http://localhost` ist nur für lokale Entwicklung erlaubt.
 
 ## Statische Beispiel-Artefakte
+
+Die vollständige Schritt-für-Schritt-Anleitung für neue Pakete, Dockerfile-Vorgaben, Basispfade und Fehlersuche steht in [Statische Beispiel-Container ausliefern](static-example-artifacts.md).
 
 `npm run build:static` baut für jedes Paket mit `static` ein Artefakt:
 

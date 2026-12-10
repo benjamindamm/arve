@@ -21,6 +21,8 @@ npm run preview:static
 
 Die Vorschau läuft unter `http://127.0.0.1:3020/arve/`. Sie liefert ausschliesslich Dateien aus dem erzeugten Export. Eine Datenbankverbindung wird beim statischen Build ausdrücklich geleert. Der Build verändert keine CMS-Daten und aktualisiert den Snapshot nicht automatisch.
 
+Für Beispiel-Pakete mit `static.image` muss Docker verfügbar sein. `build:static` baut die Images, extrahiert den Web-Root und legt ihn unter `out/examples/<paket-id>/<version>/` ab. GitHub Actions bringt Docker mit; lokal ist kein laufender Container nötig. Details: [Statische Beispiel-Container ausliefern](../contracts/static-example-artifacts.md).
+
 4. Den geprüften Snapshot samt Codeänderungen committen und nach `main` pushen. `.github/workflows/pages.yml` baut, prüft und veröffentlicht ihn. Der Workflow kann unter Actions auch manuell gestartet werden.
 
 Im Repository muss unter Settings → Pages → Source **GitHub Actions** gewählt sein. Die vorgesehene Adresse ist `https://benjamindamm.github.io/arve/`. Der Workflow übernimmt den tatsächlichen Basispfad aus der Pages-Konfiguration. Für eine lokale Ausgabe ohne Unterverzeichnis jeweils `ARVE_BASE_PATH=''` vor den drei npm-Befehlen setzen.
@@ -30,6 +32,7 @@ Im Repository muss unter Settings → Pages → Source **GitHub Actions** gewäh
 - Alle 116 veröffentlichten Handbuchseiten, darunter 69 Komponenten.
 - Kapitelnavigation, Komponentensuche, Patternsuche und Filter.
 - React-basierte Portalinteraktionen und die vier Angular-/Spartan-Beispiele im Browser.
+- Bedienbare shadcn- und Bootstrap-Beispiele als statische Artefakte aus den Paket-Images, same-origin unter `/examples/…` ausgeliefert.
 - Vollständige gebundene Contractdateien mit Hashprüfung, Syntaxhervorhebung und Downloads; statische Quellenbilder.
 - SVG-/FIG-Designvorlagen sowie Rechnungsbeispiele mit Filterrückkehr und vorab erzeugten PDFs.
 
