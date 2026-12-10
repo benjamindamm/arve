@@ -1,5 +1,6 @@
 import {resolvePackageBinding, type LoadedPackage} from './package-intake'
 import {resolveEmbedState} from './embed-validation'
+import {staticExampleRenderUrl} from './static-example-url'
 
 export type ExampleResolutionInput = {
   /** Allowlisted example origins (extension-origins, enabled). */
@@ -8,7 +9,11 @@ export type ExampleResolutionInput = {
   blocked: readonly string[]
   /** Packages registered on the current host; URL embeds do not need any. */
   packages?: readonly LoadedPackage[]
+  /** Publication prefix for static builds. Null/undefined keeps the registered origin. */
+  staticBasePath?: string | null
 }
+
+export {staticExampleRenderUrl} from './static-example-url'
 
 /** Pure resolution of external example blocks for rendering. Shared by the live data adapter and static snapshot capture. */
 export function resolveExampleBlocks<T extends {content?: any[] | null}>(pages: readonly T[], input: ExampleResolutionInput): T[] {
@@ -18,7 +23,11 @@ export function resolveExampleBlocks<T extends {content?: any[] | null}>(pages: 
     return {...page, content: page.content.map((block: any) => {
       if (block.blockType === 'extensionExample') {
         const resolution = resolvePackageBinding(packages, {packageId: block.packageId, packageVersion: block.packageVersion, entryId: block.entryId}, input.blocked)
-        return {...block, exampleState: resolution.state, exampleRenderUrl: resolution.renderUrl ?? null}
+        const loaded = packages.find(candidate => candidate.manifest.id === block.packageId && candidate.manifest.version === block.packageVersion)
+        const renderUrl = resolution.state === 'enabled' && input.staticBasePath != null && resolution.entry && loaded?.manifest.static
+          ? staticExampleRenderUrl({packageId: block.packageId, packageVersion: block.packageVersion}, resolution.entry, input.staticBasePath)
+          : resolution.renderUrl
+        return {...block, exampleState: resolution.state, exampleRenderUrl: renderUrl ?? null}
       }
       if (block.blockType === 'externalEmbed') {
         return {...block, embedState: resolveEmbedState(block.url, input.allowed, input.blocked).state}

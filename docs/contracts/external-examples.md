@@ -24,7 +24,10 @@ Das Manifest enthält:
 - stabile Paket-ID und exakte Version,
 - `arveApi.moduleApiVersion`,
 - Framework und optionale Bibliothek,
-- höchstens 100 Einträge mit stabiler ID, Titel, `propsSchemaVersion`, begrenztem Props-Schema und HTTPS-`renderUrl`.
+- höchstens 100 Einträge mit stabiler ID, Titel, `propsSchemaVersion`, begrenztem Props-Schema und HTTPS-`renderUrl`,
+- optional `static` mit genau einer Quelle: `image` (Build-Kontext mit Dockerfile) oder `directory` (fertiger Web-Root), plus `root` im Container (Standard `/usr/share/nginx/html`).
+
+`image`/`directory` sind relative Pfade innerhalb des Repositories; `root` ist ein absoluter Container-Pfad. Der Paket-Build erhält `ARVE_EXAMPLE_BASE` (z. B. `/arve/examples/<id>/<version>/`) und muss seine Assets relativ dazu ausliefern. Das ist die einzige frameworkübergreifende Vorgabe; Arve kennt weder Vite noch Bootstrap.
 
 Die Aufnahme ist schreibgeschützt. Es gibt keine npm-Laufzeitinstallation, keine CMS-Codeuploads und keine Ausführung von Serverbeiträgen.
 
@@ -66,6 +69,17 @@ Mehrere Arve-Origins sind wiederholbar oder über `ARVE_PUBLIC_ORIGINS` (Komma/L
 - `host.directive`/`host.value` als `frame-src`-Direktive für die Arve-Deployment-Policy.
 
 Die Header müssen auf der Beispiel-Origin gesetzt werden; Arve kann fremde Antwortheader nicht setzen. Die Host-`frame-src`-Direktive wird in die bestehende Arve-CSP eingefügt, nicht als vollständige Policy verwendet. Beispiel-Origins müssen HTTPS sein; `http://localhost` ist nur für lokale Entwicklung erlaubt.
+
+## Statische Beispiel-Artefakte
+
+`npm run build:static` baut für jedes Paket mit `static` ein Artefakt:
+
+- `image`: `docker build` mit `ARVE_EXAMPLE_BASE`, dann `docker create` + `docker cp` aus `static.root`. Der Container startet nicht.
+- `directory`: der fertige Web-Root wird direkt übernommen.
+
+Die Bytes landen unter `.runtime/examples/<id>/<version>/` und werden als `examples/<id>/<version>/…` in die statische Ausgabe kopiert. Live bleibt die registrierte `renderUrl` unverändert; statisch wird sie auf `${BASE_PATH}/examples/<id>/<version>/…` abgebildet. Damit funktionieren Docker-Compose und GitHub Pages mit demselben Paketinhalt. Voraussetzung ist Docker für `image`-Pakete; `npm run build:examples` baut die Artefakte einzeln.
+
+`check:static` lehnt jede lokale `127.0.0.1`/`localhost`-Iframe-Quelle ab, sobald das Paket ein statisches Artefakt deklariert, und prüft, dass die Zieldatei im Export existiert. Pakete ohne `static` bleiben als bewusste externe Ausnahme zulässig.
 
 ## Statische Ausgabe
 

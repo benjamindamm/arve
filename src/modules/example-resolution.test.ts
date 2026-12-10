@@ -9,6 +9,7 @@ const referencePackage: LoadedPackage = {
     id: 'acme-examples',
     version: '1.0.0',
     framework: 'react',
+    static: {image: 'examples/acme-examples', root: '/usr/share/nginx/html'},
     entries: [{id: 'button-demo', title: 'Button', propsSchemaVersion: 1, propsSchema: {type: 'object'}, renderUrl: 'https://examples.acme.invalid/render'}],
   },
   manifestHash: 'x',
@@ -39,6 +40,31 @@ test('a blocked origin marks both block types and drops the render url only when
   const [packageBound, , urlEmbed] = resolved.content as any[]
   assert.equal(packageBound.exampleState, 'blocked')
   assert.equal(urlEmbed.embedState, 'blocked')
+})
+
+test('a static base rewrites package URLs below the publication prefix', () => {
+  const [resolved] = resolveExampleBlocks(pages as any, {allowed: [], blocked: [], packages: [referencePackage], staticBasePath: '/arve'})
+  assert.equal((resolved.content as any[])[0].exampleRenderUrl, '/arve/examples/acme-examples/1.0.0/render')
+})
+
+test('the package version segment is not duplicated in static URLs', () => {
+  const versioned: LoadedPackage = {
+    ...referencePackage,
+    manifest: {...referencePackage.manifest, entries: [{...referencePackage.manifest.entries[0], renderUrl: 'https://examples.acme.invalid/1.0.0/button.html?entry=button'}]},
+  }
+  const [resolved] = resolveExampleBlocks(pages as any, {allowed: [], blocked: [], packages: [versioned], staticBasePath: '/arve'})
+  assert.equal((resolved.content as any[])[0].exampleRenderUrl, '/arve/examples/acme-examples/1.0.0/button.html?entry=button')
+})
+
+test('packages without a static artifact keep their registered origin', () => {
+  const external: LoadedPackage = {...referencePackage, manifest: {...referencePackage.manifest, static: undefined}}
+  const [resolved] = resolveExampleBlocks(pages as any, {allowed: [], blocked: [], packages: [external], staticBasePath: '/arve'})
+  assert.equal((resolved.content as any[])[0].exampleRenderUrl, 'https://examples.acme.invalid/render')
+})
+
+test('an empty static base keeps publication URLs root-relative', () => {
+  const [resolved] = resolveExampleBlocks(pages as any, {allowed: [], blocked: [], packages: [referencePackage], staticBasePath: ''})
+  assert.equal((resolved.content as any[])[0].exampleRenderUrl, '/examples/acme-examples/1.0.0/render')
 })
 
 test('pages without content pass through', () => {

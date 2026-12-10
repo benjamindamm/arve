@@ -29,6 +29,8 @@ try { await cp('public',path.join(stage,'public'),{recursive:true}) } catch(erro
 await mkdir(path.join(stage,'public'),{recursive:true})
 await symlink(path.join(root,'node_modules'),path.join(stage,'node_modules'),'dir')
 await cp('package.json',path.join(stage,'package.json'))
+// Product-UI CSS is compiled through the same PostCSS pipeline as the live app.
+try { await cp('postcss.config.mjs',path.join(stage,'postcss.config.mjs')) } catch(error) { if(error.code!=='ENOENT')throw error }
 const tsconfig = JSON.parse(await readFile('tsconfig.json','utf8'))
 tsconfig.include=['next-env.d.ts','src/**/*.ts','src/**/*.tsx','.next/types/**/*.ts']
 tsconfig.exclude=['node_modules','src/app/(payload)']

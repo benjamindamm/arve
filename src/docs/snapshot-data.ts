@@ -8,6 +8,7 @@ import {arveRegistry} from '../modules/native'
 import {mapHomeTargets} from './system-home-template'
 import {normalizeSnapshot} from './snapshot-format'
 import {resolvePackageBinding} from '../modules/package-intake'
+import {staticExampleRenderUrl} from '../modules/static-example-url'
 
 /**
  * Format 1 carried exactly one system. Format 2 carries several systems with
@@ -25,6 +26,10 @@ if (needsPackages) {
   try { packages = await (await import('../modules/package-intake')).loadPackagesFromEnv() } catch { packages = [] }
 }
 
+const staticBasePath = process.env.ARVE_STATIC_EXPORT === '1' || process.env.NEXT_PUBLIC_ARVE_STATIC === '1'
+  ? (process.env.NEXT_PUBLIC_ARVE_BASE_PATH ?? process.env.ARVE_BASE_PATH ?? '')
+  : null
+
 let pageID = 1
 let implementationID = 1
 const systems = seeds.map((seed, index) => {
@@ -34,8 +39,19 @@ const systems = seeds.map((seed, index) => {
   const system = {...seed.system, id: systemID, home: pageIDs.get(seed.system.home), createdAt: snapshot.capturedAt, updatedAt: snapshot.capturedAt} as DesignSystem
   const pages = seed.pages.map((page: any) => {
     const content = (page.content ?? []).map((block: any) => {
-      if (block.blockType !== 'extensionExample' || block.exampleState) return block
+      if (block.blockType !== 'extensionExample') return block
       const resolution = resolvePackageBinding(packages, {packageId: block.packageId, packageVersion: block.packageVersion, entryId: block.entryId})
+      if (block.exampleState === 'blocked' || resolution.state === 'blocked') {
+        return {...block, exampleState: 'blocked', exampleRenderUrl: staticBasePath != null ? null : (block.exampleRenderUrl ?? resolution.renderUrl ?? null)}
+      }
+      if (staticBasePath != null) {
+        const loaded = packages.find(candidate => candidate.manifest.id === block.packageId && candidate.manifest.version === block.packageVersion)
+        const renderUrl = resolution.state === 'enabled' && resolution.entry && loaded?.manifest.static
+          ? staticExampleRenderUrl({packageId: block.packageId, packageVersion: block.packageVersion}, resolution.entry, staticBasePath)
+          : resolution.renderUrl
+        return {...block, exampleState: resolution.state, exampleRenderUrl: renderUrl ?? null}
+      }
+      if (block.exampleState) return block
       return {...block, exampleState: resolution.state, exampleRenderUrl: resolution.renderUrl ?? null}
     })
     return {...page, id: pageIDs.get(page.slug), designSystem: systemID, content, createdAt: snapshot.capturedAt, updatedAt: snapshot.capturedAt}

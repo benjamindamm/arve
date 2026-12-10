@@ -6,5 +6,6 @@ function run(cmd,args,cwd=process.cwd(),extra={}) {
 }
 const stage=path.resolve('.runtime/static-site'),stageSnapshot=path.join(stage,'scripts/content/handbook-snapshot.json')
 run(process.execPath,['--import','tsx','scripts/prepare-static-site.mjs'])
+run(process.execPath,['scripts/build-example-artifacts.mjs'])
 run(process.execPath,['--import','tsx','scripts/export-static-assets.ts'],process.cwd(),{ARVE_STATIC_SNAPSHOT:stageSnapshot})
 run(process.execPath,[path.resolve('node_modules/next/dist/bin/next'),'build'],stage,{ARVE_STATIC_SNAPSHOT:stageSnapshot})

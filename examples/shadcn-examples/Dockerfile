@@ -1,11 +1,12 @@
 # Build the shadcn reference examples, then serve them at /<version>/… .
 # The package manifest in extension-packages/ must use the same version and entries.
 FROM node:22-alpine AS build
+ARG ARVE_EXAMPLE_BASE=
 WORKDIR /app
 COPY package.json package-lock.json ./
 RUN npm ci
 COPY . .
-RUN npm run build
+RUN ARVE_EXAMPLE_BASE="$ARVE_EXAMPLE_BASE" npm run build
 
 FROM nginx:1.27-alpine
 ENV ARVE_EXAMPLE_VERSION=1.0.0

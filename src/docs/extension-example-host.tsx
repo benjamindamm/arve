@@ -19,7 +19,7 @@ export function ExtensionExampleHost({renderUrl, props, alternative}: Props) {
     const instanceId = instance.current
     let origin: string
     try {
-      origin = new URL(renderUrl).origin
+      origin = new URL(renderUrl, window.location.href).origin
     } catch {
       setState('failed')
       return

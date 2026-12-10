@@ -124,6 +124,8 @@ export function validateProps(schema: PropsSchema, props: unknown): void {
 }
 
 export type ManifestEntry = {id: string; title: string; description?: string; propsSchemaVersion: number; propsSchema: PropsSchema; renderUrl: string}
+/** Optional static artifact of a package. `image` is a build context, `directory` is a ready web root. */
+export type StaticArtifact = {image?: string; directory?: string; root: string}
 export type PackageManifest = {
   formatVersion: 1
   id: string
@@ -131,13 +133,42 @@ export type PackageManifest = {
   arveApi: {moduleApiVersion: number}
   framework: {name: string; version: string}
   library?: {name: string; version: string}
+  static?: StaticArtifact
   entries: ManifestEntry[]
+}
+
+function relativeBuildPath(value: string) {
+  if (!value || value.startsWith('/') || value.includes('\\') || value.includes('\0')) return false
+  return value.split('/').every(part => part !== '' && part !== '.' && part !== '..')
+}
+
+function containerPath(value: string) {
+  if (!value.startsWith('/') || value.includes('\\') || value.includes('\0')) return false
+  return value.split('/').every(part => part !== '.' && part !== '..')
+}
+
+function validateStatic(value: unknown): StaticArtifact {
+  if (!value || typeof value !== 'object' || Array.isArray(value)) fail('static', 'Object required.')
+  const artifact = value as Record<string, unknown>
+  for (const key of Object.keys(artifact)) if (!['image', 'directory', 'root'].includes(key)) fail(`static.${key}`, 'Unknown property.')
+  const hasImage = artifact.image != null
+  const hasDirectory = artifact.directory != null
+  if (hasImage === hasDirectory) fail('static', 'Exactly one of image or directory required.')
+  if (hasImage && (typeof artifact.image !== 'string' || !relativeBuildPath(artifact.image))) fail('static.image', 'Relative build context required.')
+  if (hasDirectory && (typeof artifact.directory !== 'string' || !relativeBuildPath(artifact.directory))) fail('static.directory', 'Relative web root required.')
+  const root = artifact.root ?? '/usr/share/nginx/html'
+  if (typeof root !== 'string' || !containerPath(root)) fail('static.root', 'Absolute container path required.')
+  return {
+    ...(hasImage ? {image: artifact.image as string} : {}),
+    ...(hasDirectory ? {directory: artifact.directory as string} : {}),
+    root,
+  }
 }
 
 export function validateManifest(value: unknown): PackageManifest {
   if (!value || typeof value !== 'object' || Array.isArray(value)) fail('$', 'Manifest object required.')
   const manifest = value as Record<string, unknown>
-  const allowed = ['formatVersion', 'id', 'version', 'arveApi', 'framework', 'library', 'entries']
+  const allowed = ['formatVersion', 'id', 'version', 'arveApi', 'framework', 'library', 'static', 'entries']
   for (const key of Object.keys(manifest)) if (!allowed.includes(key)) fail(key, 'Unknown manifest property.')
   if (manifest.formatVersion !== 1) fail('formatVersion', 'Exactly formatVersion 1 required.')
   if (!validPackageId(manifest.id)) fail('id', 'Stable reverse-domain package id required (labels, no adjacent dots).')
@@ -150,6 +181,7 @@ export function validateManifest(value: unknown): PackageManifest {
     const library = manifest.library as Record<string, unknown>
     if (typeof library.name !== 'string' || !library.name || typeof library.version !== 'string' || !library.version) fail('library', 'library name and version required when present.')
   }
+  const staticArtifact = manifest.static != null ? validateStatic(manifest.static) : undefined
   if (!Array.isArray(manifest.entries) || manifest.entries.length < 1 || manifest.entries.length > maxEntries) fail('entries', `1..${maxEntries} entries required.`)
   const ids = new Set<string>()
   const entries = manifest.entries.map((raw, index) => {
@@ -181,6 +213,7 @@ export function validateManifest(value: unknown): PackageManifest {
     arveApi: {moduleApiVersion: arveApi.moduleApiVersion as number},
     framework: {name: framework.name as string, version: framework.version as string},
     ...(manifest.library != null ? {library: {name: (manifest.library as any).name, version: (manifest.library as any).version}} : {}),
+    ...(staticArtifact ? {static: staticArtifact} : {}),
     entries,
   }
 }

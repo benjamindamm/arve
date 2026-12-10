@@ -1,5 +1,5 @@
 import {arveVersion} from '../src/version'
-import { readFile, mkdir, writeFile } from 'node:fs/promises'
+import { readFile, mkdir, readdir, writeFile } from 'node:fs/promises'
 import path from 'node:path'
 import { createHash } from 'node:crypto'
 import {exportMcpData} from './export-mcp-data'
@@ -46,6 +46,16 @@ for(const invoice of invoices) {
   if(!response.ok)throw Error('PDF export failed')
   await emit(`examples/invoices/${invoice.id}.pdf`,new Uint8Array(await response.arrayBuffer()))
 }
+// Static example artifacts are opaque file trees built by the packages themselves.
+const examplesRoot=path.resolve('.runtime/examples')
+async function emitExamples(directory:string) {
+  for(const entry of await readdir(directory,{withFileTypes:true})) {
+    const filename=path.join(directory,entry.name)
+    if(entry.isDirectory())await emitExamples(filename)
+    else if(entry.isFile())await emit(`examples/${path.relative(examplesRoot,filename).split(path.sep).join('/')}`,await readFile(filename))
+  }
+}
+try { await emitExamples(examplesRoot) } catch(error:any) { if(error?.code!=='ENOENT')throw error }
 await writeFile(path.join(output,'handbook-snapshot.json'),JSON.stringify(publishedSnapshot,null,2)+'\n')
 const machine=await exportMcpData(output,emit,{skills:process.env.ARVE_STATIC_SKILLS!=='0'})
 await writeFile(path.join(output,'publication.json'),JSON.stringify({format:1,kind:'static-handbook',software:{name:'Arve',version:arveVersion},capturedAt:snapshot.capturedAt,pages:pages.length,components:pages.filter((p:any)=>p.component).length,mcp:false,machineReadable:machine,admin:false,assets:Object.fromEntries(hashes)},null,2)+'\n')

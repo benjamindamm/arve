@@ -30,14 +30,36 @@ async function resolveTarget(pathname:string) {
   if(info?.isDirectory()&&await exists(path.join(filename,'index.html')))return path.join(filename,'index.html')
   return null
 }
-let links=0
+// A package with a static artifact must never fall back to its development origin.
+const staticPackageOrigins=new Set<string>()
+for(const packageId of await readdir('extension-packages')) {
+  const versionRoot=path.join('extension-packages',packageId)
+  if(!(await stat(versionRoot).catch(()=>null))?.isDirectory())continue
+  for(const version of await readdir(versionRoot)) {
+    const manifestFile=path.join(versionRoot,version,'manifest.json')
+    if(!(await stat(manifestFile).catch(()=>null))?.isFile())continue
+    const manifest=JSON.parse(await readFile(manifestFile,'utf8'))
+    if(!manifest.static)continue
+    for(const entry of manifest.entries??[])staticPackageOrigins.add(new URL(entry.renderUrl).origin)
+  }
+}
+let links=0,nonStaticLocalFrames=0
 for(const file of html) {
   const relative=path.relative(root,file).replaceAll(path.sep,'/')
   const pageUrl=new URL(base+'/'+relative.replace(/index\.html$/,''),'https://static.invalid')
   const dom=parse(await readFile(file,'utf8'))
   const urls:string[]=[]
   function visit(node:any) {
-    for(const attr of node.attrs??[])if(['href','src'].includes(attr.name)&&attr.value)urls.push(attr.value)
+    for(const attr of node.attrs??[]) {
+      if(node.tagName==='iframe'&&attr.name==='src'&&attr.value) {
+        const frameUrl=new URL(attr.value,pageUrl)
+        if(/^(127\.0\.0\.1|localhost|\[::1\])$/.test(frameUrl.hostname)) {
+          assert(!staticPackageOrigins.has(frameUrl.origin),relative+' → statisches Beispiel zeigt auf lokale Origin: '+attr.value)
+          nonStaticLocalFrames++
+        }
+      }
+      if(['href','src'].includes(attr.name)&&attr.value)urls.push(attr.value)
+    }
     for(const attr of node.attrs??[])if(attr.name==='style')for(const match of attr.value.matchAll(/url\(["']?([^\s"')]+)["']?\)/g))urls.push(match[1])
     for(const child of node.childNodes??[])visit(child)
   }
@@ -98,4 +120,4 @@ for(const skill of await authoringSkills())for(const source of skill.files){
   assert.equal(original,source.content,'Skill source changed during publication: '+source.name)
   skillFiles++
 }
-console.log(JSON.stringify({status:'PASS',html:html.length,skillFiles,handbookPages:verifiedPages,components:verifiedComponents,systems:systems.length,internalLinks:links,verifiedAssets:Object.keys(publication.assets).length,basePath:base,backend:false}))
+console.log(JSON.stringify({status:'PASS',html:html.length,skillFiles,handbookPages:verifiedPages,components:verifiedComponents,systems:systems.length,internalLinks:links,verifiedAssets:Object.keys(publication.assets).length,basePath:base,backend:false,nonStaticLocalFrames}))

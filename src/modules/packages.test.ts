@@ -9,6 +9,7 @@ const valid = {
   arveApi: {moduleApiVersion: 1},
   framework: {name: 'react', version: '19.2.0'},
   library: {name: '@acme/ui', version: '4.2.0'},
+  static: {image: 'examples/acme-examples', root: '/usr/share/nginx/html'},
   entries: [{
     id: 'date-picker',
     title: 'Date Picker',
@@ -23,6 +24,7 @@ const changed = (mutate: (value: any) => void) => { const value = structuredClon
 test('a valid manifest is accepted and the hash is deterministic', () => {
   const manifest = validateManifest(valid)
   assert.equal(manifest.entries.length, 1)
+  assert.deepEqual(manifest.static, {image: 'examples/acme-examples', root: '/usr/share/nginx/html'})
   assert.equal(manifest.entries[0].propsSchema.type, 'object')
   assert.equal(manifestHash('x'), manifestHash('x'))
   assert.notEqual(manifestHash('x'), manifestHash('y'))
@@ -40,6 +42,12 @@ test('manifest format rejects unsafe or unstable identities and URLs', () => {
     (value: any) => { value.entries[0].renderUrl = 'https://user:secret@examples.acme.com/1.4.2/x' },
     (value: any) => { value.entries[0].renderUrl = 'https://examples.acme.com/9.9.9/x' },
     (value: any) => { value.entries[0].description = 'x'.repeat(501) },
+    (value: any) => { value.static = {} },
+    (value: any) => { value.static = {image: 'examples/acme', directory: 'examples/acme/dist'} },
+    (value: any) => { value.static = {image: '/absolute'} },
+    (value: any) => { value.static = {image: '../outside'} },
+    (value: any) => { value.static = {image: 'examples/acme', root: 'relative'} },
+    (value: any) => { value.static = {image: 'examples/acme', extra: true} },
     (value: any) => { value.entries.push({...value.entries[0]}) },
     (value: any) => { value.entries = Array.from({length: 101}, (_, index) => ({...value.entries[0], id: 'entry-' + index})) },
   ]) assert.throws(() => validateManifest(changed(mutate)), PackageFormatError)
