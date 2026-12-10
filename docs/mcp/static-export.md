@@ -24,9 +24,11 @@ Inhaltsgleiche JSON-Ressourcen werden nur einmal geschrieben. Vorschaubilder und
 
 ## Verbindung
 
-`src/mcp/server.ts` registriert die gemeinsamen Werkzeuge. Der bisherige HTTP-Endpunkt verwendet den Live-Datenadapter; das separate npm-Paket einen HTTP-Leseadapter für den statischen Export. So bleiben Schemas, Suchlogik, kompakte Projektionen und Fortsetzungen gemeinsam gepflegt.
+`src/mcp/server.ts` registriert die gemeinsamen Werkzeuge. Der HTTP-Endpunkt verwendet den Live-Datenadapter; das separate npm-Paket kann entweder einen HTTP-Leseadapter für den statischen Export oder eine stdio-Bridge zum Live-Endpunkt verwenden. So bleiben Schemas, Suchlogik, kompakte Projektionen und Fortsetzungen gemeinsam gepflegt.
 
-`--base-url` oder `ARVE_BASE_URL` wählt die Website inklusive Unterverzeichnis, ohne `/mcp`. Der Server bindet sich beim Start an eine Release-Kennung und lädt nur benötigte Ressourcen. Ressourcen müssen im Manifest stehen und Prüfsumme sowie Bytezahl erfüllen. Weiterleitungen, beliebige URL-Argumente und Pfadtraversierung sind ausgeschlossen. Abrufe sind zeitlich und in ihrer Grösse begrenzt; der Speicher-Cache ist begrenzt. HTTPS und der konfigurierte Host bleiben die Vertrauensbasis, Hashes ersetzen keine Signatur des Herausgebers.
+`--base-url` oder `ARVE_BASE_URL` wählt die statische Website inklusive Unterverzeichnis, ohne `/mcp`. Der Server bindet sich beim Start an eine Release-Kennung und lädt nur benötigte Ressourcen. Ressourcen müssen im Manifest stehen und Prüfsumme sowie Bytezahl erfüllen. Weiterleitungen, beliebige URL-Argumente und Pfadtraversierung sind ausgeschlossen. Abrufe sind zeitlich und in ihrer Grösse begrenzt; der Speicher-Cache ist begrenzt. HTTPS und der konfigurierte Host bleiben die Vertrauensbasis, Hashes ersetzen keine Signatur des Herausgebers.
+
+`--remote-url` oder `ARVE_MCP_URL` verbindet dasselbe Paket als stdio-zu-HTTP-Bridge mit einem laufenden Arve-Endpunkt, zum Beispiel `http://localhost:3010/mcp`. Die Bridge leitet Tools, Resources und Prompts weiter und liest den aktuellen veröffentlichten Stand; sie ist nicht offline und nicht an eine statische Release-Revision gepinnt. Beide Modi sind gegenseitig exklusiv.
 
 Ein neues Deployment wird erst nach erneutem Verbinden gelesen. Fehlen Ressourcen des alten Stands, schlägt der Abruf ausdrücklich fehl. Für unterbrechungsfreie längere Sitzungen kann der Host alte Release-Ordner zusätzlich aufbewahren.
 

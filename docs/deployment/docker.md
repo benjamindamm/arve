@@ -14,7 +14,7 @@ docker compose --env-file .env.docker -f compose.production.yaml up -d --build -
 
 Der erste Build lädt die npm-Abhängigkeiten und erstellt die Anwendung; er braucht Netzwerkzugriff und einige Minuten. Spätere Starts verwenden das gebaute oder gepullte Image. `compose.production.yaml` und `arve.env.example` liegen zusätzlich im GitHub-Release. Das leere Verzeichnis `bootstrap` muss existieren, auch ohne eigenen Import.
 
-Portal: `http://127.0.0.1:3010/`. Redaktion: `/admin`. MCP über Streamable HTTP: `/mcp`.
+Portal: `http://127.0.0.1:3010/`. Redaktion: `/admin`. MCP über Streamable HTTP: `/mcp`. Das separate `arve-mcp`-Paket kann diesen Endpunkt als stdio-Bridge nutzen (`--remote-url http://localhost:3010/mcp`) oder eine statische Website lesen (`--base-url …`).
 
 Die Compose-Datei startet einen eigenen PostgreSQL-Dienst ohne veröffentlichten Datenbankport. Sie ist unabhängig von `compose.yaml`, das weiterhin die Datenbank für die lokale Entwicklung bereitstellt.
 
