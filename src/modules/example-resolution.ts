@@ -1,6 +1,6 @@
 import {resolvePackageBinding, type LoadedPackage} from './package-intake'
 import {resolveEmbedState} from './embed-validation'
-import {staticExampleRenderUrl} from './static-example-url'
+import {exampleRenderUrlAtBase, staticExampleRenderUrl} from './static-example-url'
 
 export type ExampleResolutionInput = {
   /** Allowlisted example origins (extension-origins, enabled). */
@@ -11,6 +11,8 @@ export type ExampleResolutionInput = {
   packages?: readonly LoadedPackage[]
   /** Publication prefix for static builds. Null/undefined keeps the registered origin. */
   staticBasePath?: string | null
+  /** Public base of prebuilt example artifacts for the live CMS, e.g. `/examples`. */
+  staticExamplesBase?: string | null
 }
 
 export {staticExampleRenderUrl} from './static-example-url'
@@ -24,8 +26,13 @@ export function resolveExampleBlocks<T extends {content?: any[] | null}>(pages: 
       if (block.blockType === 'extensionExample') {
         const resolution = resolvePackageBinding(packages, {packageId: block.packageId, packageVersion: block.packageVersion, entryId: block.entryId}, input.blocked)
         const loaded = packages.find(candidate => candidate.manifest.id === block.packageId && candidate.manifest.version === block.packageVersion)
-        const renderUrl = resolution.state === 'enabled' && input.staticBasePath != null && resolution.entry && loaded?.manifest.static
-          ? staticExampleRenderUrl({packageId: block.packageId, packageVersion: block.packageVersion}, resolution.entry, input.staticBasePath)
+        const binding = {packageId: block.packageId, packageVersion: block.packageVersion}
+        const renderUrl = resolution.state === 'enabled' && resolution.entry && loaded?.manifest.static
+          ? input.staticExamplesBase != null
+            ? exampleRenderUrlAtBase(binding, resolution.entry, input.staticExamplesBase)
+            : input.staticBasePath != null
+              ? staticExampleRenderUrl(binding, resolution.entry, input.staticBasePath)
+              : resolution.renderUrl
           : resolution.renderUrl
         return {...block, exampleState: resolution.state, exampleRenderUrl: renderUrl ?? null}
       }

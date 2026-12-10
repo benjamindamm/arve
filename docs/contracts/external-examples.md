@@ -79,7 +79,7 @@ Die vollständige Schritt-für-Schritt-Anleitung für neue Pakete, Dockerfile-Vo
 - `image`: `docker build` mit `ARVE_EXAMPLE_BASE`, dann `docker create` + `docker cp` aus `static.root`. Der Container startet nicht.
 - `directory`: der fertige Web-Root wird direkt übernommen.
 
-Die Bytes landen unter `.runtime/examples/<id>/<version>/` und werden als `examples/<id>/<version>/…` in die statische Ausgabe kopiert. Live bleibt die registrierte `renderUrl` unverändert; statisch wird sie auf `${BASE_PATH}/examples/<id>/<version>/…` abgebildet. Damit funktionieren Docker-Compose und GitHub Pages mit demselben Paketinhalt. Voraussetzung ist Docker für `image`-Pakete; `npm run build:examples` baut die Artefakte einzeln.
+Die Bytes landen unter `.runtime/examples/<id>/<version>/` und werden als `examples/<id>/<version>/…` in die statische Ausgabe kopiert. Statisch wird die `renderUrl` auf `${BASE_PATH}/examples/<id>/<version>/…` abgebildet. Im dynamischen CMS-Betrieb bleibt sie unverändert, sofern `ARVE_EXAMPLE_PUBLIC_BASE` nicht gesetzt ist; mit diesem Wert werden Pakete mit `static` auf die vorab gebauten Dateien umgeschrieben (siehe [Dynamische Arve-Installation](static-example-artifacts.md)). Damit funktionieren Docker-Compose, CMS und GitHub Pages mit demselben Paketinhalt. Voraussetzung ist Docker für `image`-Pakete; `npm run build:examples` baut die Artefakte einzeln.
 
 `check:static` lehnt jede lokale `127.0.0.1`/`localhost`-Iframe-Quelle ab, sobald das Paket ein statisches Artefakt deklariert, und prüft, dass die Zieldatei im Export existiert. Pakete ohne `static` bleiben als bewusste externe Ausnahme zulässig.
 

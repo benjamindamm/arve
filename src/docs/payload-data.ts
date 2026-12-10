@@ -1,10 +1,12 @@
 import config from '@payload-config'
 import { getPayload, type Where } from 'payload'
 import { publishedModuleState } from '../modules/publication-state'
+import { normalizeExamplesBase } from '../modules/static-example-url'
 import type { DocumentationData } from './documentation-data'
 
 /** Live data adapter resolves example bindings; the renderer stays Payload- and filesystem-free. */
 async function resolveExamples(payload: any, pages: any[]) {
+  const staticExamplesBase = process.env.ARVE_EXAMPLE_PUBLIC_BASE ? normalizeExamplesBase(process.env.ARVE_EXAMPLE_PUBLIC_BASE) : null
   const blocks = pages.flatMap(page => page.content ?? [])
   if (!blocks.some(block => block.blockType === 'extensionExample' || block.blockType === 'externalEmbed')) return pages
   const blocked = (await payload.find({collection: 'extension-origin-blocks' as any, pagination: false, depth: 0, overrideAccess: true})).docs.map((doc: any) => doc.origin)
@@ -19,7 +21,7 @@ async function resolveExamples(payload: any, pages: any[]) {
     }
   }
   const {resolveExampleBlocks} = await import('../modules/example-resolution')
-  return resolveExampleBlocks(pages, {allowed, blocked, packages}) as any
+  return resolveExampleBlocks(pages, {allowed, blocked, packages, staticExamplesBase}) as any
 }
 
 export const payloadData: DocumentationData = {

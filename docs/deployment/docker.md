@@ -54,6 +54,9 @@ Die Werte stehen in `.env.docker`. Diese Datei gehört nicht ins Repository oder
 | `ARVE_REFERENCE_SYSTEMS` | Referenzsysteme beim Erststart: `none`, `shadcn`, `bootstrap`, `both` oder kommagetrennte Kennungen | `both` im Beispiel; ohne Wert gilt die historische Umschaltung |
 | `ARVE_BOOTSTRAP_REFERENCE` | Historische Umschaltung, nur wenn `ARVE_REFERENCE_SYSTEMS` leer ist: `0` deaktiviert die Referenz | `1` |
 | `ARVE_EXTENSION_PACKAGES` | Doppelpunktgetrennte, read-only gemountete Verzeichnisse für externe Beispielpakete | leer |
+| `ARVE_EXAMPLE_PUBLIC_BASE` | Öffentlicher Basispfad vorab gebauter Beispiele, z. B. `/examples` oder eine HTTPS-Origin | leer |
+| `ARVE_STATIC_EXAMPLES_DIRECTORY` | Host-Verzeichnis mit `.runtime/examples`; wird nach `/app/public/examples` gemountet | `./.runtime/examples` |
+| `ARVE_EXTENSION_PACKAGES_DIRECTORY` | Host-Verzeichnis mit den Paketmanifesten | `./extension-packages` |
 
 Einzelwerte werden für die Verbindungsadresse korrekt kodiert, auch wenn das Passwort Sonderzeichen enthält. Eine selbst gesetzte `DATABASE_URI` muss bereits korrekt URL-kodiert sein und kann beispielsweise `?sslmode=require` enthalten. Ohne automatischen Erstaufbau muss die Datenbank vorher eingerichtet sein.
 
@@ -103,6 +106,43 @@ docker compose -f compose.examples.yaml up --build
 Er dient unter `http://127.0.0.1:3022` und ist **nicht** Teil des Arve-Produktionsdeployments. Im Zielumfeld hostet der Betreiber seine eigene Beispiel-Origin per HTTPS; Manifest-URLs und `frame-ancestors` werden entsprechend ersetzt.
 
 URL-Embeds brauchen **keinen** Paket-Mount. Die erlaubten Origins werden im CMS unter **Erweiterungen → Erlaubte Beispiel-Origins** gepflegt; die Sperrliste bleibt separat.
+
+## Statische Beispiele im CMS-Betrieb
+
+Die Beispiel-Container sind für den laufenden CMS-Betrieb **nicht zwingend**. Die
+shadcn- und Bootstrap-Artefakte können vorab gebaut und vom Arve-Container selbst
+ausgeliefert werden:
+
+```sh
+# Arve läuft an der Wurzel; Beispiele unter /examples/...
+ARVE_BASE_PATH='' npm run build:examples
+
+docker compose --env-file .env.docker \
+  -f compose.production.yaml \
+  -f compose.static-examples.yaml \
+  up -d --build --wait
+```
+
+Der Override `compose.static-examples.yaml` ergänzt:
+
+- `ARVE_EXTENSION_PACKAGES=/extension-packages` mit Mount
+  `./extension-packages:/extension-packages:ro`
+- `ARVE_EXAMPLE_PUBLIC_BASE=/examples`
+- `./.runtime/examples:/app/public/examples:ro`
+
+Damit schreibt Arve die Manifest-URLs für Pakete mit `static` auf
+`/examples/<paket-id>/<version>/…` um. Die Dateien kommen aus dem Mount; ein
+separater Beispiel-Container läuft nicht. Das iframe ist same-origin.
+
+Für einen separaten Static-Host statt des Mounts:
+
+```sh
+ARVE_EXAMPLE_PUBLIC_BASE=https://examples.firma.example
+```
+
+Dann müssen die Artefakte dort unter `<paket-id>/<version>/…` liegen und die
+Arve-Origin als Rahmen erlauben. Details und Fehlersuche:
+[Statische Beispiel-Container](../contracts/static-example-artifacts.md).
 
 ## Standard-Image prüfen
 

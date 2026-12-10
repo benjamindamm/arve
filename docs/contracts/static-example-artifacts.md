@@ -192,7 +192,84 @@ Für ein reines HTML-Paket ohne Build genügt:
 - Die extrahierten Dateien landen im Pages-Artefakt und werden same-origin ausgeliefert.
 - `frame-ancestors`/CSP-Header aus dem nginx-Template gehen beim reinen Datei-Export verloren. GitHub Pages kann keine eigenen Header setzen. Same-origin funktioniert ohne diese Header; für eine externe Beispiel-Origin braucht es einen Host mit Headern.
 
-## 7. Fehlersuche
+## 7. Dynamische Arve-Installation (CMS + DB)
+
+Auch der laufende CMS-Container kann dieselben vorab gebauten Artefakte nutzen. Dann braucht die Installation **keine separaten Beispiel-Container**.
+
+### 7.1 Artefakte für den öffentlichen Basispfad bauen
+
+Der Basispfad muss zur späteren URL passen:
+
+```sh
+# Arve läuft an der Wurzel: Beispiele unter /examples/...
+ARVE_BASE_PATH='' npm run build:examples
+
+# Arve läuft unter /arve: Beispiele unter /arve/examples/...
+ARVE_BASE_PATH=/arve npm run build:examples
+```
+
+Ergebnis: `.runtime/examples/<paket-id>/<version>/`.
+
+### 7.2 Artefakte und Manifeste in den Arve-Container geben
+
+Die Produktions-Compose-Datei startet keine Beispiel-Container. Mit dem Override
+werden die Manifeste und die fertigen Dateien read-only gemountet:
+
+```sh
+docker compose --env-file .env.docker \
+  -f compose.production.yaml \
+  -f compose.static-examples.yaml \
+  up -d --build --wait
+```
+
+Der Override setzt:
+
+```yaml
+ARVE_EXTENSION_PACKAGES: /extension-packages
+ARVE_EXAMPLE_PUBLIC_BASE: /examples
+# Host-Mounts:
+# ./extension-packages      → /extension-packages
+# ./.runtime/examples       → /app/public/examples
+```
+
+`ARVE_EXAMPLE_PUBLIC_BASE` ist der öffentliche Basispfad **ohne** Paket-ID. Arve
+schreibt für jedes Paket mit `static` die Render-URL um:
+
+```text
+Manifest:  http://127.0.0.1:3022/1.0.0/index.html?entry=button
+Live:      /examples/dev.arve.shadcn-examples/1.0.0/index.html?entry=button
+```
+
+Die Dateien werden von Arve selbst unter `/examples/...` ausgeliefert. Das iframe
+ist damit same-origin; es braucht keine separate Beispiel-Origin und keine
+`frame-ancestors`-Header.
+
+### 7.3 Separater Static-Host statt Mount
+
+Wer die Beispiele nicht aus dem Arve-Container ausliefern will, setzt eine
+absolute HTTPS-Basis und lässt den `public/examples`-Mount weg:
+
+```sh
+ARVE_EXAMPLE_PUBLIC_BASE=https://examples.firma.example
+```
+
+Dann muss der Static-Host die Artefakte unter
+`https://examples.firma.example/<paket-id>/<version>/...` ausliefern und die
+Arve-Origin als Rahmen erlauben (`frame-ancestors`).
+
+### 7.4 Grenzen
+
+- Nur Pakete mit `static` werden umgeschrieben. Pakete ohne `static` bleiben
+  externe Iframes und brauchen weiterhin einen erreichbaren Dienst.
+- `ARVE_EXAMPLE_PUBLIC_BASE` akzeptiert einen root-relativen Pfad oder eine
+  HTTPS-Origin. Ungültige Werte brechen die Auflösung mit einer klaren Meldung ab.
+- Der Basispfad beim Bauen (`ARVE_BASE_PATH`) und der öffentliche Basispfad
+  (`ARVE_EXAMPLE_PUBLIC_BASE`) müssen zusammenpassen. Sonst zeigen die
+  Asset-URLs im Artefakt auf den falschen Pfad.
+- Die Artefakte sind unveränderlich pro Paketversion. Eine neue Version braucht
+  einen neuen Build und einen neuen Mount.
+
+## 8. Fehlersuche
 
 | Symptom | Ursache | Lösung |
 | --- | --- | --- |
@@ -204,11 +281,13 @@ Für ein reines HTML-Paket ohne Build genügt:
 | `check:static` meldet lokale Iframe-Origin | Paket hat `static`, wird aber nicht umgeschrieben | Manifest/`renderUrl` und `snapshot-data` prüfen |
 | `nonStaticLocalFrames > 0` | Paket ohne `static` | Bewusst extern lassen oder `static` ergänzen |
 
-## 8. Referenzen
+## 9. Referenzen
 
 - [Externe Beispiele: URL-Embed und Paketblock](external-examples.md)
 - [`scripts/build-example-artifacts.mjs`](../../scripts/build-example-artifacts.mjs)
 - [`scripts/export-static-assets.ts`](../../scripts/export-static-assets.ts)
 - [`scripts/check-static-site.ts`](../../scripts/check-static-site.ts)
+- [`compose.static-examples.yaml`](../../compose.static-examples.yaml)
+- [`src/modules/static-example-url.ts`](../../src/modules/static-example-url.ts)
 - [`examples/shadcn-examples`](../../examples/shadcn-examples)
 - [`examples/bootstrap-examples`](../../examples/bootstrap-examples)

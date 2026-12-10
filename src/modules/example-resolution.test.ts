@@ -1,6 +1,7 @@
 import {test} from 'node:test'
 import assert from 'node:assert/strict'
 import {resolveExampleBlocks} from './example-resolution'
+import {normalizeExamplesBase} from './static-example-url'
 import type {LoadedPackage} from './package-intake'
 
 const referencePackage: LoadedPackage = {
@@ -56,9 +57,26 @@ test('the package version segment is not duplicated in static URLs', () => {
   assert.equal((resolved.content as any[])[0].exampleRenderUrl, '/arve/examples/acme-examples/1.0.0/button.html?entry=button')
 })
 
+test('the live CMS can use a root-relative examples base', () => {
+  const [resolved] = resolveExampleBlocks(pages as any, {allowed: [], blocked: [], packages: [referencePackage], staticExamplesBase: '/examples'})
+  assert.equal((resolved.content as any[])[0].exampleRenderUrl, '/examples/acme-examples/1.0.0/render')
+})
+
+test('the live CMS can use an absolute examples origin', () => {
+  const [resolved] = resolveExampleBlocks(pages as any, {allowed: [], blocked: [], packages: [referencePackage], staticExamplesBase: 'https://arve.example.com/examples'})
+  assert.equal((resolved.content as any[])[0].exampleRenderUrl, 'https://arve.example.com/examples/acme-examples/1.0.0/render')
+})
+
+test('the live examples base is validated', () => {
+  assert.equal(normalizeExamplesBase('/examples/'), '/examples')
+  assert.equal(normalizeExamplesBase('https://arve.example.com/examples/'), 'https://arve.example.com/examples')
+  assert.throws(() => normalizeExamplesBase('//evil.example/examples'))
+  assert.throws(() => normalizeExamplesBase('http://arve.example.com/examples'))
+})
+
 test('packages without a static artifact keep their registered origin', () => {
   const external: LoadedPackage = {...referencePackage, manifest: {...referencePackage.manifest, static: undefined}}
-  const [resolved] = resolveExampleBlocks(pages as any, {allowed: [], blocked: [], packages: [external], staticBasePath: '/arve'})
+  const [resolved] = resolveExampleBlocks(pages as any, {allowed: [], blocked: [], packages: [external], staticBasePath: '/arve', staticExamplesBase: '/examples'})
   assert.equal((resolved.content as any[])[0].exampleRenderUrl, 'https://examples.acme.invalid/render')
 })
 
