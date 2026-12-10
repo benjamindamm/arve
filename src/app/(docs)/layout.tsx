@@ -25,15 +25,15 @@ export default function DocsLayout({ children }: { children: ReactNode }) {
   return (
     <html lang="de-CH">
       <body style={{ '--arve-mark-image': `url("${sitePath('/arve-mark.svg')}")` } as CSSProperties}>
-        <SiteAnchor className="skip" href="#inhalt">Zum Inhalt</SiteAnchor>
-        <header className="site-header">
-          <div className="shell topbar">
-            <Link href="/" className="brand arve-brand"><span aria-hidden="true" className="arve-mark" />Arve</Link>
+        <SiteAnchor className="fixed top-2 left-2 z-[2] -translate-y-[150%] bg-muted p-3 focus:translate-y-0" href="#inhalt">Zum Inhalt</SiteAnchor>
+        <header className="border-b border-border">
+          <div className="shell flex min-h-[74px] items-center justify-between gap-6 max-[520px]:flex-wrap max-[520px]:gap-3 max-[520px]:py-3">
+            <Link href="/" className="inline-flex items-center gap-2.5 text-[26px] font-[750] tracking-[-.04em]"><span aria-hidden="true" className="arve-mark" />Arve</Link>
             <SiteMenu cmsEnabled={!staticPublication} version={arveVersion}/>
           </div>
         </header>
         {children}
-        <footer className="shell footer"><span>Arve · Design-Systeme</span>{staticPublication ? <span>Veröffentlichtes Handbuch</span> : <SiteAnchor href="/admin/handbook">Handbuch pflegen</SiteAnchor>}</footer>
+        <footer className="shell mt-[55px] flex justify-between gap-4 border-t border-border pt-[22px] pb-[30px] text-[13px] text-muted-foreground"><span>Arve · Design-Systeme</span>{staticPublication ? <span>Veröffentlichtes Handbuch</span> : <SiteAnchor className="hover:text-foreground" href="/admin/handbook">Handbuch pflegen</SiteAnchor>}</footer>
       </body>
     </html>
   )

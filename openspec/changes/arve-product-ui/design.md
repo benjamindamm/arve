@@ -12,6 +12,8 @@ Geprüft am 9. Dezember 2026 im Arve-Repository. HEAD ist `0b5b6bb08749adcf6580e
 
 **Umsetzungsstand nach D.5 (9. Dezember 2026):** Die Startseiten-Tabs nutzen Tabs/TabsList/TabsTrigger/TabsContent. Die bestehenden `platform-workflow-*`-Regeln bleiben für das Aussehen zuständig; `h-auto` und `line-height: normal` erhalten Höhe und Umbruch, `keepMounted` behält alle drei Panels im HTML. Vollseiten-Screenshots bei 320/768/1200 px sind **pixelgleich** (0 geänderte Pixel). Pfeiltasten, Home/End und Wrap-around sind per CDP geprüft. Keine sichtbare Verschlechterung, nur die übernommene Tastatur- und Zustandslogik von Base UI.
 
+**Umsetzungsstand nach Etappe E (10. Dezember 2026):** Welle 1 ist abgeschlossen. Kopieren nutzt einen gemeinsamen `CopyButton`/`useCopy`; Katalogsuche nutzt `Field`/`Input`/`ToggleGroup`; das Editorial-Badge nutzt `Badge`; Site-Menü und ScrollArea sind auf `cn`, `data-slot` und Tailwind umgestellt, ihre separaten CSS-Dateien sind entfernt; Portalrahmen, Skip-Link, Header und Footer sind migriert. `check:product-ui-boundary` und ein Systemunabhängigkeits-Fixture sind aktiv. Vorher/Nachher bei 320/768/1200 px: Startseite und Handbuch pixelgleich, Komponentenseite 0.999, Katalog bewusst verändert. Details und Grenzen: [acceptance.md](acceptance.md).
+
 | Quelle | Beobachtung |
 | --- | --- |
 | `package.json` | `@base-ui/react` 1.9.0 ist eine direkte Abhängigkeit. Kein `tailwindcss`, kein `@tailwindcss/postcss`, kein `class-variance-authority`, kein `tailwind-merge`, kein `clsx` als direkte Abhängigkeit. |
@@ -131,7 +133,7 @@ Wichtige Abgrenzungen:
 
 | Welle | Umfang | Status |
 | --- | --- | --- |
-| **1** | Fundament, Button/Input/Field/Badge, Dialog/Tabs/Toggle Group, Kopieren, Handbuchsuche und Kapitel-Button, Katalogsuche, Editorial-Badge, Startseiten-Tabs, Site-Menü, ScrollArea-Angleichung | Etappen A–C sowie D.2 und D.5 umgesetzt; übrige D-Flächen und E offen |
+| **1** | Fundament, Button/Input/Field/Badge, Dialog/Tabs/Toggle Group, Kopieren, Handbuchsuche und Kapitel-Button, Katalogsuche, Editorial-Badge, Startseiten-Tabs, Site-Menü, ScrollArea-Angleichung | Etappen A–E umgesetzt; Welle 1 abgeschlossen |
 | **2** | Eigene Admin-Views (`src/admin/**`) und ein Token-Adapter von semantischen Produkt-Tokens auf Payloads `--theme-elevation-*` | nicht beauftragt |
 | **3** | MCP-App, Agent-UI und separate MCP-HTML-Ausgaben | nicht beauftragt |
 

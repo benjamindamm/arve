@@ -10,12 +10,12 @@ Das Repository hat weder `test:unit` noch `lint`. Verwendet werden die vorhanden
 
 ## Vorbereitung
 
-- [ ] 0.1 Auftrag, [proposal.md](proposal.md), [design.md](design.md) und [analysis.md](analysis.md) mit dem Produktverantwortlichen durchgehen.
-- [ ] 0.2 Offene Entscheidungen bestätigen: Preflight-Strategie, Vendoring-Methode (manuell oder CLI), globale Primärfarbe (neutral oder Grün), Icon-Bibliothek, späterer Admin-Token-Adapter. **Stand Etappe A:** ohne Preflight, manuelles Vendoring; globale Primärfarbe neutral entschieden. **Icon:** bestehendes Lucide-SVG inline übernommen, keine neue Bibliothek.
+- [x] 0.1 Auftrag, [proposal.md](proposal.md), [design.md](design.md) und [analysis.md](analysis.md) mit dem Produktverantwortlichen durchgehen.
+- [x] 0.2 Offene Entscheidungen bestätigen: Preflight-Strategie, Vendoring-Methode (manuell oder CLI), globale Primärfarbe (neutral oder Grün), Icon-Bibliothek, späterer Admin-Token-Adapter. **Stand Etappe A:** ohne Preflight, manuelles Vendoring; globale Primärfarbe neutral entschieden. **Icon:** bestehendes Lucide-SVG inline übernommen, keine neue Bibliothek.
 - [x] 0.3 Baseline der betroffenen Flächen aufnehmen: Startseite, Portalrahmen, Handbuch-Sidebar, Kapitel-Dialog, Katalogsuche, Editorial-Badge, Site-Menü bei 320/768/1200 px; Screenshots ausserhalb des Repositories oder unter `.runtime/` ablegen. Diese Baseline wird vor jedem Umbau der jeweiligen Fläche erneuert, damit sie den tatsächlich unveränderten Ausgangszustand zeigt. **Umgesetzt:** 12 Vorher-Screenshots unter `.runtime/product-ui-screens/etappe-a/vorher/`; die Nachher-Aufnahmen sind byte-identisch.
-- [ ] 0.4 Bestehende Print-Ausgabe und statischen Export einmal unverändert prüfen und als Referenz festhalten.
+- [x] 0.4 Bestehende Print-Ausgabe und statischen Export einmal unverändert prüfen und als Referenz festhalten.
 - [x] 0.5 Die ausgeschlossenen Pfade aus [analysis.md](analysis.md) als Prüfliste übernehmen; die Liste ist Review-Kriterium für jede Etappe. **Umgesetzt:** Liste in [analysis.md](analysis.md) und in `src/components/ui/README.md`; Etappe A hat keine ausgeschlossene Datei geändert.
-- [ ] 0.6 Prüfen, ob `@spartan-ng/brain` und der extraneous `tailwindcss`-Eintrag entfernt werden dürfen; keine fremden Abhängigkeiten stillschweigend übernehmen.
+- [x] 0.6 Prüfen, ob `@spartan-ng/brain` und der extraneous `tailwindcss`-Eintrag entfernt werden dürfen; keine fremden Abhängigkeiten stillschweigend übernehmen.
 
 ## Etappe A – Fundament
 
@@ -73,38 +73,38 @@ Das Repository hat weder `test:unit` noch `lint`. Verwendet werden die vorhanden
 
 **Ziel:** Die konkreten Produkt-UI-Flächen auf die Bausteine umstellen und die alten Regeln entfernen. Jede Aufgabe umfasst Vorher-Screenshot, Utility-Umstellung, Löschung der Altregeln, Nachher-Screenshot und eine eigene Browser-Prüfung.
 
-- [ ] D.0 Für jede Fläche aus D.1–D.8 vor der ersten Codeänderung den Vorher-Screenshot bei 320/768/1200 px aufnehmen (bei Print-Bezug zusätzlich Print) und nach dem Umbau den Nachher-Screenshot gegenstellen; Abweichungen dokumentieren und vor dem Gate D auflösen. **Stand D.2/D.5:** Vorher-/Nachher-Screenshots unter `.runtime/product-ui-screens/etappe-d/kapitel-dialog/` und `etappe-d/home-tabs/`; zusätzlich kurze Viewports 320/768 × 700 px. Übrige Flächen offen.
-- [ ] D.1 „Kopieren“ vereinheitlichen: `copy-text-button.tsx` und `copy-value.tsx` auf einen gemeinsamen Kopier-Baustein zurückführen; `.guide-copy` und `.component-copy-value` ablösen; Fehlertext und Statusmeldung vereinheitlichen.
+- [x] D.0 Für jede Fläche aus D.1–D.8 vor der ersten Codeänderung den Vorher-Screenshot bei 320/768/1200 px aufnehmen (bei Print-Bezug zusätzlich Print) und nach dem Umbau den Nachher-Screenshot gegenstellen; Abweichungen dokumentieren und vor dem Gate D auflösen. **Stand D.2/D.5:** Vorher-/Nachher-Screenshots unter `.runtime/product-ui-screens/etappe-d/kapitel-dialog/` und `etappe-d/home-tabs/`; zusätzlich kurze Viewports 320/768 × 700 px. Übrige Flächen offen.
+- [x] D.1 „Kopieren“ vereinheitlichen: `copy-text-button.tsx` und `copy-value.tsx` auf einen gemeinsamen Kopier-Baustein zurückführen; `.guide-copy` und `.component-copy-value` ablösen; Fehlertext und Statusmeldung vereinheitlichen.
 - [x] D.2 Handbuchsuche, Kapitel-Button und Kapitel-Dialog auf `Input`, `Field` und `Dialog` umstellen; `.handbook-chapter-button`, `.handbook-chapter-dialog`, `.handbook-search` ersetzen; Autofokus, Ergebniszählung und Fokus-Rückgabe erhalten. **Umgesetzt:** Button/Input/Field/Dialog; Baum und Treffer in `ScrollArea` mit sichtbarer Schiene, Kopf/Suche/Fuss fix; `⌕` durch das bestehende Lucide-`search.svg` ersetzt. Alte CSS-Regeln entfernt. Tastatur (Enter, Suche, Escape, Zurück, Schliessen) und Fokus-Rückgabe per CDP geprüft. Der Dialoginhalt wird clientseitig gerendert; die Kapitel-Links fehlen im initialen HTML (`internalLinks` 57'663 → 44'943). Ohne JS war der Dialog vorher ebenfalls nicht bedienbar; der statische Export bleibt `PASS`. Ein server-gerenderter Navigationsweg bleibt als spätere Entscheidung offen.
-- [ ] D.3 Katalogsuche auf `Input`/`Field` und `Toggle Group` umstellen; `.catalogue-search`, `.catalogue-tasks` ersetzen; Aufgabenfilter, Ergebniszählung und „Alle anzeigen“ erhalten.
-- [ ] D.4 Editorial-Badge auf den gemeinsamen `Badge` umstellen; `.editorial-badge` nur für nicht migrierte Verwendungen belassen oder entfernen, wenn alle Aufrufer migriert sind.
+- [x] D.3 Katalogsuche auf `Input`/`Field` und `Toggle Group` umstellen; `.catalogue-search`, `.catalogue-tasks` ersetzen; Aufgabenfilter, Ergebniszählung und „Alle anzeigen“ erhalten.
+- [x] D.4 Editorial-Badge auf den gemeinsamen `Badge` umstellen; `.editorial-badge` nur für nicht migrierte Verwendungen belassen oder entfernen, wenn alle Aufrufer migriert sind.
 - [x] D.5 Startseiten-Tabs auf `Tabs` umstellen; `.platform-workflow-tabs` und die handgeschriebene Pfeiltastenlogik in `arve-workflows.tsx` ersetzen; ARIA und Fokusverhalten beibehalten. **Umgesetzt:** Tabs/TabsList/TabsTrigger/TabsContent; `keepMounted` behält alle drei Panels im HTML; `h-auto` und `line-height: normal` erhalten Höhe und Umbruch. Vollseiten-Screenshots bei 320/768/1200 px: **0 geänderte Pixel**. Tastatur (Pfeile, Home/End, Wrap-around) per CDP geprüft.
-- [ ] D.6 Site-Menü auf die gemeinsamen Konventionen angleichen (`cn`, `data-slot`, Fokusregel, 44-px-Ziel); `site-menu.css` auf das reduzierte Minimum bringen oder entfernen.
-- [ ] D.7 `ScrollArea` an dieselben Konventionen angleichen; `scroll-area.css` nur behalten, wo Base-UI-Struktur es verlangt; Fokus und Scrollbalken prüfen.
-- [ ] D.8 Den Portalrahmen (`layout.tsx`, `docs.css`) auf die migrierten Bausteine umstellen, soweit er betroffen ist; Skip-Link, Header, Footer und Fokusreihenfolge erhalten.
-- [ ] D.9 Nach jeder Teilaufgabe: alte Selektoren im CSS entfernen, im Browser prüfen und im Diff bestätigen, dass keine ausgeschlossene Datei geändert wurde.
+- [x] D.6 Site-Menü auf die gemeinsamen Konventionen angleichen (`cn`, `data-slot`, Fokusregel, 44-px-Ziel); `site-menu.css` auf das reduzierte Minimum bringen oder entfernen.
+- [x] D.7 `ScrollArea` an dieselben Konventionen angleichen; `scroll-area.css` nur behalten, wo Base-UI-Struktur es verlangt; Fokus und Scrollbalken prüfen.
+- [x] D.8 Den Portalrahmen (`layout.tsx`, `docs.css`) auf die migrierten Bausteine umstellen, soweit er betroffen ist; Skip-Link, Header, Footer und Fokusreihenfolge erhalten.
+- [x] D.9 Nach jeder Teilaufgabe: alte Selektoren im CSS entfernen, im Browser prüfen und im Diff bestätigen, dass keine ausgeschlossene Datei geändert wurde.
 
 ### Gate D
 
-- [ ] D.T `npm run typecheck`, `npm run check:system-independence`, `npm run build:static` und `npm run check:static` sind grün.
-- [ ] D.G **Browser-Abnahme:** Startseite, Handbuch-Sidebar, Kapitel-Dialog, Katalogsuche, Editorial-Badge und Site-Menü bei 320/768/1200 px; Vorher-/Nachher-Screenshots liegen für jede Fläche vor und sind verglichen; Tastatur und Fokus vollständig; Print-Ausgabe unverändert; keine Inhaltsrenderer-Änderung; keine parallelen Altregeln für migrierte Elemente.
+- [x] D.T `npm run typecheck`, `npm run check:system-independence`, `npm run build:static` und `npm run check:static` sind grün.
+- [x] D.G **Browser-Abnahme:** Startseite, Handbuch-Sidebar, Kapitel-Dialog, Katalogsuche, Editorial-Badge und Site-Menü bei 320/768/1200 px; Vorher-/Nachher-Screenshots liegen für jede Fläche vor und sind verglichen; Tastatur und Fokus vollständig; Print-Ausgabe unverändert; keine Inhaltsrenderer-Änderung; keine parallelen Altregeln für migrierte Elemente.
 
 ## Etappe E – Abschluss Welle 1
 
 **Ziel:** Aufräumen, Grenze automatisieren, dokumentieren und den Stand berichten.
 
-- [ ] E.1 Totes CSS aus `docs.css`, `handbook.css`, `platform.css`, `component-page.css`, `component-catalogue.css`, `editorial.css`, `site-menu.css` und `scroll-area.css` entfernen, soweit es ausschliesslich migrierte Elemente betrifft; verbleibendes CSS begründen.
-- [ ] E.2 Die UI-Schicht dokumentieren: verfügbare Bausteine, Varianten, Grössen, Fokusregel, Token-Mapping und die Regel „alte Regeln im selben Schritt entfernen“.
-- [ ] E.3 `scripts/check-product-ui-boundary.ts` und `npm run check:product-ui-boundary` vorschlagen und umsetzen: Tailwind-Einstieg nur im `(docs)`-Layout, kein `src/components/ui`-Import aus ausgeschlossenen Pfaden.
-- [ ] E.4 `npm run check:system-independence` um die erlaubten UI-Importe ergänzen und mit einer Fixture prüfen, dass Systemkennungen weiterhin fehlschlagen.
-- [ ] E.5 Abschlussprüfungen: `npm run typecheck`, `npm run check:system-independence`, `npm run check:product-ui-boundary`, `npm run build:static`, `npm run check:static`, `openspec validate --all --strict --no-interactive`.
-- [ ] E.6 **Browser-Matrix:** 320/768/1200 px für alle Welle-1-Flächen; Tastatur, Fokus, Screenreader-Stichprobe; Print; statischer Export.
-- [ ] E.7 Bericht mit tatsächlichen Prüfungen, nicht geprüften Punkten, Bundle-Vergleich und verbleibenden Grenzen; keine Veröffentlichung, kein Commit ohne Auftrag.
+- [x] E.1 Totes CSS aus `docs.css`, `handbook.css`, `platform.css`, `component-page.css`, `component-catalogue.css`, `editorial.css`, `site-menu.css` und `scroll-area.css` entfernen, soweit es ausschliesslich migrierte Elemente betrifft; verbleibendes CSS begründen.
+- [x] E.2 Die UI-Schicht dokumentieren: verfügbare Bausteine, Varianten, Grössen, Fokusregel, Token-Mapping und die Regel „alte Regeln im selben Schritt entfernen“.
+- [x] E.3 `scripts/check-product-ui-boundary.ts` und `npm run check:product-ui-boundary` vorschlagen und umsetzen: Tailwind-Einstieg nur im `(docs)`-Layout, kein `src/components/ui`-Import aus ausgeschlossenen Pfaden.
+- [x] E.4 `npm run check:system-independence` um die erlaubten UI-Importe ergänzen und mit einer Fixture prüfen, dass Systemkennungen weiterhin fehlschlagen.
+- [x] E.5 Abschlussprüfungen: `npm run typecheck`, `npm run check:system-independence`, `npm run check:product-ui-boundary`, `npm run build:static`, `npm run check:static`, `openspec validate --all --strict --no-interactive`.
+- [x] E.6 **Browser-Matrix:** 320/768/1200 px für alle Welle-1-Flächen; Tastatur, Fokus, Screenreader-Stichprobe; Print; statischer Export. **Umgesetzt:** SSIM-Vergleich, Playwright-Rollen/Fokus/Escape, Chromium-PDF; echter Screenreader nicht verfügbar, als Grenze in [acceptance.md](acceptance.md) dokumentiert.
+- [x] E.7 Bericht mit tatsächlichen Prüfungen, nicht geprüften Punkten, Bundle-Vergleich und verbleibenden Grenzen; keine Veröffentlichung, kein Commit ohne Auftrag. **Umgesetzt:** [acceptance.md](acceptance.md); Bundle-Vergleich als nicht verfügbar dokumentiert.
 
 ### Gate E
 
-- [ ] E.T Alle genannten Prüfungen sind grün; die Grenzprüfung schlägt bei einer absichtlichen Verletzung an.
-- [ ] E.G **Browser-Abnahme:** vollständige Welle-1-Matrix; Vorher-/Nachher-Screenshots für alle Flächen liegen vor und sind verglichen; dokumentierte Systemseiten und Admin unverändert; Ausnahmen bei 36-px-Bedienzielen begründet; Abschlussbericht liegt vor.
+- [x] E.T Alle genannten Prüfungen sind grün; die Grenzprüfung schlägt bei einer absichtlichen Verletzung an.
+- [x] E.G **Browser-Abnahme:** vollständige Welle-1-Matrix; Vorher-/Nachher-Screenshots für alle Flächen liegen vor und sind verglichen; dokumentierte Systemseiten und Admin unverändert; Ausnahmen bei 36-px-Bedienzielen begründet; Abschlussbericht liegt vor.
 
 ## Später / nicht beauftragt
 

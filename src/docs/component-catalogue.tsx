@@ -4,6 +4,9 @@ import Link from 'next/link'
 import type {Entry} from './published-documentation'
 import {catalogueGroups, effectiveCatalogueMeta, searchCatalogue} from './component-catalogue-data'
 import {CatalogueMiniature} from './component-catalogue-miniature'
+import {Field, FieldDescription, FieldLabel} from '../components/ui/field'
+import {Input} from '../components/ui/input'
+import {ToggleGroup, ToggleGroupItem} from '../components/ui/toggle-group'
 import './component-catalogue.css'
 
 export type CatalogueCategory = {key: string; title: string; hint?: string | null; order?: number}
@@ -22,8 +25,18 @@ export function ComponentCatalogue({entries, categories = []}: {entries: Entry[]
   const found = searchCatalogue(entries, query).filter(entry => task === 'all' || effectiveCatalogueMeta(entry).group === task)
   const reset = () => { setQuery(''); setTask('all') }
   return <section className="component-catalogue" aria-label="Komponentenkatalog">
-    <div className="catalogue-search"><label htmlFor={id}>Was möchtest du gestalten?</label><input id={id} type="search" value={query} onChange={event => { setQuery(event.target.value); setTask('all') }} placeholder="Zum Beispiel: Land, Datei, Fehler, Datum …"/><p>Nach Aufgabe oder Komponentenname suchen. Die kleinen Skizzen dienen der Orientierung.</p></div>
-    <fieldset className="catalogue-tasks" hidden={!!query}><legend>Oder mit einer Aufgabe einsteigen</legend><div><button type="button" aria-pressed={task === 'all'} onClick={() => setTask('all')}>Alle <span>{entries.length}</span></button>{groups.map(group => <button type="button" key={group.id} aria-pressed={task === group.id} onClick={() => setTask(group.id)}><strong>{group.title}</strong><small>{group.hint}</small></button>)}</div></fieldset>
+    <Field className="gap-3 rounded-lg bg-muted p-4 sm:p-6">
+      <FieldLabel htmlFor={id} className="block text-[22px] leading-tight font-[650] max-sm:text-[20px]">Was möchtest du gestalten?</FieldLabel>
+      <Input id={id} type="search" value={query} onChange={event => { setQuery(event.target.value); setTask('all') }} placeholder="Zum Beispiel: Land, Datei, Fehler, Datum …" className="h-[50px] text-sm" />
+      <FieldDescription className="text-[13px]">Nach Aufgabe oder Komponentenname suchen. Die kleinen Skizzen dienen der Orientierung.</FieldDescription>
+    </Field>
+    <fieldset className="my-[26px] mb-[22px] min-w-0 border-0 p-0" hidden={!!query}>
+      <legend className="mb-2.5 text-sm font-semibold">Oder mit einer Aufgabe einsteigen</legend>
+      <ToggleGroup value={[task]} onValueChange={values => { if (values[0]) setTask(values[0]) }} className="grid w-full grid-cols-3 gap-2 max-sm:grid-cols-2">
+        <ToggleGroupItem value="all" className="col-span-full h-auto min-h-10 flex-row items-center justify-start gap-2 rounded-[7px] border-border bg-background p-2.5 text-left whitespace-normal data-[pressed]:bg-foreground data-[pressed]:text-background">Alle <span className="text-xs opacity-70">{entries.length}</span></ToggleGroupItem>
+        {groups.map(group => <ToggleGroupItem key={group.id} value={group.id} className="h-auto min-h-[58px] flex-col items-start justify-center gap-[3px] rounded-[7px] border-border bg-background p-2.5 text-left whitespace-normal data-[pressed]:bg-foreground data-[pressed]:text-background max-sm:min-h-12"><strong className="text-sm font-semibold">{group.title}</strong><small className="text-xs opacity-75 max-sm:hidden">{group.hint}</small></ToggleGroupItem>)}
+      </ToggleGroup>
+    </fieldset>
     <div className="catalogue-result-line"><p role="status" aria-live="polite">{found.length} von {entries.length} Komponenten{task !== 'all' ? ' · ' + groups.find(group => group.id === task)?.title : ''}</p>{(query || task !== 'all') && <button type="button" onClick={reset}>Alle anzeigen</button>}</div>
     {!found.length ? <div className="catalogue-empty"><h3>Keine passende Komponente gefunden</h3><p>Versuche einen Aufgabenbegriff wie „Auswahl“, „Datei“, „Fehler“ oder „Datum“. Für zusammengesetzte Aufgaben hilft auch ein einzelnes Stichwort.</p><div>{chapterSearch && <button type="button" onClick={() => document.querySelector<HTMLButtonElement>('.handbook-chapter-button')?.click()}>Auch Kapitel und Patterns durchsuchen →</button>}<button type="button" onClick={reset}>Alle Komponenten anzeigen</button></div></div> : <div className="catalogue-groups">{groups.map(group => {
       const items = found.filter(entry => effectiveCatalogueMeta(entry).group === group.id)

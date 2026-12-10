@@ -48,6 +48,8 @@ jobs:
           npm run check:admin-editor
           npm run check:page-tree
           node --import tsx scripts/check-foundation-colors.ts
+      - name: Check product UI boundary and system independence
+        run: npm run check:system-independence && npm run check:product-ui-boundary
       - name: Check handbook hierarchy and compatibility links
         run: npm run check:handbook-paths
       - name: Check component documentation reference

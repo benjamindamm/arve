@@ -2,13 +2,14 @@ import type {ComponentRelease} from './component-release'
 import {type ExternalSource} from './external-sources'
 import type {ReactNode} from 'react'
 import type {Editorial} from './editorial'
+import {Badge} from '../components/ui/badge'
 import './editorial.css'
 
 export function EditorialBadge({editorial,compact=false}:{editorial:Editorial;compact?:boolean}){
  const status=editorial.status??'unassigned'
  if(compact&&status==='checked')return null
  if(compact)return <span className="editorial-dot" data-status={status} role="img" aria-label={'Redaktion: '+editorial.label} title={'Redaktion: '+editorial.label}/>
- return <span className="editorial-badge" data-status={status}><i aria-hidden="true"/>{editorial.label}</span>
+ return <Badge variant="outline" className="editorial-badge gap-1.5 rounded-sm border-[var(--editorial-color)] px-2 py-1 text-[0.8rem] leading-[1.4] font-medium text-foreground" data-status={status}><i aria-hidden="true" className="size-2 shrink-0 rounded-full bg-[var(--editorial-color)]"/>{editorial.label}</Badge>
 }
 export function EditorialPage({editorial,children,className='',as:Tag='article',demo=false,externalLinks=[],componentRelease}:{componentRelease?:ComponentRelease|null;externalLinks?:ExternalSource[];editorial:Editorial;children:ReactNode;className?:string;as?:'article'|'section';demo?:boolean}){
  return <Tag className={'editorial-page '+className} data-status={editorial.status??'unassigned'}>
