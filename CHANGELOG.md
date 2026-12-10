@@ -4,6 +4,11 @@
 
 ## [Unreleased]
 
+## [0.7.1] - 2026-12-10
+
+### Behoben
+- Das Kapitelmenü scrollt auf mobilen Geräten in einem eigenen nativen Bereich. Suche und Schliessen bleiben auch bei wenig Platz und geöffneter Bildschirmtastatur erreichbar.
+
 ## [0.7.0] - 2026-12-10
 
 ### Hinzugefügt

@@ -3,20 +3,35 @@
 import {EditorialBadge} from './editorial-page'
 import type {Editorial} from './editorial'
 import Link from 'next/link'
-import { useId, useRef, useState, type ReactNode } from 'react'
+import { useEffect, useId, useRef, useState, type ReactNode } from 'react'
 import { Button } from '../components/ui/button'
 import { Dialog, DialogClose, DialogContent, DialogFooter, DialogHeader, DialogTitle, DialogTrigger } from '../components/ui/dialog'
 import { Field, FieldLabel } from '../components/ui/field'
 import { Input } from '../components/ui/input'
 import { OUTLINE } from '../components/ui/variant-keys'
 import { SearchIcon } from '../components/ui/icons'
-import { ScrollArea } from './scroll-area'
 
 type Chapter = { path: string; title: string; context: string; summary?: string; editorial?: Editorial }
 export function HandbookNavigation({ chapters, current, children }: { chapters: Chapter[]; current?: string; children: ReactNode }) {
   const searchId = useId()
   const search = useRef<HTMLInputElement>(null)
   const [query, setQuery] = useState('')
+  const [viewport, setViewport] = useState<{height: number; top: number} | null>(null)
+  useEffect(() => {
+    // Mobile keyboards can shrink the visual viewport without changing 100dvh.
+    const visible = window.visualViewport
+    if (!visible) return
+    const sync = () => {
+      if (visible.height > 0) setViewport({height: visible.height, top: visible.offsetTop})
+    }
+    sync()
+    visible.addEventListener('resize', sync)
+    visible.addEventListener('scroll', sync)
+    return () => {
+      visible.removeEventListener('resize', sync)
+      visible.removeEventListener('scroll', sync)
+    }
+  }, [])
   const terms = query.trim().toLocaleLowerCase('de').split(/\s+/).filter(Boolean)
   const results = chapters.filter(chapter => terms.every(term => `${chapter.title} ${chapter.context} ${chapter.summary ?? ''}`.toLocaleLowerCase('de').includes(term)))
   return <div className="handbook-chapter-access">
@@ -24,18 +39,21 @@ export function HandbookNavigation({ chapters, current, children }: { chapters: 
       <DialogTrigger render={<Button variant={OUTLINE} className="mb-[18px] w-full justify-between max-[600px]:mb-0" />}>
         Kapitel öffnen <SearchIcon className="size-4" />
       </DialogTrigger>
-      <DialogContent scrollable={false} initialFocus={search} className="handbook-dialog flex max-h-[calc(100dvh-2.5rem)] flex-col overflow-hidden max-[600px]:p-5">
+      <DialogContent scrollable={false} initialFocus={search}
+        style={viewport ? {maxHeight: `calc(${viewport.height}px - 2.5rem)`, top: viewport.top + viewport.height / 2} : undefined}
+        className="handbook-dialog grid h-[min(760px,calc(100dvh-2.5rem))] grid-rows-[auto_auto_minmax(0,1fr)_auto] overflow-hidden max-[600px]:p-5">
         <DialogHeader className="shrink-0"><DialogTitle>Kapitel im Handbuch</DialogTitle></DialogHeader>
-        <Field className="mt-6 shrink-0">
+        <Field className="mt-6 shrink-0 max-[600px]:mt-4">
           <FieldLabel htmlFor={searchId}>Kapitel finden</FieldLabel>
           <Input ref={search} id={searchId} type="search" value={query} onChange={event => setQuery(event.target.value)} placeholder="Titel oder Thema eingeben" />
         </Field>
-        <ScrollArea className="mt-4 flex min-h-0 flex-1 flex-col" viewportClassName="min-h-0 flex-1 pr-3">
+        {/* One bounded native scroll area keeps touch and keyboard scrolling inside the modal. */}
+        <div className="handbook-dialog-scroll mt-4 min-h-0 overflow-y-auto overscroll-contain pr-3 touch-auto" style={{WebkitOverflowScrolling: 'touch'}} tabIndex={0} role="region" aria-label="Kapitel und Arbeitshilfen">
           {terms.length ? <><p className="handbook-result-count" role="status">{results.length} Kapitel gefunden</p><nav aria-label="Gefundene Kapitel"><ul className="handbook-search-results">{results.map(chapter => <li key={chapter.path}><DialogClose render={<Link href={chapter.path} aria-current={chapter.path === current ? 'page' : undefined} />}><span>{chapter.context}</span><strong>{chapter.editorial&&<EditorialBadge compact editorial={chapter.editorial}/>}{chapter.title}</strong>{chapter.summary && <small>{chapter.summary}</small>}</DialogClose></li>)}</ul></nav></> : <nav className="docs-nav" aria-label="Kapitel">{children}</nav>}
-        </ScrollArea>
-        <DialogFooter className="mt-4 shrink-0 border-t border-border bg-background pt-4 sm:justify-start">
+        </div>
+        {(!viewport || viewport.height >= 480) && <DialogFooter className="mt-4 shrink-0 border-t border-border bg-background pt-4 sm:justify-start">
           <DialogClose render={<Button variant={OUTLINE} />}>Zurück zum Inhalt</DialogClose>
-        </DialogFooter>
+        </DialogFooter>}
       </DialogContent>
     </Dialog>
   </div>
