@@ -11,7 +11,7 @@ try{
  p=await connect(uri,schema,true)
  const first=await p.create({collection:'users',data:{email:'existing-one@arve.test',password:'Legacy-password-12345'}})
  await p.create({collection:'users',data:{email:'existing-two@arve.test',password:'Legacy-password-12345'}})
- await p.create({collection:'pages',data:{title:'Existing reference',slug:'legacy-reference',editorialStatus:'checked',_status:'published'}})
+ await p.create({collection:'pages',data:{title:'Existing reference',slug:'legacy-reference',pageType:'guide',editorialStatus:'checked',_status:'published'}})
  await p.destroy();p=undefined
  const usersBefore=(await c.query(`SELECT id,email,hash,salt FROM ${ns}.users ORDER BY id`)).rows
  const versionsBefore=(await c.query(`SELECT count(*) FROM ${ns}._pages_v`)).rows
