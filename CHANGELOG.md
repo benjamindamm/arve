@@ -4,6 +4,11 @@
 
 ## [Unreleased]
 
+## [0.6.2] - 2026-12-10
+
+### Behoben
+- Die Live-Bridge bietet einen `--tools-only`-Modus: Sie bewirbt dann ausschliesslich `tools` und leitet keine Resources/Prompts weiter. Clients wie GitHub Copilot, die ein reines Tool-Server-Profil erwarten, sehen die 16 Arve-Tools dadurch zuverlässig. Der normale Modus bleibt unverändert.
+
 ## [0.6.1] - 2026-12-10
 
 ### Behoben

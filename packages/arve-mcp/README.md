@@ -2,7 +2,7 @@
 
 Read a published Arve UX handbook through MCP — either from a **static website** or from a **running Arve server**. The package runs locally and contains no handbook or company data.
 
-Arve and this package share one version and one `arve-vX.Y.Z` release. See the [release guide](../../docs/releases.md). The examples below use the shared Arve release `0.6.1`.
+Arve and this package share one version and one `arve-vX.Y.Z` release. See the [release guide](../../docs/releases.md). The examples below use the shared Arve release `0.6.2`.
 
 Client configs differ (`mcpServers` vs `servers`), and many clients snapshot the tool list at session start. See [Die Arve-MCP-Bridge nutzen](../../docs/mcp/bridge.md) for the bridge, start order and troubleshooting.
 
@@ -17,10 +17,10 @@ Use exactly one mode. Both are read-only. The live mode forwards tools, resource
 
 ## Install from GitHub
 
-Download the npm `.tgz` from [Arve 0.6.1](https://github.com/benjamindamm/arve/releases/tag/arve-v0.6.1), then install:
+Download the npm `.tgz` from [Arve 0.6.2](https://github.com/benjamindamm/arve/releases/tag/arve-v0.6.2), then install:
 
 ```sh
-npm install -g ./benjamindamm-arve-mcp-0.6.1.tgz
+npm install -g ./benjamindamm-arve-mcp-0.6.2.tgz
 ```
 
 Alternatively let your MCP client run the versioned release directly:
@@ -32,7 +32,7 @@ Alternatively let your MCP client run the versioned release directly:
       "command": "npx",
       "args": [
         "-y",
-        "--package=https://github.com/benjamindamm/arve/releases/download/arve-v0.6.1/benjamindamm-arve-mcp-0.6.1.tgz",
+        "--package=https://github.com/benjamindamm/arve/releases/download/arve-v0.6.2/benjamindamm-arve-mcp-0.6.2.tgz",
         "arve-mcp",
         "--base-url",
         "https://benjamindamm.github.io/arve/"
@@ -69,6 +69,21 @@ ARVE_MCP_URL=http://localhost:3010/mcp arve-mcp
 
 Live mode is included in the package and the source build (`npm run build:mcp`). It reads the current published state; it does not use a pinned static release and is not offline-capable. Arve must be reachable at the configured URL.
 
+For clients that only handle tools (for example GitHub Copilot), add `--tools-only`:
+
+```json
+{
+  "mcpServers": {
+    "arve": {
+      "command": "arve-mcp",
+      "args": ["--remote-url", "http://localhost:3010/mcp", "--tools-only"]
+    }
+  }
+}
+```
+
+That mode advertises only the `tools` capability and does not forward resources or prompts. The 16 Arve tools remain available.
+
 ## GitHub Packages
 
 The npm package is also published at `npm.pkg.github.com`, associated with `benjamindamm/arve`. It is not published on npmjs.com. GitHub's npm registry requires authentication even for public packages. If you prefer no registry login, use the public release asset above.
@@ -76,7 +91,7 @@ The npm package is also published at `npm.pkg.github.com`, associated with `benj
 After authenticating to GitHub Packages with a `read:packages` token and configuring `@benjamindamm:registry=https://npm.pkg.github.com` in your npm settings:
 
 ```sh
-npm install -g @benjamindamm/arve-mcp@0.6.1
+npm install -g @benjamindamm/arve-mcp@0.6.2
 ```
 
 See [GitHub's npm registry documentation](https://docs.github.com/en/packages/working-with-a-github-packages-registry/working-with-the-npm-registry). Do not commit tokens to your repository.

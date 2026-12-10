@@ -195,6 +195,41 @@ Ergebnis:
   MCP-Tools an das Modell. Ursache ist der Client, seine Version oder eine
   Firmen-/Copilot-Policy – nicht Arve.
 
+## Tools-only für Copilot und ähnliche Clients
+
+Der Arve-Server bietet auch `resources` an. Manche Clients – insbesondere GitHub
+Copilot – erwarten für MCP-Server jedoch ein reines Tool-Profil und blenden den
+Server aus, sobald zusätzliche Capabilities beworben werden. BrowserOS neo ist
+ein Beispiel für einen tools-only-Server.
+
+Die Bridge kann deshalb nur Tools anbieten:
+
+```json
+{
+  "servers": {
+    "arve": {
+      "type": "stdio",
+      "command": "/absoluter/pfad/zu/arve-mcp",
+      "args": [
+        "--remote-url",
+        "http://127.0.0.1:3010/mcp",
+        "--tools-only"
+      ]
+    }
+  }
+}
+```
+
+In diesem Modus:
+
+- werden **nur `tools`** beworben,
+- bleiben alle 16 Arve-Tools verfügbar,
+- werden `resources` und `prompts` nicht weitergeleitet.
+
+Das ist der bevorzugte Modus für GitHub Copilot, wenn der Server zwar erkannt,
+aber nicht an den Agenten übergeben wird. Der normale Bridge-Modus bleibt für
+Clients sinnvoll, die Resources (z. B. die Farbvergleichs-App) nutzen können.
+
 ## Was die Bridge weiterleitet
 
 - `tools/list` und `tools/call`

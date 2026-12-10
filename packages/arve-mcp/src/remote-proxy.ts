@@ -15,10 +15,11 @@ import {
 
 /**
  * Live bridge: expose a remote Arve HTTP MCP endpoint as a local stdio MCP server.
- * Only capabilities advertised by the remote are exposed, so clients never see
- * methods that the Arve server does not implement.
+ *
+ * `toolsOnly` matches clients such as GitHub Copilot that work with tools-only
+ * servers and can reject or hide a server that also advertises resources.
  */
-export async function startRemoteProxy(remoteUrl: string) {
+export async function startRemoteProxy(remoteUrl: string, options: {toolsOnly?: boolean} = {}) {
   const url = new URL(remoteUrl)
   if (!['http:', 'https:'].includes(url.protocol)) throw Error('--remote-url must use http:// or https://.')
 
@@ -26,28 +27,28 @@ export async function startRemoteProxy(remoteUrl: string) {
   await remote.connect(new StreamableHTTPClientTransport(url))
 
   const remoteCapabilities = remote.getServerCapabilities()
-  // Advertise the three stable MCP list surfaces. Arve always supports tools and
-  // resources; prompts are currently not implemented, so they resolve to an empty
-  // list. This also tolerates clients that probe prompts without checking
-  // capabilities.
-  const capabilities: ServerCapabilities = {tools: {}, resources: {}, prompts: {}}
+  const toolsOnly = options.toolsOnly === true
+  const capabilities: ServerCapabilities = toolsOnly ? {tools: {}} : {tools: {}, resources: {}, prompts: {}}
 
   const server = new Server({name: 'arve', version: arveVersion}, {capabilities})
   server.setRequestHandler(ListToolsRequestSchema, request => remote.listTools(request.params))
   server.setRequestHandler(CallToolRequestSchema, request => remote.callTool(request.params))
-  if (remoteCapabilities?.resources) {
-    server.setRequestHandler(ListResourcesRequestSchema, request => remote.listResources(request.params))
-    server.setRequestHandler(ReadResourceRequestSchema, request => remote.readResource(request.params))
-  } else {
-    server.setRequestHandler(ListResourcesRequestSchema, () => ({resources: []}))
-  }
-  if (remoteCapabilities?.prompts) {
-    server.setRequestHandler(ListPromptsRequestSchema, request => remote.listPrompts(request.params))
-    server.setRequestHandler(GetPromptRequestSchema, request => remote.getPrompt(request.params))
-  } else {
-    server.setRequestHandler(ListPromptsRequestSchema, () => ({prompts: []}))
+
+  if (!toolsOnly) {
+    if (remoteCapabilities?.resources) {
+      server.setRequestHandler(ListResourcesRequestSchema, request => remote.listResources(request.params))
+      server.setRequestHandler(ReadResourceRequestSchema, request => remote.readResource(request.params))
+    } else {
+      server.setRequestHandler(ListResourcesRequestSchema, () => ({resources: []}))
+    }
+    if (remoteCapabilities?.prompts) {
+      server.setRequestHandler(ListPromptsRequestSchema, request => remote.listPrompts(request.params))
+      server.setRequestHandler(GetPromptRequestSchema, request => remote.getPrompt(request.params))
+    } else {
+      server.setRequestHandler(ListPromptsRequestSchema, () => ({prompts: []}))
+    }
   }
 
   await server.connect(new StdioServerTransport())
-  console.error(`Arve MCP: live bridge ${url.href} (${Object.keys(capabilities).join(', ') || 'no capabilities'})`)
+  console.error(`Arve MCP: live bridge ${url.href} (${Object.keys(capabilities).join(', ')})`)
 }
