@@ -2,7 +2,7 @@
 
 Read a published Arve UX handbook through MCP — either from a **static website** or from a **running Arve server**. The package runs locally and contains no handbook or company data.
 
-Arve and this package share one version and one `arve-vX.Y.Z` release. See the [release guide](../../docs/releases.md). The examples below use the shared Arve release `0.6.0`.
+Arve and this package share one version and one `arve-vX.Y.Z` release. See the [release guide](../../docs/releases.md). The examples below use the shared Arve release `0.6.1`.
 
 ## Two modes
 
@@ -15,10 +15,10 @@ Use exactly one mode. Both are read-only. The live mode forwards tools, resource
 
 ## Install from GitHub
 
-Download the npm `.tgz` from [Arve 0.6.0](https://github.com/benjamindamm/arve/releases/tag/arve-v0.6.0), then install:
+Download the npm `.tgz` from [Arve 0.6.1](https://github.com/benjamindamm/arve/releases/tag/arve-v0.6.1), then install:
 
 ```sh
-npm install -g ./benjamindamm-arve-mcp-0.6.0.tgz
+npm install -g ./benjamindamm-arve-mcp-0.6.1.tgz
 ```
 
 Alternatively let your MCP client run the versioned release directly:
@@ -30,7 +30,7 @@ Alternatively let your MCP client run the versioned release directly:
       "command": "npx",
       "args": [
         "-y",
-        "--package=https://github.com/benjamindamm/arve/releases/download/arve-v0.6.0/benjamindamm-arve-mcp-0.6.0.tgz",
+        "--package=https://github.com/benjamindamm/arve/releases/download/arve-v0.6.1/benjamindamm-arve-mcp-0.6.1.tgz",
         "arve-mcp",
         "--base-url",
         "https://benjamindamm.github.io/arve/"
@@ -74,7 +74,7 @@ The npm package is also published at `npm.pkg.github.com`, associated with `benj
 After authenticating to GitHub Packages with a `read:packages` token and configuring `@benjamindamm:registry=https://npm.pkg.github.com` in your npm settings:
 
 ```sh
-npm install -g @benjamindamm/arve-mcp@0.6.0
+npm install -g @benjamindamm/arve-mcp@0.6.1
 ```
 
 See [GitHub's npm registry documentation](https://docs.github.com/en/packages/working-with-a-github-packages-registry/working-with-the-npm-registry). Do not commit tokens to your repository.

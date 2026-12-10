@@ -4,6 +4,11 @@
 
 ## [Unreleased]
 
+## [0.6.1] - 2026-12-10
+
+### Behoben
+- Die MCP-Live-Bridge beantwortet `prompts/list` mit einer leeren Liste, wenn der Arve-Server keine Prompts anbietet, statt den Client mit einem Capability-Fehler abzuweisen. Clients wie VS Code sehen die Tools dadurch zuverlässig; Tools und Resources werden weiterhin an den Live-Endpunkt durchgereicht.
+
 ## [0.6.0] - 2026-12-10
 
 ### Hinzugefügt
