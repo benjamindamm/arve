@@ -56,7 +56,7 @@ export async function bootstrap(payload:any,snapshot:any,apply=false,{systems:on
   const skillIds=new Set<string>();for(const skill of snapshot.authoringSkills??[]){assert(skill.skillId,'Skill id required');assert(!skillIds.has(skill.skillId),'Duplicate authoring skill id: '+skill.skillId);skillIds.add(skill.skillId)}
  }
  const transactionID=await payload.db.beginTransaction();assert(transactionID,'Transactions required')
- const req={transactionID}
+ const req={transactionID,context:{arveReferenceSeed:true}}
  try{
   const categoryIds=new Map<string,number>()
   if(snapshot.format===3){

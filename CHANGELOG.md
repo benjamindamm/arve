@@ -4,6 +4,12 @@
 
 ## [Unreleased]
 
+## [0.5.1] - 2026-12-10
+
+### Behoben
+- Erststart mit Referenzsystemen funktioniert auch ohne gemountete Beispielpakete. Der Referenz-Seed überspringt die Paketauflösung; bis die optionalen Pakete bereitstehen, zeigen die Seiten die Textalternative.
+- Der Docker-Smoke prüft die aktuelle Referenzgrösse (120 Seiten inklusive JSON-Import) statt der alten 134.
+
 ## [0.5.0] - 2026-12-10
 
 ### Hinzugefügt

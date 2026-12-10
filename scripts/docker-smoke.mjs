@@ -28,7 +28,7 @@ try{
  await until(portal,'Arve first start')
  assert.equal(docker('exec',app,'id','-u'),'1000','Image must run as node, not root')
  assert.equal(sql('SELECT count(*) FROM design_systems'),'2','Reference and JSON system must be imported')
- const pages=sql('SELECT count(*) FROM pages');assert(Number(pages)>=134,'Complete reference and JSON pages expected')
+ const pages=sql('SELECT count(*) FROM pages');assert(Number(pages)>=120,'Complete reference and JSON pages expected')
  for(const route of ['/admin','/systems/shadcn']){const response=await fetch(address+route);assert(response.ok,route+' must be available')}
  const mcp=`import assert from 'node:assert/strict';import{Client}from'@modelcontextprotocol/sdk/client/index.js';import{StreamableHTTPClientTransport}from'@modelcontextprotocol/sdk/client/streamableHttp.js';const client=new Client({name:'container-smoke',version:'1'});await client.connect(new StreamableHTTPClientTransport(new URL('http://127.0.0.1:3010/mcp')));try{const systems=await client.callTool({name:'list_design_systems',arguments:{}});assert(!systems.isError);assert(JSON.stringify(systems).includes('shadcn'));const tree=await client.callTool({name:'list_documentation_tree',arguments:{system:'shadcn'}});assert(!tree.isError);assert(JSON.stringify(tree).includes('Grundlagen'));console.log('MCP reads reference and hierarchy')}finally{await client.close()}`
  docker('exec',app,'node','--input-type=module','-e',mcp)

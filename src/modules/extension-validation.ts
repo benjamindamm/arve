@@ -6,7 +6,8 @@ import {validateProps} from './packages'
 /** New or modified example bindings must reference an available entry and valid props; unchanged bindings stay editable. */
 export const validateExampleBlocks: CollectionBeforeChangeHook = async ({data, originalDoc, req}) => {
   if (!Array.isArray(data.content)) return data
-  if ((req.context as any)?.arveModuleMigration) return data
+  // Trusted reference seeds may run before optional example packages are mounted.
+  if ((req.context as any)?.arveModuleMigration || (req.context as any)?.arveReferenceSeed) return data
   const {added, changed} = diffBlocks((originalDoc?.content ?? []) as any[], data.content as any[])
   const examples = [...added, ...changed].filter((block: any) => block.blockType === 'extensionExample')
   if (!examples.length) return data
