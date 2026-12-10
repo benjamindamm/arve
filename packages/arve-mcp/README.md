@@ -4,6 +4,8 @@ Read a published Arve UX handbook through MCP — either from a **static website
 
 Arve and this package share one version and one `arve-vX.Y.Z` release. See the [release guide](../../docs/releases.md). The examples below use the shared Arve release `0.6.1`.
 
+Client configs differ (`mcpServers` vs `servers`), and many clients snapshot the tool list at session start. See [Die Arve-MCP-Bridge nutzen](../../docs/mcp/bridge.md) for the bridge, start order and troubleshooting.
+
 ## Two modes
 
 | Mode | Flag | Source |

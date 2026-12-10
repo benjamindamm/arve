@@ -67,7 +67,7 @@ Ein MCP-fähiges Werkzeug über **Streamable HTTP** mit `http://127.0.0.1:3010/m
 
 > Finde im shadcn-Handbuch passende Regeln für ein Formular mit einer Zusammenfassung. Unterscheide allgemeine Vorgaben von Beispielentscheidungen und nenne die Quellen.
 
-Portal und MCP lesen denselben veröffentlichten Stand. Umfangreiche Inhalte werden in Abschnitten nachgeladen. Das separate [`arve-mcp`](packages/arve-mcp/README.md)-Paket kann diesen Endpunkt als stdio-Brücke nutzen oder eine statische Website lesen. [MCP einrichten und gezielt lesen](docs/mcp/progressive-reading.md)
+Portal und MCP lesen denselben veröffentlichten Stand. Umfangreiche Inhalte werden in Abschnitten nachgeladen. Das separate [`arve-mcp`](packages/arve-mcp/README.md)-Paket kann diesen Endpunkt als stdio-Brücke nutzen oder eine statische Website lesen. [MCP einrichten und gezielt lesen](docs/mcp/progressive-reading.md) · [Die MCP-Bridge nutzen](docs/mcp/bridge.md)
 
 ## Ein eigenes Design-System aufbauen
 
