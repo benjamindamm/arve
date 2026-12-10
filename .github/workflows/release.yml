@@ -34,6 +34,7 @@ jobs:
           --health-retries 10
     env:
       DATABASE_URI: postgres://arve:integration-only@localhost:5432/arve_test
+      BOOTSTRAP_TEST_DATABASE_URI: postgres://arve:integration-only@localhost:5432/arve_test
       PAYLOAD_SECRET: integration-only-not-a-production-secret-123456789
     steps:
       - name: Require main
