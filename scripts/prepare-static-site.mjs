@@ -1,4 +1,5 @@
 import {pagePath, relationId, sectionSlug} from '../src/docs/systems.ts'
+import {systemSitemap, sitemapXML} from '../src/docs/public-sitemap.ts'
 import {snapshotData} from '../src/docs/snapshot-data.ts'
 import {normalizeSnapshot} from '../src/docs/snapshot-format.ts'
 import { cp, mkdir, readFile, rm, symlink, writeFile } from 'node:fs/promises'
@@ -50,6 +51,12 @@ const systems=await snapshotData.systems()
 const legacy=JSON.parse(await readFile('src/docs/layout-legacy.json','utf8'))
 const entries=[]
 for(const system of systems)entries.push({system,pages:await snapshotData.pages(system)})
+// Static deployments need the real origin at build time for absolute sitemap URLs.
+await rm(path.join(stage,'src/app/sitemap.xml'),{recursive:true,force:true})
+const treePage=path.join(stage,'src/app/(docs)/sitemap/page.tsx')
+await writeFile(treePage,(await readFile(treePage,'utf8')).replace("export const dynamic = 'force-dynamic'",''))
+const origin=process.env.ARVE_PUBLIC_ORIGINS?.split(/[, ]+/).find(Boolean)
+if(origin)await writeFile(path.join(stage,'public/sitemap.xml'),sitemapXML(entries.flatMap(({system,pages})=>systemSitemap(system,pages)),origin,basePath,'/'))
 const sectionParams=[],componentParams=[]
 const seen=new Set()
 for(const {system,pages} of entries){

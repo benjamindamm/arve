@@ -35,7 +35,7 @@ export default function DocsLayout({ children }: { children: ReactNode }) {
           </div>
         </header>
         {children}
-        <footer className="shell mt-[55px] flex justify-between gap-4 border-t border-border pt-[22px] pb-[30px] text-[13px] text-muted-foreground"><span>Arve · Design-Systeme</span>{staticPublication ? <span>Veröffentlichtes Handbuch</span> : <SiteAnchor className="hover:text-foreground" href="/admin/handbook">Handbuch pflegen</SiteAnchor>}</footer>
+        <footer className="shell mt-[55px] flex flex-wrap justify-between gap-4 border-t border-border pt-[22px] pb-[30px] text-[13px] text-muted-foreground"><span>Arve · Design-Systeme</span><SiteAnchor className="hover:text-foreground" href="/sitemap">Sitemap</SiteAnchor>{staticPublication ? <span>Veröffentlichtes Handbuch</span> : <SiteAnchor className="hover:text-foreground" href="/admin/handbook">Handbuch pflegen</SiteAnchor>}</footer>
       </body>
     </html>
   )

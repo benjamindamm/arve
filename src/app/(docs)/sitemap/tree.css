@@ -1,0 +1,48 @@
+.public-tree {
+  padding-block: 32px;
+  overflow-wrap: anywhere;
+}
+.public-tree h1 {
+  font-size: 32px;
+  font-weight: 700;
+  letter-spacing: -0.04em;
+}
+.public-tree ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.public-tree nav > ul > li {
+  margin-top: 24px;
+}
+.public-tree nav > ul > li > a {
+  font-size: 21px;
+  font-weight: 650;
+}
+.public-tree li ul {
+  margin-left: 7px;
+  padding-left: 20px;
+  border-left: 1px solid var(--border);
+}
+.public-tree a {
+  display: inline-block;
+  position: relative;
+  padding-block: 5px;
+  font-size: 15px;
+  line-height: 1.45;
+}
+.public-tree li li > a::before {
+  content: '';
+  position: absolute;
+  top: 1.05em;
+  left: -20px;
+  width: 13px;
+  border-top: 1px solid var(--border);
+}
+.public-tree li:has(> ul) > a {
+  font-weight: 600;
+}
+.public-tree a:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
