@@ -1,0 +1,148 @@
+@source "../.bound/ui";
+@source "./";
+body {
+  font:
+    14px/1.5 Inter,
+    sans-serif;
+  color: #171717;
+}
+#root {
+  padding: 8px 12px;
+  max-width: 740px;
+  margin: auto;
+}
+#live {
+  max-width: 512px;
+  margin: auto;
+  padding: 16px 2px 22px;
+  overflow-wrap: anywhere;
+}
+.stack {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 12px;
+  min-width: 0;
+}
+.between,
+.line,
+.group {
+  display: flex;
+  gap: 9px;
+  align-items: center;
+  flex-wrap: wrap;
+  min-width: 0;
+}
+.between {
+  justify-content: space-between;
+}
+#live h2 {
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: -0.018em;
+}
+.hint,
+small {
+  font-size: 12px;
+  color: #626262;
+}
+.feedback:empty {
+  display: none;
+}
+.feedback {
+  font-size: 13px;
+}
+.ruled {
+  padding: 6px 0;
+  border-bottom: 1px solid #eee;
+}
+.compare {
+  border-top: 1px solid #ddd;
+  padding: 0 4px;
+}
+.compare > summary {
+  padding: 10px 2px;
+  font-weight: 500;
+  font-size: 13px;
+}
+summary,
+button:not(:disabled) {
+  cursor: pointer;
+}
+.compare .component-comparisons {
+  margin: 2px 0 14px;
+}
+@media (max-width: 420px) {
+  .compare .comparison-matrix {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+  #root {
+    padding: 4px 8px;
+  }
+}
+/* Hidden specimens can contain expanded controls. Only a live popup needs space. */
+#root:has(#live [aria-expanded='true'][aria-haspopup]),
+body:has(> :not(#root) :is([role='listbox'], [role='menu'], [role='dialog'], [role='alertdialog'])) #root {
+  min-height: 420px;
+}
+#live [data-slot='calendar'] {
+  --cell-size: min(34px, 10vw);
+  margin: auto;
+  max-width: 100%;
+}
+#live [data-slot='calendar'] button[data-day] {
+  min-inline-size: 0;
+  padding: 0;
+}
+#live [data-slot='table'] {
+  width: 100%;
+  font-variant-numeric: tabular-nums;
+}
+#live [data-slot='table-cell'],
+#live [data-slot='table-head'] {
+  padding: 7px 4px;
+  white-space: normal;
+  word-break: normal;
+}
+#live [data-slot='chart'] {
+  height: 205px;
+  width: 100%;
+}
+#live :focus-visible {
+  outline: 2px solid #737373;
+  outline-offset: 2px;
+}
+#live :is([data-slot='carousel-previous'], [data-slot='carousel-next']) {
+  position: static;
+  transform: none;
+  translate: none;
+}
+#live [data-slot='sidebar-wrapper'] {
+  min-height: 0;
+  overflow: hidden;
+}
+#live [data-slot='sidebar'] {
+  min-height: 0;
+  height: auto;
+  position: relative;
+}
+#live [data-slot='message-content'] {
+  min-width: 0;
+  width: 100%;
+}
+#root:has([data-case='date-picker'] [aria-expanded='true']) {
+  min-height: 510px;
+}
+#live [data-slot='sidebar-menu-button'][data-active='true'] {
+  background: var(--accent);
+  font-weight: 600;
+}
+#live [data-slot='table'] .text-right {
+  text-align: right;
+}
+#live [data-slot='questionnaire-actions'] {
+  flex-wrap: wrap;
+}
+
+body:has(> :not(#root) [data-slot='toast']) #root {
+  min-height: 340px;
+}

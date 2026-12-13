@@ -44,3 +44,21 @@ gemeinsame Grenzen einmal zugänglich halten; keine zweite Rezeptliste als Prosa
 Ein Import- oder Rendernachweis ist keine allgemeine Lesbarkeitsfreigabe.
 Die Rezepte enthalten aufgelöste Werte, keine automatische Tokenverknüpfung.
 Bei Änderungen wiederverwendete Rollen und ihre Beispiele bewusst abgleichen.
+
+## Originalschrift und Hervorhebungen zeigen
+
+Prüfe im Browser, ob die angeforderte Familie und der gewählte Schnitt im Beispiel
+geladen sind. Fehlt die Schrift im Portal, nutze ein Beispiel mit eigener
+Schriftladung oder eine aus den belegten Schriftdateien erzeugte Abbildung mit
+Textalternative. Eine Probe mit Ersatzschrift kann Grössenverhältnisse erklären.
+Kennzeichne sie direkt als solche.
+
+Der native Probenblock formatiert jeweils den ganzen Beispieltext. Für einzelne
+fette, kursive oder unterstrichene Wörter verwende formatierbaren Text oder ein
+Live-Beispiel. Prüfe in der Ausgabe, ob Formatierung und Schrift tatsächlich zur
+belegten Anwendung passen. Zeige Hover und Tastaturfokus im bedienbaren Beispiel
+oder als beschriftete Zustände. [Inventar und Proben](inventory-and-specimens.md)
+
+## Neutrale Vergleiche
+
+Verwende für Schnitte, Breiten und gleichwertige Varianten eine neutral beschriftete Probe. Der Do-/Don’t-Block eignet sich für eine ausdrücklich begründete Empfehlung. Kleine HTML-Proben können Originalschriften zeigen und bei schmalem Platz umbrechen. Beschränke sie auf den sichtbaren Vergleich und hinterlege eine Textalternative.

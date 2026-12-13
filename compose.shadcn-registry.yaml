@@ -1,0 +1,16 @@
+# Build comparisons, motion, spacing and interaction with npm --prefix examples/shadcn-examples run build:<name> first.
+services:
+  shadcn-examples:
+    volumes:
+      - ./examples/shadcn-examples/dist/loading/1.0.0:/usr/share/nginx/html/loading/1.0.0:ro
+      - ./examples/shadcn-examples/dist/2.1.0:/usr/share/nginx/html/2.1.0:ro
+      - ./examples/motion-lab/site-1.0.0:/usr/share/nginx/html/motion/1.0.0:ro
+      - ./examples/shadcn-examples/dist/contact/1.0.0:/usr/share/nginx/html/contact/1.0.0:ro
+      - ./examples/shadcn-examples/dist/targets/1.0.0:/usr/share/nginx/html/targets/1.0.0:ro
+      - ./examples/shadcn-examples/dist/interaction/1.0.0:/usr/share/nginx/html/interaction/1.0.0:ro
+      - ./examples/shadcn-examples/dist/interaction/1.1.0:/usr/share/nginx/html/interaction/1.1.0:ro
+    build:
+      args:
+        ARVE_EXAMPLE_VERSION: 2.0.0
+    environment:
+      ARVE_EXAMPLE_VERSION: 2.0.0

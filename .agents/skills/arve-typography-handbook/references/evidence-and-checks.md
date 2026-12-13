@@ -1,6 +1,14 @@
 # Typografie: Quellen und Prüfungen einordnen
 
-Gezielt lesen, wenn eine Anforderung, Beispielskala oder ein behaupteter Test eingeordnet werden muss. Stand der hier genannten Online-Sichtung: 23.11.2026. Aktuelle Bibliotheksdokumentation und eingefrorene lokale Exporte sind unterschiedliche Quellenstände. Vor einer späteren Nutzung veränderlicher Angaben den gewählten Stand prüfen.
+Gezielt lesen, wenn eine Anforderung, Beispielskala oder ein Prüfbericht eingeordnet werden muss. Aktuelle Bibliotheksdokumentation und eingefrorene lokale Exporte sind unterschiedliche Quellenstände. Vor einer späteren Nutzung veränderlicher Angaben den gewählten Stand prüfen.
+
+## Vergleichsquellen für die Gliederung
+
+Online gesichtet am 12.12.2026. Nutze diese Seiten bei einer Recherche als Vergleich für den Aufbau der Anleitung. Die Einsatzregeln und Werte beziehen sich auf das jeweils dokumentierte System.
+
+- **IBM Carbon** zeigt unterschiedliche typografische Aufgaben in dichten Produktoberflächen und auf redaktionellen Seiten. Das hilft bei der Wahl passender Kontexte für kurze UI-Texte und längere Erklärungen. [Type sets](https://www.carbondesignsystem.com/building-blocks/foundations/typography/type-sets)
+- **Atlassian** verknüpft Textstile und Tokens mit konkreten Einsatzorten wie Seitentitel, Dialogüberschrift und kurzer Komponentenbeschriftung. Das eignet sich als Vorbild für eine nachschlagbare Rollenreferenz. [Applying typography](https://atlassian.design/foundations/typography/applying-typography)
+- **USWDS** behandelt Zeilenlänge als eigene Entscheidung. Zeige im Zielsystem, wie sich derselbe Absatz bei unterschiedlichen Breiten lesen lässt. [Measure](https://designsystem.digital.gov/design-tokens/typesetting/measure/)
 
 ## Beispiel, lokale Entscheidung und externe Anforderung
 

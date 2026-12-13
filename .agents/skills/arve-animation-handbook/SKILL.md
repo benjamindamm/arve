@@ -7,6 +7,10 @@ description: Erarbeite oder prüfe das Kapitel Animation eines Design-System-Han
 
 Das Ergebnis hilft einem Team, eine passende Animation auszuwählen, anzuwenden oder bewusst wegzulassen. Die fachliche Vollständigkeit allein ergibt noch keine verständliche Seite. Entwickle zuerst deren Aufbau und Darstellungen, dann die nötigen Texte.
 
+## Seitenaufbau in Arve
+
+Lege die Bewegungsseite als `foundation` direkt unter dem Kapitel „Grundlagen“ an. Verwende die Standarddarstellung mit den Abschnitten Zweck, Rollen, Quelle und Barrierefreiheit. Soll das Kapitel ein Kartenraster zeigen, wähle an der Kapitelübersicht (`overview`) die Darstellung „Grundlagenübersicht“ und ergänze eine Darstellungskarte mit der URL-Kennung der Themenseite. Die Karte wird öffentlich sichtbar, sobald Übersicht und Zielseite veröffentlicht sind. [Felder und Darstellungsversion](../../../docs/contracts/canonical-page-structure.md#grundlagenübersicht-und-themenseiten)
+
 ## Ausgangspunkt
 
 Kläre aus vorhandenen Angaben Zielsystem, Aufgaben, Plattformen und Auftrag. Im **Bestand** bleiben fehlende Regeln offen. Bei **delegiertem Entwurf** entwickle begründete lokale Vorschläge; bereits delegierte Entscheidungen nicht erneut zur Erlaubnisfrage machen. Lies gezielt vorhandene Rezepte, Werte und Zustandsdefinitionen. Herkunft, tatsächlicher Systemstand und neue Vorschläge auseinanderhalten. Werte einer Vorschau oder eines einzelnen Spinners sind keine allgemeine Zeitskala.

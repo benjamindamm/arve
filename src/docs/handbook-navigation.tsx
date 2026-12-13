@@ -11,7 +11,7 @@ import { Input } from '../components/ui/input'
 import { OUTLINE } from '../components/ui/variant-keys'
 import { SearchIcon } from '../components/ui/icons'
 
-type Chapter = { path: string; title: string; context: string; summary?: string; editorial?: Editorial }
+type Chapter = { path: string; title: string; context: string; summary?: string; editorial?: Editorial; draft?: true }
 export function HandbookNavigation({ chapters, current, children }: { chapters: Chapter[]; current?: string; children: ReactNode }) {
   const searchId = useId()
   const search = useRef<HTMLInputElement>(null)
@@ -49,7 +49,7 @@ export function HandbookNavigation({ chapters, current, children }: { chapters: 
         </Field>
         {/* One bounded native scroll area keeps touch and keyboard scrolling inside the modal. */}
         <div className="handbook-dialog-scroll mt-4 min-h-0 overflow-y-auto overscroll-contain pr-3 touch-auto" style={{WebkitOverflowScrolling: 'touch'}} tabIndex={0} role="region" aria-label="Kapitel und Arbeitshilfen">
-          {terms.length ? <><p className="handbook-result-count" role="status">{results.length} Kapitel gefunden</p><nav aria-label="Gefundene Kapitel"><ul className="handbook-search-results">{results.map(chapter => <li key={chapter.path}><DialogClose render={<Link href={chapter.path} aria-current={chapter.path === current ? 'page' : undefined} />}><span>{chapter.context}</span><strong>{chapter.editorial&&<EditorialBadge compact editorial={chapter.editorial}/>}{chapter.title}</strong>{chapter.summary && <small>{chapter.summary}</small>}</DialogClose></li>)}</ul></nav></> : <nav className="docs-nav" aria-label="Kapitel">{children}</nav>}
+          {terms.length ? <><p className="handbook-result-count" role="status">{results.length} Kapitel gefunden</p><nav aria-label="Gefundene Kapitel"><ul className="handbook-search-results">{results.map(chapter => <li key={chapter.path}><DialogClose render={<Link href={chapter.path} aria-current={chapter.path === current ? 'page' : undefined} />}><span>{chapter.context}</span><strong>{chapter.editorial&&<EditorialBadge compact editorial={chapter.editorial}/>}{chapter.title}{chapter.draft && <small className="docs-draft-label">Entwurf</small>}</strong>{chapter.summary && <small>{chapter.summary}</small>}</DialogClose></li>)}</ul></nav></> : <nav className="docs-nav" aria-label="Kapitel">{children}</nav>}
         </div>
         {(!viewport || viewport.height >= 480) && <DialogFooter className="mt-4 shrink-0 border-t border-border bg-background pt-4 sm:justify-start">
           <DialogClose render={<Button variant={OUTLINE} />}>Zurück zum Inhalt</DialogClose>

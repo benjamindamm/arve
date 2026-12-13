@@ -9,7 +9,7 @@ export function resolvePresentationCards(content: readonly any[] | null | undefi
     const target = pages.find(candidate => candidate.slug === block.pageSlug)
     if (!target) return []
     return [{
-      id: block.id ?? block.pageSlug,
+      id: block.blockId || block.id || block.pageSlug,
       title: block.title ?? target.title,
       summary: block.summary ?? null,
       preview: block.preview ?? 'palette',

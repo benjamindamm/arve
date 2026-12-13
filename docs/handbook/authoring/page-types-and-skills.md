@@ -13,6 +13,8 @@ Verbindlich für **alle** dokumentierten Design-Systeme: shadcn, Bootstrap und j
 7. Die Version steht im festen Fuss („Quelle und Stand“); der Header bleibt für alle Systeme gleich.
 8. Die Seitenhierarchie ist gleich: eine Systemstartseite, darunter dieselben Kapitelrollen, darunter die Seiten. Kapitel dürfen leer bleiben.
 
+Zeige alle zu vergleichenden Ansichten direkt nebeneinander oder bei wenig Platz untereinander. Verwende in eingebetteten Beispielen keine Tabs, Schalter, Auswahlmenüs oder ähnliche Bedienelemente zum Wechseln der Ansicht. Bedienelemente gehören nur dann in die Probe, wenn ihre Bedienung selbst Gegenstand des Beispiels ist.
+
 ## Zuordnung
 
 | Seitentyp | Zweck | Kanonische Abschnitte | Skill-Quelle |
@@ -36,7 +38,7 @@ Eine spezialisierte Pattern-Seite zu **Laden und Fortschritt** kann den mitgelie
 
 Für die Texte gilt [verständlich schreiben](plain-language.md): konkrete Entscheidungen erklären, passende Beispiele zeigen und Wiederholungen streichen. Die festen Felder geben die Struktur vor; sie verlangen keine langen Texte für jede Frage.
 
-1. Seitentyp und Kapitel bestimmen.
+1. Seitentyp, Kapitel und bei Bedarf die Darstellung bestimmen. Das Kartenraster für „Grundlagen“ wird an der Kapitelübersicht gewählt. [Grundlagenübersicht und Themenseiten](../../contracts/canonical-page-structure.md#grundlagenübersicht-und-themenseiten)
 2. Den zugeordneten `SKILL.md` lesen, bevor Inhalte entstehen.
 3. Quellen und bestehende Entscheidungen sammeln; fehlende Entscheidungen mit der zuständigen Person klären.
 4. Nur die kanonischen Felder füllen. Nicht vorhandene Konzepte leer lassen.

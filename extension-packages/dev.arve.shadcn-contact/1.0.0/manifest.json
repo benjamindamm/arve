@@ -1,0 +1,39 @@
+{
+  "formatVersion": 1,
+  "id": "dev.arve.shadcn-contact",
+  "version": "1.0.0",
+  "arveApi": {
+    "moduleApiVersion": 1
+  },
+  "framework": {
+    "name": "react",
+    "version": "19.3.1"
+  },
+  "entries": [
+    {
+      "id": "contact",
+      "title": "Kontaktdetails mit und ohne Übergang",
+      "propsSchemaVersion": 1,
+      "propsSchema": {
+        "type": "object",
+        "properties": {
+          "duration": {
+            "type": "number",
+            "min": 1,
+            "max": 2000
+          },
+          "offset": {
+            "type": "number",
+            "min": 0,
+            "max": 4
+          }
+        },
+        "required": [
+          "duration",
+          "offset"
+        ]
+      },
+      "renderUrl": "http://127.0.0.1:3022/contact/1.0.0/index.html"
+    }
+  ]
+}

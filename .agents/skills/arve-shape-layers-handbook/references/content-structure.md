@@ -1,0 +1,27 @@
+# Seitenaufbau für Form und Ebenen
+
+## Einstiege für die Leseseite
+
+1. **Aktionen und Ecken.** Beginne mit der Formwahl am konkreten Steuerelement. Zeige verbundene oder verschachtelte Ecken in einer eigenen kleinen Probe, wenn sie eine weitere Entscheidung erklären.
+2. **Inhalte abgrenzen.** Vergleiche offene Gruppierung und begrenzte Fläche am selben Inhalt. Zeige Kontur und Schatten einzeln am selben Untergrund, wenn beide für die Auswahl relevant sind.
+3. **Überlagerungen wählen und verlassen.** Kläre zuerst, ob die Aufgabe auf der Seite bleiben kann. Braucht sie eine Überlagerung, entscheide anhand von Aufgabe, Bezug zum Auslöser und Bedienbarkeit des Hintergrunds. Ein modales Sheet und ein modaler Dialog können beide den Hintergrund sperren. Für die Wahl zählt, ob eine Aufgabe am Rand mit sichtbarem Seitenkontext oder eine Entscheidung im Vordergrund gebraucht wird.
+
+Wähle den Einstieg nach der wichtigsten Aufgabe im Zielsystem. Die Themen unten sind eine Auswahl. Verbinde zusammengehörige Entscheidungen, lass Themen ohne Anwendung weg und vermerke offene Regeln am relevanten Beispiel.
+
+## Themen zur Auswahl
+
+| Thema | Was im Handbuch stehen soll | Geeignete Darstellung |
+| --- | --- | --- |
+| **Form nach Aufgabe oder Oberfläche wählen** | Welche Form ist pro Rolle üblich und wo gilt eine Ausnahme? Beschreibe etwa den Wechsel von einem öffentlichen Einstieg zu einer Arbeitsoberfläche, sofern er zur Formwahl gehört. Wenn Hauptaktion, Auswahl oder Status eine Form teilen, benenne ihre unterscheidenden Merkmale. | Dieselbe beschriftete Aktion mit gleicher Grösse und Füllung in zwei Formen. Ergänze bei Bedarf einen kompakten Ausschnitt, in dem die tatsächlich verwendeten Rollen mit ihrer Form erkennbar sind. |
+| **Ecken verbinden und verschachteln** | Wie bleiben getrennte Aktionen eigenständig? Welche Ecken einer verbundenen Gruppe sind rund, wie sehen die gemeinsamen Kanten aus, und welche Form behalten Felder innerhalb einer Karte? Gib die tatsächlich belegten lokalen Rezepte an. | Verbundene Optionen neben getrennten Buttons. Ein vergrösserter Kartenausschnitt zeigt Feldkante, Kartenkante und Innenabstand. |
+| **Inhalte gruppieren und Flächen abgrenzen** | Wann reichen Überschrift und Abstand? Wann braucht ein Bereich eine eigene Füllung oder Kontur? Benenne bei einer Fläche innerhalb einer anderen, welche eigenständige Aufgabe ihre Grenze erfüllt. Erkläre, welches Element eine Kartenaktion auslöst, falls es eine gibt. | Derselbe Inhalt als offene Gruppe und als Karte. Wert, Beschriftung, Quelle und Anordnung bleiben vergleichbar. |
+| **Kontur und Schatten wählen** | Welche visuelle Aufgabe erfüllt jedes Signal am benachbarten Untergrund? Wo ändern sich Flächen oder Konturen im dunklen Theme? Benenne belegte Werte und das konkrete Paar aus Fläche und Effekt. | Dieselbe Fläche mit Kontur, mit Schatten und mit beidem. Wenn das Theme die Wirkung sichtbar verändert, zeige Hell und Dunkel direkt nebeneinander. |
+| **Passende Überlagerung wählen** | Zweck, Bezug zum Auslöser und Bedienbarkeit des Hintergrunds. Unterscheide die im System belegten Typen, etwa Tooltip für kurze Zusatzinformation, Popover für Kontext, Menü für Aktionen, Select für Feldwerte sowie Sheet oder Dialog für eine eigene Aufgabe. Kläre, welche davon modal sind. | Derselbe Ausschnitt mit geöffnetem Flyout, Sheet oder Dialog. Zeige die tatsächlich relevanten Alternativen gleichzeitig und markiere den Auslöser. |
+| **Reihenfolge und Rückkehr erklären** | Welche Fläche liegt vorne? Welche Eingabe schliesst welche Ebene und welche Aufgabe bleibt offen? Benenne den Fokus beim Öffnen und nach dem Schliessen. Fällt ein Auslöser weg, benenne das verbleibende Ziel. Kennzeichne Zielverhalten und tatsächlichen Prüfnachweis. | Eine kurze, durchgehend sichtbare Bildfolge wie Menü → Dialog → Select im Dialog. Beschreibe die Schliessfolge und die Fokusrückgabe direkt darunter. |
+| **Zustände und Anpassungen zeigen** | Wie bleiben Fokus, Auswahl und Fehler unterscheidbar? Was ändert sich bei langen Beschriftungen, schmalem Fenster oder Vergrösserung? Welche Grenzen müssen noch im Produkt geprüft werden? | Markierter Fokus in einer verbundenen Gruppe und derselbe Ausschnitt mit weniger Platz. Führe Zustandsbeispiele beim betroffenen Thema, wenn das dort schneller verständlich ist. |
+
+**Referenzwerte** kannst du bei der jeweiligen Entscheidung angeben oder am Ende bündeln. Nenne Quelle, Theme, Komponente und Einheiten. Eine Radius- oder Schattenliste hilft vor allem, wenn man von der Entscheidung zum belegten Rezept zurückfindet.
+
+**Darstellung in Arve.** Unter **Zweck** steht die Aufgabe, bei der die Seite hilft. Unter **Rollen** stehen Auswahlregel, sichtbarer Vergleich und relevante Einsatzgrenze pro Leserfrage beieinander. Unter **Quelle** stehen die Referenzen für Regeln und Werte. Unter **Barrierefreiheit** stehen übergreifende Anforderungen und Prüfgrenzen, soweit sie für die Seite gelten. Verweise von der Auswahlregel darauf, wenn eine Anforderung die Wahl beeinflusst. Die Probe enthält die Darstellung und ihre nötigen Beschriftungen. Zeige die für den Vergleich nötigen Zustände ohne Interaktion. Eine Bedienprobe ergänzt die Stelle, wenn sie das Verhalten nachvollziehbar macht.
+
+Verwende die [Fachfragen](shape-layers-questions.md) für Anwendbarkeit und offene Entscheidungen. Nutze die [Prüfhilfe](evidence-and-checks.md) für Sichtbarkeit, Verhalten und Quellenbelege.

@@ -59,6 +59,12 @@ An admin-only endpoint SHALL inspect `X-Frame-Options` and `frame-ancestors` onl
 - **WHEN** the preview URL's origin is not allowlisted
 - **THEN** the server performs no remote request and reports the origin as not allowed
 
+#### Scenario: Preview examples from the sources tab
+- **GIVEN** a page has URL embeds in its content blocks
+- **WHEN** an editor opens the sources and examples tab
+- **THEN** the tab shows the same sandboxed previews in content order using the current form values
+- **AND** a changed URL is checked before its iframe loads
+
 ### Requirement: Package block remains advanced
 The existing `extensionExample` package block SHALL remain available with its manifest, exact version, bounded props and protocol. It MUST be presented as an advanced option; the URL block is the default. Existing package pins and retention rules MUST remain unchanged.
 

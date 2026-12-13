@@ -6,6 +6,8 @@ import {tmpdir} from 'node:os'
 import {join} from 'node:path'
 import {spawnSync} from 'node:child_process'
 import {validateBootstrap,readBootstrapFile} from './lib/bootstrap-format'
+import {loadPackages,resolvePackageBinding} from '../src/modules/package-intake'
+import {validateProps} from '../src/modules/packages'
 const example=JSON.parse(await readFile('docs/deployment/examples/system-v1.json','utf8'))
 const current=JSON.parse(await readFile('docs/deployment/examples/system.json','utf8'))
 const changed=(mutate:(v:any)=>void)=>{const value=structuredClone(example);mutate(value);return value}
@@ -25,6 +27,35 @@ test('the current format 3 example and the full reference export validate',async
   const exported=validateBootstrap(source) as any
   assert.equal(exported.format,3)
   assert.equal(exported.systems.reduce((sum:number,seed:any)=>sum+seed.pages.length,0),source.systems.reduce((sum:number,seed:any)=>sum+seed.pages.length,0))
+})
+test('shadcn reference retains its published pages and resolvable example bindings', async () => {
+  const snapshot = JSON.parse(await readFile('scripts/content/handbook-snapshot.json', 'utf8'))
+  const {pages} = snapshot.systems.find((seed: any) => seed.system.slug === 'shadcn')
+  const packages = await loadPackages('extension-packages')
+  const compose = await readFile('compose.shadcn.yaml', 'utf8')
+  assert.equal(pages.length, 119)
+  let examples = 0
+  let embeds = 0
+  for (const page of pages) {
+    assert.equal(page._status, 'published', page.slug)
+    for (const block of page.content) {
+      if (block.blockType === 'externalEmbed') {
+        assert.equal(new URL(block.url).origin, 'http://127.0.0.1:3031', page.slug)
+        embeds++
+      }
+      if (block.blockType !== 'extensionExample') continue
+      const label = `${page.slug}: ${block.packageId}@${block.packageVersion}/${block.entryId}`
+      assert.ok(compose.includes(`./extension-packages/${block.packageId}:/app/extension-packages/${block.packageId}:ro`), label)
+      const {entry} = resolvePackageBinding(packages, block)
+      assert.ok(entry, label)
+      assert.equal(entry.propsSchemaVersion, block.propsSchemaVersion, label)
+      assert.ok(['http://127.0.0.1:3022', 'http://127.0.0.1:3031'].includes(new URL(entry.renderUrl).origin), label)
+      validateProps(entry.propsSchema, block.props ?? {})
+      examples++
+    }
+  }
+  assert.equal(examples, 87)
+  assert.equal(embeds, 5)
 })
 test('file reader rejects broken JSON, directories and oversized files before reading content',async()=>{
   const dir=await mkdtemp(join(tmpdir(),'arve-format-test-')),file=join(dir,'input.json')

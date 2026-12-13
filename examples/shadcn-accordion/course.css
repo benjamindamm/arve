@@ -1,0 +1,86 @@
+body {
+  margin: 0;
+  font:
+    14px/20px Inter,
+    sans-serif;
+  color: var(--ui-color-foreground);
+  background: var(--ui-color-background);
+}
+main {
+  box-sizing: border-box;
+  max-width: 520px;
+  margin: auto;
+  padding: 18px 20px 14px;
+}
+h2 {
+  font-size: 16px;
+  line-height: 24px;
+  letter-spacing: -0.02em;
+  font-weight: 500;
+  margin: 0 0 8px;
+}
+button,
+label,
+input {
+  cursor: pointer;
+}
+button:disabled {
+  cursor: default;
+}
+[data-slot='accordion-trigger-icon'] {
+  margin-top: 2px;
+}
+.controls,
+.mode,
+label {
+  display: flex;
+  align-items: center;
+}
+.controls {
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding-top: 14px;
+  font-size: 12px;
+}
+.mode {
+  border-radius: 8px;
+  background: #f4f4f5;
+  padding: 3px;
+}
+.mode button {
+  background: none;
+  color: #52525b;
+  font: inherit;
+  border: 0;
+  padding: 3px 10px;
+  border-radius: 6px;
+}
+.mode button[aria-pressed='true'] {
+  background: white;
+  color: #18181b;
+  box-shadow:
+    0 1px 3px #0002,
+    0 0 1px #0002;
+  font-weight: 500;
+}
+label {
+  gap: 7px;
+  min-height: 28px;
+  color: #52525b;
+}
+input {
+  margin: 0;
+  accent-color: #18181b;
+  width: 14px;
+  height: 14px;
+}
+.controls :focus-visible {
+  outline: 2px solid #52525b;
+  outline-offset: 2px;
+}
+@media (max-width: 380px) {
+  main {
+    padding: 14px;
+  }
+}

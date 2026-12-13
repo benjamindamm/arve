@@ -6,6 +6,7 @@ type Installed = {id: string; title: string; source: string}
 
 /** Installed skills only; free text stays visible for older values during migration. */
 export function AuthoringSkillSelect({path}: {path: string}) {
+  const id = React.useId()
   const {value, setValue} = useField<string>({path})
   const mode = useFormFields(([fields]) => fields.authoringSkillMode?.value as string | undefined)
   const [skills, setSkills] = useState<Installed[]>([])
@@ -18,9 +19,9 @@ export function AuthoringSkillSelect({path}: {path: string}) {
   if (mode !== 'override') return null
   const current = value ?? ''
   const known = skills.some(skill => skill.id === current)
-  return <div className="field-type">
-    <label className="field-label">Eigener Skill</label>
-    <select value={current} onChange={event => setValue(event.target.value || null)}>
+  return <div className="field-type arve-authoring-skill">
+    <label className="field-label" htmlFor={id}>Eigener Skill</label>
+    <select id={id} value={current} onChange={event => setValue(event.target.value || null)}>
       <option value="">Skill wählen…</option>
       {!known && current && <option value={current}>{current} (nicht installiert)</option>}
       {skills.map(skill => <option key={skill.id} value={skill.id}>{skill.title} ({skill.id})</option>)}

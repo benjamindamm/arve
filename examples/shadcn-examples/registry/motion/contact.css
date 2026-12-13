@@ -1,0 +1,44 @@
+.options {
+  gap: 15px 24px;
+}
+.contact {
+  border: 1px solid #ddd;
+  border-radius: 12px;
+  padding: 16px;
+  overflow-wrap: anywhere;
+}
+.contact h2 {
+  font-weight: 600;
+  font-size: 16px;
+}
+.info {
+  margin-top: 15px;
+  border-top: 1px solid #eee;
+  padding-top: 12px;
+}
+.info dl {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 4px 18px;
+}
+.info dt,
+.info p {
+  color: #535353;
+}
+.info p {
+  margin-top: 10px;
+}
+@keyframes reveal {
+  from {
+    opacity: 0;
+    transform: translateY(calc(-1 * var(--distance)));
+  }
+}
+.info[data-still='false'] {
+  animation: reveal var(--time) cubic-bezier(0.2, 0, 0, 1);
+}
+@media (max-width: 320px) {
+  .info dl {
+    display: block;
+  }
+}

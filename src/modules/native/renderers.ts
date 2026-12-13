@@ -1,3 +1,5 @@
+import {SpacingComparison} from '../../docs/spacing-comparison'
+import {MotionSpecimen} from '../../docs/motion-specimens'
 import type {ComponentType} from 'react'
 import {ColorPalette, ContrastComparison} from '../../docs/color-blocks'
 import {ComponentSpecimen} from '../../docs/component-specimen'
@@ -16,9 +18,14 @@ export const blockRenderers: Record<string, ComponentType<any>> = {
   contrastComparison: ContrastComparison,
   typographySpecimen: TypographySpecimen,
   spacingScale: SpacingScale,
+  spacingRelations: SpacingComparison,
+  spacingInset: SpacingComparison,
   spacingExample: SpacingExample,
   componentSpecimen: ComponentSpecimen,
   layoutSpecimen: LayoutSpecimen,
+  motionRoles: MotionSpecimen,
+  motionDuration: MotionSpecimen,
+  motionCurves: MotionSpecimen,
   extensionExample: ExtensionExample,
   externalEmbed: ExternalEmbed,
   presentationCard: PresentationCard,

@@ -7,7 +7,7 @@ export function EditorRowLabel(){
 }
 
 import {useField} from '@payloadcms/ui'
-const kinds:Record<string,string>={text:'Text',colorPalette:'Farbproben',contrastComparison:'Kontrastvergleich',typographySpecimen:'Typografieprobe',spacingScale:'Abstandsskala',spacingExample:'Abstandsanwendung',layoutSpecimen:'Layoutprobe',componentSpecimen:'Komponentenprobe',guideline:'Do / Don’t',study:'Gestaltungsstudie',componentStudy:'Komponentenstudie',workflowStudy:'Ablaufstudie',messageComparison:'Meldungsvergleich'}
+const kinds:Record<string,string>={spacingRelations:'Gruppierung',spacingInset:'Innenraum',motionRoles:'Bewegungsrollen',motionDuration:'Dauervergleich',motionCurves:'Verlaufvergleich',text:'Text',colorPalette:'Farbproben',contrastComparison:'Kontrastvergleich',typographySpecimen:'Typografieprobe',spacingScale:'Abstandsskala',spacingExample:'Abstandsanwendung',layoutSpecimen:'Layoutprobe',componentSpecimen:'Komponentenprobe',guideline:'Do / Don’t',study:'Gestaltungsstudie',componentStudy:'Komponentenstudie',workflowStudy:'Ablaufstudie',messageComparison:'Meldungsvergleich'}
 function text(node:any):string{return typeof node?.text==='string'?node.text:(node?.children??[]).map(text).join('')}
 export function EditorBlockLabel({readOnly=false}:{readOnly?:boolean}){
  const {data,path,rowNumber}=useRowLabel<Record<string,any>>()

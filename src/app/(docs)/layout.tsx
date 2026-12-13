@@ -1,3 +1,5 @@
+import '../../docs/spacing-comparison.css'
+import '../../docs/motion-specimens.css'
 import '../../docs/component-specimen.css'
 import { SiteAnchor } from '../../docs/site-anchor'
 import type { Metadata } from 'next'

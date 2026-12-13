@@ -5,3 +5,98 @@
 .arve-tree-row-current{background:var(--theme-elevation-50);box-shadow:inset 3px 0 var(--theme-elevation-600)}
 .arve-tree-summary>div{flex-wrap:wrap}.arve-page-tree button:disabled{opacity:.55;cursor:default}
 .arve-author-start{margin:2rem 0;padding:1.5rem;border:1px solid var(--theme-elevation-200);border-radius:4px;max-width:65rem}.arve-author-start h2{margin:0 0 .5rem}.arve-author-start p{margin:0 0 1rem}.arve-author-start a{display:inline-block;margin-right:1.5rem;padding-block:.5rem;font-weight:600}.arve-author-start a:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+
+.arve-authoring-skill,
+.arve-admin-block-label details {
+  min-inline-size: 0;
+  max-inline-size: 100%;
+  overflow-wrap: anywhere;
+}
+.arve-authoring-skill select,
+.arve-admin-block-label input {
+  box-sizing: border-box;
+  inline-size: 100%;
+  min-inline-size: 0;
+}
+.arve-admin-block-label label { grid-template-columns: minmax(0, 1fr); }
+.arve-authoring-skill select {
+  padding: .5rem;
+  min-height: 2.5rem;
+  font: inherit;
+  color: inherit;
+  background-color: var(--theme-input-bg);
+  border: 1px solid var(--theme-elevation-150);
+  border-radius: 4px;
+  text-overflow: ellipsis;
+}
+
+/* Payload sizes the mobile drawer to 100vw even when its grid track is closed. */
+@media (max-width: 768px) {
+  .template-default:has(.arve-page-actions) > .nav { max-inline-size: 100%; }
+}
+
+/* Keep page navigation separate from Payload's save and publish controls. */
+.arve-page-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: .25rem .9rem;
+  padding-inline-end: .6rem;
+}
+.arve-page-actions .arve-tree-entry {
+  padding-block: .45rem;
+  line-height: 1.4;
+  white-space: nowrap;
+  text-underline-offset: .22em;
+}
+.doc-controls:has(.arve-page-actions) {
+  container: page-controls / inline-size;
+}
+.doc-controls:has(.arve-page-actions) .doc-controls__wrapper,
+.doc-controls__controls-wrapper:has(.arve-page-actions) {
+  height: auto;
+  min-height: var(--doc-controls-height);
+  min-width: 0;
+}
+.doc-controls__controls:has(.arve-page-actions) {
+  flex-wrap: wrap;
+  min-width: 0;
+  overflow: visible;
+  padding-block: .5rem;
+}
+.doc-controls__controls:has(.arve-page-actions)::after { display: none; }
+@container page-controls (min-width: 0px) {
+  .doc-controls__wrapper { flex-direction: column; gap: 0; }
+  .doc-controls__controls-wrapper { width: 100%; justify-content: space-between; }
+  .doc-controls__content { padding-block: .5rem; }
+  .doc-controls__meta { flex-wrap: wrap; gap: 0 .9rem; min-width: 0; }
+  .doc-controls__meta::after { display: none; }
+  .doc-controls__list-item { max-width: 100%; flex-wrap: wrap; }
+  .doc-controls__value { white-space: normal; line-height: 1.5; }
+}
+@container page-controls (min-width: 721px) {
+  .doc-controls__controls { flex: 1; }
+  .arve-page-actions { margin-inline-end: auto; }
+}
+@container page-controls (max-width: 720px) {
+  .arve-page-actions { flex: 1 0 100%; padding: 0; }
+  .doc-controls__controls-wrapper { align-items: flex-end; }
+  .doc-controls__popup { margin-bottom: .5rem; }
+  .doc-controls__controls button { white-space: normal; }
+}
+@container page-controls (max-width: 440px) {
+  .doc-controls__meta .status__value-wrap { white-space: normal; }
+  .doc-controls__meta .status__action { white-space: normal; text-align: left; }
+  .doc-controls__controls { flex: 1; }
+  .arve-page-actions { gap: .2rem .8rem; }
+  .arve-page-actions .arve-tree-entry { white-space: normal; }
+  .arve-page-actions .arve-tree-entry span { display: none; }
+  .doc-controls__controls > .btn { padding-inline: .5rem; }
+}
+@container page-controls (max-width: 360px) {
+  .doc-controls__controls > .btn { flex: 1 1 100%; }
+  .arve-page-actions .arve-tree-entry { padding-block: .3rem; }
+}
+@media (max-height: 540px) {
+  .doc-controls.gutter:has(.arve-page-actions) { position: relative; top: 0; }
+}

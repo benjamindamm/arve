@@ -37,6 +37,11 @@ Der Paketblock bleibt als erweiterte Option bestehen. Der URL-Block ist der naht
 - [x] 5.4 `npm run build`, `build:static`/`check:static`/`check:mcp:static`, Typecheck, OpenSpec strict.
 - [x] 5.5 Doku: URL-Block, Allowlist, Framing-Grenze, Storybook-`iframe.html`, Paketblock als erweitert; keine Adapterpflicht für den Default.
 
+## 6. Vorschau im Seiteneditor
+
+- [x] URL-Embeds unter «Quellen und Beispiele» aus dem laufenden Formular anzeigen. Die Vorschau im Inhaltsblock und den gemeinsamen abgesicherten Host beibehalten. Editor- und Modultests prüfen.
+- [x] TrenoSelect unter «Quellen und Beispiele» bedienen. Bei einer ungespeicherten, nicht erlaubten URL erscheint die Textalternative. Nach dem Zurücksetzen kehrt das Beispiel wieder. Der gespeicherte Seitenstand blieb identisch. Auf der shadcn-Seite Button erscheint keine leere URL-Vorschau. Produktionsbuild und 91 Editor- und Modultests sind bestanden.
+
 ## Abschluss (8. Dezember 2026)
 
 **Umgesetzt:** `externalEmbed` als Default, admin-only `extension-origins`, Sperrliste, serverseitige URL-/Origin-Prüfung bei Speichern und Rendern, Live-Datenauflösung, sandboxed Host mit fester Höhe und optionalem Height-Protokoll, Editor-Vorschau mit beratendem Header-Check, `frame-ancestors`/`frame-src`-Generator für erlaubte Origins, Paketblock als erweiterte Option.

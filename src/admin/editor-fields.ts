@@ -6,6 +6,11 @@ const blocks:Record<string,{group:string;description:string;image:string}>={
  colorPalette:{group:'Grundlagen',description:'Eigene Farben, Rollen und Verwendungen zeigen.',image:'colors'},
  contrastComparison:{group:'Grundlagen',description:'Farbpaare gegenüberstellen und Kontrast berechnen.',image:'contrast'},
  typographySpecimen:{group:'Grundlagen',description:'Schriftgrössen, Schnitte und Textrollen vergleichen.',image:'type'},
+ motionRoles:{group:'Grundlagen',description:'Auslöser, Wechsel und reduzierte Alternative vergleichen.',image:'layout'},
+ motionDuration:{group:'Grundlagen',description:'Zeitspannen bei gleichem Verlauf vergleichen.',image:'spacing'},
+ motionCurves:{group:'Grundlagen',description:'Verläufe bei gleicher Dauer vergleichen.',image:'spacing'},
+ spacingRelations:{group:'Grundlagen',description:'Abstufung und Dichte an gleichen Inhalten vergleichen.',image:'spacing'},
+ spacingInset:{group:'Grundlagen',description:'Innenraum bei festem Abstand zwischen Flächen variieren.',image:'spacing'},
  spacingScale:{group:'Grundlagen',description:'Abstandsstufen mit eigenen Werten zeigen.',image:'spacing'},
  spacingExample:{group:'Grundlagen',description:'Nähe, Innenabstände und Gruppierung erklären.',image:'spacing'},
  layoutSpecimen:{group:'Layouts und Komponenten',description:'Bereiche und ihre breite oder schmale Anordnung zeigen.',image:'layout'},
@@ -44,7 +49,10 @@ export function pageEditorFields(fields:Field[]):Field[]{
  return [...take(['title','summary']),{
   type:'tabs',tabs:[
    {label:'Inhalt',fields:[...take(['homeTemplate','content']),{type:'collapsible',label:'Ergänzende Seitenangaben',admin:{initCollapsed:true},fields:template}]},
-   {label:'Quellen und Beispiele',description:'Externe Quellen und optionale ausführbare Beispiele zuordnen.',fields:take(['externalLinks','demo'])},
+   {label:'Quellen und Beispiele',description:'Externe Quellen und optionale ausführbare Beispiele zuordnen.',fields:[
+    {type:'ui',name:'externalEmbedPreviews',admin:{components:{Field:'/src/admin/external-embed-preview#ExternalEmbedPreviews'}}},
+    ...take(['externalLinks','demo']),
+   ]},
    {label:'Einstellungen',description:'URL und Reihenfolge der Seite. Bestehende URLs nur bewusst ändern.',fields:take(['component','slug','order'])},
   ],
  },...sidebar,...all.filter((f:any)=>!represented.has(f.name))]

@@ -7,6 +7,10 @@ description: Erarbeite oder prüfe das Iconkapitel eines Design-System-Handbuchs
 
 Das Kapitel soll beim Finden, Auswählen und Einsetzen von Icons helfen. Eine Symbolgalerie allein erklärt weder Bedeutung noch passende Verwendung. Eine ausschliessliche Accessibility-Erklärung ersetzt umgekehrt keine gestalterische Anleitung.
 
+## Seitenaufbau in Arve
+
+Lege die Iconseite als `foundation` direkt unter dem Kapitel „Grundlagen“ an. Verwende die Standarddarstellung mit den Abschnitten Zweck, Rollen, Quelle und Barrierefreiheit. Soll das Kapitel ein Kartenraster zeigen, wähle an der Kapitelübersicht (`overview`) die Darstellung „Grundlagenübersicht“ und ergänze eine Darstellungskarte mit der URL-Kennung der Themenseite. Die Karte wird öffentlich sichtbar, sobald Übersicht und Zielseite veröffentlicht sind. [Felder und Darstellungsversion](../../../docs/contracts/canonical-page-structure.md#grundlagenübersicht-und-themenseiten)
+
 ## Auftrag und Material
 
 Kläre System, Aufgaben und Plattformen aus dem Auftrag. Im **Bestandsmodus** dokumentiere vorhandenes Material und belegte Regeln; fehlende Entscheidungen bleiben offen. Im **delegierten Entwurf** entwickle begründete lokale Vorschläge. Keine historische Absicht, universelle Zeichendeutung oder bestehende Freigabe erfinden. Bereits delegierte Entscheidungen brauchen keine erneute Erlaubnis.

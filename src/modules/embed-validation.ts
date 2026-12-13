@@ -26,8 +26,8 @@ export function normalizeEmbedUrl(value: unknown) {
   return {url: url.href, origin: url.origin}
 }
 
-export async function allowedEmbedOrigins(payload: any) {
-  const result = await payload.find({collection: 'extension-origins', where: {enabled: {equals: true}}, pagination: false, depth: 0, overrideAccess: true})
+export async function allowedEmbedOrigins(payload: any, req?: import('payload').PayloadRequest) {
+  const result = await payload.find({req, collection: 'extension-origins', where: {enabled: {equals: true}}, pagination: false, depth: 0, overrideAccess: true})
   return result.docs.map((doc: any) => doc.origin).filter((value: any) => typeof value === 'string')
 }
 
@@ -58,7 +58,7 @@ export const validateExternalEmbedBlocks: CollectionBeforeChangeHook = async ({d
   const {added, changed} = diffBlocks((originalDoc?.content ?? []) as any[], data.content as any[])
   const embeds = [...added, ...changed].filter((block: any) => block.blockType === 'externalEmbed')
   if (!embeds.length) return data
-  const [allowed, blocked] = await Promise.all([allowedEmbedOrigins(req.payload), blockedEmbedOrigins(req.payload)])
+  const [allowed, blocked] = await Promise.all([allowedEmbedOrigins(req.payload, req), blockedEmbedOrigins(req.payload)])
   for (const block of embeds as any[]) {
     let normalized
     try { normalized = normalizeEmbedUrl(block.url) }

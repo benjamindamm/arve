@@ -1,4 +1,4 @@
-import {pagePath} from '../src/docs/systems.ts'
+import {pagePath, relationId, sectionSlug} from '../src/docs/systems.ts'
 import {snapshotData} from '../src/docs/snapshot-data.ts'
 import {normalizeSnapshot} from '../src/docs/snapshot-format.ts'
 import { cp, mkdir, readFile, rm, symlink, writeFile } from 'node:fs/promises'
@@ -39,6 +39,7 @@ await writeFile(path.join(stage,'next.config.mjs'),`export default ${JSON.string
 await rm(path.join(stage,'src/app/(payload)'),{recursive:true})
 await rm(path.join(stage,'src/app/mcp'),{recursive:true})
 await rm(path.join(stage,'src/app/(docs)/docs'),{recursive:true})
+await rm(path.join(stage,'src/app/(docs)/redaktion'),{recursive:true})
 // Dynamic download endpoints become immutable files in public/.
 for(const suffix of ['systems/[system]/components/[component]/files','systems/[system]/components/[component]/assets','systems/[system]/resources','systems/[system]/beispiele/rechnungen/[id]/pdf']) await rm(path.join(stage,'src/app/(docs)',suffix),{recursive:true})
 const home = path.join(stage,'src/app/(docs)/page.tsx')
@@ -61,6 +62,18 @@ for(const {system,pages} of entries){
     sectionParams.push({system:system.slug,section:section.split('/')})
   }
   for(const page of pages.filter(page=>page.component))componentParams.push({system:system.slug,component:page.component})
+}
+// Include the former flat URL of nested foundations so the redirect route is exported too.
+for(const {system,pages} of entries){
+  const chapters=new Set(pages.filter(page=>page.chapterRole==='foundation').map(page=>page.id))
+  for(const page of pages){
+    if(page.component||page.pathMode==='flat'||!chapters.has(relationId(page.parent)))continue
+    const section=sectionSlug(system.slug,page.slug)
+    const key=system.slug+'|'+section
+    if(seen.has(key))continue
+    seen.add(key)
+    sectionParams.push({system:system.slug,section:[section]})
+  }
 }
 for(const href of Object.keys(legacy.hrefs)){
   const key='shadcn|'+href

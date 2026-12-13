@@ -1,0 +1,45 @@
+{
+  "formatVersion": 1,
+  "id": "dev.arve.shadcn-targets",
+  "version": "1.0.0",
+  "arveApi": {
+    "moduleApiVersion": 1
+  },
+  "framework": {
+    "name": "react",
+    "version": "19.3.1"
+  },
+  "entries": [
+    {
+      "id": "targets",
+      "title": "Bedienflächen vergleichen",
+      "propsSchemaVersion": 1,
+      "propsSchema": {
+        "type": "object",
+        "properties": {
+          "size": {
+            "type": "number",
+            "min": 24,
+            "max": 80
+          },
+          "iconRem": {
+            "type": "number",
+            "min": 0.5,
+            "max": 2
+          },
+          "gapRem": {
+            "type": "number",
+            "min": 0,
+            "max": 3
+          }
+        },
+        "required": [
+          "size",
+          "iconRem",
+          "gapRem"
+        ]
+      },
+      "renderUrl": "http://127.0.0.1:3022/targets/1.0.0/index.html"
+    }
+  ]
+}

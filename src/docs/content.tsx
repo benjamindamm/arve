@@ -10,7 +10,7 @@ import { FoundationStudy } from './foundation-studies'
 import {blockRenderers} from '../modules/native/renderers'
 
 type Block = NonNullable<Page['content']>[number]
-type ContentBlock = Extract<Block, { blockType: 'text' | 'study' | 'componentStudy' | 'workflowStudy' | 'messageComparison' | 'colorPalette' | 'contrastComparison' | 'typographySpecimen' | 'spacingScale' | 'spacingExample' | 'layoutSpecimen' | 'componentSpecimen' | 'externalEmbed' | 'extensionExample' | 'presentationCard' }> |
+type ContentBlock = Extract<Block, { blockType: 'text' | 'study' | 'componentStudy' | 'workflowStudy' | 'messageComparison' | 'colorPalette' | 'contrastComparison' | 'typographySpecimen' | 'spacingScale' | 'spacingExample' | 'spacingRelations' | 'spacingInset' | 'layoutSpecimen' | 'motionRoles' | 'motionDuration' | 'motionCurves' | 'componentSpecimen' | 'externalEmbed' | 'extensionExample' | 'presentationCard' }> |
   (Omit<Extract<Block, { blockType: 'guideline' }>, 'image'> & {
     image?: number | { url?: string | null; alt: string } | null
   })
@@ -50,5 +50,5 @@ export function Content({ blocks, system }: { blocks?: ContentBlock[] | null; sy
         {image?.url && <SiteAnchor href={image.url} target="_blank" rel="noreferrer">Abbildung vergrössern</SiteAnchor>}
       </figure>
     )
-  })?.map((element, index) => <div key={blocks?.[index].id ?? index} className="handbook-block" id={blockAnchor(blocks![index] as Block)}>{element}</div>)
+  })?.map((element, index) => <div key={blocks?.[index].id ?? index} className="handbook-block" data-review-block={(blocks?.[index] as any)?.blockId || blocks?.[index].id} id={blockAnchor(blocks![index] as Block)}>{element}</div>)
 }

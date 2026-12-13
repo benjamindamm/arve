@@ -33,6 +33,7 @@ import { StrikethroughFeatureClient as StrikethroughFeatureClient_e70f5e05f09f93
 import { UnderlineFeatureClient as UnderlineFeatureClient_e70f5e05f09f93e00b997edb1ef0c864 } from '@payloadcms/richtext-lexical/client'
 import { BoldFeatureClient as BoldFeatureClient_e70f5e05f09f93e00b997edb1ef0c864 } from '@payloadcms/richtext-lexical/client'
 import { ItalicFeatureClient as ItalicFeatureClient_e70f5e05f09f93e00b997edb1ef0c864 } from '@payloadcms/richtext-lexical/client'
+import { ExternalEmbedPreviews as ExternalEmbedPreviews_ad60d4ffe3f8bfc9198e184b0ed725f5 } from '../../../../src/admin/external-embed-preview'
 import { ContractPicker as ContractPicker_9757f07ed861bd3f3ac709af728c6fb3 } from '../../../../src/contracts/payload/contract-picker'
 import { ContractUpload as ContractUpload_f375b1811bc39b71acf85466dfaf7815 } from '../../../../src/contracts/payload/contract-upload'
 import { DemoKeyField as DemoKeyField_3c9c01d31aa0150b92cc750a14b736d1 } from '../../../../src/admin/demo-key-field'
@@ -83,6 +84,7 @@ export const importMap = {
   "@payloadcms/richtext-lexical/client#UnderlineFeatureClient": UnderlineFeatureClient_e70f5e05f09f93e00b997edb1ef0c864,
   "@payloadcms/richtext-lexical/client#BoldFeatureClient": BoldFeatureClient_e70f5e05f09f93e00b997edb1ef0c864,
   "@payloadcms/richtext-lexical/client#ItalicFeatureClient": ItalicFeatureClient_e70f5e05f09f93e00b997edb1ef0c864,
+  "/src/admin/external-embed-preview#ExternalEmbedPreviews": ExternalEmbedPreviews_ad60d4ffe3f8bfc9198e184b0ed725f5,
   "/src/contracts/payload/contract-picker#ContractPicker": ContractPicker_9757f07ed861bd3f3ac709af728c6fb3,
   "/src/contracts/payload/contract-upload#ContractUpload": ContractUpload_f375b1811bc39b71acf85466dfaf7815,
   "/src/admin/demo-key-field#DemoKeyField": DemoKeyField_3c9c01d31aa0150b92cc750a14b736d1,

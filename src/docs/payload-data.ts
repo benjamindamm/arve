@@ -1,13 +1,14 @@
 import config from '@payload-config'
-import { getPayload, type Where } from 'payload'
+import { getPayload, type Payload, type Where } from 'payload'
 import { publishedModuleState } from '../modules/publication-state'
 import {projectModuleContent} from '../modules/content-state'
 import {assetSetBelongsToSystem} from '../contracts/asset-set-access'
 import { normalizeExamplesBase } from '../modules/static-example-url'
+import type { Page } from '../payload-types'
 import type { DocumentationData } from './documentation-data'
 
 /** Live data adapter resolves example bindings; the renderer stays Payload- and filesystem-free. */
-async function resolveExamples(payload: any, pages: any[], system: number) {
+export async function resolveExamples(payload: any, pages: any[], system: number) {
   pages = projectModuleContent(pages, await publishedModuleState(payload, system))
   const staticExamplesBase = process.env.ARVE_EXAMPLE_PUBLIC_BASE ? normalizeExamplesBase(process.env.ARVE_EXAMPLE_PUBLIC_BASE) : null
   const blocks = pages.flatMap(page => page.content ?? [])
@@ -25,6 +26,12 @@ async function resolveExamples(payload: any, pages: any[], system: number) {
   }
   const {resolveExampleBlocks} = await import('../modules/example-resolution')
   return resolveExampleBlocks(pages, {allowed, blocked, packages, staticExamplesBase}) as any
+}
+
+export async function projectHandbookPage(payload: Payload, page: Page, system: number) {
+  const candidate = typeof page.contractAssets === 'object' && page.contractAssets ? page.contractAssets : undefined
+  const contractAssetSet = candidate && await assetSetBelongsToSystem(payload, candidate, system) ? candidate : undefined
+  return (await resolveExamples(payload, [{...page, contractAssets:contractAssetSet ?? null, contractAssetSet}], system))[0] as Page
 }
 
 export const payloadData: DocumentationData = {
@@ -48,9 +55,7 @@ export const payloadData: DocumentationData = {
       where:{and:[{designSystem:{equals:system.id}},{_status:{equals:'published'}},selection]},
     })).docs[0]
     if (!page) return undefined
-    const candidate = typeof page.contractAssets === 'object' && page.contractAssets ? page.contractAssets : undefined
-    const contractAssetSet = candidate && await assetSetBelongsToSystem(payload, candidate, system.id) ? candidate : undefined
-    return (await resolveExamples(payload, [{...page, contractAssets:contractAssetSet ?? null, contractAssetSet}], system.id))[0]
+    return projectHandbookPage(payload, page, system.id)
   },
   async implementations(page) {
     return (await (await getPayload({ config })).find({ collection: 'implementations', draft: false, pagination: false, depth: 0, sort: ['platform', 'name'],

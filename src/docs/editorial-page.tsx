@@ -3,6 +3,9 @@ import {type ExternalSource} from './external-sources'
 import type {ReactNode} from 'react'
 import type {Editorial} from './editorial'
 import {Badge} from '../components/ui/badge'
+import { EditorialDraftActions, PublishedEditorialActions } from './editorial-actions'
+import type { DraftPageActions } from './editorial-preview-paths'
+import { staticPublication } from './site-path'
 import './editorial.css'
 
 export function EditorialBadge({editorial,compact=false}:{editorial:Editorial;compact?:boolean}){
@@ -11,14 +14,22 @@ export function EditorialBadge({editorial,compact=false}:{editorial:Editorial;co
  if(compact)return <span className="editorial-dot" data-status={status} role="img" aria-label={'Redaktion: '+editorial.label} title={'Redaktion: '+editorial.label}/>
  return <Badge variant="outline" className="editorial-badge gap-1.5 rounded-sm border-[var(--editorial-color)] px-2 py-1 text-[0.8rem] leading-[1.4] font-medium text-foreground" data-status={status}><i aria-hidden="true" className="size-2 shrink-0 rounded-full bg-[var(--editorial-color)]"/>{editorial.label}</Badge>
 }
-export function EditorialPage({editorial,children,className='',as:Tag='article',demo=false,externalLinks=[],componentRelease,heading}:{heading?:ReactNode;componentRelease?:ComponentRelease|null;externalLinks?:ExternalSource[];editorial:Editorial;children:ReactNode;className?:string;as?:'article'|'section';demo?:boolean}){
+export function EditorialPage({editorial,children,className='',as:Tag='article',demo=false,externalLinks=[],componentRelease,heading,pageId,draft}:{pageId?:number;draft?:DraftPageActions;heading?:ReactNode;componentRelease?:ComponentRelease|null;externalLinks?:ExternalSource[];editorial:Editorial;children:ReactNode;className?:string;as?:'article'|'section';demo?:boolean}){
  return <Tag className={'editorial-page '+className} data-status={editorial.status??'unassigned'}>
   {heading}
-  <div className="editorial-bar"><div className="editorial-meta"><small>{demo?'Demo · redaktioneller Stand':'Redaktioneller Stand'}</small><EditorialBadge editorial={editorial}/></div>{externalLinks.length>0&&<>
-    <div className="page-sources-desktop"><SourceLinks links={externalLinks}/></div>
-    <details className="page-sources-mobile"><summary>Quellen ({externalLinks.length})</summary><SourceLinks links={externalLinks}/></details>
-  </>}</div>
+  <div className="editorial-bar">
+    <div className="editorial-meta">
+      {draft && <strong className="editorial-preview-label">Entwurfsvorschau</strong>}
+      <small>{demo?'Demo · redaktioneller Stand':'Redaktioneller Stand'}</small>
+      <EditorialBadge editorial={editorial}/>
+    </div>
+    {draft ? <EditorialDraftActions draft={draft}/> : !staticPublication && pageId ? <PublishedEditorialActions pageId={pageId}/> : null}
+  </div>
   {(editorial.note||editorial.owner)&&<div className="editorial-context">{editorial.note&&<p><strong>{editorial.status==='clarify'?'Offen:':'Redaktion:'} </strong>{editorial.note}</p>}{editorial.owner&&<p>Zuständig: {editorial.owner}</p>}</div>}
+  {externalLinks.length>0 && <div className="editorial-sources">
+    <div className="page-sources-desktop"><p>Quellen</p><SourceLinks links={externalLinks}/></div>
+    <details className="page-sources-mobile"><summary>Quellen ({externalLinks.length})</summary><SourceLinks links={externalLinks}/></details>
+  </div>}
   {children}
   <PageStand release={componentRelease}/>
  </Tag>

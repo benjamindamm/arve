@@ -7,6 +7,10 @@ description: Erarbeite oder prüfe Interaktionsgrundlagen eines Design-System-Ha
 
 Das Kapitel hilft einem Team, erwartbares Verhalten festzulegen und verständlich darzustellen: Was führt zu einem Ziel, was löst eine Aktion aus, wo wird gerade bedient und was geschieht beim Bestätigen oder Schliessen? Es verbindet Gestaltung und Bedienung, ohne Komponenten-APIs zu wiederholen.
 
+## Seitenaufbau in Arve
+
+Lege die Interaktionsseite als `foundation` direkt unter dem Kapitel „Grundlagen“ an. Verwende die Standarddarstellung mit den Abschnitten Zweck, Rollen, Quelle und Barrierefreiheit. Soll das Kapitel ein Kartenraster zeigen, wähle an der Kapitelübersicht (`overview`) die Darstellung „Grundlagenübersicht“ und ergänze eine Darstellungskarte mit der URL-Kennung der Themenseite. Die Karte wird öffentlich sichtbar, sobald Übersicht und Zielseite veröffentlicht sind. [Felder und Darstellungsversion](../../../docs/contracts/canonical-page-structure.md#grundlagenübersicht-und-themenseiten)
+
 ## Auftrag und Ausgangslage
 
 Bestimme aus dem Auftrag Zielsystem, Plattformen, vorhandene Regeln und gewünschte Tiefe. Lies gezielt die betroffenen Vorgaben, Komponenten und realen Aufgaben. Im **Bestand** bleiben fehlende Entscheidungen offen. Im **delegierten Entwurf** sind begründete lokale Vorschläge möglich; sie bleiben von belegten Regeln getrennt. Bereits delegierte Entscheidungen nicht erneut zur Erlaubnisfrage machen.
@@ -20,6 +24,8 @@ Nutze [Leserfragen und Darstellungen](references/page-plan.md) zur Planung und i
 Trenne **Interaktionsabsicht**, **visuelle Gewichtung** und **Zustand**. Ein Link darf eine gefüllte Schaltfläche sein; ein Button darf als dezenter Text erscheinen. Verhalten, Beschriftung und Kontext müssen die Erwartung verständlich machen. Eine Darstellungsvariante namens „link“ in einer Bibliothek belegt keine Navigationssemantik.
 
 Erarbeite die Wahl aus der Aufgabe: Ziel aufrufen, Handlung ausführen, Wert auswählen oder Inhalt ein-/ausblenden. Im Web sprechen ein adressierbares Ziel und erwartetes Linkverhalten für einen echten Link. Eine Aktion kann im Ablauf anschliessend navigieren; ein Formularabschluss wird dadurch nicht automatisch zum Link. Umgekehrt macht eine bislang fehlende Route ein eigentliches Navigationsziel nicht zur fachlichen Aktion. Auf nativen Plattformen deren eigene Navigations-/Bedienkonventionen beziehen; HTML-Elemente und URLs nicht universell voraussetzen.
+
+Zeige alle zu vergleichenden Ansichten direkt nebeneinander oder bei wenig Platz untereinander. Verwende in eingebetteten Beispielen keine Tabs, Schalter, Auswahlmenüs oder ähnliche Bedienelemente zum Wechseln der Ansicht. Bedienelemente gehören nur dann in die Probe, wenn ihre Bedienung selbst Gegenstand des Beispiels ist.
 
 Unterscheide **Hover, Tastaturfokus, Auswahl, Aktivierung, Textmarkierung und Einfügemarke**. Der Mauszeiger und ein blinkender Textcursor sind keine Fokusrahmen. Ein ausgewählter Eintrag kann ausgewählt bleiben, während der Fokus woanders liegt. Änderungen im Inhalt oder eine Erfolgsmeldung begründen für sich keinen Fokuswechsel.
 

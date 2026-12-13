@@ -1,9 +1,55 @@
 'use client'
-import {useState} from 'react'
-import {editorialStates,editorialOf,type EditorialState} from './editorial'
-import {EditorialPage} from './editorial-page'
-export function EditorialDemo(){
- const [state,setState]=useState<EditorialState>('clarify')
- const notes={draft:'Inhalt und Beispiele werden gerade ausgearbeitet.',clarify:'Wann erscheint der Pflichtfeldfehler?',review:'Bitte Einsatzregeln und mobile Darstellung prüfen.',checked:'Einsatzregeln und die gezeigte mobile Ansicht redaktionell geprüft. Kein technischer Freigabenachweis.'}
- return <section className="arve-editorial-demo"><h2>Status ausprobieren</h2><p>Wähle einen Status: Der Rahmen liegt um die ganze Browseransicht. Bei „Geprüft“ verschwindet er. Die Auswahl ändert nur diese Demo und speichert keine Seiteninhalte.</p><div className="arve-status-options" role="group" aria-label="Redaktionellen Demostatus wählen">{editorialStates.map(s=><button key={s.value} type="button" aria-pressed={state===s.value} onClick={()=>setState(s.value)}>{s.label}</button>)}</div><EditorialPage as="section" demo editorial={editorialOf({editorialStatus:state,editorialNote:notes[state],editorialOwner:'Beispielteam'})}><h2>Beispielseite: Pflichtfeldfehler</h2><p>Ein Feldfehler erklärt die nötige Korrektur. Bereits gültige Angaben bleiben erhalten.</p><p><strong>Veröffentlichung:</strong> veröffentlicht · <strong>Redaktion:</strong> {editorialStates.find(s=>s.value===state)?.label}</p></EditorialPage></section>
+import { useState } from 'react'
+import { editorialStates, editorialOf, type EditorialState } from './editorial'
+import { EditorialPage } from './editorial-page'
+export function EditorialDemo() {
+  const [state, setState] = useState<EditorialState>('clarify')
+  const notes = {
+    draft: 'Inhalt und Beispiele werden gerade ausgearbeitet.',
+    clarify: 'Sollen beide Antworten gleichzeitig offen bleiben?',
+    review: 'Öffne beide Antworten nacheinander und prüfe die schmale Ansicht.',
+    checked: 'Beide Antworten bleiben auch in der schmalen Ansicht offen.',
+  }
+  return (
+    <section className="arve-editorial-demo">
+      <h2>Status ausprobieren</h2>
+      <p>
+        Wechsle den Stand des Entwurfs. Die veröffentlichte Fassung 1 bleibt dabei für alle sichtbar. Diese
+        Übung speichert keine Änderungen.
+      </p>
+      <div className="arve-status-options" role="group" aria-label="Redaktionellen Demostatus wählen">
+        {editorialStates.map((s) => (
+          <button
+            key={s.value}
+            type="button"
+            aria-pressed={state === s.value}
+            onClick={() => setState(s.value)}
+          >
+            {s.label}
+          </button>
+        ))}
+      </div>
+      <EditorialPage
+        as="section"
+        demo
+        editorial={editorialOf({
+          editorialStatus: state,
+          editorialNote: 'Die öffentliche Fassung bleibt unverändert.',
+          editorialOwner: 'Beispielteam',
+        })}
+      >
+        <h2>Beispielseite · Häufige Fragen</h2>
+        <p>Die Veröffentlichung zeigt eine Abbildung. Der Entwurf enthält das bedienbare Beispiel.</p>
+        <p>
+          <strong>Öffentlich</strong> · Fassung 1
+        </p>
+        <p role="status">
+          <strong>Entwurf 2</strong> · {editorialStates.find((s) => s.value === state)?.label} ·{' '}
+          {state === 'checked'
+            ? 'Die Freigabe ist erteilt. Erst die Veröffentlichung ersetzt Fassung 1.'
+            : 'Die öffentliche Fassung bleibt unverändert.'}
+        </p>
+      </EditorialPage>
+    </section>
+  )
 }

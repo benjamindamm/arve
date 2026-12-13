@@ -1,5 +1,7 @@
 # Externe Beispiele: URL-Embed und Paketblock
 
+Für beide Wege gilt die [Regel für eingebettete Beispiele](canonical-page-structure.md#eingebettete-beispiele). Zeige Varianten ohne Ansichtsumschalter direkt im Lesefluss.
+
 Es gibt zwei Wege:
 
 - **URL-Embed (Default):** eine bestehende HTTPS-Seite einbetten. Die Quelle braucht keinen Adapter; der Admin pflegt die erlaubten Origins.
@@ -13,7 +15,7 @@ Die Allowlist liegt unter **Erweiterungen → Erlaubte Beispiel-Origins**. Erlau
 
 Storybook lässt sich direkt über die vorhandene `iframe.html?id=…`-URL einbetten, sofern die Storybook-Origin Arve als Rahmen erlaubt. Es ist kein Storybook-Addon und kein Manifest nötig.
 
-Der Editor zeigt eine Vorschau und einen **beratenden Framing-Check** (`X-Frame-Options`, `frame-ancestors`). Der Check ersetzt keinen Browser-Test: Eine Quelle, die Framing verbietet, kann Arve nicht einbetten. Dann bleiben Textalternative und „In neuem Tab öffnen“ sichtbar.
+Unter **Quellen und Beispiele** zeigt der Editor die Live-Vorschauen der URL-Embeds. Dieselbe Vorschau steht beim Bearbeiten des Bausteins unter **Inhalt** zur Verfügung. Änderungen an der URL, am Titel oder an der Textalternative sind vor dem Speichern sichtbar. Der **beratende Framing-Check** prüft `X-Frame-Options` und `frame-ancestors`. Der Browser setzt die Framing-Regeln der Quelle durch. Die Textalternative und der Link zum separaten Tab bleiben sichtbar.
 
 ## Paketblock (erweitert)
 

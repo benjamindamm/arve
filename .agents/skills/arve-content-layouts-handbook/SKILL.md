@@ -33,7 +33,7 @@ Formularanordnung platziert Label, Feld, Hilfe, Meldung und Aktionen. Die Bedeut
 
 ## Anschauliche Handbuchseite
 
-Zeige früh eine sinnvolle Inhaltsgruppe mit wenigen beschrifteten Bestandteilen und kurzen Auswahlregeln. Eine breite und eine kompakte Variante oder ein lokaler Umschalter können dieselbe Regel erklären. Inhalt und Gewichtung bleiben beim Vergleich gleich; nur die relevante Anordnung ändert sich.
+Zeige früh eine sinnvolle Inhaltsgruppe mit wenigen beschrifteten Bestandteilen und kurzen Auswahlregeln. Zeige die breite und die kompakte Variante direkt nebeneinander oder untereinander, ohne Tabs oder andere Ansichtsumschalter. Inhalt und Gewichtung bleiben beim Vergleich gleich; nur die relevante Anordnung ändert sich.
 
 Wähle einen Grenzfall, der tatsächlich eine Layoutentscheidung sichtbar macht: langer Wert, mehrzeiliges Label, zusätzliche Fehlermeldung, fehlende Aktion oder wachsender Bereichstitel. Keine Pflichtmenge von Demos, keine neue fiktive Produktgeschichte zur Auffüllung. Annotationen stehen so, dass sie den eigentlichen Inhalt weder überdecken noch optisch mit ihm verwechselt werden.
 

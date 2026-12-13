@@ -2,7 +2,11 @@ import {transactionLock} from '../access/transaction-lock'
 import {APIError,type CollectionConfig} from 'payload'
 import {administrators,isAdministrator,relationID,systemRoles} from '../access/permissions'
 export const Users:CollectionConfig={
- slug:'users',labels:{singular:'Benutzer',plural:'Benutzer'},auth:{useAPIKey:true},
+ slug:'users',labels:{singular:'Benutzer',plural:'Benutzer'},
+ auth:{
+  useAPIKey:true,
+  ...(process.env.ARVE_LOCAL_LONG_SESSIONS==='1'?{tokenExpiration:365*24*60*60}:{}),
+ },
  admin:{useAsTitle:'email',defaultColumns:['email','isAdministrator']},
  access:{
   admin:({req})=>!!req.user,

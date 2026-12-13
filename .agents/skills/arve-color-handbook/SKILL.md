@@ -7,6 +7,10 @@ description: Erarbeite oder prüfe das Farbkapitel eines Design-System-Handbuchs
 
 Das Ergebnis beantwortet relevante Farbfragen für ein ausdrücklich gewähltes System. Die Darstellung ist frei. Ein noch unvollständiger Stand mit nachvollziehbaren offenen Entscheidungen ist ein gültiges Ergebnis.
 
+## Seitenaufbau in Arve
+
+Lege eine Farbseite als `foundation` direkt unter dem Kapitel „Grundlagen“ an. Verwende die Standarddarstellung mit den Abschnitten Zweck, Rollen, Quelle und Barrierefreiheit. Soll das Kapitel ein Kartenraster zeigen, wähle an der Kapitelübersicht (`overview`) die Darstellung „Grundlagenübersicht“ und ergänze eine Darstellungskarte mit der URL-Kennung der Themenseite. Die Karte wird öffentlich sichtbar, sobald Übersicht und Zielseite veröffentlicht sind. [Felder und Darstellungsversion](../../../docs/contracts/canonical-page-structure.md#grundlagenübersicht-und-themenseiten)
+
 ## Auftragsmodus
 
 **Bestand dokumentieren/prüfen:** Fehlende Werte und Entscheidungen bleiben offen; keine Palette zur Lückenfüllung erfinden.

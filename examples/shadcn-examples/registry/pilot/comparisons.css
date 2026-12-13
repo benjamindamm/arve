@@ -1,0 +1,32 @@
+.specimens {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 205px), 1fr));
+  gap: 18px 14px;
+  padding: 4px 2px 16px;
+}
+.specimen,
+.project {
+  display: grid;
+  gap: 7px;
+  align-content: start;
+  min-width: 0;
+}
+.project {
+  width: 100%;
+}
+.specimen > small {
+  font-weight: 500;
+}
+.compare .hint {
+  padding: 0 2px 14px;
+}
+.specimen [role='alert'] {
+  color: var(--destructive);
+}
+.specimen [data-slot='select-trigger'] {
+  max-width: 100%;
+}
+.specimen [data-slot='select-value'] {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}

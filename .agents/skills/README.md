@@ -2,6 +2,10 @@
 
 Die [Autoren-Skills](./) helfen, ein eigenes Design-System inhaltlich auszuarbeiten. Sie beschreiben, welche Fragen ein Kapitel beantworten soll und welche Entscheidungen, Beispiele und Nachweise dafür gebraucht werden. Die shadcn-Referenz zeigt eine mögliche Ausarbeitung; ihre Texte und Regeln werden nicht ungeprüft auf ein neues System übertragen.
 
+**Für alle Autoren-Skills gilt**
+
+Zeige alle zu vergleichenden Ansichten direkt nebeneinander oder bei wenig Platz untereinander. Verwende in eingebetteten Beispielen keine Tabs, Schalter, Auswahlmenüs oder ähnliche Bedienelemente zum Wechseln der Ansicht. Bedienelemente gehören nur dann in die Probe, wenn ihre Bedienung selbst Gegenstand des Beispiels ist.
+
 | Thema | Einstieg für den Agenten |
 | --- | --- |
 | Farben und Farbrollen | [arve-color-handbook](./arve-color-handbook/SKILL.md) |
@@ -24,7 +28,7 @@ Für die Arbeit mit vorhandenen Komponenten-Contracts gibt es ergänzend [arve-u
 
 So arbeitet ein Agent damit:
 
-1. Zielsystem und Thema bestimmen, dann die verlinkte `SKILL.md` lesen. Weitere Referenzen nach Bedarf über deren Verweise laden.
+1. Zielsystem und Thema bestimmen, dann die verlinkte `SKILL.md` lesen. Beim Anlegen einer Seite Seitentyp und Darstellung prüfen. [Grundlagenübersicht und Themenseiten](../../docs/contracts/canonical-page-structure.md#grundlagenübersicht-und-themenseiten)
 2. Vorhandene Quellen auswerten und fehlende Entscheidungen mit dem Nutzer klären. Belegte Regeln, eigene Vorschläge und offene Fragen auseinanderhalten.
 3. Das Kapitel für das Zielsystem ausarbeiten oder prüfen. Beispiele sollen Entscheidungen erklären; fehlende Inhalte nicht mit allgemeinen Texten auffüllen.
 

@@ -571,6 +571,129 @@ export interface Page {
             blockType: 'presentationCard';
           }
         | {
+            revision: string;
+            title: string;
+            alternativeText: string;
+            samples: {
+              label: string;
+              trigger: string;
+              before: string;
+              after: string;
+              meaning: string;
+              reduced: string;
+              id?: string | null;
+            }[];
+            blockId?: string | null;
+            /**
+             * Optional: Abschnitt der kanonischen Seitenstruktur, zu dem dieser Block gehört.
+             */
+            sectionKey?: string | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'motionRoles';
+          }
+        | {
+            revision: string;
+            title: string;
+            alternativeText: string;
+            slowFactor: number;
+            startX: number;
+            startY: number;
+            endX: number;
+            endY: number;
+            samples: {
+              label: string;
+              duration: number;
+              id?: string | null;
+            }[];
+            blockId?: string | null;
+            /**
+             * Optional: Abschnitt der kanonischen Seitenstruktur, zu dem dieser Block gehört.
+             */
+            sectionKey?: string | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'motionDuration';
+          }
+        | {
+            revision: string;
+            title: string;
+            alternativeText: string;
+            slowFactor: number;
+            duration: number;
+            samples: {
+              label: string;
+              startX: number;
+              startY: number;
+              endX: number;
+              endY: number;
+              id?: string | null;
+            }[];
+            blockId?: string | null;
+            /**
+             * Optional: Abschnitt der kanonischen Seitenstruktur, zu dem dieser Block gehört.
+             */
+            sectionKey?: string | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'motionCurves';
+          }
+        | {
+            revision: string;
+            title: string;
+            description?: string | null;
+            referencePx: number;
+            modes: {
+              label: string;
+              paddingRem: number;
+              relatedRem: number;
+              itemRem: number;
+              topicRem: number;
+              id?: string | null;
+            }[];
+            items: {
+              topic?: string | null;
+              label: string;
+              value: string;
+              help?: string | null;
+              longHelp?: string | null;
+              id?: string | null;
+            }[];
+            blockId?: string | null;
+            /**
+             * Optional: Abschnitt der kanonischen Seitenstruktur, zu dem dieser Block gehört.
+             */
+            sectionKey?: string | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'spacingRelations';
+          }
+        | {
+            revision: string;
+            title: string;
+            description?: string | null;
+            referencePx: number;
+            outerRem: number;
+            modes: {
+              label: string;
+              paddingRem: number;
+              id?: string | null;
+            }[];
+            items: {
+              label: string;
+              value: string;
+              id?: string | null;
+            }[];
+            blockId?: string | null;
+            /**
+             * Optional: Abschnitt der kanonischen Seitenstruktur, zu dem dieser Block gehört.
+             */
+            sectionKey?: string | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'spacingInset';
+          }
+        | {
             kind: 'overview' | 'colors' | 'themes' | 'typography' | 'spacing' | 'shape' | 'icons' | 'motion';
             title: string;
             /**
@@ -1725,6 +1848,133 @@ export interface PagesSelect<T extends boolean = true> {
               summary?: T;
               preview?: T;
               pageSlug?: T;
+              blockId?: T;
+              sectionKey?: T;
+              id?: T;
+              blockName?: T;
+            };
+        motionRoles?:
+          | T
+          | {
+              revision?: T;
+              title?: T;
+              alternativeText?: T;
+              samples?:
+                | T
+                | {
+                    label?: T;
+                    trigger?: T;
+                    before?: T;
+                    after?: T;
+                    meaning?: T;
+                    reduced?: T;
+                    id?: T;
+                  };
+              blockId?: T;
+              sectionKey?: T;
+              id?: T;
+              blockName?: T;
+            };
+        motionDuration?:
+          | T
+          | {
+              revision?: T;
+              title?: T;
+              alternativeText?: T;
+              slowFactor?: T;
+              startX?: T;
+              startY?: T;
+              endX?: T;
+              endY?: T;
+              samples?:
+                | T
+                | {
+                    label?: T;
+                    duration?: T;
+                    id?: T;
+                  };
+              blockId?: T;
+              sectionKey?: T;
+              id?: T;
+              blockName?: T;
+            };
+        motionCurves?:
+          | T
+          | {
+              revision?: T;
+              title?: T;
+              alternativeText?: T;
+              slowFactor?: T;
+              duration?: T;
+              samples?:
+                | T
+                | {
+                    label?: T;
+                    startX?: T;
+                    startY?: T;
+                    endX?: T;
+                    endY?: T;
+                    id?: T;
+                  };
+              blockId?: T;
+              sectionKey?: T;
+              id?: T;
+              blockName?: T;
+            };
+        spacingRelations?:
+          | T
+          | {
+              revision?: T;
+              title?: T;
+              description?: T;
+              referencePx?: T;
+              modes?:
+                | T
+                | {
+                    label?: T;
+                    paddingRem?: T;
+                    relatedRem?: T;
+                    itemRem?: T;
+                    topicRem?: T;
+                    id?: T;
+                  };
+              items?:
+                | T
+                | {
+                    topic?: T;
+                    label?: T;
+                    value?: T;
+                    help?: T;
+                    longHelp?: T;
+                    id?: T;
+                  };
+              blockId?: T;
+              sectionKey?: T;
+              id?: T;
+              blockName?: T;
+            };
+        spacingInset?:
+          | T
+          | {
+              revision?: T;
+              title?: T;
+              description?: T;
+              referencePx?: T;
+              outerRem?: T;
+              modes?:
+                | T
+                | {
+                    label?: T;
+                    paddingRem?: T;
+                    id?: T;
+                  };
+              items?:
+                | T
+                | {
+                    label?: T;
+                    value?: T;
+                    id?: T;
+                  };
               blockId?: T;
               sectionKey?: T;
               id?: T;

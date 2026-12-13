@@ -1,0 +1,122 @@
+.sc-probe {
+  --sc-line: color-mix(in srgb, currentColor 20%, transparent);
+  --sc-shade: color-mix(in srgb, #4381df 13%, transparent);
+  --sc-ink: color-mix(in srgb, currentColor 40%, #4381df);
+  overflow-wrap: anywhere;
+  margin: 1.5rem 0 2rem;
+  container-type: inline-size;
+}
+.sc-probe .sc-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+  gap: 1rem;
+  margin-block: 1rem 0.5rem;
+}
+.sc-grid figure {
+  margin: 0;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  font-size: 0.875rem;
+  line-height: 1.4;
+}
+.sc-grid figcaption {
+  font-size: 0.94rem;
+  font-weight: 600;
+  color: inherit;
+  text-align: start;
+  margin: 0 0 0.65rem;
+}
+.sc-probe .sc-example,
+.sc-probe .sc-box {
+  border: 1px solid var(--sc-line);
+  border-radius: 0.6rem;
+}
+.sc-grid .sc-topic {
+  display: block;
+  font-size: 1rem;
+}
+.sc-grid .sc-key {
+  font-weight: 600;
+}
+.sc-grid .sc-value {
+  border: 1px solid var(--sc-line);
+  padding: 0.45rem 0.6rem;
+  border-radius: 0.35rem;
+}
+.sc-grid .sc-help,
+.sc-grid dt,
+.sc-probe small {
+  color: var(--muted-foreground);
+  font-size: 0.8125rem;
+}
+.sc-grid .sc-space:has(span) {
+  position: relative;
+  margin-inline-end: 3.1rem;
+  background: var(--sc-shade);
+  border-inline-end: 2px solid var(--sc-ink);
+}
+.sc-grid .sc-space span {
+  position: absolute;
+  inset-inline-start: calc(100% + 0.4rem);
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--sc-ink);
+  font-size: 0.75rem;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.sc-grid .sc-key:has(+ .sc-space span) {
+  margin-inline-end: 3.1rem;
+}
+.sc-grid .sc-value {
+  margin-inline-end: 3.1rem;
+}
+.sc-grid .sc-box {
+  background: var(--sc-shade);
+}
+.sc-grid .sc-box > div {
+  background: var(--background);
+  outline: 1px dashed #7199d1;
+}
+.sc-grid .sc-boxes .sc-space {
+  border-inline-start: 2px solid var(--sc-ink);
+}
+.sc-grid dl {
+  margin: auto 0 0;
+  padding-top: 0.75rem;
+  font-size: 0.8125rem;
+}
+.sc-grid dl > div {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.4rem;
+}
+.sc-grid dt {
+  font-weight: 400;
+}
+.sc-grid dd {
+  margin: 0;
+  font-weight: 600;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+@supports (grid-template-rows: subgrid) {
+  .sc-grid figure {
+    display: grid;
+    grid-template-rows: subgrid;
+    grid-row: span 3;
+    row-gap: 0;
+    align-items: start;
+  }
+}
+.sc-probe details {
+  font-size: 0.8125rem;
+  margin-top: 0.4rem;
+}
+.sc-probe summary {
+  cursor: pointer;
+  width: fit-content;
+}

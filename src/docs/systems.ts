@@ -21,13 +21,15 @@ export function sectionSlug(system: string, slug: string) {
   return slug.startsWith(system + '-') ? slug.slice(system.length + 1) : slug
 }
 
+type PagePathNode = Pick<Page, 'slug' | 'component'> & Partial<Pick<Page,'id'|'parent'|'pathMode'|'structureRole'>>
+
 /** Components keep stable addresses; editorial descendants follow their actual CMS hierarchy. */
-export function pagePath(system: string, page: Pick<Page, 'slug' | 'component'> & Partial<Pick<Page,'id'|'parent'|'pathMode'|'structureRole'>>, pages?:Page[]) {
+export function pagePath(system: string, page: PagePathNode, pages?: readonly PagePathNode[]) {
   const root = '/systems/' + encodeURIComponent(system)
   if(page.component)return root+'/components/'+encodeURIComponent(page.component)
   const trail: {section:string; role:string|null|undefined}[] = []
   const seen = new Set([page.id])
-  let current:any = page
+  let current = page
   while(current){
     trail.unshift({section: sectionSlug(system,current.slug), role: current.structureRole})
     if(!pages||!relationId(current.parent))break

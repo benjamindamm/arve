@@ -3,7 +3,7 @@ import assert from 'node:assert/strict'
 import {arveRegistry} from './index'
 import {blockRenderers} from './renderers'
 
-const slugs = ['colorPalette', 'componentSpecimen', 'contrastComparison', 'extensionExample', 'externalEmbed', 'layoutSpecimen', 'presentationCard', 'spacingExample', 'spacingScale', 'typographySpecimen']
+const slugs = ['colorPalette', 'componentSpecimen', 'contrastComparison', 'extensionExample', 'externalEmbed', 'layoutSpecimen', 'motionCurves', 'motionDuration', 'motionRoles', 'presentationCard', 'spacingExample', 'spacingInset', 'spacingRelations', 'spacingScale', 'typographySpecimen']
 
 test('all specimen blocks come from one native registration', () => {
   assert.deepEqual(arveRegistry.contentBlocks().map(block => block.slug).sort(), slugs)

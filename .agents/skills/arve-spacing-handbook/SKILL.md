@@ -7,6 +7,10 @@ description: Erarbeite oder prüfe das Kapitel Abstände und Grössen eines Desi
 
 Die zentrale Frage lautet: Welche Inhalte gehören wie eng zusammen, und wo beginnt ein neuer Zusammenhang? Das Kapitel soll diese Beziehungen und ihre räumliche Gestaltung erklären. Eine Tokenliste allein erklärt noch keinen Einsatz. Die fachliche Abdeckung ist gemeinsam; Darstellung und Umfang bleiben frei.
 
+## Seitenaufbau in Arve
+
+Lege die Seite zu Abständen und Grössen als `foundation` direkt unter dem Kapitel „Grundlagen“ an. Verwende die Standarddarstellung mit den Abschnitten Zweck, Rollen, Quelle und Barrierefreiheit. Soll das Kapitel ein Kartenraster zeigen, wähle an der Kapitelübersicht (`overview`) die Darstellung „Grundlagenübersicht“ und ergänze eine Darstellungskarte mit der URL-Kennung der Themenseite. Die Karte wird öffentlich sichtbar, sobald Übersicht und Zielseite veröffentlicht sind. [Felder und Darstellungsversion](../../../docs/contracts/canonical-page-structure.md#grundlagenübersicht-und-themenseiten)
+
 ## Auftrag und Quellen
 
 Kläre System, Umfang und Auftrag aus den vorhandenen Angaben. Im **Bestandsmodus** dokumentiere Werte und Anwendungen aus den Quellen; fehlende Festlegungen oder widersprüchliche Rezepte bleiben sichtbar. Im **delegierten Entwurf** entwickle ein begründetes System aus tatsächlichen Aufgaben, Inhalt und Bedienung. Kennzeichne neue Werte und Regeln als lokale Entwurfsentscheidungen. Bereits delegierte Entscheidungen benötigen keine erneute Erlaubnis, neue fachliche Annahmen aber eine erkennbare Einordnung.
@@ -51,7 +55,7 @@ Lies Quellen vor Rückfragen. Beginne mit offenen Entscheidungen, die andere Fra
 
 Grundfragen sichern die Orientierung für den beauftragten Bereich. Bedingte Fragen vertiefen tatsächlich relevante Kontexte; unbekannter Bedarf bleibt unbekannt. Unterscheide aktuelle ungeregelte Anwendungen, offene Prüfungen und mögliche spätere Erweiterungen. Vertiefungen dürfen ausführlich begründen, vergleichen und Grenzfälle erklären. Es gibt keine feste Seitenlänge, Anzahl Stufen, Anzahl Beispiele oder vorgeschriebene Seitenaufteilung.
 
-Beginne die Leseseite mit Beziehungen und ihrer sichtbaren Anwendung; die Skala dient danach als Nachschlagereferenz. Markierte Abstände im selben Inhalt oder ein Wechsel zwischen abgestuft und gleichmässig können die Wirkung erklären. Grössenbalken und getrennte Textkarten ersetzen diese Erklärung nicht. Vergleichbarkeit auch auf schmaler Fläche erhalten. Verwendbare Werte und ihre Auswahl müssen gut auffindbar sein. Eine Skalenreferenz, Zuordnungen nach Aufgabe und ein Zusammenhang können gemeinsam helfen. Herkunft, Methoden und Begründungen können integriert, aufklappbar oder präzise verlinkt sein. Wiederhole gleiche Einschränkungen nicht an jeder Zeile. Eine lokale Grenze gehört zur betroffenen Verwendung. Illustrative Abstände als solche kennzeichnen; keine statische Grafik als Bediennachweis ausgeben.
+Beginne die Leseseite mit Beziehungen und ihrer sichtbaren Anwendung; die Skala dient danach als Nachschlagereferenz. Markiere die Abstände im selben Inhalt. Zeige abgestufte und gleichmässige Abstände direkt nebeneinander oder untereinander, ohne Tabs oder andere Ansichtsumschalter. Grössenbalken und getrennte Textkarten ersetzen diese Erklärung nicht. Vergleichbarkeit auch auf schmaler Fläche erhalten. Verwendbare Werte und ihre Auswahl müssen gut auffindbar sein. Eine Skalenreferenz, Zuordnungen nach Aufgabe und ein Zusammenhang können gemeinsam helfen. Herkunft, Methoden und Begründungen können integriert, aufklappbar oder präzise verlinkt sein. Wiederhole gleiche Einschränkungen nicht an jeder Zeile. Eine lokale Grenze gehört zur betroffenen Verwendung. Illustrative Abstände als solche kennzeichnen; keine statische Grafik als Bediennachweis ausgeben.
 
 ## Ergebnis und Gegencheck
 

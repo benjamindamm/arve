@@ -35,6 +35,8 @@ Bei anderen Komponenten ein geeignetes vorhandenes Darstellungsformat wählen od
 
 Gleiche konkrete Zusagen einzeln mit Bibliotheksversion und Beispiel ab: Öffnen/Schliessen, Escape, Fokuswechsel, Deaktivierung und automatische Abläufe. Trenne eingebautes Verhalten, Konfigurationsoption und zusätzliche Anwendungslogik. Eine erwartbare UX-Regel ist noch keine vorhandene Bibliotheksfunktion. Native `disabled`-Elemente und bloss mit `aria-disabled` gekennzeichnete Elemente nicht gleich behandeln. Reduzierte Übergänge belegen weder gestoppte Automatik noch einen ruhigen Spinner.
 
+Zeige alle zu vergleichenden Ansichten direkt nebeneinander oder bei wenig Platz untereinander. Verwende in eingebetteten Beispielen keine Tabs, Schalter, Auswahlmenüs oder ähnliche Bedienelemente zum Wechseln der Ansicht. Bedienelemente gehören nur dann in die Probe, wenn ihre Bedienung selbst Gegenstand des Beispiels ist.
+
 Eine Variante wird am gleichen Zustand verglichen; eine Zustandsprobe behält die Variante bei. Die Textalternative beschreibt die tatsächlich gezeigte Entscheidung und deren Ergebnis, statt nur „Beispiel für …“ anzukündigen. Bedienelemente der Probe reagieren nachvollziehbar; ein lokaler Erfolg darf keine echte Speicherung behaupten. Fehlende Funktion oder Prüfung konkret benennen, keine redaktionelle Arbeitsnotiz als veröffentlichten Fachinhalt ausgeben.
 
 Bei einer Einbettung den geöffneten Zustand im Portal prüfen, nicht nur die eigenständige Demo: Menüenden, schwebende Hinweise und Fokusmarkierungen müssen erreichbar bleiben. Ein korrekter geschlossener Zustand belegt keine vollständige Überlagerung.

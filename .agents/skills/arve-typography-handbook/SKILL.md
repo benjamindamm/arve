@@ -1,11 +1,15 @@
 ---
 name: arve-typography-handbook
-description: Erarbeite oder prüfe das Typografiekapitel eines Design-System-Handbuchs aus Quellen, gezielten Rückfragen und ausdrücklich delegierten Gestaltungsentscheidungen. Geeignet für umfassende Fachseiten und begrenzte Bestandsprüfungen; nicht für die Implementierung einer UI oder das pauschale Ausrollen einer Schrift.
+description: Konzipiere, überarbeite oder prüfe die Typografieseite eines Design-System-Handbuchs. Erkläre die Wahl von Schrift, Textrolle und Grösse für konkrete Gestaltungsaufgaben und prüfe, welche Entscheidungen die Seite ermöglicht.
 ---
 
 # Typografiekapitel erarbeiten
 
-Das Kapitel soll Designer bei der Wahl und Anwendung von Textrollen unterstützen und Entwicklung die zugehörigen Definitionen auffindbar machen. Die fachliche Abdeckung ist gemeinsam, die Darstellung bleibt frei. Ein nachvollziehbarer Teilstand mit konkreten offenen Entscheidungen ist ein gültiges Ergebnis.
+Das Kapitel soll Designer bei der Wahl und Anwendung von Textrollen unterstützen und Entwicklung die zugehörigen Definitionen auffindbar machen. Ein vollständiges Kapitel zeigt alle Schriften, Schnitte und Grössen der dokumentierten Systemvariante sowie ihre Verwendung. Bei einem begrenzten Auftrag benenne den geprüften Ausschnitt und die noch fehlenden Belege.
+
+## Seitenaufbau in Arve
+
+Lege die Typografieseite als `foundation` direkt unter dem Kapitel „Grundlagen“ an. Verwende die Standarddarstellung mit den Abschnitten Zweck, Rollen, Quelle und Barrierefreiheit. Soll das Kapitel ein Kartenraster zeigen, wähle an der Kapitelübersicht (`overview`) die Darstellung „Grundlagenübersicht“ und ergänze eine Darstellungskarte mit der URL-Kennung der Themenseite. Die Karte wird öffentlich sichtbar, sobald Übersicht und Zielseite veröffentlicht sind. [Felder und Darstellungsversion](../../../docs/contracts/canonical-page-structure.md#grundlagenübersicht-und-themenseiten)
 
 ## Auftrag und Quellen
 
@@ -14,6 +18,30 @@ Kläre System, Aufgabe und Umfang anhand der bereits vorhandenen Angaben. **Best
 Inventarisiere die relevanten Quellen: Designstile/-variablen, Token-Exports, Plattformdefinitionen, vorhandenes CSS, Schriftdateien/-pakete und dokumentierte Entscheidungen. Lies sie schrittweise, nicht pauschal das ganze Repository. Trenne geplante Gestaltung, tatsächlich beobachtete Umsetzung und fachliche Zustimmung. Bei Widersprüchen keine automatische Rangfolge Code/Design annehmen. Bibliothek, Quelle und Stand ausdrücklich wählen; shadcn oder ein Framework ist keine vorausgesetzte Grundlage.
 
 Nutze den [Fragenkatalog TYP-01–15](references/typography-questions.md), um vorhandene Antworten zuzuordnen und nötige Klärungen abzuleiten. Lies die [Quellen- und Prüfhilfe](references/evidence-and-checks.md) gezielt, wenn Standards, Beispielwerte oder Prüfungen eingeordnet werden müssen.
+
+## Inhalt vor der Ausarbeitung festlegen
+
+Lies bei einer Überarbeitung die bestehende Seite und prüfe einige typische Anwendungen im Zielsystem. Skizziere je Abschnitt die Entscheidung des Lesers, die belegte Empfehlung und die Probe, die sie sichtbar macht. Bei einem Konzeptauftrag lege diese Gliederung mit offenen Punkten vor. Vergleiche bei beauftragter Recherche, wie andere Systeme ähnliche Entscheidungen erklären. Übernimm belegte Methoden für die Darstellung. Leite Werte und Regeln für das Zielsystem aus dessen eigenen Quellen und Entscheidungen ab. [Vergleichsquellen und Prüfhilfe](references/evidence-and-checks.md#vergleichsquellen-für-die-gliederung)
+
+Bei einer gezielten Ergänzung einer abgestimmten Seite füge die Wahlregel direkt beim vorhandenen Rezept ein. Übernimm Gliederung, Werte und Proben der abgestimmten Fassung. Ein kurzer Satz mit einem unterscheidbaren Anwendungsfall genügt, wenn er die Wahl erklärt. Prüfe danach, ob jemand mit genau dieser Ergänzung zwischen den beiden Rollen entscheiden kann.
+
+## Textrollen und Wahlregeln erklären
+
+Gliedere eine allgemeine Typografie-Referenz nach Schriftfamilien und Schnitten, Grössenskala und Textrollen sowie den für das System relevanten Anwendungsregeln. Gib bei jeder wichtigen Rolle direkt an, **wann sie passt, wie sie gesetzt wird und wann eine benachbarte Rolle besser passt**. Halte Schriftfamilie, Gewicht, Grösse und Zeilenhöhe bei der Wahlregel auffindbar. Kennzeichne lokale Werte als beobachtete Beispiele und offene Standardisierungen als Designentscheidungen. Nutze Komponenten als interne Belege für die Rezepte. Halte die sichtbaren Proben einer allgemeinen Referenz auf die typografische Entscheidung begrenzt.
+
+Wähle die für das Zielsystem relevanten Fragen. Die Beispiele geben Prüffälle für die Anleitung vor. Die konkreten Regeln ergeben sich aus den Entscheidungen und Quellen des Zielsystems.
+
+| Aufgabe | Welche Wahl die Seite erklären soll |
+| --- | --- |
+| Überschriften und Einleitungen setzen | Wann braucht der ganze Inhalt eine Einleitung? Wann gehört die Erklärung zum Lesetext eines Abschnitts? Zeige den sichtbaren Rang im Zusammenhang und erkläre die Überschriftenebene aus der Dokumentstruktur. |
+| Beschriftungen und Details gewichten | Benenne, welche Information einen Wert erklärt und welche ihn ergänzt. Zeige, wann ein Detail wie eine Zeitangabe für die Interpretation wichtig genug ist, um denselben sichtbaren Rang wie die Beschriftung zu erhalten. |
+| Lesetext setzen | Erkläre Zeilenlänge, Zeilenhöhe und Absatzabstand anhand des Leseflusses. Zeige bei Bedarf denselben kurzen Absatz in zwei Breiten. |
+| Zahlen im Satz, in einer Spalte und als Kennzahl setzen | Erkläre je nach Leseaufgabe Schriftwahl, Gewicht und Ausrichtung. Zeige bei vergleichbaren Beträgen, wie Vorzeichen, Einheit und Ziffernbreite wirken. Erläutere, welche Werte gleichrangig sind und wann ein Wert mehr Gewicht erhält. Prüfe gleich breite Ziffern am verwendeten Schriftschnitt. Halte fest, welche Wahl in der Anwendung gilt und welche technisch geprüfte Option offensteht. |
+| Text bei wenig Platz anpassen | Erkläre die Reihenfolge bei einem echten Platzkonflikt und was erhalten bleiben soll. Prüfe zum Beispiel, welcher Titel umbricht, welche Textgrösse beibehalten wird und wohin Begleitangaben rücken, damit ein Betrag mit Vorzeichen und Einheit lesbar bleibt. |
+
+Setze die Probe direkt nach die Empfehlung. Vergleiche denselben Inhalt bei geänderter Hierarchie, Breite oder Zustand, wenn die Entscheidung dadurch sichtbar wird. Beschrifte den sichtbaren Unterschied und halte den Ausschnitt auf die Textaufgabe begrenzt. Relevante Varianten sollen beim Lesen erkennbar sein. Nutze Interaktion dort, wo sie Verhalten wie Tastaturfokus zeigt. Bei einer einzelnen klaren Anwendung genügt eine annotierte Probe.
+
+Nutze „Quelle und technische Referenz“ für Herkunft, Stand und technische Definitionen. Unter „Barrierefreiheit und Prüfkriterien“ stehen konkrete Fälle wie lange Texte, schmale Ansichten, Vergrösserung, Ersatzschrift und angepasste Textabstände. Benenne pro Fall das erwartete Verhalten und den Prüfstand.
 
 ## Gestaltung aus der Aufgabe herleiten
 
@@ -25,13 +53,11 @@ Im **Entwurfsmodus** führe von diesen Zielen zu zusammenhängenden Rezepten und
 
 Im **Bestandsmodus** dokumentiere vorhandene Kombinationen und ihre belegten Anwendungsregeln. Sind nur einzelne Stile bekannt, benenne genau die fehlende Anwendungsvorgabe. Unbekannte Beziehungen bleiben offen; einzelne Komponentenwerte werden dadurch nicht zu einer Systemskala.
 
-Die Erklärung kann als annotierter Zusammenhang, Vergleich, Rollenbeziehung oder präziser Text vorliegen. Entscheidend ist, dass ein Leser die Rollen gemeinsam einsetzen kann. Umfang und Darstellung bleiben frei; eine reine Grössentreppe oder getrennte Schriftproben erklären diesen Zusammenhang allein nicht.
+## Schriften und Textrollen zum Nachschlagen dokumentieren
 
-## Schriftmaterial und Textrollen getrennt erklären
+Nutze die [Inventar- und Probenanleitung](references/inventory-and-specimens.md). Zeige bei einer vollständigen Seite alle im Geltungsbereich verwendeten Familien, bereitgestellten Schnitte und belegten Grössen. Vergleiche Schnitte am gleichen Text bei gleicher Grösse. Zeige bei variablen Schriften den verfügbaren Bereich und die verwendeten Einstellungen, bei fluiden Grössen die Grenzen und die Anwendung. Verweise von den Rollen auf die passenden technischen Definitionen.
 
-Zeige bei mehreren relevanten Schnitten, welches Schriftmaterial tatsächlich zur Verfügung steht und worin sich seine Wirkung unterscheidet. Eine Gegenüberstellung desselben Texts bei gleicher Grösse kann Gewicht oder Kursivwirkung verständlich machen; erkläre den jeweils passenden Einsatz. Die Form ist frei. Dateinamen und Zahlenwerte allein vermitteln diese Unterschiede nicht.
-
-Ordne danach die gewählten Schnitte den Textrollen zu. Eine Schnittübersicht ersetzt nicht den Zusammenhang von Titel, Lesetext und Hilfe; eine Rollenprobe ersetzt umgekehrt nicht automatisch die Erklärung der verfügbaren Schriften. Zeige nur belegte oder ausdrücklich als Entwurf vorgeschlagene Schnitte/Achsen. Für nicht verfügbare Kursiven oder variable Achsen weder synthetisches Styling als Originalschnitt noch eine vollständige Bibliotheksausstattung behaupten.
+Gleiche die Referenz vor Abschluss mit dem Inventar ab. Vermerke fehlende Originalschriften, ungeklärte Rollenzuordnung und offene Nachweise an der betroffenen Stelle. Wenn Anwendung, Tokens und Beispielcontainer unterschiedliche Familien oder Schnitte setzen, prüfe die gerenderte Schrift an repräsentativen Textstellen der Zielanwendung. Kennzeichne Abweichungen im Beispiel und synthetische Schnitte in der Probe.
 
 ## Fachlich sauber ableiten
 
@@ -52,7 +78,7 @@ Grundfragen geben dem beauftragten Thema Orientierung. Bedingte Fragen werden au
 
 ## Ergebnis für Leser und Autoren
 
-Bei einer Ausarbeitung in Arve die allgemeine [Typografieprobe im CMS](references/cms-typography.md) mit den Werten des Zielsystems befüllen. Zeige Rollen beziehungsweise relevante Schnitte sichtbar und ergänze bei Bedarf einen gemeinsamen Textaufbau. Eine beschreibende Liste von Schriftgrössen ersetzt diese Proben nicht. Werte nicht noch einmal als lange Rezeptliste wiederholen; Vorlagenfelder dienen der Einordnung, die Proben zeigen die Anwendung. Andere Zielwerkzeuge bleiben möglich.
+Bei einer Ausarbeitung in Arve nutze die allgemeine [Typografieprobe im CMS](references/cms-typography.md) für die Werte des Zielsystems. Zeige Varianten, die eine geladene Schrift, echte Inline-Formatierung oder responsives Verhalten brauchen, in einem geeigneten Live-Beispiel oder einer entsprechend belegten Abbildung. Die Vorlagenfelder erklären die Auswahl, die Proben zeigen die Anwendung.
 
 Die folgenden fachlichen Teile sollen auffindbar sein; sie sind keine Pflichtreihenfolge sichtbarer Abschnitte:
 
@@ -72,11 +98,13 @@ Herkunft, Erklärungen und Nachweise dürfen ausführlich im Kapitel, in Vertief
 
 Halte für die Autorenprüfung pro TYP-ID Antwort/Fundstelle oder explizite Lücke, Anwendbarkeit, Herkunft und fachlichen Stand fest. Benenne Prüfungen gesondert. Die Übersicht muss nicht vollständig im sichtbaren Kapitel stehen; vorhandene Antworten werden verlinkt statt erneut erzählt. Eine Zeile pro ID ist keine fachliche Abnahme.
 
-## Übergabe prüfen
+## Fachlichen Nutzen und Darstellung prüfen
 
-Kann ein Designer eine Textrolle wählen und die zugehörige Definition finden? Sind Rollen, Parameter und Semantik konsistent? Sind verwendete Schriften/Schnitte und deren Herkunft nachvollziehbar? Kann man erkennen, was bei wenig Platz, langen Texten, Ersatzschrift und Vergrösserung gelten soll und was noch offen ist? Sind bedingte Kontexte ohne erfundene Funktionen eingeordnet?
+Beginne einen UX-Review mit einem konkreten Gestaltungsauftrag. Spiele ihn allein anhand der Seite durch. Setze zum Beispiel eine schmale Ansicht mit Haupttitel, zwei gleichrangigen Werten, ihrem Stichtag und einer kurzen Reihe vergleichbarer Beträge. Wähle einen anderen Fall, wenn er für das Zielsystem relevanter ist. Gehe die Entscheidungen für Rolle, Rezept, Zusammenspiel und Anpassung durch. Bei einem begrenzten Auftrag reicht die betroffene Aufgabe. Bei umfangreichen Systemen wähle Fälle mit unterschiedlichen Entscheidungsmustern.
 
-Prüfe die Entscheidungshilfe an einer zum Auftrag gehörenden Textaufgabe: Lässt sich anhand des Kapitels eine Rolle wählen, mit den dazugehörigen Rollen kombinieren und bei einer relevanten Änderung anpassen? Wähle die Änderung aus dem tatsächlichen Bedarf, etwa einen längeren Titel, mehr Daten, weniger Platz oder eine andere Sprachfassung. Benenne kurz, welche Aussagen die Auswahl tragen und wo noch mündliches Zusatzwissen oder eine neue Entscheidung nötig wäre. Erfunde dafür weder Produktfunktionen noch Pflichtrollen. Bei einem eng begrenzten Auftrag prüfe nur den vereinbarten Ausschnitt; bei umfangreichen Systemen die tatsächlich unterschiedlichen Entscheidungsmuster, ohne pauschale Beispielanzahl.
+Halte pro Aufgabe fest, welche konkrete Entscheidung die Seite trägt und wo der Designer raten müsste. Ist eine Regel im Zielsystem belegt, ergänze bei der Ausarbeitung die fehlende Wahlhilfe. Gibt es erst beobachtete Werte oder eine technisch mögliche Option, benenne die offene Designentscheidung. Priorisiere Reviewbefunde danach, welche Gestaltungsaufgabe sie erschweren und welche Entscheidung eine Ergänzung ermöglicht.
+
+Prüfe anschliessend die Darstellung, wenn sie zum Auftrag gehört. Prüfe Auffindbarkeit, Originalschriften, konsistente Werte, Semantik und lesbare Proben. Halte Darstellungsbefunde und fehlende fachliche Regeln im Review auseinander.
 
 Bei Grössenproben feste Endwerte und tatsächlich adaptive Anwendung unterscheiden. Wenn eine responsive Regel zum gewählten System gehört, ihren Effekt am selben Textaufbau sichtbar prüfen; ein Zahlenwert belegt sie nicht. Lange Wörter in der Zielsprache auf schmaler Fläche prüfen: Sinnvolle Trennung und erhaltene Hierarchie zählen, nicht bloss das Ausbleiben von Überlauf. Konkrete Grössen und Umbruchregeln stammen weiterhin aus dem Zielsystem.
 

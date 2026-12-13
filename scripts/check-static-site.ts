@@ -68,7 +68,7 @@ for(const file of html) {
     if(/^(?:mailto:|tel:|data:|blob:)/i.test(value))continue
     const url=new URL(value,pageUrl)
     if(url.origin!==pageUrl.origin)continue
-    assert(!/^\/(?:admin|mcp|api)(?:\/|$)/.test(url.pathname.slice(base.length)), 'Backend link in publication: '+value)
+    assert(!/^\/(?:admin|mcp|api|redaktion)(?:\/|$)/.test(url.pathname.slice(base.length)), 'Backend link in publication: '+value)
     assert(await resolveTarget(url.pathname),relative+' → '+value)
     links++
   }

@@ -68,7 +68,7 @@ export function ExtensionExampleHost({renderUrl, props, alternative}: Props) {
   if (state === 'blocked') return <ExampleAlternative state="blocked" alternative={alternative}/>
   if (state === 'failed') return <ExampleAlternative state="failed" alternative={alternative} onRetry={() => { setState('loading'); setHeight(240); setAttempt(value => value + 1) }} />
   return (
-    <div className="extension-example">
+    <div className="extension-example" data-example-state={state}>
       {state === 'loading' && <p className="extension-example-loading">Beispiel wird geladen…</p>}
       {approvedUrl === renderUrl && <iframe
         key={`${attempt}:${propsKey}`}

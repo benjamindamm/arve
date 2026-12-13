@@ -46,8 +46,11 @@ const metadataForPage = (page: any): SearchMetadata => {
 
 export async function documentationTree(system: string) {
   const designSystem = await readSystem(system)
-  if (!designSystem) return null
+  return designSystem ? publishedTree(designSystem) : null
+}
 
+export async function publishedTree(designSystem: DesignSystem) {
+  const system = designSystem.slug
   const data = await documentationData()
   const docs = await data.pages(designSystem)
   const categories = await data.catalogueCategories()

@@ -6,7 +6,7 @@ import { documentationData } from './documentation-data'
 import { contractFileUrl, contractAssetUrl, staticPublication } from './site-path'
 import { legacyLayoutSections } from './handbook-paths'
 import { pagePath, readSystem } from './systems'
-import type { Page } from '../payload-types'
+import type { DesignSystem, Page } from '../payload-types'
 import { getContract } from '../contracts/catalog'
 import { pageAssetContract } from '../contracts/page-assets'
 import { catalogueMeta } from './component-catalogue-data'
@@ -15,13 +15,24 @@ import { getComponentComparisons } from './component-comparison-data'
 import {arveRegistry} from '../modules/native'
 import { componentNextSteps } from './component-next-steps-data'
 import { frameworkReferences } from './framework-references'
+import { draftArtifactHref } from './editorial-preview-paths'
 
 export async function getComponentPage(system: string, component: string) {
+  return (await getComponentPageViewData(system, component))?.page ?? null
+}
+
+export async function getComponentPageViewData(system: string, component: string) {
   const designSystem = await readSystem(system)
   if (!designSystem) return null
   const data = await documentationData()
   const page = await data.page(designSystem, { component })
   if (!page) return null
+  return { pageId: page.id, page: await buildComponentPage(designSystem, page, component) }
+}
+
+export async function buildComponentPage(designSystem: DesignSystem, page: Page, component: string, draft = false) {
+  const system = designSystem.slug
+  const data = await documentationData()
   const implementations = await data.implementations(page)
   const assetSet = (page as any).contractAssetSet as {id:number;revision:string;files:any[];sources?:Record<string,string>|null;status:string} | undefined
   const contract = assetSet ? pageAssetContract(assetSet, page.component ?? component) : getContract(page.contract)
@@ -37,6 +48,10 @@ export async function getComponentPage(system: string, component: string) {
   const nextSteps = componentNextSteps({system,component,pagePath:pagePath(system,page),contract,implementations,referenceFrameworks:references,documentation:published.map(entry=>({slug:entry.slug,path:pagePath(system,entry,published),title:entry.title}))})
   const previewPath = assetSet ? 'preview.png' : `components/${contract?.component}/preview.png`
   const previewHash = contract?.artifacts?.[previewPath]
+
+  const artifactUrl = (revision: string, path: string, inline = false) => draft
+    ? draftArtifactHref(page.id, revision, path, inline)
+    : contractFileUrl(staticPublication ? contract!.library : system, component, revision, path, inline)
 
   return {
     system,
@@ -64,12 +79,12 @@ export async function getComponentPage(system: string, component: string) {
     contractAssetSet: assetSet ?? null,
     contract: contract ?? null,
     contractArtifacts: contract ? Object.entries(contract.artifacts ?? Object.fromEntries(Object.entries(contract.files).map(([name, file]) => [name, file.sha256]))).map(([path, sha256]) => ({
-      path, sha256, url: contractFileUrl(staticPublication ? contract.library : system, component, contract.revision, path),
+      path, sha256, url: artifactUrl(contract.revision, path),
     })) : [],
     demo,
-    styleAssets: contract?.styleAssets?.map(asset=>({...asset,url:assetSet?contractFileUrl(staticPublication ? contract.library : system,component,contract.revision,asset.path):contractAssetUrl(system, component, contract.library, contract.revision, asset.path)})) ?? [],
+    styleAssets: contract?.styleAssets?.map(asset=>({...asset,url:draft ? draftArtifactHref(page.id, contract.revision, asset.path, true) : assetSet ? artifactUrl(contract.revision, asset.path) : contractAssetUrl(system, component, contract.library, contract.revision, asset.path)})) ?? [],
     referenceFrameworks: references,
-    designPreview: previewHash ? { path: previewPath, sha256: previewHash, kind: 'static-design' as const, url: contractFileUrl(staticPublication ? contract!.library : system, component, contract!.revision, previewPath, true) } : null,
+    designPreview: previewHash ? { path: previewPath, sha256: previewHash, kind: 'static-design' as const, url: artifactUrl(contract!.revision, previewPath, true) } : null,
     implementations: implementations.map(({ id, name, platform, releaseStatus, packageName, packageVersion, owner, contexts, contract, verification }) => ({
       id, name, platform, releaseStatus, packageName, packageVersion, owner, contexts, contract, verification,
       framework: references.find(ref => ref.packagePrefix && packageName?.startsWith(ref.packagePrefix))?.framework ?? null,
@@ -83,7 +98,11 @@ export async function readPublishedSection(system: string, section: string) {
   const data=await documentationData()
   if(section.includes('/')){
     const pages=await data.pages(designSystem)
-    return pages.find(page=>!page.component&&pagePath(system,page,pages)==='/systems/'+encodeURIComponent(system)+'/'+section)
+    const match=pages.find(page=>!page.component&&pagePath(system,page,pages)==='/systems/'+encodeURIComponent(system)+'/'+section)
+    if (!match) return undefined
+    // The hierarchy lookup uses shallow records. Load the match with its content relations.
+    const page=await data.page(designSystem,{id:match.id})
+    return page?.component ? undefined : page
   }
   const alias=legacyLayoutSections[section]
   const selected=alias?await data.page(designSystem,{slugs:[system+'-'+alias,alias]}):undefined

@@ -107,6 +107,17 @@ async function seedSystem(payload:any,seed:SeedSystem,apply:boolean,req:any,skip
  const missingPages=seed.pages.filter((p:any)=>!bySlug.has(p.slug));const missingImpl=seed.implementations.filter((i:any)=>!implByKey.has(key(i)))
  const result={mode:apply?'apply':'preview',system:system?'unchanged':'create',pages:{create:missingPages.length,unchanged:seed.pages.length-missingPages.length},implementations:{create:missingImpl.length,unchanged:seed.implementations.length-missingImpl.length},...(seed.contractRevision?{contractRevision:seed.contractRevision}:{})}
  if(apply){
+  // The bundled reference includes a separate local server for these five URL embeds.
+  // Do not infer trusted hosts from arbitrary imports or re-enable a disabled origin.
+  if (!system && seed.system.slug === 'shadcn' && seed.contractRevision === revision) {
+    const origin = 'http://127.0.0.1:3031'
+    const usesReferenceHost = seed.pages.some(page => page.content?.some((block:any) =>
+      block.blockType === 'externalEmbed' && block.url?.startsWith(origin + '/shadcn-form-und-ebenen/')))
+    if (usesReferenceHost) {
+      const found = await payload.find({collection:'extension-origins',where:{origin:{equals:origin}},limit:1,depth:0,req})
+      if (!found.docs.length) await payload.create({collection:'extension-origins',data:{origin,label:'Lokale Referenzbeispiele',enabled:true},req})
+    }
+  }
   if(!system){const {home,...data}=seed.system;system=await payload.create({collection:'design-systems',data,req})}
   // Phase 1: allocate every page identity before resolving parent/home relationships.
   for(const page of missingPages){const {parent,homeTemplate,...data}=page;bySlug.set(page.slug,await payload.create({collection:'pages',data:{...data,editorialStatus:data.editorialStatus??null,designSystem:system.id},draft:page._status==='draft',req}))}

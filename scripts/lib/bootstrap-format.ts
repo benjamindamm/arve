@@ -1,3 +1,5 @@
+import {spacingIssue} from '../../src/docs/spacing-comparison-data'
+import {motionKinds,motionIssue} from '../../src/docs/motion-data'
 import {componentSpecimenIssue} from '../../src/docs/component-specimen-data'
 /** Portable pages, validated before opening a database connection. */
 import {readFile,stat} from 'node:fs/promises'
@@ -136,6 +138,8 @@ function validateSeed(seed:any,base:string,globalSlugs:Set<string>,fail:Fail){
   for(const [i,page]of seed.pages.entries()){
     const prefix=path(`pages.${i}`)
     for(const [j,block]of (page.content??[]).entries())if(block.blockType==='componentSpecimen'){const issue=componentSpecimenIssue(block);if(issue)fail(`${prefix}.content.${j}`,issue)}
+    for(const [j,block] of (page.content??[]).entries())if(motionKinds.some(k=>k===block.blockType)){const issue=motionIssue(block as any);if(issue)fail(prefix+'.content.'+j,issue)}
+    for(const [j,block] of (page.content??[]).entries())if(block.blockType==='spacingRelations'||block.blockType==='spacingInset'){const issue=spacingIssue(block);if(issue)fail(prefix+'.content.'+j,issue)}
     for(const [j,block]of (page.content??[]).entries())if(block.blockType==='layoutSpecimen'){const issue=layoutSpecimenIssue(block);if(issue)fail(`${prefix}.content.${j}`,issue)}
     if(pages.has(page.slug))fail(`${prefix}.slug`,'Duplicate page slug.')
     if(globalSlugs.has(page.slug))fail(`${prefix}.slug`,'Duplicate page slug across systems.')

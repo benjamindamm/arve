@@ -1,7 +1,25 @@
 'use client'
-export function AuthoringSkillIndex({topics}:{topics:{id:string;label:string}[]}){
- return <nav className="guide-skill-jumps" aria-label="Autoren-Skill wählen">{topics.map(topic=><a key={topic.id} href={'#'+topic.id} onClick={()=>{
-  const section=document.getElementById(topic.id)
-  if(section instanceof HTMLDetailsElement){section.open=true;section.querySelector('summary')?.focus({preventScroll:true})}
- }}>{topic.label}</a>)}</nav>
+import { useEffect, useRef, type ReactNode } from 'react'
+
+// Keep direct links from handbooks and saved bookmarks usable with one topic list.
+export function SkillDisclosure({ id, title, children }: { id: string; title: string; children: ReactNode }) {
+  const ref = useRef<HTMLDetailsElement>(null)
+  useEffect(() => {
+    function reveal() {
+      const node = ref.current
+      if (!node || window.location.hash !== '#' + encodeURIComponent(id)) return
+      node.open = true
+      node.querySelector('summary')?.focus({ preventScroll: true })
+      node.scrollIntoView({ block: 'start' })
+    }
+    reveal()
+    window.addEventListener('hashchange', reveal)
+    return () => window.removeEventListener('hashchange', reveal)
+  }, [id])
+  return (
+    <details ref={ref} id={id}>
+      <summary>{title}</summary>
+      {children}
+    </details>
+  )
 }
