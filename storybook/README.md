@@ -31,13 +31,15 @@ Die lokale Installation verwendet [das eigene Lockfile](package-lock.json). Stor
 | Öffentliche Leseansicht bauen und prüfen | `npm run build:pages` und `npm run check:pages` | `dist/pages/` mit Portal, Composition, Bibliothek und Direktlinks. Benötigt für den Test Playwright Chromium oder `CHROMIUM_PATH`. |
 | Composition mit zweiter Bibliothek testen | `npm run test:arve` | Temporäre Testserver auf 6306 bis 6308. Benötigt Playwright Chromium oder `CHROMIUM_PATH`. |
 
+Die [Startseite](portal/Home.jsx) zeigt die Arbeitswege des Teams und das Verzeichnis der erreichbaren Design-Systeme. Über das Logo erreichst du sie von jeder Seite aus. Zum Wechseln des Systems öffnest du auf Desktop und Mobilgeräten das Menü mit den drei Punkten. Das Häkchen markiert das aktive System. Auf der Startseite liegt auch die Suche im Menü. Im Handbuch gibt es dafür die Lupe.
+
 Öffne oben rechts die drei Punkte und wähle **Arve-Handbuch** für die Produktanleitung. Unter [docs/arve-handbuch](../docs/arve-handbuch/) liegt je Seite eine Markdown-Datei. Übernimm den YAML-Kopf einer Anleitung, verwende einen eindeutigen Titel und verlinke andere Kapitel mit ihrem Dateinamen. `index.md` bildet die Übersicht. Dateinamen bestimmen die Direktlinks. Änderungen am Markdown werden bei `dev:arve` neu gebaut. Lade das Portal danach neu. Fehler im Seitenkopf und ungültige Kapitelverweise stoppen den Build.
 
 Die [Leitfäden](../docs/arve-handbuch/wissen/index.md) liegen im Unterordner `wissen/`. Das Feld `parent` verweist relativ zur aktuellen Datei auf eine Übersicht mit kleinerem `order`. Ohne Angabe ist die Handbuchwurzel das Ziel. Für Tabellen steht die Markdown-Syntax von GitHub zur Verfügung. Ein Codeblock mit der Sprache `arve-demo` und einer registrierten Kennung verbindet eine Seite mit einer lokalen Übung. Die [Migrationsübersicht](../docs/arve-handbuch-migration.md) erklärt, welche Inhalte übernommen wurden.
 
 Die [Navigation](portal/index.js) liest Seiten und Stories aus dem jeweiligen `index.json`. Der erste Eintrag dient als Einstieg, „Übersicht“ als Kapitelziel. Die Suche berücksichtigt alle erreichbaren Systeme und das lokale Handbuch. Die Vorschau ergänzt Abschnittstexte und Stichwörter aus dem shadcn-Markdown. Für weitere Referenzen ordnet `ARVE_PORTAL_CONTENT` als JSON-Objekt jeder ID einen geprüften Inhaltsordner zu. Die Suche bietet Abschnittstreffer mit Textauszug, Synonyme sowie Filter für System, Kapitel und Seitentyp.
 
-Die [Manager-Erweiterung](host/.arve/manager.js) blendet im eingebetteten Host die Sidebar aus und synchronisiert die Auswahl. **⋯ → In Storybook öffnen** zeigt die aktuelle Systemseite mit nativer Navigation. Die regulären Befehle `npm run dev` und `npm run build` verwenden weiterhin `host/.storybook` ohne Arve-Erweiterung. Beide Entwicklungsvarianten belegen dieselben Ports.
+Die [Manager-Erweiterung](host/.arve/manager.js) blendet im eingebetteten Host die Sidebar aus und synchronisiert die Auswahl. Auf Docs-Seiten erscheint die native Leiste über **⋯ → Werkzeugleiste zeigen**. Der Tab merkt sich diese Einstellung. Stories verwenden die regulären Werkzeuge. **⋯ → In Storybook öffnen** zeigt die aktuelle Systemseite mit nativer Navigation. Die regulären Befehle `npm run dev` und `npm run build` verwenden weiterhin `host/.storybook` ohne Arve-Erweiterung. Beide Entwicklungsvarianten belegen dieselben Ports.
 
 Die [öffentliche Demo](https://benjamindamm.github.io/arve/) verwendet einen eigenen [GitHub-Pages-Build](../docs/deployment/github-pages.md). Er bindet das mitgelieferte shadcn-Storybook unter derselben Adresse ein. Mit `--with-legacy` kommen die bestehenden HTML-Seiten und die statischen MCP-Daten aus dem separat geprüften Export hinzu. Studio bleibt eine eigene Installation.
 
@@ -66,7 +68,7 @@ Lege eine Datei `brand.json` mit den öffentlichen Bilddateien im eigenen Projek
 }
 ```
 
-Nur `name` ist erforderlich. Er steht in der Kopfzeile, im Browsertitel und bei der Studio-Anmeldung. Auf kleinen Bildschirmen bis 800 Pixel ersetzt `shortName` den Schriftzug. Für eine Wortbildmarke mit integriertem Text setze `"showName": false` und gib das vollständige Bild als `logo` an. Der Name bleibt für den Browsertitel und für Screenreader erhalten.
+Nur `name` ist erforderlich. Er steht auf der Startseite einschliesslich Schaubild, in der Kopfzeile, im Browsertitel und bei der Studio-Anmeldung. Auf kleinen Bildschirmen bis 800 Pixel ersetzt `shortName` den Schriftzug. Für eine Wortbildmarke mit integriertem Text setze `"showName": false` und gib das vollständige Bild als `logo` an. Der Name bleibt für den Browsertitel und für Screenreader erhalten.
 
 - Ohne `logo` erscheint nur der Schriftzug. Ohne `favicon` verwendet der Browser das Logo, sofern vorhanden.
 - Bilder liegen relativ zu `brand.json` in diesem Ordner oder darunter. SVG, PNG, WebP und JPEG werden unterstützt. Verwende nur zur Veröffentlichung freigegebene Bilder.

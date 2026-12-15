@@ -7,6 +7,7 @@
     Arial,
     sans-serif;
   color: #1d2927;
+  --header-height: 72px;
   --line: #e3e7e6;
   --muted: #636d6c;
   --accent: #23483c;
@@ -29,16 +30,13 @@ a {
   text-decoration: none;
 }
 button,
-a,
-header select {
+a {
   cursor: pointer;
 }
 button,
 a,
-header label,
 strong,
 .field,
-.crumbs span,
 header {
   display: flex;
   align-items: center;
@@ -65,8 +63,8 @@ svg {
   stroke-width: 1.75;
 }
 header {
-  height: 60px;
-  padding: 0 14px 0 12px;
+  height: var(--header-height);
+  padding: 0 24px;
   border-bottom: 1px solid var(--line);
   gap: 13px;
 }
@@ -81,32 +79,20 @@ header {
   width: 19px;
   height: 19px;
 }
-.crumbs {
-  display: flex;
-  min-width: 0;
-  overflow: hidden;
-  white-space: nowrap;
-  gap: 10px;
-  color: var(--muted);
-  font-size: 13px;
-}
-.crumbs span:last-child {
-  color: #202725;
-  font-weight: 550;
-}
-.crumbs svg,
 .chevron {
   color: #85928e;
   width: 14px;
 }
 .search {
   margin-left: auto;
-  min-width: min(19vw, 280px);
-  background: #f6f8f7;
+  min-height: 44px;
   color: var(--muted);
-  border: 1px solid var(--line);
-  font-size: 13px;
-  padding: 6px 9px;
+  font-size: 14px;
+  padding: 0 10px;
+}
+.search svg {
+  width: 19px;
+  height: 19px;
 }
 kbd {
   font-family: inherit;
@@ -119,7 +105,7 @@ kbd {
 }
 main {
   display: flex;
-  height: calc(100dvh - 60px);
+  height: calc(100dvh - var(--header-height));
 }
 aside {
   width: 272px;
@@ -129,33 +115,13 @@ aside {
   padding: 42px 22px 20px 28px;
   scrollbar-width: thin;
 }
-header label {
-  position: relative;
-  background: white;
-  border: 1px solid #dce2df;
-  box-shadow: 0 1px 2px #15372c08;
-  border-radius: 10px;
-  min-width: 94px;
-  max-width: min(25vw, 320px);
-}
-header select {
-  appearance: none;
-  min-width: 0;
-  min-height: 38px;
-  text-overflow: ellipsis;
-  padding: 8px 32px 8px 12px;
-  width: 100%;
-  font-weight: 600;
-  border-radius: 10px;
-}
-label svg {
-  position: absolute;
-  color: var(--accent);
-  pointer-events: none;
-}
-label svg:last-child {
-  right: 10px;
+.menu-label {
+  padding: 10px 12px 3px;
   color: var(--muted);
+  font-size: 12px;
+}
+.selected-system {
+  margin-left: auto;
 }
 nav {
   color: #43504d;
@@ -207,7 +173,6 @@ nav a svg {
 }
 iframe {
   border: none;
-  border-left: 1px solid var(--line);
   flex: 1;
   min-width: 0;
   height: 100%;
@@ -267,23 +232,21 @@ dialog [role='status'] {
 p {
   padding: 14px;
 }
-@media (max-width: 1000px) {
-  .crumbs span:not(:last-child) {
-    display: none;
-  }
-}
 @media (max-width: 800px) {
+  :root {
+    --header-height: 68px;
+  }
   aside {
     position: absolute;
     z-index: 2;
-    inset: 60px auto 0 0;
+    inset: var(--header-height) auto 0 0;
     width: min(320px, 90vw);
     padding: 22px;
   }
   .shade {
     display: block;
     position: absolute;
-    inset: 60px 0 0;
+    inset: var(--header-height) 0 0;
     z-index: 1;
     background: #15282345;
     border-radius: 0;
@@ -292,34 +255,19 @@ p {
     background: #15282345;
   }
   header {
-    gap: 4px;
-    padding: 0 7px;
+    gap: 8px;
+    padding-inline: clamp(10px, 3vw, 20px);
   }
-  .crumbs,
   .search span,
-  kbd {
+  .search kbd {
     display: none;
-  }
-  header label {
-    margin-left: 5px;
-    max-width: 40vw;
-  }
-  header select {
-    min-height: 42px;
   }
   .search {
     flex: none;
-    min-width: 44px;
-    height: 44px;
+    width: 44px;
     justify-content: center;
     padding: 0;
     color: inherit;
-    background: none;
-    border: none;
-  }
-  .search svg {
-    width: 20px;
-    height: 20px;
   }
   nav button,
   nav a {
@@ -330,6 +278,7 @@ p {
   }
 }
 h2 {
+  overflow-wrap: anywhere;
   margin: 0 0 14px 10px;
   font-size: 11px;
   color: var(--muted);
@@ -373,33 +322,12 @@ aside nav a:has(svg:not(.back)) {
 .field input::-webkit-search-cancel-button {
   display: none;
 }
-@media (max-width: 420px) {
-  header {
-    gap: 2px;
-    padding-inline: 4px;
-  }
-  header select {
-    padding-inline: 8px 25px;
-  }
-  header .brand {
-    flex: none;
-    max-width: min(32vw, calc(100vw - 247px));
-  }
-  header label svg:last-child {
-    right: 5px;
-  }
-}
-@media (max-width: 350px) {
-  header {
-    gap: 0;
-    padding-inline: 3px;
-  }
-  header .brand {
-    max-width: calc(100vw - 238px);
+@media (min-width: 801px) {
+  aside:not([hidden]) + :is(iframe, .manual) {
+    border-left: 1px solid var(--line);
   }
 }
 .manual {
-  border-left: 1px solid var(--line);
   flex: 1;
   min-width: 0;
   overflow: auto;

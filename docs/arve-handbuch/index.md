@@ -19,7 +19,7 @@ In [Arve Studio](studio.md) vergleichst du einen Vorschlag mit dem Original, ste
 
 Stell dir vor, dein Team gestaltet eine Aktion zum Speichern. Welche Beschriftung passt? Was sieht die Person, während sie wartet?
 
-1. Wähle oben das Design-System deines Projekts.
+1. Gehe über das Logo zur Startseite. Wähle **Design-Systeme öffnen** und das System deines Projekts.
 2. Öffne **Suchen** und gib „Speichern“ ein. Prüfe bei jedem Treffer, zu welchem System er gehört.
 3. Öffne die Komponentenseite. Lies zuerst, wann das Element geeignet ist.
 4. Öffne eine Story und probiere den Ablauf aus. Halte fest, welche Rückmeldung noch fehlt.

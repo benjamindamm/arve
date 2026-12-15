@@ -7,9 +7,15 @@ order: 10
 keywords: Navigation Schnellzugriff Suche Tastenkürzel Menü drei Punkte
 ---
 
+## Ein Design-System wählen
+
+Wähle auf der Startseite **Design-Systeme öffnen**. Dort findest du alle verfügbaren Handbücher. Über das Logo links oben kommst du zur Startseite zurück.
+
+Wenn mehrere Systeme verfügbar sind, kannst du im Handbuch über die drei Punkte oben rechts wechseln. Ein Häkchen zeigt das aktuelle System. Diese Auswahl ist auf dem Smartphone und am grossen Bildschirm an derselben Stelle.
+
 ## Im Kapitel bleiben
 
-Auf der Startseite findest du links die Kapitel. Öffnest du eine Seite, zeigt der Schnellzugriff die benachbarten Seiten und die Beispiele der aktuellen Seite. Der Pfeil führt zurück zur Übersicht.
+Auf der Übersichtsseite eines Systems findest du links die Kapitel. Öffnest du eine Seite, zeigt der Schnellzugriff die benachbarten Seiten und die Beispiele der aktuellen Seite. Der Pfeil führt zurück zur Übersicht.
 
 Über **Kapitel öffnen** erreichst du auch andere Bereiche des gewählten Systems. Mit dem Schalter links oben blendest du die Seitenleiste aus und wieder ein.
 
@@ -21,7 +27,7 @@ Mit der Tastatur öffnest du das Menü über die Eingabetaste. Wähle mit den Pf
 
 ## Eine Aufgabe suchen
 
-Öffne **Suchen** oder drücke in Arve **⌘ K** auf dem Mac und **Strg K** unter Windows oder Linux. Gib einen Seitentitel, eine Aktion oder ein Stichwort ein. Wähle mit den Pfeiltasten einen Treffer und öffne ihn mit der Eingabetaste.
+Wähle auf der Startseite **⋯ → Suchen** oder im Handbuch die Lupe. Per Tastatur drückst du überall in Arve **⌘ K** auf dem Mac und **Strg K** unter Windows oder Linux. Gib einen Seitentitel, eine Aktion oder ein Stichwort ein. Wähle mit den Pfeiltasten einen Treffer und öffne ihn mit der Eingabetaste.
 
 Bei ähnlichen Treffern hilft der Pfad unter dem Titel. Er nennt das Design-System und das Kapitel. Ein Treffer aus dem Arve-Handbuch erklärt das Werkzeug. Welche Regeln in deinem Projekt gelten, steht im jeweiligen Design-System.
 

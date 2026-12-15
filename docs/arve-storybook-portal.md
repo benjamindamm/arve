@@ -10,6 +10,7 @@ Arve ergänzt den Storybook-Host um die Handbuchnavigation, eine gemeinsame Such
 
 | Inhalt | Quelle | Darstellung |
 |---|---|---|
+| Arve-Startseite | [Portal](../storybook/portal/Home.jsx) und [ursprüngliches Stylesheet](../src/app/(docs)/platform.css) | Arbeitswege und Systemverzeichnis ohne eingebetteten Manager |
 | Produktanleitungen | Markdown unter `docs/arve-handbuch/` mit `pageScope: global` | Arve rendert den Text selbst. Die Suche kennt Titel, Beschreibungen, Stichwörter und Text. |
 | Regeln eines Design-Systems | Das Handbuch im jeweiligen Projekt | Docs im zugehörigen Storybook |
 | Interaktive Komponenten | Stories im jeweiligen Projekt | Native Storybook-Ansicht mit den verfügbaren Werkzeugen |
@@ -28,12 +29,16 @@ Der [GitHub-Pages-Build](deployment/github-pages.md) setzt das Portal direkt unt
 
 Für die Navigation verwendet das Portal die freigegebenen Referenzen der jeweiligen Umgebung und deren Indizes. Die Kombination aus Referenz, Ansicht und lokaler ID identifiziert die Seite. Die [Erweiterung](../storybook/host/.arve/manager.js) kommuniziert nur mit dem einbettenden Fenster derselben Herkunft. Sie nutzt die Manager-API für die Story-Auswahl. Der öffentliche Host benötigt Lesezugriff auf die Bibliotheksindizes. Die Bibliotheken müssen das Einbetten ihrer Vorschau erlauben.
 
-Die Kopfzeile hält Navigation, Marke, Systemwahl und Suche direkt erreichbar. Das Menü mit den drei Punkten bündelt das Produkthandbuch, **In Storybook öffnen** und bei verbundenem Studio **Änderungen prüfen**. Im Redaktionsmodus zeigt es auch den Status des Originals. Die [Markenkonfiguration](../storybook/README.md#firmenlogo-und-schriftzug-ersetzen) gilt für Portal und Studio gemeinsam.
+Die Startseite übernimmt das bisherige Layout, die drei Arbeitswege und die Sprungziele `#workflows`, `#mcp` und `#systeme`. Das Verzeichnis öffnet den ersten Eintrag des jeweiligen Storybook-Index. Bei einem Ausfall bleibt die Startseite mit ihren Anleitungen erreichbar. Nur die vollständige öffentliche Ausgabe verlinkt das statische MCP-Paket und die bisherige Sitemap. Das Logo führt zurück zur Startseite.
 
-**In Storybook öffnen** zeigt die aktuelle Seite nativ. Wer das Portal ganz weglässt, baut mit der normalen Storybook-Konfiguration. Das Produkthandbuch bleibt als Markdown im Repository. Temporäre Controls, Scrollpositionen und Theme-Einstellungen gehören nicht zum Direktlink. Der Rückweg aus dem Produkthandbuch verwendet die zuletzt geöffnete Systemseite des Tabs, sofern der Browser Sitzungsspeicher erlaubt.
+Der Name des aktiven Systems steht über der Kapitelnavigation. Bei mehreren Systemen zeigt das Drei-Punkte-Menü den Wechsel mit einem Häkchen am aktiven Eintrag. Dort liegen auch das Produkthandbuch, **In Storybook öffnen** und bei verbundenem Studio **Änderungen prüfen**. Im Redaktionsmodus zeigt es auch den Status des Originals. Die [Markenkonfiguration](../storybook/README.md#firmenlogo-und-schriftzug-ersetzen) gilt für Portal und Studio gemeinsam.
+
+Der eingebettete Manager blendet die eigene Navigation aus. Auf Docs-Seiten ist die Werkzeugleiste per Menü zuschaltbar. Die Wahl gilt für den jeweiligen Tab. Bei Stories bleiben die nativen Werkzeuge sichtbar. **In Storybook öffnen** zeigt die aktuelle Seite nativ. Wer das Portal ganz weglässt, baut mit der normalen Storybook-Konfiguration. Das Produkthandbuch bleibt als Markdown im Repository. Temporäre Controls, Scrollpositionen und Theme-Einstellungen gehören nicht zum Direktlink. Der Rückweg aus dem Produkthandbuch verwendet die zuletzt geöffnete Systemseite des Tabs, sofern der Browser Sitzungsspeicher erlaubt.
 
 ## Prüfungen
 
+- Die [Startseite](../storybook/portal/Home.jsx) wurde bei zehn Breiten zwischen 320 und 1440 Pixeln mit der früheren Seite verglichen. Einstieg und Schaubild verwenden das ursprüngliche Layout. Bis 380 Pixel haben die drei Reiter kurze Titel. Die ausführlichen Titel bleiben über dem jeweiligen Text stehen.
+- Die [Portalprüfung](../storybook/tests/portal.mjs) wechselt das System am Desktop und bei 320 Pixel Breite über das Menü. Sie prüft die Startseite bei ausgefallenen Bibliotheken und die Werkzeugleiste bei Neuladen und Zurückblättern. Der [Studio-Test](../storybook/studio/tests/systems.mjs) legt über das Menü zwei Systeme an, öffnet beide separat in Storybook und wechselt zum Ausgangssystem zurück.
 - Chromium prüfte das Drei-Punkte-Menü mit Pfeiltasten, Esc, der Suche per Tastenkürzel und simulierten Berührungen bei 320 Pixel Breite. Der [Wechsel zu Studio und zurück](../storybook/studio/tests/portal.mjs) wurde mit eigenem PNG-Logo, einem anderen Namen und einer mobilen Kurzform geprüft. Der öffentliche Demo-Build brach mit einer gesetzten Markendatei wie vorgesehen ab.
 - Die Tests unter `npm test` prüfen unter anderem ungültige Markdown-Metadaten, fehlende Links, getrennte Umgebungen, private Arbeitsstände und die bisherigen Direktlinks.
 - Portal und Test-Host statisch gebaut. Chromium prüfte die Navigation, interne Links, Suche, Browser-Verlauf, Wechsel zum nativen Manager, Controls-Panel, Actions und dieselbe Story-ID in zwei Referenzen. Der Test öffnete das Produkthandbuch auch mit beiden Bibliotheken offline und kehrte von einer Anleitung zur vorherigen Story zurück.

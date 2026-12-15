@@ -3,7 +3,6 @@ import { createRoot } from 'react-dom/client'
 import { Menu } from '@base-ui/react/menu'
 import {
   PanelLeft,
-  ChevronRight,
   Search,
   RefreshCw,
   ArrowUpRight,
@@ -168,11 +167,11 @@ function App() {
         setModal('find')
       }
     }
-    window.addEventListener('keydown', key)
+    window.addEventListener('keydown', key, true)
     window.addEventListener('beforeunload', before)
     small.addEventListener('change', handle)
     return () => {
-      window.removeEventListener('keydown', key)
+      window.removeEventListener('keydown', key, true)
       window.removeEventListener('beforeunload', before)
       small.removeEventListener('change', handle)
     }
@@ -378,20 +377,10 @@ function App() {
           </IconButton>
         )}
         <Brand studio onClick={() => list()} />
-        <span className="sep" />
-        <button className="project" onClick={() => setModal('systems')}>
-          <Layers />
-          <span>{sys?.title ?? 'Systeme'}</span>
-          <ChevronRight />
-        </button>
         {view && (
           <>
-            <span className="trail">
-              <ChevronRight />
-              <button onClick={() => list()}>Entwürfe</button>
-              <ChevronRight />
-              {view.draft.title}
-            </span>
+            <span className="sep" />
+            <span className="draft-title">{view.draft.title}</span>
           </>
         )}
         <div className="grow" />
@@ -504,7 +493,12 @@ function App() {
       {modal === 'systems' && (
         <Dialog title="Design-Systeme" close={close}>
           {data.systems.map((s) => (
-            <button className="option" key={s.id} onClick={() => list(s.id)}>
+            <button
+              className="option"
+              aria-current={s.id === system ? 'true' : undefined}
+              key={s.id}
+              onClick={() => list(s.id)}
+            >
               <Layers />
               {s.title}
               <span className="grow" />

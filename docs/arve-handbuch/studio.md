@@ -24,6 +24,8 @@ Im Vorschlag zur Seite „Button“ ist der Hinweis zu Touchscreens klarer. Das 
 4. Öffne **Bilder**. Vergleiche das Motiv und prüfe, auf welchen Seiten es erscheint. Gehe zur Bildänderung und wähle **Original behalten**.
 5. Öffne **Ergebnis**. Lies den neuen Hinweis zusammen mit dem alten Bild. Probiere das Beispiel aus. Über **Auswahl zurücknehmen** kannst du eine Einzelentscheidung ändern.
 
+Über **⋯ → Design-Systeme** öffnest du die Entwürfe eines anderen Systems. Das Häkchen zeigt, in welchem System du arbeitest.
+
 ## Zurück zum Lesen
 
 Schliesse **Korrigieren** über das Kreuz am rechten Rand des Panels. Speichere vorher mit **Im Entwurf speichern**, falls du die Korrektur teilen möchtest. Mit **Ergebnis** liest du die zusammengestellte Fassung in Studio.

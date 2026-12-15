@@ -129,10 +129,6 @@ function addLegacy() {
     assert(!existsSync(dest), 'Kollision beim Zusammenstellen der Website: ' + name)
     cpSync(join(legacy, name), dest, { recursive: true, force: false, errorOnExist: true })
   }
-  addScript(
-    join(output, 'index.html'),
-    'if(location.hash&&!new URLSearchParams(location.search).has("path"))location.replace("./klassisch.html"+location.search+location.hash)',
-  )
 }
 
 async function buildPages() {
@@ -159,7 +155,8 @@ async function buildPages() {
       process.env.ARVE_RELEASE_REFERENCES_FILE,
       JSON.stringify([{ id: 'shadcn', title: 'shadcn', start, url: new URL(library, url).href }]),
     )
-    await buildPortal('release', output, './storybook/')
+    const withLegacy = process.argv.includes('--with-legacy')
+    await buildPortal('release', output, './storybook/', { withLegacy })
     buildHost('release', join(output, 'storybook'))
     prepare()
     execFileSync(
@@ -178,7 +175,7 @@ async function buildPages() {
       recursive: true,
       force: false,
     })
-    if (process.argv.includes('--with-legacy')) addLegacy()
+    if (withLegacy) addLegacy()
     writeFileSync(join(output, '.nojekyll'), '')
     const entries = routes(handbook)
     writeLinks(output, entries)

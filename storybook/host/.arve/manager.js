@@ -2,12 +2,30 @@ import { addons } from 'storybook/manager-api'
 
 // The standalone manager keeps its own sidebar and keyboard shortcuts.
 if (window !== parent && window.name === 'arve-manager') {
-  addons.setConfig({ layoutCustomisations: { showSidebar: () => false } })
+  addons.setConfig({
+    layoutCustomisations: {
+      showSidebar: () => false,
+      showToolbar: (state, visible) =>
+        state.viewMode === 'docs' ? state.customQueryParams?.arveTools === '1' : visible,
+    },
+  })
   addons.register('arve/navigation', (api) => {
+    // Back and forward can restore a previous URL. Visibility belongs to the tab.
+    let tools = new URLSearchParams(location.search).get('arveTools')
+    const syncTools = () => {
+      if (new URLSearchParams(location.search).get('arveTools') !== tools)
+        api.applyQueryParams({ arveTools: tools }, { replace: true })
+    }
     const send = (type) =>
       parent.postMessage({ type, path: new URLSearchParams(location.search).get('path') }, location.origin)
     window.addEventListener('message', ({ source, origin, data }) => {
-      if (source !== parent || origin !== location.origin || data?.type !== 'arve/select') return
+      if (source !== parent || origin !== location.origin) return
+      if (data?.type === 'arve/tools') {
+        tools = data.visible ? '1' : null
+        syncTools()
+        return
+      }
+      if (data?.type !== 'arve/select') return
       const { id, ref, viewMode } = data
       if (Object.hasOwn(api.getRefs(), ref)) api.selectStory(id, undefined, { ref, viewMode })
     })
@@ -22,7 +40,11 @@ if (window !== parent && window.name === 'arve-manager') {
       },
       true,
     )
-    const sync = () => requestAnimationFrame(() => send('arve/path'))
+    const sync = () =>
+      requestAnimationFrame(() => {
+        syncTools()
+        send('arve/path')
+      })
     window.addEventListener('popstate', sync)
     api.on('storyChanged', sync)
     api.on('storyRendered', sync)

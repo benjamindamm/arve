@@ -1,0 +1,147 @@
+/* Keep the original page grid, colours and breakpoints in one place. */
+@import '../../src/app/(docs)/platform.css';
+
+body:has(.platform-page) {
+  overflow: auto;
+}
+@media (prefers-reduced-motion: no-preference) {
+  html:has(.platform-page) {
+    scroll-behavior: smooth;
+  }
+}
+
+.platform-page {
+  --muted-foreground: #55555e;
+  --border: #e1e1e5;
+  font:
+    16px Inter,
+    system-ui,
+    sans-serif;
+  color: #18181b;
+}
+.platform-intro-copy,
+.platform-map-brand,
+.platform-directory,
+.platform-agent-context > p,
+.platform-page footer {
+  overflow-wrap: anywhere;
+}
+.platform-page .shell {
+  width: min(1184px, calc(100% - 64px));
+  margin-inline: auto;
+}
+@media (max-width: 770px) {
+  .platform-page .shell {
+    width: calc(100% - 36px);
+  }
+}
+.platform-page header {
+  padding: 0;
+  height: auto;
+  border-color: var(--border);
+}
+.platform-page header .shell {
+  display: flex;
+  min-height: 74px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.platform-page header .brand {
+  display: inline-flex;
+  max-width: calc(100% - 56px);
+  padding: 0;
+  gap: 10px;
+  font-size: 26px;
+}
+.platform-page .brand img {
+  height: 30px;
+  max-width: 100%;
+}
+.platform-page header .brand:has(.brand-name) img {
+  max-width: 30px;
+}
+.platform-systems li {
+  margin: 0;
+}
+.platform-page .skip {
+  position: fixed;
+  top: 8px;
+  left: 8px;
+  transform: translateY(-160%);
+  background: white;
+  padding: 12px;
+}
+.platform-page .skip:focus {
+  transform: none;
+}
+.platform-page main {
+  height: auto;
+  display: block;
+}
+.platform-page main:focus {
+  outline: none;
+}
+.platform-page :is(a, button):focus-visible {
+  outline: 3px solid #23483c;
+  outline-offset: 4px;
+}
+:where(.platform-page) a {
+  display: inline;
+  padding: 0;
+  border-radius: 0;
+}
+:where(.platform-page) a:hover {
+  background: none;
+}
+:where(.platform-page) strong {
+  display: inline;
+}
+:where(.platform-page) h2 {
+  color: inherit;
+  text-transform: none;
+}
+:where(.platform-page) p {
+  padding: 0;
+  line-height: 1.65;
+}
+.platform-map-brand {
+  max-width: 100%;
+}
+.platform-map-brand img {
+  height: 30px;
+  max-width: 100%;
+  object-fit: contain;
+}
+.platform-map-brand img:not(:only-child) {
+  max-width: 32px;
+}
+.platform-workflow-tabs button {
+  border-radius: 0;
+}
+.platform-workflow-tabs button span + span {
+  display: none;
+}
+@media (max-width: 380px) {
+  .platform-workflow-tabs button span:first-child {
+    display: none;
+  }
+  .platform-workflow-tabs button span + span {
+    display: inline;
+  }
+}
+.platform-page footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 16px;
+  margin-top: 55px;
+  border-top: 1px solid var(--border);
+  padding-block: 22px 30px;
+  font-size: 13px;
+  color: var(--muted-foreground);
+}
+.platform-page footer a:hover {
+  color: #18181b;
+  text-decoration: underline;
+}

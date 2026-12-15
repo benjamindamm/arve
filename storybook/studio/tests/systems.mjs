@@ -23,17 +23,23 @@ try {
   ui.setDefaultTimeout(9000)
   await ui.goto(origin + '/?list')
   const button = (name) => ui.getByRole('button', { name, exact: true })
+  async function openSystems() {
+    await button('Weitere Optionen').click()
+    await ui.getByRole('menuitem', { name: 'Design-Systeme' }).click()
+    await ui.getByRole('dialog', { name: 'Design-Systeme' }).waitFor()
+  }
   let from = 'shadcn'
   for (const [id, profile] of [
     ['two', 'empty'],
     ['three', 'starter'],
   ]) {
-    await button(from).click()
+    await openSystems()
+    assert.equal(await button(from).getAttribute('aria-current'), 'true')
     await button('System anlegen').click()
     await ui.getByLabel('Name', { exact: true }).fill(id)
     await ui.getByRole('combobox', { name: 'Struktur' }).selectOption(profile)
     await button('Anlegen').click()
-    await button(id).waitFor()
+    await ui.getByRole('main').getByText(id, { exact: true }).waitFor()
     from = id
     const adapter = studio.systems.get(id).adapter
     const output = buildSystem(adapter.resolve(), undefined, join(home, 'isolated'))
@@ -65,6 +71,10 @@ try {
       s.close()
     }
   }
+  await openSystems()
+  assert.equal(await button('three').getAttribute('aria-current'), 'true')
+  await button('shadcn').click()
+  await ui.getByRole('main').getByText('shadcn', { exact: true }).first().waitFor()
   assert.equal(studio.systems.size, 3)
   console.log(
     'Zwei weitere Systeme über die Oberfläche erstellt, mit eigenen Quellen gebaut und in plain Storybook geöffnet.',

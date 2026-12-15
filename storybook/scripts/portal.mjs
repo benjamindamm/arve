@@ -11,7 +11,12 @@ import { root } from './paths.mjs'
 import { serve } from './preview.mjs'
 import { searchPage } from '../portal/search.js'
 
-export async function buildPortal(mode, output = resolve(root, 'dist', mode, 'arve'), manager = '../') {
+export async function buildPortal(
+  mode,
+  output = resolve(root, 'dist', mode, 'arve'),
+  manager = '../',
+  { withLegacy = false } = {},
+) {
   const refs = references(mode)
   const metadata = {}
   const studio = process.env.ARVE_STUDIO_ORIGIN || ''
@@ -53,6 +58,7 @@ export async function buildPortal(mode, output = resolve(root, 'dist', mode, 'ar
     define: {
       __REFS__: JSON.stringify(refs),
       __MANAGER__: JSON.stringify(manager),
+      __WITH_LEGACY__: JSON.stringify(withLegacy),
       __STUDIO__: JSON.stringify(studio),
       __SEARCH__: JSON.stringify(metadata),
       __MANUAL__: JSON.stringify(readManual()),

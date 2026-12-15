@@ -8,7 +8,8 @@ import {
   Search,
   ArrowUpRight,
   ChevronRight,
-  ChevronsUpDown,
+  Check,
+  PanelTop,
   Layers,
   FileText,
   Bookmark,
@@ -24,6 +25,7 @@ import { Brand, brand, HeaderMenu } from '../view/Header'
 import { loadSystem, search, quickLinks, manualEntries } from './index.js'
 import { Editorial, Marker, StudioLink, ReviewIndicator, useEditorial } from './editorial'
 import './style.css'
+import { Home } from './Home'
 
 const Exercise = React.lazy(() => import('./exercises.jsx'))
 const manual = manualEntries(__MANUAL__, brand.guide)
@@ -32,6 +34,8 @@ const pathUrl = (item) =>
   '?path=' +
   item.path.split('/').map(encodeURIComponent).join('/') +
   (item.section ? '&section=' + encodeURIComponent(item.section) : '')
+const embeddedUrl = (item) =>
+  __MANAGER__ + pathUrl(item) + '&nav=false' + (preference('arve.tools') === 'on' ? '&arveTools=1' : '')
 const icons = {
   Handbuch: BookOpen,
   Grundlagen: Shapes,
@@ -49,7 +53,7 @@ function Entry({ item, selected, go, children }) {
   return (
     <a
       href={pathUrl(item)}
-      aria-current={selected.path === item.path ? 'page' : undefined}
+      aria-current={selected?.path === item.path ? 'page' : undefined}
       onClick={(event) => {
         if (!event.ctrlKey && !event.metaKey && !event.shiftKey && !event.altKey) {
           event.preventDefault()
@@ -163,7 +167,12 @@ function Finder({ system, items, go, selected, close }) {
     <dialog
       ref={dialog}
       aria-label="Handbuch durchsuchen"
-      onClose={close}
+      onClose={(event) => {
+        close()
+        // A menu entry that opened the dialog has already unmounted.
+        if (document.activeElement === document.body || event.currentTarget.contains(document.activeElement))
+          document.querySelector('header .more')?.focus({ preventScroll: true })
+      }}
       onClick={(e) => {
         if (e.target === dialog.current) dialog.current.close()
       }}
@@ -183,7 +192,7 @@ function Finder({ system, items, go, selected, close }) {
           onKeyDown={(e) => {
             if (e.key === 'Escape') {
               e.preventDefault()
-              close()
+              dialog.current.close()
             }
             if (active && e.key === 'Enter' && hits[cursor]) go(hits[cursor])
             if (hits.length && ['ArrowDown', 'ArrowUp'].includes(e.key)) {
@@ -235,15 +244,26 @@ function Finder({ system, items, go, selected, close }) {
       <div role="status">
         {active
           ? hits.length + ' Treffer · Öffentliche Ausgabe'
-          : system
-            ? 'Kapitel im Handbuch · ' + system.title
-            : brand.guide}
+          : !selected
+            ? 'Design-Systeme und Anleitungen'
+            : system
+              ? 'Kapitel im Handbuch · ' + system.title
+              : brand.guide}
       </div>
       <div className="hits">
         {!active ? (
           <nav aria-label="Kapitel">
             <ul>
-              {!system ? (
+              {!selected ? (
+                scopes.map(([ref, name]) => (
+                  <li key={ref}>
+                    <Entry item={items.find((i) => (i.ref ?? 'manual') === ref)} go={go}>
+                      {ref === 'manual' ? <BookOpen /> : <Layers />}
+                      {name}
+                    </Entry>
+                  </li>
+                ))
+              ) : !system ? (
                 <ManualTree parent={null} selected={selected} go={go} />
               ) : (
                 [...system.root.children.values()].map((node) => (
@@ -411,11 +431,47 @@ function preference(key, value) {
   }
 }
 
+function useFinder() {
+  const [finding, find] = useState(false)
+  useEffect(() => {
+    function searchShortcut(e) {
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault()
+        find(true)
+      }
+    }
+    window.addEventListener('keydown', searchShortcut, true)
+    return () => window.removeEventListener('keydown', searchShortcut, true)
+  }, [])
+  return [finding, find]
+}
+
+function Landing({ systems, items, unavailable, loading }) {
+  const [finding, find] = useFinder()
+  return (
+    <>
+      <Home
+        systems={systems}
+        unavailable={unavailable}
+        loading={loading}
+        pathUrl={pathUrl}
+        finding={finding}
+        onSearch={() => find(true)}
+      />
+      {finding && (
+        <Finder items={items} go={(item) => location.assign(pathUrl(item))} close={() => find(false)} />
+      )}
+    </>
+  )
+}
+
 function App({ systems, items, initial, unavailable }) {
   const frame = useRef()
   const [selected, select] = useState(initial)
+  const [tools, setTools] = useState(() => preference('arve.tools') === 'on')
+  const [initialUrl] = useState(() => embeddedUrl(initial))
   const [visible, show] = useState(!mobile.matches && preference('arve.nav') !== 'closed')
-  const [finding, find] = useState(false)
+  const [finding, find] = useFinder()
   const [ready, setReady] = useState(false)
   const reading = selected.viewMode === 'manual'
   const system = systems.find((s) => s.ref === selected.ref)
@@ -450,7 +506,12 @@ function App({ systems, items, initial, unavailable }) {
     if (item.path === selected.path && documentFrame.current?.item.path === item.path && item.section)
       return jump()
     if (ready) post(frame.current, item)
-    else frame.current.src = __MANAGER__ + pathUrl(item)
+    else frame.current.src = embeddedUrl(item)
+  }
+  function toggleTools() {
+    preference('arve.tools', tools ? 'off' : 'on')
+    setTools(!tools)
+    frame.current.contentWindow.postMessage({ type: 'arve/tools', visible: !tools }, location.origin)
   }
   useEffect(() => {
     function receive({ origin, source, data }) {
@@ -479,18 +540,16 @@ function App({ systems, items, initial, unavailable }) {
     }
     function keys(e) {
       if (e.key === 'Escape' && mobile.matches) show(false)
-      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
-        e.preventDefault()
-        find(true)
-      }
     }
-    const resize = () => show(!mobile.matches && preference('arve.nav') !== 'closed')
+    const resize = () => {
+      show(!mobile.matches && preference('arve.nav') !== 'closed')
+    }
     mobile.addEventListener('change', resize)
     window.addEventListener('message', receive)
-    window.addEventListener('keydown', keys)
+    window.addEventListener('keydown', keys, true)
     return () => {
       window.removeEventListener('message', receive)
-      window.removeEventListener('keydown', keys)
+      window.removeEventListener('keydown', keys, true)
       mobile.removeEventListener('change', resize)
     }
   }, [items])
@@ -508,8 +567,6 @@ function App({ systems, items, initial, unavailable }) {
   }, [selected, visible, review.active, position])
   const previousPath = reading ? preference('arve.previous') : null
   const previous = items.find((item) => item.ref && item.path === previousPath)
-  const crumbs =
-    selected === manual[0] ? [] : selected.story ? [...selected.parts, selected.label] : selected.parts
   return (
     <Editorial.Provider value={review.rows}>
       <div className="editorial-frame" data-status={review.rows?.[selected.ref]?.[selected.id]?.status} />
@@ -523,35 +580,7 @@ function App({ systems, items, initial, unavailable }) {
         >
           <PanelLeft />
         </button>
-        <Brand onClick={() => go(reading ? manual[0] : system.items[0])} />
-        <label>
-          <select
-            aria-label="Design-System"
-            disabled={!systems.length}
-            value={system?.ref ?? ''}
-            onChange={(e) => go(systems.find((s) => s.ref === e.target.value).items[0])}
-          >
-            {reading && (
-              <option value="" disabled>
-                System
-              </option>
-            )}
-            {systems.map((s) => (
-              <option key={s.ref} value={s.ref}>
-                {s.title}
-              </option>
-            ))}
-          </select>
-          <ChevronsUpDown />
-        </label>
-        <div className="crumbs">
-          {crumbs.map((part, i) => (
-            <span key={i}>
-              <ChevronRight />
-              {part}
-            </span>
-          ))}
-        </div>
+        <Brand />
         <button className="search" onClick={() => find(true)} aria-label="Suchen">
           <Search />
           <span>Suchen</span>
@@ -562,7 +591,7 @@ function App({ systems, items, initial, unavailable }) {
           onOpen={() => mobile.matches && show(false)}
           indicator={<ReviewIndicator item={selected} review={review} />}
         >
-          {reading && (previous || systems.length > 0) && (
+          {reading && (previous || systems.length === 1) && (
             <Menu.LinkItem closeOnClick href={pathUrl(previous ?? systems[0].items[0])}>
               <ChevronRight className="back" />
               <span>Zurück zu {previous?.system ?? systems[0].title}</span>
@@ -578,17 +607,42 @@ function App({ systems, items, initial, unavailable }) {
               In Storybook öffnen
             </Menu.LinkItem>
           )}
+          {selected.viewMode === 'docs' && (
+            <Menu.Item disabled={!ready} onClick={toggleTools}>
+              <PanelTop />
+              {tools ? 'Werkzeugleiste ausblenden' : 'Werkzeugleiste zeigen'}
+            </Menu.Item>
+          )}
           <StudioLink
             item={selected}
             section={position.path === selected.path ? position.section : null}
             review={review}
           />
+          {systems.length > 1 && (
+            <>
+              <Menu.Separator />
+              <Menu.Group>
+                <Menu.GroupLabel className="menu-label">Design-Systeme</Menu.GroupLabel>
+                {systems.map((s) => (
+                  <Menu.Item
+                    key={s.ref}
+                    onClick={() => go(s.items[0])}
+                    aria-current={s === system ? 'true' : undefined}
+                  >
+                    <Layers />
+                    {s.title}
+                    {s === system && <Check className="selected-system" />}
+                  </Menu.Item>
+                ))}
+              </Menu.Group>
+            </>
+          )}
         </HeaderMenu>
       </header>
       <main>
         {visible && <button className="shade" aria-label="Navigation schliessen" onClick={toggle} />}
         <aside id="sidebar" hidden={!visible}>
-          <h2>{reading ? 'Anleitungen' : 'Handbuch'}</h2>
+          <h2>{reading ? 'Anleitungen' : system.title}</h2>
           <button className="chapters" onClick={() => find(true)}>
             Kapitel öffnen
             <Search />
@@ -611,13 +665,7 @@ function App({ systems, items, initial, unavailable }) {
         {reading ? (
           <Manual page={selected} previous={previous} />
         ) : (
-          <iframe
-            ref={frame}
-            name="arve-manager"
-            title="Storybook"
-            allowFullScreen
-            src={__MANAGER__ + pathUrl(initial)}
-          />
+          <iframe ref={frame} name="arve-manager" title="Storybook" allowFullScreen src={initialUrl} />
         )}
       </main>
       {finding && (
@@ -629,7 +677,9 @@ function App({ systems, items, initial, unavailable }) {
 const root = createRoot(document.getElementById('root'))
 const path = new URLSearchParams(location.search).get('path')
 const directPage = manual.find((page) => page.path === path)
-if (directPage) {
+if (!path) {
+  root.render(<Landing systems={[]} items={manual} unavailable={[]} loading />)
+} else if (directPage) {
   root.render(<App systems={[]} items={manual} initial={directPage} unavailable={[]} />)
 } else {
   root.render(<p>Handbücher werden geladen …</p>)
@@ -639,9 +689,11 @@ const results = await Promise.allSettled(refs.map(loadSystem))
 const systems = results.flatMap((r) => (r.status === 'fulfilled' ? [r.value] : []))
 const unavailable = refs.filter((_, i) => results[i].status === 'rejected').map(([, r]) => r.title)
 const items = [...systems.flatMap((s) => s.items), ...manual]
-const initial = path ? items.find((i) => i.path === path) : items[0]
+const initial = items.find((i) => i.path === path)
 root.render(
-  initial ? (
+  !path ? (
+    <Landing {...{ systems, items, unavailable }} />
+  ) : initial ? (
     <App {...{ systems, items, initial, unavailable }} />
   ) : (
     <p>

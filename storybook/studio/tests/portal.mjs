@@ -92,6 +92,19 @@ try {
   const back = page.getByRole('link', { name: 'Zum Handbuch' })
   await back.waitFor()
   assert.equal(await back.getAttribute('href'), portalOrigin + '/handbuch/arve/')
+  await back.click()
+  await page.getByRole('heading', { name: 'UX für Teams und Agenten' }).waitFor()
+  assert.equal(await brand.locator('.brand-name').innerText(), 'D+T')
+  assert.equal(await page.locator('.platform-map-brand').innerText(), 'Design & Technik')
+  assert.equal(
+    await page.locator('.platform-map-brand img').getAttribute('src'),
+    await brand.locator('img').getAttribute('src'),
+  )
+  assert.doesNotMatch(await page.locator('main').innerText(), /\bArve\b/)
+  assert.equal(
+    await page.getByRole('main').getByRole('link', { name: 'Handbuch pflegen' }).getAttribute('href'),
+    origin,
+  )
   assert.equal(await page.evaluate(() => document.documentElement.scrollWidth), 320)
   assert.deepEqual(errors, [])
   console.log(

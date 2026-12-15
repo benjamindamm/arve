@@ -14,11 +14,11 @@ Arve verbindet die Regeln eines Design-Systems mit den Komponenten, die dein Tea
 
 [Storybook](storybook/README.md) liefert Docs, interaktive Stories und Werkzeuge wie Controls und Actions. Über **Composition** lassen sich mehrere eigenständige Storybooks in einem Portal dokumentieren. Öffne das Menü mit den drei Punkten und wähle **In Storybook öffnen**, um die aktuelle Seite mit der nativen Navigation zu sehen. Jedes System lässt sich auch ohne das Arve-Portal betreiben.
 
-Das [Arve-Portal](docs/arve-storybook-portal.md) ordnet die Seiten nach Aufgaben und durchsucht auch einzelne Abschnitte. Probiere in der [Live-Demo](https://benjamindamm.github.io/arve/) die Frage „Wie bestätige ich das Löschen?“ aus. Der erste Treffer führt direkt zum passenden Beispiel im Alert Dialog.
+Das [Arve-Portal](docs/arve-storybook-portal.md) ordnet die Seiten nach Aufgaben und durchsucht auch einzelne Abschnitte. Öffne auf der [Startseite](https://benjamindamm.github.io/arve/) **⋯ → Suchen** und gib „Wie bestätige ich das Löschen?“ ein. Der erste Treffer führt direkt zum passenden Beispiel im Alert Dialog.
 
 ![Die Suche findet den Abschnitt „Ein ganzes Projekt löschen“ und zeigt weitere Treffer mit Textauszügen.](docs/screenshots/arve-suche.png)
 
-Die [shadcn-Referenz](storybook/systems/shadcn/content/index.md) umfasst fünf Kapitel, 116 Dokumentationsseiten und 144 Stories. [Seitentypen und Autoren-Skills](.agents/skills/README.md) helfen beim Schreiben eigener Regeln. Die 33 [Produktanleitungen](docs/arve-handbuch/index.md) liegen separat in Markdown.
+Über [Design-Systeme öffnen](https://benjamindamm.github.io/arve/#systeme) kommst du zur [shadcn-Referenz](storybook/systems/shadcn/content/index.md). Sie umfasst fünf Kapitel, 116 Dokumentationsseiten und 144 Stories. [Seitentypen und Autoren-Skills](.agents/skills/README.md) helfen beim Schreiben eigener Regeln. Die 33 [Produktanleitungen](docs/arve-handbuch/index.md) liegen separat in Markdown.
 
 ## Was Arve Studio leistet
 

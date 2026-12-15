@@ -103,8 +103,8 @@ try {
   const open = async (path) => page.goto(new URL(path, base).href, { waitUntil: 'domcontentloaded' })
   try {
     await open('?redaktion=1')
-    await docs.locator('[data-page="shadcn-uebersicht"]').waitFor()
-    const brand = page.getByRole('button', { name: 'Arve · Startseite' })
+    await page.getByRole('heading', { name: 'UX für Teams und Agenten' }).waitFor()
+    const brand = page.getByRole('link', { name: 'Arve · Startseite' })
     assert.equal(await brand.locator('.brand-name').innerText(), 'Arve')
     assert(
       await brand.locator('img').evaluate(async (el) => {
@@ -113,7 +113,15 @@ try {
       }),
     )
     assert.equal(new URL(page.url()).searchParams.has('redaktion'), false)
-    await page.getByRole('button', { name: 'Suchen' }).click()
+    assert.equal(await page.locator('iframe, header select').count(), 0)
+    await page.getByRole('link', { name: 'Design-Systeme öffnen' }).click()
+    await page.waitForURL(new URL('#systeme', base).href)
+    await page.locator('#systeme').getByRole('link', { name: 'shadcn' }).click()
+    await docs.locator('[data-page="shadcn-uebersicht"]').waitFor()
+    assert.equal(await page.locator('header select').count(), 0)
+    await brand.click()
+    await more.click()
+    await menu.getByRole('menuitem', { name: 'Suchen' }).click()
     const dialog = page.getByRole('dialog')
     await dialog.getByRole('searchbox').fill('Wie bestätige ich das Löschen?')
     const hit = dialog.locator('.hits a').first()
@@ -157,16 +165,23 @@ try {
     assert(await article.evaluate((el) => el.scrollWidth <= el.clientWidth + 1))
     await open('handbuch/studio/')
     await article.getByRole('heading', { name: 'Änderungen in Arve Studio prüfen' }).waitFor()
-    if (withLegacy) {
-      await open('#mcp')
-      await page.locator('#mcp').waitFor()
-      await open('handbuch/statischer-mcp/')
+    await open('#mcp')
+    await page.locator('#mcp').waitFor()
+    await page.waitForFunction(
+      () => Math.abs(document.querySelector('#mcp').getBoundingClientRect().top - 30) < 2,
+    )
+    assert.equal(new URL(page.url()).pathname, base.pathname)
+    assert.equal(await page.evaluate(() => document.documentElement.scrollWidth), 320)
+    if (withLegacy || live) {
+      await page.getByRole('link', { name: 'MCP für statische Websites einrichten' }).click()
+      await page.waitForURL(new URL('handbuch/statischer-mcp/', base).href)
       await page.locator('h1').first().waitFor()
       const pointer = await page.evaluate(
         async (link) => (await fetch(link)).json(),
         new URL('arve-data/current.json', base).href,
       )
-      assert.deepEqual(pointer, data('arve-data/current.json'))
+      assert.equal(pointer.format, 'arve-static-mcp/v1')
+      if (withLegacy) assert.deepEqual(pointer, data('arve-data/current.json'))
     }
     console.log(
       live ? 'Online' : 'Lokal',

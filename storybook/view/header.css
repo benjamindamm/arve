@@ -60,10 +60,10 @@ header .more {
   outline: none;
 }
 .more-menu {
-  width: min(246px, calc(100vw - 16px));
+  width: min(272px, calc(100vw - 16px));
   max-height: var(--available-height);
   overflow: auto;
-  padding: 5px;
+  padding: 7px;
   background: white;
   color: #1d2927;
   border: 1px solid var(--line);
@@ -118,22 +118,14 @@ header .more {
     display: inline;
   }
   header .brand {
-    font-size: 19px;
-    gap: 3px;
-    max-width: 32vw;
+    font-size: 20px;
+    gap: 5px;
+    max-width: 48vw;
   }
   .brand img {
-    height: 25px;
+    height: 26px;
   }
   .brand:has(.brand-name) img {
     max-width: 26px;
-  }
-}
-@media (max-width: 350px) {
-  header .brand {
-    font-size: 18px;
-  }
-  .brand img {
-    height: 22px;
   }
 }

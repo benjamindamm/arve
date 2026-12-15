@@ -1,6 +1,6 @@
 # Arve auf GitHub Pages
 
-Die [öffentliche Website](https://benjamindamm.github.io/arve/) öffnet das Arve-Portal auf Basis von Storybook. Du kannst die shadcn-Dokumentation und das Arve-Handbuch durchsuchen, zu einzelnen Abschnitten springen und die Beispiele in Storybook ausprobieren. **⋯ → In Storybook öffnen** zeigt die aktuelle Systemseite in der nativen Oberfläche.
+Die [öffentliche Website](https://benjamindamm.github.io/arve/) öffnet die Arve-Startseite. Über **Design-Systeme öffnen** gelangst du ins Handbuch auf Basis von Storybook. **⋯ → Suchen** durchsucht alle veröffentlichten Handbücher. Du kannst die shadcn-Dokumentation und das Arve-Handbuch durchsuchen, zu einzelnen Abschnitten springen und die Beispiele in Storybook ausprobieren. **⋯ → In Storybook öffnen** zeigt die aktuelle Systemseite in der nativen Oberfläche.
 
 GitHub Pages liefert ausschliesslich Dateien aus. Die [Studio-Anleitung](../arve-handbuch/studio.md) ist öffentlich. Zum Bearbeiten, Vergleichen und Freigeben braucht das Team eine eigene [Studio-Installation](../../storybook/studio/README.md). Der öffentliche Build enthält keinen Studio-Dienst, keine Redaktion und keinen schreibenden API-Zugang.
 
@@ -8,7 +8,7 @@ GitHub Pages liefert ausschliesslich Dateien aus. Die [Studio-Anleitung](../arve
 
 | Teil der Website | Quelle | Einstieg relativ zur Website |
 | --- | --- | --- |
-| Portal und Produkthandbuch | [Markdown-Anleitungen](../arve-handbuch/) | `./` und `?path=/handbuch` |
+| Startseite, Portal und Produkthandbuch | [Startseite](../../storybook/portal/Home.jsx) und [Markdown-Anleitungen](../arve-handbuch/) | `./` und `?path=/handbuch` |
 | Nativer Storybook-Host mit Composition | [Host](../../storybook/host/) | `storybook/` |
 | shadcn mit 116 Docs und 144 Stories | [Markdown und YAML](../../storybook/systems/shadcn/content/) und Beispielpakete | `bibliotheken/shadcn/` |
 | Bisherige HTML-Seiten, Downloads und statisches MCP | [Veröffentlichter Snapshot](../../scripts/content/handbook-snapshot.json) mit 119 shadcn-Seiten einschliesslich drei Weiterleitungen | `klassisch.html`, `systems/shadcn/` und `arve-data/current.json` |
@@ -58,7 +58,7 @@ Der erste Build legt den bisherigen Export unter `.runtime/static-site/out/` ab.
 ### Bestehende Adressen
 
 - Ein [Direktlink zu Button](https://benjamindamm.github.io/arve/systems/shadcn/components/button/#keyboard) öffnet die passende Dokumentation und fokussiert den Abschnitt „Tastatur“. Die 136 Systempfade einschliesslich Aliasen und 33 Handbuchpfade erhalten ein Ziel im Portal.
-- Bei bisherigen HTML-Seiten mit Filtern oder unbekannten Sprungzielen bleibt die vorhandene Darstellung erreichbar. Für Leser ohne JavaScript bleibt deren HTML erhalten. Frühere Startseitenanker wie [`#mcp`](https://benjamindamm.github.io/arve/#mcp) führen zur [bisherigen Startseite](https://benjamindamm.github.io/arve/klassisch.html).
+- Bei bisherigen HTML-Seiten mit Filtern oder unbekannten Sprungzielen bleibt die vorhandene Darstellung erreichbar. Für Leser ohne JavaScript bleibt deren HTML erhalten. Die Sprungziele [Arbeitswege](https://benjamindamm.github.io/arve/#workflows), [Mit KI arbeiten](https://benjamindamm.github.io/arve/#mcp) und [Systeme](https://benjamindamm.github.io/arve/#systeme) liegen direkt auf der neuen Startseite. Die [bisherige Startseite](https://benjamindamm.github.io/arve/klassisch.html) bleibt separat erreichbar.
 - Vorhandene Contract-Dateien, Medien und Fachseiten ohne Entsprechung im Portal behalten ihre Adressen. Die entfernte Bootstrap-Referenz entfällt auch im MCP-Bestand.
 - Das [MCP-Manifest](https://benjamindamm.github.io/arve/arve-data/current.json) verweist auf die aktuelle Ausgabe. Nach einem Wechsel den Agenten neu verbinden, falls er noch Dateien aus einer früheren Ausgabe anfordert. Die Website stellt keinen `/mcp`-Server bereit.
 
