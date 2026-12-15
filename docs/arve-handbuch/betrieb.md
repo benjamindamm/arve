@@ -9,7 +9,7 @@ keywords: Composition Git Monorepo Installation Build GitHub Pages statisch Lese
 
 ## Auf GitHub Pages lesen
 
-Im [öffentlichen Arve](https://benjamindamm.github.io/arve/) kannst du nach Regeln suchen, Beispiele bedienen und die aktuelle Seite in Storybook öffnen. Wenn du dort einen Wert unter **Controls** änderst, siehst du die Wirkung in deiner Vorschau. Die Änderung bleibt lokal.
+Im [öffentlichen Arve](https://benjamindamm.github.io/arve/) kannst du nach Regeln suchen, Beispiele bedienen und die aktuelle Seite in Storybook öffnen. Die shadcn-Beispiele bedienst du direkt in der Vorschau. Welche Eigenschaften du zusätzlich unter **Controls** ändern kannst, legt das Team pro Story fest. [So prüfst du ein Beispiel](beispiele.md).
 
 Das Team pflegt die Systemseiten als Markdown und die Beispieleinstellungen als YAML. Für die Redaktion startet es [Arve Studio](studio.md) separat. Die öffentliche Website erhält den neuen Stand mit dem nächsten erfolgreichen Build und der anschliessenden Auslieferung. Private Entwürfe und Gespräche bleiben in Studio.
 

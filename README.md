@@ -28,7 +28,7 @@ Die [shadcn-Referenz](storybook/systems/shadcn/content/index.md) umfasst fünf K
 
 Der optionale Editor ermöglicht Textkorrekturen und das Hinzufügen von Bildern. Studio arbeitet direkt mit Dateien oder über einen Git-Adapter. Die Redaktion kann im Browser entscheiden, welche Änderungen zusammengehören. Git-Befehle führt der Dienst im Hintergrund aus.
 
-Die [öffentliche Website](https://benjamindamm.github.io/arve/) ist eine **Leseansicht**. Suche, Stories und Controls funktionieren dort. Entwürfe bearbeiten und freigeben kannst du in einer eigenen Studio-Installation. [Statische Ausgabe bauen und prüfen](docs/deployment/github-pages.md)
+Die [öffentliche Website](https://benjamindamm.github.io/arve/) ist eine **Leseansicht** mit interaktiven Beispielen. Probiere in der [Button-Story](https://benjamindamm.github.io/arve/?path=/story/shadcn_komponenten-button--aufgabe) **PDF vorbereiten** aus. Die Vorschau zeigt dir, wie sich die Aktion während des Wartens verhält. Es wird keine Datei verschickt. Entwürfe bearbeitest du in einer eigenen Studio-Installation. [Statische Ausgabe bauen und prüfen](docs/deployment/github-pages.md)
 
 ## Studio ausprobieren
 

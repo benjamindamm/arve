@@ -123,10 +123,14 @@ try {
       .getByRole('link', { name: /Story öffnen/ })
       .first()
       .click()
-    await docs.getByRole('button', { name: 'PDF vorbereiten' }).waitFor()
-    await manager.getByText('Controls', { exact: true }).first().waitFor()
+    const prepare = docs.getByRole('button', { name: 'PDF vorbereiten' })
+    await prepare.click()
+    await docs.getByRole('button', { name: 'PDF wird erstellt' }).waitFor()
+    await docs.getByText(/Vorschau bereit/).waitFor()
+    await manager.getByText('Controls', { exact: true }).first().click()
+    await manager.getByText('Actions', { exact: true }).first().click()
     await page.reload()
-    await docs.getByRole('button', { name: 'PDF vorbereiten' }).waitFor()
+    await prepare.waitFor()
     await page.setViewportSize({ width: 320, height: 780 })
     await page.locator('.help').click()
     const article = page.getByRole('article')
@@ -152,7 +156,7 @@ try {
       live ? 'Online' : 'Lokal',
       base.href,
       entries.length,
-      'Direktlinks, Suche, Sprungziel, Composition, Story, Controls und Studio-Anleitung bei 320 px OK',
+      'Direktlinks, Suche, Sprungziel, Composition, Button-Aktion, Add-on-Panels und Studio-Anleitung bei 320 px OK',
     )
   } finally {
     if (problems.size) console.error([...problems].slice(0, 12))
