@@ -22,7 +22,12 @@ function stop() {
 }
 for (const signal of ['SIGINT', 'SIGTERM']) process.once(signal, stop)
 function start(name) {
-  const child = spawn('npm', ['run', 'dev:' + name], { stdio: 'inherit', detached: true })
+  const child = spawn('npm', ['run', 'dev:' + name], {
+    stdio: 'inherit',
+    detached: true,
+    // Vite's portal build sets NODE_ENV to production, which selects the static preview refs.
+    env: { ...process.env, NODE_ENV: 'development' },
+  })
   children.push(child)
   child.once('exit', (code) => {
     if (code && !stopping) process.exitCode = code

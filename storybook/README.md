@@ -24,7 +24,7 @@ Die lokale Installation verwendet [das eigene Lockfile](package-lock.json). Stor
 
 | Aufgabe | Befehl unter `storybook/` | Ergebnis |
 |---|---|---|
-| Mit Arve entwickeln | `npm run dev:arve` | [Portal](http://127.0.0.1:6006/arve/index.html) und [nativer Manager](http://127.0.0.1:6006/) |
+| Mit Arve entwickeln | `npm run dev:arve` | [Portal](http://127.0.0.1:6006/arve/index.html), [nativer Manager](http://127.0.0.1:6006/) und [Bibliothek](http://127.0.0.1:6007/) |
 | Lokale Ausgabe bauen | `npm run build:arve` | `dist/portal` mit dem Einstieg `arve/index.html` und `dist/shadcn` |
 | Bauen und lokal ansehen | `npm run preview:arve` | [Portal](http://127.0.0.1:6206/handbuch/arve/) und [Arve-Handbuch](http://127.0.0.1:6206/handbuch/arve/?path=/handbuch) |
 | Vorhandene Ausgabe starten | `node scripts/portal.mjs serve` | Lokale Server auf 6206 und 6207 |
