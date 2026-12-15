@@ -29,7 +29,7 @@ Der folgende Ausschnitt zeigt eine fiktive Story. Der Titel gliedert die Navigat
 }
 ```
 
-Zwei Bibliotheken können dieselbe Story-ID verwenden. Öffne das Beispiel in beiden Systemen. Kontrolliere Systemname, Inhalt und Adresse. Lade den Direktlink neu und öffne danach die native Ansicht über **Storybook**.
+Zwei Bibliotheken können dieselbe Story-ID verwenden. Öffne das Beispiel in beiden Systemen. Kontrolliere Systemname, Inhalt und Adresse. Lade den Direktlink neu und öffne danach die native Ansicht über **⋯ → In Storybook öffnen**.
 
 ## Was liest ein Agent?
 

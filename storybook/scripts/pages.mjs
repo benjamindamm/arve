@@ -138,6 +138,7 @@ function addLegacy() {
 async function buildPages() {
   const url = pagesURL()
   for (const key of [
+    'ARVE_BRAND_FILE',
     'ARVE_CONTENT',
     'ARVE_LIBRARY',
     'ARVE_STUDIO_ORIGIN',

@@ -12,7 +12,7 @@ Arve verbindet die Regeln eines Design-Systems mit den Komponenten, die dein Tea
 
 ## Was Arve zu Storybook beiträgt
 
-[Storybook](storybook/README.md) liefert Docs, interaktive Stories und Werkzeuge wie Controls und Actions. Über **Composition** lassen sich mehrere eigenständige Storybooks in einem Portal dokumentieren. Mit **Storybook** öffnest du die aktuelle Seite in der nativen Oberfläche. Jedes System lässt sich auch ohne das Arve-Portal betreiben.
+[Storybook](storybook/README.md) liefert Docs, interaktive Stories und Werkzeuge wie Controls und Actions. Über **Composition** lassen sich mehrere eigenständige Storybooks in einem Portal dokumentieren. Öffne das Menü mit den drei Punkten und wähle **In Storybook öffnen**, um die aktuelle Seite mit der nativen Navigation zu sehen. Jedes System lässt sich auch ohne das Arve-Portal betreiben.
 
 Das [Arve-Portal](docs/arve-storybook-portal.md) ordnet die Seiten nach Aufgaben und durchsucht auch einzelne Abschnitte. Probiere in der [Live-Demo](https://benjamindamm.github.io/arve/) die Frage „Wie bestätige ich das Löschen?“ aus. Der erste Treffer führt direkt zum passenden Beispiel im Alert Dialog.
 
@@ -54,11 +54,13 @@ cd storybook
 ARVE_STUDIO_ORIGIN=http://127.0.0.1:6406 npm run preview:arve
 ```
 
-Öffne [Button im Portal](http://127.0.0.1:6206/handbuch/arve/?path=/docs/shadcn_komponenten-button--handbuch). **Änderungen prüfen** führt zur passenden Seite in Studio. **Zum Handbuch** bringt dich zur Leseansicht zurück. [Das Produkthandbuch](http://127.0.0.1:6206/handbuch/arve/?path=/handbuch) erklärt die Bedienung.
+Öffne [Button im Portal](http://127.0.0.1:6206/handbuch/arve/?path=/docs/shadcn_komponenten-button--handbuch). Wähle oben rechts **⋯ → Änderungen prüfen** für die passende Seite in Studio. **Zum Handbuch** bringt dich zur Leseansicht zurück. [Das Produkthandbuch](http://127.0.0.1:6206/handbuch/arve/?path=/handbuch) erklärt die Bedienung.
 
 Für das Portal allein genügt `npm run preview:arve` ohne Studio-Adresse. Für [Storybook ohne Arve-Oberfläche](http://127.0.0.1:6006/) starte `npm run dev` unter `storybook/`. Die [Übersicht der Betriebsarten](storybook/README.md) beschreibt Entwicklung, statische Builds und Composition.
 
 ## Im eigenen Projekt arbeiten
+
+Mit einer [gemeinsamen Konfigurationsdatei](storybook/README.md#firmenlogo-und-schriftzug-ersetzen) kannst du in Portal und Studio das Firmenlogo, den Schriftzug, die mobile Kurzform und das Browser-Icon ersetzen. Bei einer fertigen Wortbildmarke kannst du den zusätzlichen Text ausblenden.
 
 - **Dateien** ermöglichen den Einstieg ohne Git, Datenbank oder MCP. Studio hält Ausgangsstand, externe Arbeitskopie und Prüfergebnis getrennt. Ein verwaltetes Ziel kann zusammengehörige Dateien gemeinsam übernehmen.
 - **Git** ergänzt die gemeinsame Arbeit auf einem Branch, Verlauf und selektive Wiederherstellung. Studio bedient Git serverseitig. Bei konkurrierenden Änderungen entscheidet die Redaktion im Vergleich. Anbieterprüfung und Auslieferung sind getrennt konfigurierbar.

@@ -1,5 +1,6 @@
 import { createContext, useContext, useEffect, useState } from 'react'
-import { ClipboardCheck, X } from 'lucide-react'
+import { Menu } from '@base-ui/react/menu'
+import { ClipboardCheck, EyeOff } from 'lucide-react'
 import { Status, label } from '../view/Editorial'
 
 export const Editorial = createContext(null)
@@ -55,6 +56,11 @@ export function useEditorial(system) {
     },
   }
 }
+export function ReviewIndicator({ item, review }) {
+  const status = review.rows?.[item.ref]?.[item.id]?.status
+  return status && <Status status={status} />
+}
+
 export function StudioLink({ item, section, review }) {
   if (!__STUDIO__ || item.viewMode !== 'docs') return null
   const row = review.rows?.[item.ref]?.[item.id]
@@ -66,27 +72,20 @@ export function StudioLink({ item, section, review }) {
   if (section) url.searchParams.set('section', section)
   const status = row?.status && label[row.status]
   return (
-    <div className="studio-link">
-      <a
-        className="check"
-        href={url.href}
-        referrerPolicy="no-referrer"
-        aria-label="Änderungen prüfen"
-        title="Änderungen prüfen"
-      >
+    <>
+      <Menu.Separator />
+      <Menu.LinkItem closeOnClick href={url.href} referrerPolicy="no-referrer">
         <ClipboardCheck />
-        <span>Änderungen prüfen</span>
-      </a>
+        Änderungen prüfen
+      </Menu.LinkItem>
       {status && (
-        <button
-          title={'Redaktionsstatus des Originals · ' + status + ' · Anzeige ausschalten'}
-          aria-label={'Redaktionsstatus des Originals · ' + status + ' · Anzeige ausschalten'}
-          onClick={review.disable}
-        >
-          <Status status={row.status} />
-          <X />
-        </button>
+        <Menu.Item onClick={review.disable}>
+          <EyeOff />
+          <span>
+            Redaktionsstatus ausblenden<small>Original · {status}</small>
+          </span>
+        </Menu.Item>
       )}
-    </div>
+    </>
   )
 }

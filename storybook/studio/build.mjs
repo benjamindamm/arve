@@ -2,6 +2,7 @@ import { build } from 'vite'
 import { join, relative } from 'node:path'
 import { readFileSync, statSync } from 'node:fs'
 import { root, repo } from '../scripts/paths.mjs'
+import { branding } from '../scripts/branding.mjs'
 import { digest, hash } from './server/files.mjs'
 
 const editor = !process.argv.includes('--no-editor')
@@ -28,7 +29,7 @@ const renderer = {
 }
 await build({
   root: base,
-  plugins: [renderer],
+  plugins: [branding(), renderer],
   publicDir: false,
   css: { postcss: { plugins: [] } },
   resolve: {

@@ -66,22 +66,16 @@ svg {
 }
 header {
   height: 60px;
-  padding: 0 18px 0 12px;
+  padding: 0 14px 0 12px;
   border-bottom: 1px solid var(--line);
   gap: 13px;
 }
-.brand {
-  font-size: 21px;
-  letter-spacing: -0.8px;
-  gap: 7px;
-}
-.brand img {
-  color: var(--accent);
-  width: 27px;
-  height: 27px;
-}
 #toggle {
-  padding: 10px;
+  flex: none;
+  justify-content: center;
+  padding: 0;
+  width: 44px;
+  height: 44px;
 }
 #toggle svg {
   width: 19px;
@@ -123,11 +117,6 @@ kbd {
   border-radius: 5px;
   padding: 1px 6px;
 }
-.native {
-  font-size: 13px;
-  font-weight: 550;
-  gap: 5px;
-}
 main {
   display: flex;
   height: calc(100dvh - 60px);
@@ -146,10 +135,14 @@ header label {
   border: 1px solid #dce2df;
   box-shadow: 0 1px 2px #15372c08;
   border-radius: 10px;
-  margin: 0 3px;
+  min-width: 94px;
+  max-width: min(25vw, 320px);
 }
 header select {
   appearance: none;
+  min-width: 0;
+  min-height: 38px;
+  text-overflow: ellipsis;
   padding: 8px 32px 8px 12px;
   width: 100%;
   font-weight: 600;
@@ -285,6 +278,7 @@ p {
     z-index: 2;
     inset: 60px auto 0 0;
     width: min(320px, 90vw);
+    padding: 22px;
   }
   .shade {
     display: block;
@@ -306,11 +300,26 @@ p {
   kbd {
     display: none;
   }
+  header label {
+    margin-left: 5px;
+    max-width: 40vw;
+  }
+  header select {
+    min-height: 42px;
+  }
   .search {
-    min-width: 0;
-    padding: 12px;
+    flex: none;
+    min-width: 44px;
+    height: 44px;
+    justify-content: center;
+    padding: 0;
+    color: inherit;
     background: none;
     border: none;
+  }
+  .search svg {
+    width: 20px;
+    height: 20px;
   }
   nav button,
   nav a {
@@ -356,37 +365,6 @@ aside nav a:has(svg:not(.back)) {
   margin-left: 14px;
   font-size: 13px;
 }
-.brand {
-  gap: 4px;
-  padding: 4px;
-  font-weight: 750;
-  font-size: 24px;
-}
-@media (max-width: 800px) {
-  aside {
-    padding: 22px;
-  }
-  header label {
-    min-width: 0;
-  }
-  header select {
-    max-width: 30vw;
-  }
-  .brand {
-    font-size: 19px;
-  }
-  .brand img {
-    width: 21px;
-  }
-  .native {
-    font-size: 0;
-    gap: 0;
-  }
-  .native svg {
-    width: 19px;
-    height: 19px;
-  }
-}
 .summary {
   margin-top: 4px;
   line-height: 1.45;
@@ -395,42 +373,29 @@ aside nav a:has(svg:not(.back)) {
 .field input::-webkit-search-cancel-button {
   display: none;
 }
-.help {
-  font-size: 13px;
-  white-space: nowrap;
-  font-weight: 550;
-}
-.help[aria-current] {
-  color: var(--accent);
-  background: var(--wash);
-}
-@media (max-width: 1150px) {
-  .help span {
-    display: none;
-  }
-}
 @media (max-width: 420px) {
   header {
-    gap: 0;
-    padding-inline: 2px;
-  }
-  header button,
-  header a {
-    padding-inline: 7px;
-  }
-  header label {
-    flex: 1;
-    min-width: 0;
+    gap: 2px;
+    padding-inline: 4px;
   }
   header select {
-    padding-inline: 7px 22px;
-    max-width: 100%;
+    padding-inline: 8px 25px;
+  }
+  header .brand {
+    flex: none;
+    max-width: min(32vw, calc(100vw - 247px));
   }
   header label svg:last-child {
-    right: 4px;
+    right: 5px;
   }
-  .brand img {
-    display: none;
+}
+@media (max-width: 350px) {
+  header {
+    gap: 0;
+    padding-inline: 3px;
+  }
+  header .brand {
+    max-width: calc(100vw - 238px);
   }
 }
 .manual {
@@ -590,66 +555,37 @@ aside nav a:has(svg:not(.back)) {
 .hits span.dot {
   flex: none;
 }
-.studio-link {
-  display: flex;
-  align-items: center;
-  gap: 3px;
-  white-space: nowrap;
-  color: var(--accent);
-  font-size: 13px;
-}
-.studio-link:empty {
-  display: none;
-}
-.studio-link button {
-  gap: 4px;
-  padding: 6px;
-}
-.studio-link a {
-  background: var(--wash);
-  font-weight: 550;
-}
-.studio-link a:hover {
-  background: #d9e9e2;
-}
-.studio-link .status {
+.more .status {
   display: flex;
   align-items: center;
   gap: 5px;
   padding: 4px 8px;
   border-radius: 8px;
-}
-@media (max-width: 1150px) {
-  .studio-link a span {
-    display: none;
-  }
+  font-size: 13px;
+  white-space: nowrap;
 }
 @media (max-width: 960px) {
-  .studio-link .status {
-    font-size: 0;
+  .more .status {
+    position: absolute;
+    top: 6px;
+    right: 5px;
+    width: 9px;
+    height: 9px;
     padding: 0;
-    gap: 0;
+    font-size: 0;
+    background: var(--tone);
+    border: 1px solid white;
+  }
+  .more .status svg {
+    display: none;
   }
 }
 @media (max-width: 560px) {
-  .studio-link .status {
-    display: none;
-  }
-  .studio-link a,
-  .studio-link button {
-    padding: 7px;
-  }
   .search-filters {
     padding: 8px 8px 0;
     gap: 4px;
   }
   .search-filters select {
     padding-inline: 4px;
-  }
-}
-@media (max-width: 365px) {
-  header:has(.studio-link a) .brand {
-    font-size: 0;
-    gap: 0;
   }
 }

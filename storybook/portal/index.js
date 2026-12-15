@@ -121,10 +121,11 @@ export function quickLinks(system, selected) {
   ]
 }
 
-export function manualEntries(pages) {
+export function manualEntries(pages, guide = pages[0].title) {
   const byFile = new Map(pages.map((page) => [page.file, page]))
   return pages.map((page) => {
-    const parts = [page.title]
+    const title = page.parentFile ? page.title : guide
+    const parts = [title]
     let parent = byFile.get(page.parentFile)
     while (parent?.parentFile) {
       parts.unshift(parent.title)
@@ -133,12 +134,13 @@ export function manualEntries(pages) {
     const text = page.body.replace(/\]\([^)]+\)/g, ']').replace(/```arve-demo[\s\S]*?```/g, '')
     return {
       ...page,
-      label: page.title,
-      system: 'Arve-Handbuch',
+      title,
+      label: title,
+      system: guide,
       parts,
       viewMode: 'manual',
-      name: normalize(page.title),
-      trail: normalize(['Arve-Handbuch', ...parts].join(' ')),
+      name: normalize(title),
+      trail: normalize([guide, ...parts].join(' ')),
       terms: normalize([page.summary, page.keywords, text].join(' ')),
     }
   })

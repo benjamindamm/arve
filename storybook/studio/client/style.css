@@ -290,34 +290,33 @@ small {
     display: none;
   }
 }
-.brand {
-  padding-inline: 4px;
-  gap: 5px;
-  font-size: 20px;
-  letter-spacing: -0.7px;
-  font-weight: 650;
-}
-.brand img {
-  width: 26px;
-  height: 26px;
-}
-.brand span {
-  font-weight: 400;
-  color: #62726c;
-}
 .avatar {
+  display: grid;
+  flex: none;
+  place-items: center;
   background: #e4ede9;
   color: var(--accent);
   border-radius: 50%;
-  height: 32px;
-  width: 32px;
-  min-height: 32px;
-  font-size: 13px;
-  margin-left: 6px;
+  width: 28px;
+  height: 28px;
+  margin-left: -5px;
+  margin-right: -5px;
+  font-size: 12px;
   font-weight: 600;
 }
+.top .brand {
+  font-size: 20px;
+  max-width: min(32vw, 350px);
+}
 .project {
+  min-width: 0;
+  max-width: 26vw;
   font-weight: 600;
+}
+.project span {
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  overflow: hidden;
 }
 .project svg:last-child {
   transform: rotate(90deg);
@@ -1020,6 +1019,13 @@ dialog.wide {
 .loading {
   height: 100dvh;
 }
+.login img {
+  object-fit: contain;
+  object-position: left;
+  max-width: 100%;
+  height: 42px;
+  align-self: flex-start;
+}
 .login form {
   width: min(390px, 92vw);
   padding: 20px;
@@ -1151,11 +1157,6 @@ dialog.wide {
   .decision-buttons button {
     padding-inline: 6px;
   }
-  .project {
-    min-width: 0;
-    max-width: 26vw;
-    overflow: hidden;
-  }
   .dashboard-inner {
     padding: 28px 18px;
   }
@@ -1167,17 +1168,9 @@ dialog.wide {
   .top {
     gap: 1px;
   }
-  .brand {
-    font-size: 17px;
-  }
-  .brand img {
-    width: 21px;
-  }
-  .avatar {
-    margin: 0;
-    width: 28px;
-    height: 28px;
-    min-height: 28px;
+  .top .brand {
+    font-size: 18px;
+    max-width: min(50vw, calc(100vw - 205px));
   }
   .project,
   .on-desktop,
@@ -1362,10 +1355,12 @@ dialog.wide {
     justify-content: center;
   }
 }
-@media (max-width: 390px) {
-  .brand span {
+@media (max-width: 360px) {
+  .brand-studio {
     display: none;
   }
+}
+@media (max-width: 390px) {
   .decision-buttons :is(.outline, .accept) svg {
     display: none;
   }
@@ -1504,10 +1499,6 @@ dialog.wide {
   .tools .switch button {
     min-height: 36px;
   }
-  .avatar {
-    width: 33px;
-    height: 33px;
-  }
   .toolbar {
     flex-wrap: wrap;
     justify-content: flex-start;
@@ -1518,8 +1509,11 @@ dialog.wide {
     min-width: 29px;
   }
   .top .icon,
-  .top .top-search {
-    min-height: 38px;
+  .top .top-search,
+  .top .handbook-return {
+    justify-content: center;
+    min-width: 44px;
+    min-height: 44px;
   }
 }
 @media (pointer: coarse) {

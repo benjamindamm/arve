@@ -1,5 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react'
 import { createRoot } from 'react-dom/client'
+import { Menu } from '@base-ui/react/menu'
 import {
   PanelLeft,
   ChevronRight,
@@ -13,7 +14,7 @@ import {
   Check,
   LogOut,
 } from 'lucide-react'
-import mark from '../../../public/arve-mark.svg'
+import { Brand, brand, HeaderMenu, studioName } from '../../view/Header'
 import { api, op, IconButton, Dialog, Notice, roles, statusFor } from './shared'
 import { Workspace } from './Workspace'
 import { Dashboard, NewDraft, SystemForm, Finder } from './Dashboard'
@@ -29,8 +30,8 @@ function Login({ connect, error }) {
           connect(token)
         }}
       >
-        <img width={42} src={mark} alt="" />
-        <h1>Arve Studio</h1>
+        {brand.logo && <img src={brand.logo} alt="" />}
+        <h1 aria-label={studioName}>{brand.showName ? studioName : 'Studio'}</h1>
         <label>
           Zugangsschlüssel
           <input
@@ -77,7 +78,7 @@ function App() {
     timer.current = setTimeout(() => notify(''), 2800)
   }
   const lose = () => {
-    document.title = 'Arve Studio'
+    document.title = studioName
     request.current++
     retry.current = null
     clearTimeout(timer.current)
@@ -178,7 +179,7 @@ function App() {
   }, [])
   useEffect(() => {
     if (!view) return
-    document.title = view.selected.title + ' · ' + view.draft.title + ' · Arve Studio'
+    document.title = view.selected.title + ' · ' + view.draft.title + ' · ' + studioName
     let ended = false
     let checking = false
     async function poll() {
@@ -266,7 +267,7 @@ function App() {
       setError('')
       close()
       history.replaceState({}, '', '/?list&system=' + encodeURIComponent(key))
-      document.title = 'Entwürfe · Arve Studio'
+      document.title = 'Entwürfe · ' + studioName
     } catch (e) {
       fail(e)
     }
@@ -376,14 +377,11 @@ function App() {
             <PanelLeft />
           </IconButton>
         )}
-        <button className="brand" onClick={() => list()} title="Alle Entwürfe">
-          <img src={mark} alt="" />
-          Arve <span>Studio</span>
-        </button>
+        <Brand studio onClick={() => list()} />
         <span className="sep" />
         <button className="project" onClick={() => setModal('systems')}>
           <Layers />
-          {sys?.title ?? 'Systeme'}
+          <span>{sys?.title ?? 'Systeme'}</span>
           <ChevronRight />
         </button>
         {view && (
@@ -408,28 +406,42 @@ function App() {
           <span>Suchen </span>
           <kbd>{shortcut}</kbd>
         </button>
-        <IconButton title="Aktualisieren" onClick={refresh} disabled={busy}>
-          <RefreshCw className={busy ? 'spin' : ''} />
-        </IconButton>
         {portal && (
-          <a className="handbook-return" title="Zum Arve-Handbuch" referrerPolicy="no-referrer" href={portal}>
+          <a
+            className="handbook-return"
+            aria-label="Zum Handbuch"
+            title="Zum Handbuch"
+            referrerPolicy="no-referrer"
+            href={portal}
+          >
             <BookOpen />
             <span>Zum Handbuch</span>
           </a>
         )}
-        <button
-          className="avatar"
-          aria-label="Profil und Zugänge"
-          title={user.name}
-          onClick={() => setModal('profile')}
-        >
-          {user.name
-            .split(' ')
-            .map((w) => w[0])
-            .join('')
-            .slice(0, 2)
-            .toUpperCase()}
-        </button>
+        <HeaderMenu dialog={modal} onOpen={() => small.matches && showNav(false)}>
+          <Menu.Item onClick={refresh} disabled={busy}>
+            <RefreshCw className={busy ? 'spin' : ''} />
+            Aktualisieren
+          </Menu.Item>
+          <Menu.Item onClick={() => setModal('systems')}>
+            <Layers />
+            Design-Systeme
+          </Menu.Item>
+          <Menu.Separator />
+          <Menu.Item onClick={() => setModal('profile')}>
+            <span className="avatar" aria-hidden="true">
+              {user.name
+                .split(' ')
+                .map((w) => w[0])
+                .join('')
+                .slice(0, 2)
+                .toUpperCase()}
+            </span>
+            <span>
+              Profil und Zugänge<small>{user.name}</small>
+            </span>
+          </Menu.Item>
+        </HeaderMenu>
       </header>
       {error && !modal && (
         <div role="alert" className="banner bad">

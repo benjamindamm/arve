@@ -31,13 +31,13 @@ Die lokale Installation verwendet [das eigene Lockfile](package-lock.json). Stor
 | Öffentliche Leseansicht bauen und prüfen | `npm run build:pages` und `npm run check:pages` | `dist/pages/` mit Portal, Composition, Bibliothek und Direktlinks. Benötigt für den Test Playwright Chromium oder `CHROMIUM_PATH`. |
 | Composition mit zweiter Bibliothek testen | `npm run test:arve` | Temporäre Testserver auf 6306 bis 6308. Benötigt Playwright Chromium oder `CHROMIUM_PATH`. |
 
-Über **Arve-Handbuch** gelangst du zur Produktanleitung. Unter [docs/arve-handbuch](../docs/arve-handbuch/) liegt je Seite eine Markdown-Datei. Übernimm den YAML-Kopf einer Anleitung, verwende einen eindeutigen Titel und verlinke andere Kapitel mit ihrem Dateinamen. `index.md` bildet die Übersicht. Dateinamen bestimmen die Direktlinks. Änderungen am Markdown werden bei `dev:arve` neu gebaut. Lade das Portal danach neu. Fehler im Seitenkopf und ungültige Kapitelverweise stoppen den Build.
+Öffne oben rechts die drei Punkte und wähle **Arve-Handbuch** für die Produktanleitung. Unter [docs/arve-handbuch](../docs/arve-handbuch/) liegt je Seite eine Markdown-Datei. Übernimm den YAML-Kopf einer Anleitung, verwende einen eindeutigen Titel und verlinke andere Kapitel mit ihrem Dateinamen. `index.md` bildet die Übersicht. Dateinamen bestimmen die Direktlinks. Änderungen am Markdown werden bei `dev:arve` neu gebaut. Lade das Portal danach neu. Fehler im Seitenkopf und ungültige Kapitelverweise stoppen den Build.
 
 Die [Leitfäden](../docs/arve-handbuch/wissen/index.md) liegen im Unterordner `wissen/`. Das Feld `parent` verweist relativ zur aktuellen Datei auf eine Übersicht mit kleinerem `order`. Ohne Angabe ist die Handbuchwurzel das Ziel. Für Tabellen steht die Markdown-Syntax von GitHub zur Verfügung. Ein Codeblock mit der Sprache `arve-demo` und einer registrierten Kennung verbindet eine Seite mit einer lokalen Übung. Die [Migrationsübersicht](../docs/arve-handbuch-migration.md) erklärt, welche Inhalte übernommen wurden.
 
 Die [Navigation](portal/index.js) liest Seiten und Stories aus dem jeweiligen `index.json`. Der erste Eintrag dient als Einstieg, „Übersicht“ als Kapitelziel. Die Suche berücksichtigt alle erreichbaren Systeme und das lokale Handbuch. Die Vorschau ergänzt Abschnittstexte und Stichwörter aus dem shadcn-Markdown. Für weitere Referenzen ordnet `ARVE_PORTAL_CONTENT` als JSON-Objekt jeder ID einen geprüften Inhaltsordner zu. Die Suche bietet Abschnittstreffer mit Textauszug, Synonyme sowie Filter für System, Kapitel und Seitentyp.
 
-Die [Manager-Erweiterung](host/.arve/manager.js) blendet im eingebetteten Host die Sidebar aus und synchronisiert die Auswahl. **Storybook** öffnet die aktuelle Systemseite mit nativer Navigation. Die regulären Befehle `npm run dev` und `npm run build` verwenden weiterhin `host/.storybook` ohne Arve-Erweiterung. Beide Entwicklungsvarianten belegen dieselben Ports.
+Die [Manager-Erweiterung](host/.arve/manager.js) blendet im eingebetteten Host die Sidebar aus und synchronisiert die Auswahl. **⋯ → In Storybook öffnen** zeigt die aktuelle Systemseite mit nativer Navigation. Die regulären Befehle `npm run dev` und `npm run build` verwenden weiterhin `host/.storybook` ohne Arve-Erweiterung. Beide Entwicklungsvarianten belegen dieselben Ports.
 
 Die [öffentliche Demo](https://benjamindamm.github.io/arve/) verwendet einen eigenen [GitHub-Pages-Build](../docs/deployment/github-pages.md). Er bindet das mitgelieferte shadcn-Storybook unter derselben Adresse ein. Mit `--with-legacy` kommen die bestehenden HTML-Seiten und die statischen MCP-Daten aus dem separat geprüften Export hinzu. Studio bleibt eine eigene Installation.
 
@@ -51,7 +51,35 @@ Unter `storybook/` startet `npm run studio:core` eine eigenständige [lokale Pr�
 - [Anleitung für die Redaktion](../docs/arve-handbuch/studio.md) für Vergleich, Bilder und Seitenfreigaben
 - [Dateiformat](studio/format.md) und [Betrieb](studio/betrieb.md) für externe Beiträge und bestätigte Ausgaben
 
-Mit `ARVE_STUDIO_ORIGIN=http://127.0.0.1:6406 npm run preview:arve` erhält das Portal den Einstieg **Änderungen prüfen**. Ohne diese Option bleibt der Portal-Build eigenständig.
+Mit `ARVE_STUDIO_ORIGIN=http://127.0.0.1:6406 npm run preview:arve` erhält das Portal den Einstieg **⋯ → Änderungen prüfen**. Ohne diese Option bleibt der Portal-Build eigenständig.
+
+## Firmenlogo und Schriftzug ersetzen
+
+Lege eine Datei `brand.json` mit den öffentlichen Bilddateien im eigenen Projekt an. Portal und Studio können dieselbe Datei für alle dokumentierten Design-Systeme verwenden. Ohne Konfiguration erscheint Arve.
+
+```json
+{
+  "name": "Beispiel Design",
+  "shortName": "BD",
+  "logo": "zeichen.svg",
+  "favicon": "symbol.png"
+}
+```
+
+Nur `name` ist erforderlich. Er steht in der Kopfzeile, im Browsertitel und bei der Studio-Anmeldung. Auf kleinen Bildschirmen bis 800 Pixel ersetzt `shortName` den Schriftzug. Für eine Wortbildmarke mit integriertem Text setze `"showName": false` und gib das vollständige Bild als `logo` an. Der Name bleibt für den Browsertitel und für Screenreader erhalten.
+
+- Ohne `logo` erscheint nur der Schriftzug. Ohne `favicon` verwendet der Browser das Logo, sofern vorhanden.
+- Bilder liegen relativ zu `brand.json` in diesem Ordner oder darunter. SVG, PNG, WebP und JPEG werden unterstützt. Verwende nur zur Veröffentlichung freigegebene Bilder.
+- Das Menü nennt die Produkthilfe bei eigener Marke **Anleitungen**. Die Texte der Anleitungen, Systemnamen und die native Storybook-Oberfläche bleiben unverändert.
+
+Übergib beim Bauen jeweils den absoluten Pfad zur Datei. Diese Befehle laufen im Ordner `storybook/`. Ersetze den Beispielpfad durch deinen eigenen.
+
+```sh
+ARVE_BRAND_FILE=/srv/projekt/marke/brand.json npm run build:arve
+ARVE_BRAND_FILE=/srv/projekt/marke/brand.json npm run build:studio
+```
+
+Das funktioniert auch mit `preview:arve`, `dev:arve`, `build:arve:release`, `build:studio:core` und der Studio-Demo. Baue nach Änderungen beide Oberflächen neu. Die [öffentliche Arve-Demo](../docs/deployment/github-pages.md) lehnt eine gesetzte Variable `ARVE_BRAND_FILE` ab.
 
 ## Eine Seite ändern
 

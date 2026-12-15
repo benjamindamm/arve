@@ -95,6 +95,8 @@ try {
       problems.add(r.url())
   })
   const page = await ctx.newPage()
+  const more = page.getByRole('button', { name: 'Weitere Optionen' })
+  const menu = page.getByRole('menu')
   ctx.setDefaultTimeout(live ? 30000 : 15000)
   const manager = page.frameLocator('iframe[name="arve-manager"]')
   const docs = manager.frameLocator('iframe[src*="refId=shadcn"]')
@@ -102,7 +104,14 @@ try {
   try {
     await open('?redaktion=1')
     await docs.locator('[data-page="shadcn-uebersicht"]').waitFor()
-    assert.equal(await page.locator('.studio-link').count(), 0)
+    const brand = page.getByRole('button', { name: 'Arve · Startseite' })
+    assert.equal(await brand.locator('.brand-name').innerText(), 'Arve')
+    assert(
+      await brand.locator('img').evaluate(async (el) => {
+        await el.decode()
+        return el.src === document.querySelector('link[rel="icon"]').href
+      }),
+    )
     assert.equal(new URL(page.url()).searchParams.has('redaktion'), false)
     await page.getByRole('button', { name: 'Suchen' }).click()
     const dialog = page.getByRole('dialog')
@@ -115,7 +124,13 @@ try {
     await docs.locator('[data-page=shadcn-alert-dialog] #' + section + ':focus').waitFor()
     await open('systems/shadcn/components/button/#keyboard')
     await docs.locator('[data-page=shadcn-button] #keyboard:focus').waitFor()
-    const [native] = await Promise.all([page.waitForEvent('popup'), page.locator('.native').click()])
+    await more.click()
+    await menu.waitFor()
+    assert.equal(await menu.getByRole('menuitem', { name: 'Änderungen prüfen' }).count(), 0)
+    const [native] = await Promise.all([
+      page.waitForEvent('popup'),
+      menu.getByRole('menuitem', { name: 'In Storybook öffnen' }).click(),
+    ])
     await native.locator('input[type=search]').waitFor()
     await native.frameLocator('iframe[src*="refId=shadcn"]').locator('[data-page=shadcn-button]').waitFor()
     await native.close()
@@ -132,7 +147,8 @@ try {
     await page.reload()
     await prepare.waitFor()
     await page.setViewportSize({ width: 320, height: 780 })
-    await page.locator('.help').click()
+    await more.click()
+    await menu.getByRole('menuitem', { name: 'Arve-Handbuch' }).click()
     const article = page.getByRole('article')
     await article.getByText('Arve baut auf Storybook auf.', { exact: true }).waitFor()
     await article.getByRole('link', { name: 'Änderungen in Arve Studio prüfen' }).click()

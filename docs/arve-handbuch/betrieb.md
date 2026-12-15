@@ -4,7 +4,7 @@ summary: Starte das Portal lokal oder nutze dieselben Systemseiten direkt in Sto
 pageScope: global
 pageType: guide
 order: 50
-keywords: Composition Git Monorepo Installation Build GitHub Pages statisch Leseansicht
+keywords: Composition Git Monorepo Installation Build GitHub Pages statisch Leseansicht Firmenlogo Schriftzug White Label
 ---
 
 ## Auf GitHub Pages lesen
@@ -28,8 +28,12 @@ Wechsle im Repository in den Ordner `storybook/`. Installiere die Abhängigkeite
 
 Beende den laufenden Prozess, bevor du zwischen den beiden Startbefehlen wechselst. Beide nutzen dieselben Ports.
 
+## Eigenes Logo verwenden
+
+Das Team kann beim Bauen von Portal und Studio über `ARVE_BRAND_FILE` dieselbe Datei mit dem Firmennamen und dem Logo angeben. Ein kurzer Schriftzug für kleine Bildschirme und ein eigenes Browser-Icon sind optional. Die [Anleitung mit Beispieldatei](https://github.com/benjamindamm/arve/blob/main/storybook/README.md#firmenlogo-und-schriftzug-ersetzen) erklärt die Einrichtung.
+
 ## Was bleibt beim Wechsel erhalten?
 
 Die Systemseiten, Stories und ihre Kennungen bleiben im Repository. Storybook Composition verbindet die konfigurierten Bibliotheken. Jede Bibliothek liefert ihren eigenen Index.
 
-Das Arve-Handbuch gehört zum Portal. Seine Markdown-Dateien bleiben im Repository, wenn du allein Storybook auslieferst. Für Links, die auch ohne das Portal funktionieren sollen, öffne die Systemseite über **Storybook** und kopiere dort die Adresse.
+Das Arve-Handbuch gehört zum Portal. Seine Markdown-Dateien bleiben im Repository, wenn du allein Storybook auslieferst. Für Links, die auch ohne das Portal funktionieren sollen, öffne die Systemseite über **⋯ → In Storybook öffnen** und kopiere dort die Adresse.

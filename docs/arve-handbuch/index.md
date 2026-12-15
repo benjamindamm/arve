@@ -11,7 +11,7 @@ keywords: Storybook Composition Arve Studio Design-Systeme GitHub Pages
 
 **Arve baut auf Storybook auf.** Dort laufen die Komponenten deines Teams. Eine Story zeigt dir einen konkreten Zustand, etwa einen Button, während eine Datei gespeichert wird. Mit Storybook Composition können mehrere Design-Systeme ihre eigenen Bibliotheken behalten.
 
-Das **Arve-Portal** verbindet diese Beispiele mit den Regeln aus dem Handbuch. Du kannst nach einer Aufgabe suchen, zum passenden Abschnitt springen und das Beispiel ausprobieren. Über **Storybook** öffnest du die aktuelle Seite mit den nativen Werkzeugen.
+Das **Arve-Portal** verbindet diese Beispiele mit den Regeln aus dem Handbuch. Du kannst nach einer Aufgabe suchen, zum passenden Abschnitt springen und das Beispiel ausprobieren. Über **⋯ → In Storybook öffnen** erreichst du die nativen Werkzeuge zur aktuellen Seite.
 
 In [Arve Studio](studio.md) vergleichst du einen Vorschlag mit dem Original, stellst das Ergebnis zusammen und gibst einzelne Seiten frei. Die öffentliche Ausgabe auf GitHub Pages ist zum Lesen und Ausprobieren da. Für eigene Änderungen brauchst du den separaten Zugang zur Redaktion deines Teams.
 

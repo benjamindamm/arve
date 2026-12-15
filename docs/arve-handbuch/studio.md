@@ -12,13 +12,13 @@ keywords: Redaktion Entwurf Vergleich Nebeneinander zusammenführen Freigabe Sta
 
 Ein Teammitglied hat eine Markdown-Datei im eigenen Editor überarbeitet. Auch ein Agent kann eine Änderung vorbereiten. In Arve Studio siehst du den Vorschlag als Handbuchseite mit Text, Bildern und Beispielen. Du kannst einzelne Änderungen auswählen, Rückfragen zuordnen und das Ergebnis vor der Freigabe ausprobieren.
 
-Für die Prüfung genügt ein Browser mit Zugang zum Studio deines Teams. Im Dateibetrieb vergleicht Studio getrennte Arbeitskopien. Ist Git angebunden, lädt Studio den gemeinsamen Stand und überträgt gespeicherte Teamänderungen. Über **Aktualisieren** holst du neuere Beiträge in den Vergleich. Die Beteiligten können zeitversetzt arbeiten.
+Für die Prüfung genügt ein Browser mit Zugang zum Studio deines Teams. Im Dateibetrieb vergleicht Studio getrennte Arbeitskopien. Ist Git angebunden, lädt Studio den gemeinsamen Stand und überträgt gespeicherte Teamänderungen. Öffne oben rechts die drei Punkte und wähle **Aktualisieren**, um neuere Beiträge in den Vergleich zu holen. Die Beteiligten können zeitversetzt arbeiten.
 
 ## Text übernehmen und Bild behalten
 
 Im Vorschlag zur Seite „Button“ ist der Hinweis zu Touchscreens klarer. Das neue Bild zeigt jedoch eine ganze Gruppe von Buttons. So stellst du beides unabhängig voneinander zusammen.
 
-1. Öffne den Entwurf in Studio. Im verbundenen Arve-Portal führt dich **Änderungen prüfen** direkt zur Seite. Auf GitHub Pages fehlt dieser Zugang. Prüfe zuerst System und Seitentitel.
+1. Öffne den Entwurf in Studio. Im verbundenen Arve-Portal führt dich **⋯ → Änderungen prüfen** direkt zur Seite. Auf GitHub Pages fehlt dieser Zugang. Prüfe zuerst System und Seitentitel.
 2. Vergleiche **Nebeneinander** das Original mit dem Entwurf. Mit den Pfeilen unter der Vorschau springst du von Änderung zu Änderung. Auf einem kleinen Bildschirm kannst du auch zwischen **Original** und **Entwurf** umschalten.
 3. Wähle beim Hinweis **Vorschlag wählen**. Unabhängige Änderungen sind bereits vorausgewählt. Kontrolliere deshalb auch die weiteren Stellen unter **Änderungen**.
 4. Öffne **Bilder**. Vergleiche das Motiv und prüfe, auf welchen Seiten es erscheint. Gehe zur Bildänderung und wähle **Original behalten**.
@@ -28,7 +28,7 @@ Im Vorschlag zur Seite „Button“ ist der Hinweis zu Touchscreens klarer. Das 
 
 Schliesse **Korrigieren** über das Kreuz am rechten Rand des Panels. Speichere vorher mit **Im Entwurf speichern**, falls du die Korrektur teilen möchtest. Mit **Ergebnis** liest du die zusammengestellte Fassung in Studio.
 
-**Zum Handbuch** in der Kopfzeile öffnet die ursprüngliche Seite im verbundenen Portal. Auf kleinen Bildschirmen zeigt die Schaltfläche ein offenes Buch. Das Portal zeigt bei aktivierter Redaktion den Status des Originals. Die Freigabe eines Entwurfs ändert diesen Stand erst bei der Übernahme.
+**Zum Handbuch** in der Kopfzeile öffnet die ursprüngliche Seite im verbundenen Portal. Auf kleinen Bildschirmen zeigt die Schaltfläche ein offenes Buch. Das Portal zeigt bei aktivierter Redaktion den Status des Originals. Über die drei Punkte kannst du den **Redaktionsstatus ausblenden**. Die Freigabe eines Entwurfs ändert diesen Stand erst bei der Übernahme.
 
 ## Zwei unterschiedliche Beschriftungen klären
 

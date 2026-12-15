@@ -2,6 +2,7 @@ import React, { useEffect, useRef, useState } from 'react'
 import Markdown from 'react-markdown'
 import remarkGfm from 'remark-gfm'
 import { createRoot } from 'react-dom/client'
+import { Menu } from '@base-ui/react/menu'
 import {
   PanelLeft,
   Search,
@@ -19,13 +20,13 @@ import {
   CornerDownLeft,
   X,
 } from 'lucide-react'
-import mark from '../../public/arve-mark.svg'
+import { Brand, brand, HeaderMenu } from '../view/Header'
 import { loadSystem, search, quickLinks, manualEntries } from './index.js'
-import { Editorial, Marker, StudioLink, useEditorial } from './editorial'
+import { Editorial, Marker, StudioLink, ReviewIndicator, useEditorial } from './editorial'
 import './style.css'
 
 const Exercise = React.lazy(() => import('./exercises.jsx'))
-const manual = manualEntries(__MANUAL__)
+const manual = manualEntries(__MANUAL__, brand.guide)
 const mobile = matchMedia('(max-width: 800px)')
 const pathUrl = (item) =>
   '?path=' +
@@ -132,7 +133,7 @@ const types = {
   guide: 'Leitfaden',
   story: 'Story',
   docs: 'Dokumentation',
-  manual: 'Arve-Handbuch',
+  manual: brand.guide,
 }
 function Finder({ system, items, go, selected, close }) {
   const dialog = useRef()
@@ -236,7 +237,7 @@ function Finder({ system, items, go, selected, close }) {
           ? hits.length + ' Treffer · Öffentliche Ausgabe'
           : system
             ? 'Kapitel im Handbuch · ' + system.title
-            : 'Arve-Handbuch'}
+            : brand.guide}
       </div>
       <div className="hits">
         {!active ? (
@@ -502,7 +503,7 @@ function App({ systems, items, initial, unavailable }) {
         (review.active ? '&redaktion=1' : '') +
         (reading ? location.hash : ''),
     )
-    document.title = reading ? selected.label + ' · Arve' : selected.label + ' · ' + system.title + ' · Arve'
+    document.title = [selected.label, system?.title, brand.name].filter(Boolean).join(' · ')
     document.querySelector('nav [aria-current]')?.scrollIntoView({ block: 'nearest' })
   }, [selected, visible, review.active, position])
   const previousPath = reading ? preference('arve.previous') : null
@@ -522,10 +523,7 @@ function App({ systems, items, initial, unavailable }) {
         >
           <PanelLeft />
         </button>
-        <button className="brand" onClick={() => go(reading ? manual[0] : system.items[0])}>
-          <img src={mark} alt="" />
-          Arve
-        </button>
+        <Brand onClick={() => go(reading ? manual[0] : system.items[0])} />
         <label>
           <select
             aria-label="Design-System"
@@ -535,7 +533,7 @@ function App({ systems, items, initial, unavailable }) {
           >
             {reading && (
               <option value="" disabled>
-                Design-System
+                System
               </option>
             )}
             {systems.map((s) => (
@@ -559,33 +557,33 @@ function App({ systems, items, initial, unavailable }) {
           <span>Suchen</span>
           <kbd>{navigator.platform.includes('Mac') ? '⌘' : 'Ctrl'} K</kbd>
         </button>
-        <StudioLink
-          item={selected}
-          section={position.path === selected.path ? position.section : null}
-          review={review}
-        />
-        <a
-          className="help"
-          href={pathUrl(manual[0])}
-          aria-label="Arve-Handbuch"
-          title="Arve-Handbuch"
-          aria-current={reading ? 'true' : undefined}
+        <HeaderMenu
+          dialog={finding}
+          onOpen={() => mobile.matches && show(false)}
+          indicator={<ReviewIndicator item={selected} review={review} />}
         >
-          <BookOpen />
-          <span>Arve-Handbuch</span>
-        </a>
-        {!reading && (
-          <a
-            className="native"
-            aria-label="In Storybook öffnen"
-            target="_blank"
-            rel="noopener"
-            href={__MANAGER__ + pathUrl(selected)}
-            title="In Storybook öffnen"
-          >
-            Storybook <ArrowUpRight />
-          </a>
-        )}
+          {reading && (previous || systems.length > 0) && (
+            <Menu.LinkItem closeOnClick href={pathUrl(previous ?? systems[0].items[0])}>
+              <ChevronRight className="back" />
+              <span>Zurück zu {previous?.system ?? systems[0].title}</span>
+            </Menu.LinkItem>
+          )}
+          <Menu.LinkItem closeOnClick href={pathUrl(manual[0])} aria-current={reading ? 'true' : undefined}>
+            <BookOpen />
+            {brand.guide}
+          </Menu.LinkItem>
+          {!reading && (
+            <Menu.LinkItem closeOnClick target="_blank" rel="noopener" href={__MANAGER__ + pathUrl(selected)}>
+              <ArrowUpRight />
+              In Storybook öffnen
+            </Menu.LinkItem>
+          )}
+          <StudioLink
+            item={selected}
+            section={position.path === selected.path ? position.section : null}
+            review={review}
+          />
+        </HeaderMenu>
       </header>
       <main>
         {visible && <button className="shade" aria-label="Navigation schliessen" onClick={toggle} />}
@@ -647,7 +645,7 @@ root.render(
     <App {...{ systems, items, initial, unavailable }} />
   ) : (
     <p>
-      Diese Seite ist nicht erreichbar. <a href={pathUrl(manual[0])}>Arve-Handbuch</a>{' '}
+      Diese Seite ist nicht erreichbar. <a href={pathUrl(manual[0])}>{brand.guide}</a>{' '}
       <a href="./index.html">Zur Übersicht</a>
       <a href={__MANAGER__}>Storybook öffnen</a>
     </p>

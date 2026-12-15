@@ -1,6 +1,6 @@
 # Arve auf GitHub Pages
 
-Die [öffentliche Website](https://benjamindamm.github.io/arve/) öffnet das Arve-Portal auf Basis von Storybook. Du kannst die shadcn-Dokumentation und das Arve-Handbuch durchsuchen, zu einzelnen Abschnitten springen und die Beispiele in Storybook ausprobieren. **Storybook** öffnet die aktuelle Systemseite in der nativen Oberfläche.
+Die [öffentliche Website](https://benjamindamm.github.io/arve/) öffnet das Arve-Portal auf Basis von Storybook. Du kannst die shadcn-Dokumentation und das Arve-Handbuch durchsuchen, zu einzelnen Abschnitten springen und die Beispiele in Storybook ausprobieren. **⋯ → In Storybook öffnen** zeigt die aktuelle Systemseite in der nativen Oberfläche.
 
 GitHub Pages liefert ausschliesslich Dateien aus. Die [Studio-Anleitung](../arve-handbuch/studio.md) ist öffentlich. Zum Bearbeiten, Vergleichen und Freigeben braucht das Team eine eigene [Studio-Installation](../../storybook/studio/README.md). Der öffentliche Build enthält keinen Studio-Dienst, keine Redaktion und keinen schreibenden API-Zugang.
 
@@ -14,6 +14,8 @@ GitHub Pages liefert ausschliesslich Dateien aus. Die [Studio-Anleitung](../arve
 | Bisherige HTML-Seiten, Downloads und statisches MCP | [Veröffentlichter Snapshot](../../scripts/content/handbook-snapshot.json) mit 119 shadcn-Seiten einschliesslich drei Weiterleitungen | `klassisch.html`, `systems/shadcn/` und `arve-data/current.json` |
 
 Das Portal liest die Markdown-Dateien. Der statische [MCP-Client](../../packages/arve-mcp/README.md) verwendet weiterhin den veröffentlichten Snapshot. Eine Markdown-Änderung aktualisiert die MCP-Daten **nicht automatisch**. Wer beide Ausgaben ändern möchte, prüft auch den Snapshot und seine Ressourcen. Der Pages-Build liest keine laufende Datenbank und exportiert keine lokalen Arbeitskopien. Ein kundeneigener Export gehört ausserhalb dieses öffentlichen Repositorys.
+
+Die öffentliche Demo verwendet das Arve-Logo und den Schriftzug Arve. Damit keine Firmenmarke in die Demo gelangt, bricht `build:pages` bei gesetztem `ARVE_BRAND_FILE` ab. Für ein eigenes Portal gibt es die [Anleitung für Firmenlogo und Schriftzug](../../storybook/README.md#firmenlogo-und-schriftzug-ersetzen).
 
 ## Portal allein bauen
 

@@ -4,7 +4,7 @@ summary: Wechsle zwischen Design-Systemen, öffne ein Kapitel oder suche nach ei
 pageScope: global
 pageType: guide
 order: 10
-keywords: Navigation Schnellzugriff Suche Tastenkürzel
+keywords: Navigation Schnellzugriff Suche Tastenkürzel Menü drei Punkte
 ---
 
 ## Im Kapitel bleiben
@@ -12,6 +12,12 @@ keywords: Navigation Schnellzugriff Suche Tastenkürzel
 Auf der Startseite findest du links die Kapitel. Öffnest du eine Seite, zeigt der Schnellzugriff die benachbarten Seiten und die Beispiele der aktuellen Seite. Der Pfeil führt zurück zur Übersicht.
 
 Über **Kapitel öffnen** erreichst du auch andere Bereiche des gewählten Systems. Mit dem Schalter links oben blendest du die Seitenleiste aus und wieder ein.
+
+## Weitere Optionen öffnen
+
+Über die drei Punkte oben rechts erreichst du **Arve-Handbuch** und **In Storybook öffnen**. In einem Portal mit Firmenlogo kann die Hilfe **Anleitungen** heissen. Bei verbundenem Studio findest du auf bearbeitbaren Seiten auch **Änderungen prüfen**.
+
+Mit der Tastatur öffnest du das Menü über die Eingabetaste. Wähle mit den Pfeiltasten einen Eintrag. Mit **Esc** kehrst du zu den drei Punkten zurück.
 
 ## Eine Aufgabe suchen
 

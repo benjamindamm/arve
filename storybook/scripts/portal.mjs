@@ -4,6 +4,7 @@ import { resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { build } from 'vite'
 import { references } from '../host/references.mjs'
+import { branding } from './branding.mjs'
 import { readHandbook } from './content.mjs'
 import { readManual } from './manual.mjs'
 import { root } from './paths.mjs'
@@ -34,6 +35,7 @@ export async function buildPortal(mode, output = resolve(root, 'dist', mode, 'ar
   }
   await build({
     root: resolve(root, 'portal'),
+    plugins: [branding()],
     resolve: {
       dedupe: [
         'react',

@@ -19,6 +19,6 @@ Soll eine Aktion während des Speicherns gesperrt sein? Öffne die Seite der Kom
 
 Unter **Controls** kannst du Eigenschaften ändern, die das Team für diese Story freigegeben hat. Ein leeres Panel bedeutet, dass die Story dort keine einstellbaren Werte anbietet. Manche Beispiele lassen sich direkt im Inhalt bedienen.
 
-Über **Storybook** oben rechts öffnest du die aktuelle Seite mit der vollständigen Storybook-Navigation. Welche Werkzeuge dort verfügbar sind, hängt von den installierten Add-ons ab.
+Öffne oben rechts das Menü mit den drei Punkten. **In Storybook öffnen** zeigt die aktuelle Seite mit der vollständigen Storybook-Navigation. Welche Werkzeuge dort verfügbar sind, hängt von den installierten Add-ons ab.
 
 [Beobachtungen für die Überarbeitung festhalten](agenten.md)

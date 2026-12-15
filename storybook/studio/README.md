@@ -29,7 +29,9 @@ Für den optionalen Einstieg aus dem Portal vor dem Start der Demo in einem zwei
 ARVE_STUDIO_ORIGIN=http://127.0.0.1:6406 npm run preview:arve
 ```
 
-Auf der [Button-Seite im Portal](http://127.0.0.1:6206/handbuch/arve/?path=/docs/shadcn_komponenten-button--handbuch) führt **Änderungen prüfen** zur passenden Prüfung. **Zum Handbuch** öffnet die bekannte Stelle des Originals. Auf kleinen Bildschirmen ist dafür das Buchsymbol vorgesehen. Das Portal ruft den privaten Seitenstatus nur bei eingeschalteter Redaktionsansicht und bestehender Berechtigung ab. Ohne Studio-Adresse enthält die Portalansicht keinen Studio-Einstieg.
+Auf der [Button-Seite im Portal](http://127.0.0.1:6206/handbuch/arve/?path=/docs/shadcn_komponenten-button--handbuch) führt **⋯ → Änderungen prüfen** zur passenden Prüfung. **Zum Handbuch** öffnet die bekannte Stelle des Originals. Auf kleinen Bildschirmen ist dafür das Buchsymbol vorgesehen. Das Portal ruft den privaten Seitenstatus nur bei eingeschalteter Redaktionsansicht und bestehender Berechtigung ab. Ohne Studio-Adresse enthält die Portalansicht keinen Studio-Einstieg.
+
+Im Studio-Menü mit den drei Punkten findest du **Aktualisieren**, **Design-Systeme** und **Profil und Zugänge**. Für ein [eigenes Logo und einen eigenen Schriftzug](../README.md#firmenlogo-und-schriftzug-ersetzen) gib beim Bauen von Studio und Portal dieselbe Datei über `ARVE_BRAND_FILE` an.
 
 ## Den Piloten prüfen
 
