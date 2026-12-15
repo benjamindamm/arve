@@ -7,6 +7,9 @@ export type BoundaryFile = {path: string; content: string}
 export const allowedImporters = new Set([
   'src/app/(docs)/layout.tsx',
   'src/docs/arve-workflows.tsx',
+  // Interactive examples in Arve’s own guide and editorial training, outside system content.
+  'src/docs/guidance-demos.tsx',
+  'src/docs/review-demo.tsx',
   'src/docs/copy-button.tsx',
   'src/docs/copy-text-button.tsx',
   'src/docs/copy-value.tsx',
