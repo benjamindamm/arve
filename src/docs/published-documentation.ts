@@ -18,7 +18,7 @@ import {globalGuidance, guidancePath, guidanceSections} from './global-guidance'
 
 import { pageSections, snapshotOf } from './mcp-reads'
 
-import { pagePath, readSystem, relationId, sectionSlug } from './systems'
+import { pagePath, readSystem, relationId, searchTargetIndex, sectionSlug } from './systems'
 
 export type Entry = {
   slug: string
@@ -62,6 +62,7 @@ export async function publishedTree(designSystem: DesignSystem) {
   const rawPatternPage = visible.find(page => !page.component && page.presentation?.key === 'arve.pattern-catalog')
   const patternPage = rawPatternPage ? await getDocumentationPage(system, 'patterns', undefined, {designSystem,docs}) : null
   const metadata = new Map(visible.map(page => [page.id, metadataForPage(page)]))
+  const searchTargets = searchTargetIndex(visible, system)
   const guidanceModels = new Map(await Promise.all(visible.filter(page => (metadata.get(page.id)?.guidance ?? []).length).map(async page => [page.id, await getDocumentationPage(system, sectionSlug(system, page.slug), undefined, {designSystem,docs})] as const)))
   const guidanceHits: SearchDocument[] = visible.flatMap(page => (metadata.get(page.id)?.guidance ?? []).flatMap(guidance => {
     const model = guidanceModels.get(page.id)
@@ -112,7 +113,10 @@ export async function publishedTree(designSystem: DesignSystem) {
         entry: { ...entry, children: undefined, title: pattern.title, summary: pattern.task, path,
           ...(section && patternSnapshot ? { matchedSection: { tool: 'get_documentation_section' as const, arguments: { system, section: slug, snapshot: patternSnapshot, sectionId: section.id, offset: 0, limit: 6000 } } } : {}),
           ...(meta?.relations?.length ? { relatedGuidance: meta.relations.flatMap(relation => {
-            const hit = guidanceHits.find(candidate => candidate.entry.slug === relation.target && candidate.entry.guidance?.sourceBlock === relation.section)
+            const target = searchTargets.get(relation.target)
+            if (!target) return []
+            const targetPath = pagePath(system, target, docs)
+            const hit = guidanceHits.find(candidate => candidate.entry.path === targetPath && candidate.entry.guidance?.sourceBlock === relation.section)
             return hit ? [{ title: hit.entry.title, why: relation.why, scope: hit.entry.guidance!.scope, read: hit.entry.matchedSection! }] : []
           }) } : {}),
           pattern: { id: pattern.id!, status: pattern.status as 'candidate', scope: 'Observed UI pattern candidate; not an approved rule or evidence of domain correctness.', observations: pattern.observations } },

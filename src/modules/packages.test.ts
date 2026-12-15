@@ -90,3 +90,18 @@ test('message envelopes and height bounds follow the versioned protocol', () => 
   assert.equal(frameMessage({protocol: extensionProtocol, version: 1, type: 'height', height: 320.5}), null)
   assert.deepEqual(initMessage('abc', {label: 'Termin'}), {protocol: extensionProtocol, version: extensionProtocolVersion, type: 'init', instanceId: 'abc', props: {label: 'Termin'}})
 })
+
+test('only accept bounded focus coordinates from the initialized instance', () => {
+  const data = {protocol: extensionProtocol, version: 1, type: 'focus', instanceId: 'abc', top: 20, bottom: 58}
+  assert.deepEqual(frameMessage(data, 'abc'), {type: 'focus', top: 20, bottom: 58})
+  const panel = {...data, panelTop: 4, panelBottom: 210}
+  assert.deepEqual(frameMessage(panel, 'abc'), {type: 'focus', top: 20, bottom: 58, panelTop: 4, panelBottom: 210})
+  for (const change of [{panelTop: -1}, {panelTop: 21}, {panelTop: undefined}, {panelBottom: 57}, {panelBottom: 20001}, {panelBottom: 90.5}, {panelBottom: undefined}]) {
+    assert.equal(frameMessage({...panel, ...change}, 'abc'), null)
+  }
+  assert.equal(frameMessage(data, 'other'), null)
+  assert.equal(frameMessage(data), null)
+  for (const change of [{top: -1}, {top: 58}, {top: 80}, {bottom: 20001}, {bottom: 23.4}, {top: '0'}, {top: NaN}, {version: 2}]) {
+    assert.equal(frameMessage({...data, ...change}, 'abc'), null)
+  }
+})

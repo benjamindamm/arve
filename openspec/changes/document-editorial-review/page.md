@@ -12,7 +12,7 @@ Angenommen, euer Handbuch zeigt, wie zwei Antworten gleichzeitig geöffnet bleib
 
 ## Was hat sich geändert?
 
-Öffne als Administrator im Admin **Änderungen prüfen** und wähle die Seite. Wenn du schon in der Redaktionsvorschau bist, wähle **Vergleichen**.
+Öffne im Admin **Änderungen prüfen** und wähle die Seite. Als Autor kannst du eigene und zugewiesene Entwürfe prüfen. Verbindliche Freigaben erfordern ein bestätigtes menschliches Konto mit Herausgeber- oder Administrationsrechten. Wenn du schon in der Redaktionsvorschau bist, wähle **Vergleichen**.
 
 Wie bei einer Codeprüfung vor einem Git-Merge siehst du zuerst die Unterschiede. In Arve vergleichst du die Veröffentlichung mit dem gespeicherten Entwurf. Beim Prüfen übernimmst du keine einzelnen Änderungen. Korrekturen erfolgen am Entwurf.
 

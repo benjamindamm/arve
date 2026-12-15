@@ -1,0 +1,168 @@
+/* Payload sizes the mobile drawer to 100vw even when its grid track is closed. */
+@media (max-width: 768px) {
+  .template-default:has(.arve-page-actions, .arve-queue, .arve-page-tree) > .nav {
+    max-inline-size: 100%;
+  }
+}
+
+/* Monaco updates its inline pixel widths asynchronously after a resize.
+   Constrain its existing viewport while keeping suggestions and menus visible. */
+.template-default:has(.arve-page-actions) .code-editor {
+  min-inline-size: 0;
+}
+
+.template-default:has(.arve-page-actions) .code-editor :is(.monaco-editor, .overflow-guard) {
+  max-inline-size: 100%;
+}
+
+/* Keep page navigation separate from Payload's save and publish controls. */
+.arve-page-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.25rem 0.9rem;
+  padding-inline-end: 0.6rem;
+}
+.arve-page-actions .arve-tree-entry {
+  padding-block: 0.45rem;
+  line-height: 1.4;
+  white-space: nowrap;
+  text-underline-offset: 0.22em;
+}
+.doc-controls:has(.arve-page-actions) {
+  container: page-controls / inline-size;
+}
+.doc-controls:has(.arve-page-actions) .doc-controls__wrapper,
+.doc-controls__controls-wrapper:has(.arve-page-actions) {
+  height: auto;
+  min-height: var(--doc-controls-height);
+  min-width: 0;
+}
+.doc-controls__controls:has(.arve-page-actions) {
+  flex-wrap: wrap;
+  min-width: 0;
+  overflow: visible;
+  padding-block: 0.5rem;
+}
+.doc-controls__controls:has(.arve-page-actions)::after {
+  display: none;
+}
+@container page-controls (min-width: 0px) {
+  .doc-controls__wrapper {
+    flex-direction: column;
+    gap: 0;
+  }
+  .doc-controls__controls-wrapper {
+    width: 100%;
+    justify-content: space-between;
+  }
+  .doc-controls__content {
+    padding-block: 0.5rem;
+  }
+  .doc-controls__meta {
+    flex-wrap: wrap;
+    gap: 0 0.9rem;
+    min-width: 0;
+  }
+  .doc-controls__meta::after {
+    display: none;
+  }
+  .doc-controls__list-item {
+    max-width: 100%;
+    flex-wrap: wrap;
+  }
+  .doc-controls__value {
+    white-space: normal;
+    line-height: 1.5;
+  }
+}
+@container page-controls (min-width: 721px) {
+  .doc-controls__controls {
+    flex: 1;
+  }
+  .arve-page-actions {
+    margin-inline-end: auto;
+  }
+}
+@container page-controls (max-width: 720px) {
+  .arve-page-actions {
+    flex: 1 0 100%;
+    padding: 0;
+  }
+  .doc-controls__controls-wrapper {
+    align-items: flex-end;
+  }
+  .doc-controls__popup {
+    margin-bottom: 0.5rem;
+  }
+  .doc-controls__controls button {
+    white-space: normal;
+  }
+}
+@container page-controls (max-width: 440px) {
+  .doc-controls__meta .status__value-wrap {
+    white-space: normal;
+  }
+  .doc-controls__meta .status__action {
+    white-space: normal;
+    text-align: left;
+  }
+  .doc-controls__controls {
+    flex: 1;
+  }
+  .arve-page-actions {
+    gap: 0.2rem 0.8rem;
+  }
+  .arve-page-actions .arve-tree-entry {
+    white-space: normal;
+  }
+  .arve-page-actions .arve-tree-entry span {
+    display: none;
+  }
+  .doc-controls__controls > .btn {
+    padding-inline: 0.5rem;
+  }
+}
+@container page-controls (max-width: 360px) {
+  .doc-controls__controls > .btn {
+    flex: 1 1 100%;
+  }
+  .arve-page-actions .arve-tree-entry {
+    padding-block: 0.3rem;
+  }
+}
+@media (max-height: 540px) {
+  .doc-controls.gutter:has(.arve-page-actions) {
+    position: relative;
+    top: 0;
+  }
+}
+
+/* Let a long breadcrumb shrink before displacing the account control. */
+.template-default:has(.arve-page-actions) .app-header__step-nav-wrapper,
+.template-default:has(.arve-page-actions) .app-header__step-nav {
+  min-width: 0;
+}
+.template-default:has(.arve-page-actions) .step-nav__last {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Payload disables pointer events for the entire row label above its toggle. */
+.template-default:has(.arve-page-actions) .arve-admin-block-label details {
+  position: relative;
+  pointer-events: auto;
+}
+
+body:has(.arve-page-actions) .blocks-drawer__block .thumbnail-card__label {
+  white-space: normal;
+  text-overflow: clip;
+  overflow-wrap: anywhere;
+  line-height: 1.35;
+  min-height: 2.7em;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}

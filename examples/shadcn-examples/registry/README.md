@@ -53,3 +53,11 @@ Die Browsertests benötigen ein auflösbares Playwright-Modul und Chromium. Opti
 Für die redaktionelle Prüfung in Arve unter «Änderungen» das System shadcn und das Kapitel Komponenten auswählen. Unter «Nebeneinander» die eingebettete Probe im Entwurf öffnen. Eine funktionierende Einbettung bestätigt den technischen Austausch zwischen Rahmen und Probe. Eine vollständige Prüfung der Barrierefreiheit und die redaktionelle Freigabe stehen separat an.
 
 Der Rahmentest öffnet einen isolierten Browserkontext auf der lokalen Arve-Origin und lädt die Manifest-URLs in einen 362 Pixel breiten Rahmen mit denselben Sandbox-Rechten wie Arve. Er kontrolliert den Höhenaustausch beim Laden, Aufklappen und Schliessen. Dazu muss die CMS-Origin erreichbar sein. Die Prüfung verwendet keine Redaktionssitzung.
+
+## Interaktion im Handbuch
+
+Die fünf Proben in `registry/interaction` verwenden die Originalkomponenten der Registry. Der Build `npm run build:interaction` im Beispielordner erzeugt `dist/interaction/1.1.4`. Der Ordner `site-interaction-1.1.4` enthält dieselben Dateien für den statischen Betrieb. Das [Manifest](../../../extension-packages/dev.arve.shadcn-interaction/1.1.4/manifest.json) ordnet jedem Einstieg eine Probe zu. Bereits eingebundene Fassungen bleiben unter ihrer bisherigen Adresse erhalten.
+
+Im hellen Beispiel haben Textfelder, die leeren Kreise und Kästchen sowie die umrandeten Tasten eine lokale Kontur in `#737373`. Sie hebt sich mit 4,74 zu 1 vom weissen Grund ab. Die Auswahl bleibt am Punkt oder Häkchen erkennbar. Für den Tastaturfokus kommt ein getrennter Ring hinzu. Bei erzwungenen Farben verwendet das Beispiel die Systemfarben.
+
+Mit `EXAMPLE_ORIGIN=http://127.0.0.1:3022 node registry/interaction/check.cjs` lassen sich alle fünf Proben bei 290, 532 und 780 Pixeln Breite prüfen. Beim Bearbeiten des Namens muss der Fokus auch bei einer Eingabe aus Leerzeichen sichtbar bleiben. Die Eingabe verweist dann auf den Fehlertext. Nach der Korrektur entfällt dieser Verweis. Beim Tabben führt der Weg vom Eingabefeld über «Abbrechen» und «Übernehmen» wieder ins Feld.

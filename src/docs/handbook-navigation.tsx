@@ -36,22 +36,50 @@ export function HandbookNavigation({ chapters, current, children }: { chapters: 
   const results = chapters.filter(chapter => terms.every(term => `${chapter.title} ${chapter.context} ${chapter.summary ?? ''}`.toLocaleLowerCase('de').includes(term)))
   return <div className="handbook-chapter-access">
     <Dialog onOpenChange={open => { if (open) setQuery('') }}>
-      <DialogTrigger render={<Button variant={OUTLINE} className="mb-[18px] w-full justify-between max-[600px]:mb-0" />}>
+      <DialogTrigger render={<Button variant={OUTLINE} className="handbook-chapter-button mb-[18px] w-full justify-between max-[600px]:mb-0" />}>
         Kapitel öffnen <SearchIcon className="size-4" />
       </DialogTrigger>
-      <DialogContent scrollable={false} initialFocus={search}
-        style={viewport ? {maxHeight: `calc(${viewport.height}px - 2.5rem)`, top: viewport.top + viewport.height / 2} : undefined}
-        className="handbook-dialog grid h-[min(760px,calc(100dvh-2.5rem))] grid-rows-[auto_auto_minmax(0,1fr)_auto] overflow-hidden max-[600px]:p-5">
-        <DialogHeader className="shrink-0"><DialogTitle>Kapitel im Handbuch</DialogTitle></DialogHeader>
+      <DialogContent scrollable={false} initialFocus={search} data-compact={!!viewport && viewport.height < 560}
+        style={viewport ? {maxHeight: `calc(${viewport.height}px - 24px)`, top: viewport.top + viewport.height / 2} : undefined}
+        className="handbook-dialog grid h-[min(760px,calc(100dvh-24px))] grid-rows-[auto_auto_minmax(0,1fr)_auto] overflow-hidden max-[600px]:p-5">
+        <DialogHeader className="shrink-0"><DialogTitle>Kapitel<span className="chapter-title-detail"> im Handbuch</span></DialogTitle></DialogHeader>
         <Field className="mt-6 shrink-0 max-[600px]:mt-4">
           <FieldLabel htmlFor={searchId}>Kapitel finden</FieldLabel>
-          <Input ref={search} id={searchId} type="search" value={query} onChange={event => setQuery(event.target.value)} placeholder="Titel oder Thema eingeben" />
+          <Input ref={search} id={searchId} type="search" value={query} onChange={event => setQuery(event.target.value)} placeholder="Suchen" />
         </Field>
         {/* One bounded native scroll area keeps touch and keyboard scrolling inside the modal. */}
         <div className="handbook-dialog-scroll mt-4 min-h-0 overflow-y-auto overscroll-contain pr-3 touch-auto" style={{WebkitOverflowScrolling: 'touch'}} tabIndex={0} role="region" aria-label="Kapitel und Arbeitshilfen">
-          {terms.length ? <><p className="handbook-result-count" role="status">{results.length} Kapitel gefunden</p><nav aria-label="Gefundene Kapitel"><ul className="handbook-search-results">{results.map(chapter => <li key={chapter.path}><DialogClose render={<Link href={chapter.path} aria-current={chapter.path === current ? 'page' : undefined} />}><span>{chapter.context}</span><strong>{chapter.editorial&&<EditorialBadge compact editorial={chapter.editorial}/>}{chapter.title}{chapter.draft && <small className="docs-draft-label">Entwurf</small>}</strong>{chapter.summary && <small>{chapter.summary}</small>}</DialogClose></li>)}</ul></nav></> : <nav className="docs-nav" aria-label="Kapitel">{children}</nav>}
+          {terms.length ? <>
+            <p className="handbook-result-count" role="status">{results.length} Kapitel gefunden</p>
+            <nav aria-label="Gefundene Kapitel">
+              <ul className="handbook-search-results">
+                {results.map(chapter => {
+                  const title = chapter.title.toLocaleLowerCase('de')
+                  const direct = terms.every(term => title.includes(term))
+                  return <li key={chapter.path}>
+                    <DialogClose render={<Link
+                      href={chapter.path}
+                      aria-current={chapter.path === current ? 'page' : undefined}
+                      data-title-match={direct || undefined}
+                      onFocus={({currentTarget: link}) => {
+                        // A browser may centre a very tall result on its description.
+                        const area = link.closest('.handbook-dialog-scroll')
+                        if (area && link.matches(':focus-visible') && link.offsetHeight > area.clientHeight) {
+                          link.scrollIntoView({block: 'start', behavior: 'instant'})
+                        }
+                      }}
+                    />}>
+                      <span>{chapter.context}</span>
+                      <strong>{chapter.editorial && <EditorialBadge compact editorial={chapter.editorial}/>}{chapter.title}{chapter.draft && <small className="docs-draft-label">Entwurf</small>}</strong>
+                      {chapter.summary && <small>{chapter.summary}</small>}
+                    </DialogClose>
+                  </li>
+                })}
+              </ul>
+            </nav>
+          </> : <nav className="docs-nav" aria-label="Kapitel">{children}</nav>}
         </div>
-        {(!viewport || viewport.height >= 480) && <DialogFooter className="mt-4 shrink-0 border-t border-border bg-background pt-4 sm:justify-start">
+        {(!viewport || viewport.height >= 560) && <DialogFooter className="mt-4 shrink-0 border-t border-border bg-background pt-4 sm:justify-start">
           <DialogClose render={<Button variant={OUTLINE} />}>Zurück zum Inhalt</DialogClose>
         </DialogFooter>}
       </DialogContent>

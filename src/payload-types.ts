@@ -69,6 +69,7 @@ export interface Config {
   collections: {
     users: User;
     'publication-events': PublicationEvent;
+    'review-messages': ReviewMessage;
     'design-systems': DesignSystem;
     'system-module-configurations': SystemModuleConfiguration;
     'extension-origin-blocks': ExtensionOriginBlock;
@@ -90,6 +91,7 @@ export interface Config {
   collectionsSelect: {
     users: UsersSelect<false> | UsersSelect<true>;
     'publication-events': PublicationEventsSelect<false> | PublicationEventsSelect<true>;
+    'review-messages': ReviewMessagesSelect<false> | ReviewMessagesSelect<true>;
     'design-systems': DesignSystemsSelect<false> | DesignSystemsSelect<true>;
     'system-module-configurations': SystemModuleConfigurationsSelect<false> | SystemModuleConfigurationsSelect<true>;
     'extension-origin-blocks': ExtensionOriginBlocksSelect<false> | ExtensionOriginBlocksSelect<true>;
@@ -147,6 +149,7 @@ export interface UserAuthOperations {
  */
 export interface User {
   id: number;
+  accountKind?: string | null;
   /**
    * Verwaltet Benutzer und alle Design-Systeme. Nur Administratoren dürfen diese Berechtigung vergeben.
    */
@@ -154,6 +157,7 @@ export interface User {
   memberships?:
     | {
         designSystem: number | DesignSystem;
+        assignment?: string | null;
         role: 'reader' | 'author' | 'publisher';
         id?: string | null;
       }[]
@@ -188,6 +192,7 @@ export interface User {
  */
 export interface DesignSystem {
   id: number;
+  fourEyes?: boolean | null;
   name: string;
   slug: string;
   description?: string | null;
@@ -922,6 +927,16 @@ export interface Page {
    * Änderungen zuerst als Entwurf speichern, dann zur Prüfung geben. Ein Herausgeber setzt „Geprüft“ und speichert den Entwurf, bevor er ihn veröffentlicht.
    */
   publication?: {
+    proof?:
+      | {
+          [k: string]: unknown;
+        }
+      | unknown[]
+      | string
+      | number
+      | boolean
+      | null;
+    authorID?: number | null;
     contentHash?: string | null;
     reviewedHash?: string | null;
     reviewedBy?: string | null;
@@ -929,6 +944,8 @@ export interface Page {
     publishedBy?: string | null;
     publishedAt?: string | null;
   };
+  expectedRevision?: string | null;
+  editorialAssignee?: number | null;
   system?: string | null;
   profileChapterKey?: string | null;
   /**
@@ -1101,8 +1118,35 @@ export interface PublicationEvent {
   versionID?: number | null;
   contentHash: string;
   action: 'created' | 'edited' | 'review_requested' | 'approved' | 'published' | 'unpublished' | 'restored';
+  proof?:
+    | {
+        [k: string]: unknown;
+      }
+    | unknown[]
+    | string
+    | number
+    | boolean
+    | null;
   actorID?: number | null;
   actor: string;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "review-messages".
+ */
+export interface ReviewMessage {
+  id: number;
+  page: number | Page;
+  actorID?: number | null;
+  systemID?: number | null;
+  versionID?: number | null;
+  assignee?: number | null;
+  thread?: number | null;
+  revision: string;
+  kind: string;
+  message: string;
   updatedAt: string;
   createdAt: string;
 }
@@ -1112,10 +1156,21 @@ export interface PublicationEvent {
  */
 export interface SystemModuleConfiguration {
   id: number;
+  expectedRevision?: string | null;
   /**
    * Änderungen zuerst als Entwurf speichern, dann zur Prüfung geben. Ein Herausgeber setzt „Geprüft“ und speichert den Entwurf, bevor er ihn veröffentlicht.
    */
   publication?: {
+    proof?:
+      | {
+          [k: string]: unknown;
+        }
+      | unknown[]
+      | string
+      | number
+      | boolean
+      | null;
+    authorID?: number | null;
     contentHash?: string | null;
     reviewedHash?: string | null;
     reviewedBy?: string | null;
@@ -1181,10 +1236,21 @@ export interface ExtensionOrigin {
  */
 export interface Implementation {
   id: number;
+  expectedRevision?: string | null;
   /**
    * Änderungen zuerst als Entwurf speichern, dann zur Prüfung geben. Ein Herausgeber setzt „Geprüft“ und speichert den Entwurf, bevor er ihn veröffentlicht.
    */
   publication?: {
+    proof?:
+      | {
+          [k: string]: unknown;
+        }
+      | unknown[]
+      | string
+      | number
+      | boolean
+      | null;
+    authorID?: number | null;
     contentHash?: string | null;
     reviewedHash?: string | null;
     reviewedBy?: string | null;
@@ -1420,11 +1486,13 @@ export interface PayloadMigration {
  * via the `definition` "users_select".
  */
 export interface UsersSelect<T extends boolean = true> {
+  accountKind?: T;
   isAdministrator?: T;
   memberships?:
     | T
     | {
         designSystem?: T;
+        assignment?: T;
         role?: T;
         id?: T;
       };
@@ -1462,8 +1530,26 @@ export interface PublicationEventsSelect<T extends boolean = true> {
   versionID?: T;
   contentHash?: T;
   action?: T;
+  proof?: T;
   actorID?: T;
   actor?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "review-messages_select".
+ */
+export interface ReviewMessagesSelect<T extends boolean = true> {
+  page?: T;
+  actorID?: T;
+  systemID?: T;
+  versionID?: T;
+  assignee?: T;
+  thread?: T;
+  revision?: T;
+  kind?: T;
+  message?: T;
   updatedAt?: T;
   createdAt?: T;
 }
@@ -1472,6 +1558,7 @@ export interface PublicationEventsSelect<T extends boolean = true> {
  * via the `definition` "design-systems_select".
  */
 export interface DesignSystemsSelect<T extends boolean = true> {
+  fourEyes?: T;
   name?: T;
   slug?: T;
   description?: T;
@@ -1499,9 +1586,12 @@ export interface DesignSystemsSelect<T extends boolean = true> {
  * via the `definition` "system-module-configurations_select".
  */
 export interface SystemModuleConfigurationsSelect<T extends boolean = true> {
+  expectedRevision?: T;
   publication?:
     | T
     | {
+        proof?: T;
+        authorID?: T;
         contentHash?: T;
         reviewedHash?: T;
         reviewedBy?: T;
@@ -2164,6 +2254,8 @@ export interface PagesSelect<T extends boolean = true> {
   publication?:
     | T
     | {
+        proof?: T;
+        authorID?: T;
         contentHash?: T;
         reviewedHash?: T;
         reviewedBy?: T;
@@ -2171,6 +2263,8 @@ export interface PagesSelect<T extends boolean = true> {
         publishedBy?: T;
         publishedAt?: T;
       };
+  expectedRevision?: T;
+  editorialAssignee?: T;
   system?: T;
   profileChapterKey?: T;
   structureRole?: T;
@@ -2202,9 +2296,12 @@ export interface PagesSelect<T extends boolean = true> {
  * via the `definition` "implementations_select".
  */
 export interface ImplementationsSelect<T extends boolean = true> {
+  expectedRevision?: T;
   publication?:
     | T
     | {
+        proof?: T;
+        authorID?: T;
         contentHash?: T;
         reviewedHash?: T;
         reviewedBy?: T;

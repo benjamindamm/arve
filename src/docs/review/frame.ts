@@ -1,17 +1,18 @@
 import type { Side, Evidence } from './model'
 
 const selectors: Record<string, string> = {
-  title: 'h1',
-  summary: '.lead',
-  externalLinks: '.editorial-sources',
-  editorialNote: '.editorial-context',
-  editorialOwner: '.editorial-context',
+  title: '[data-review-field="title"]',
+  summary: '[data-review-field="summary"]',
+  externalLinks: '[data-review-field="externalLinks"]',
+  editorialNote: '[data-review-field="context"]',
+  editorialOwner: '[data-review-field="context"]',
 }
 export function target(doc: Document, key?: string) {
   if (!key) return null
   if (key.startsWith('block:'))
     return doc.querySelector<HTMLElement>('[data-review-block="' + CSS.escape(key.slice(6)) + '"]')
-  if (key.startsWith('section:')) return doc.getElementById(key.slice(8))
+  if (key.startsWith('section:'))
+    return doc.querySelector<HTMLElement>('.editorial-page [id="' + CSS.escape(key.slice(8)) + '"]')
   return selectors[key] ? doc.querySelector<HTMLElement>('.editorial-page ' + selectors[key]) : null
 }
 export function prepare(doc: Document) {
@@ -56,7 +57,8 @@ export function evidence(doc: Document, side: Side): Evidence {
     if (el.tagName === 'IFRAME') return ['Einbettung · ' + el.getAttribute('src')?.split('#')[0]]
     if (el.matches('.handbook-block'))
       return [
-        'Inhaltsblock · ' + (el.querySelector('h2')?.textContent || el.firstElementChild?.className || 'Text'),
+        'Inhaltsblock · ' +
+          (el.querySelector('h2')?.textContent || el.firstElementChild?.className || 'Text'),
       ]
     if (el.matches('.fo-card')) return ['Karte · ' + el.getAttribute('href')]
     return [(el.textContent || el.getAttribute('aria-label') || 'Grafik').trim().slice(0, 130)]

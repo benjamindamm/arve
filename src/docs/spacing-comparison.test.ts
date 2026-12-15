@@ -93,3 +93,49 @@ test('Spacing comparisons show all modes and measurements without view selectors
   assert.match(html, /<span>5 px<\/span>/)
   assert.match(html, /<span>40 px<\/span>/)
 })
+
+test('Width comparison shares one form and spacing rule across both widths', () => {
+  for (const [referencePx, mode] of [
+    [16, rel.modes[1]],
+    [20, rel.modes[0]],
+  ] as const) {
+    const data: Relations = {
+      ...rel,
+      referencePx,
+      revision: '1.1.0',
+      modes: [mode],
+    }
+    assert.equal(spacingIssue(data), undefined)
+    const html = renderToStaticMarkup(createElement(SpacingComparison, data))
+    assert.match(html, /sc-narrow/)
+    assert.match(html, /sc-wide/)
+    assert.doesNotMatch(html, /<(iframe|button|input|select)\b|role="tab"/)
+    assert.equal(html.match(/class="sc-example"/g)?.length, 2)
+    assert.equal(html.match(/Langer Text/g)?.length, 2)
+    assert.ok(html.includes(measure(mode.topicRem, referencePx)))
+    assert.match(arveRegistry.semanticText(data) ?? '', /Freiraum/)
+    assert.ok(spacingIssue({ ...data, modes: rel.modes }))
+    assert.ok(spacingIssue({ ...data, revision: '1.0.0' }))
+    assert.ok(spacingIssue({ ...data, modes: [] }))
+  }
+  assert.ok(spacingIssue({ ...inset, revision: '1.1.0' }))
+})
+
+test('stack comparison preserves the same row spacing and reserves the rest below the group',()=>{
+  for(const label of ['Ertrag','Termin']){
+    const data:Inset={...inset,blockName:'stack-space',items:[{label,value:'12. Mai'},{label:'B',value:'13. Mai'}],modes:[{label:'Offen',paddingRem:0},{label:'Abgesetzt',paddingRem:1}]}
+    const html=renderToStaticMarkup(createElement(SpacingComparison,data))
+    assert.equal(html.split(label).length,3)
+    assert.equal(html.split('class="sc-spare"').length,3)
+    assert.match(html, /--sc-inset:1rem/)
+    assert.match(html, /Miss den Innenabstand oben und unten/)
+    assert.doesNotMatch(html, /class="sc-box" style="padding:/)
+    assert.equal(html.split('data-outline="true"').length,2)
+    const targets=[...html.matchAll(/class="sc-jump" href="#([^"]+)"/g)].map(([,id])=>id)
+    assert.equal(new Set(targets).size,2)
+    for (const mode of data.modes) assert.ok(html.includes('aria-label="Direkt zu «B» · '+mode.label+'"'))
+    for (const id of targets) assert.ok(html.includes('<h3 id="'+id+'" tabindex="-1">B</h3>'))
+    assert.equal(html.split('height:'+data.outerRem+'rem').length,3)
+    assert.doesNotMatch(html,/<button|role="tab"/)
+  }
+})

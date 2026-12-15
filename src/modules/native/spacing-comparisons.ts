@@ -35,7 +35,12 @@ function definition(slug: Comparison['blockType']): Block {
         label: 'Schablonenversion',
         required: true,
         defaultValue: '1.0.0',
-        admin: { readOnly: true },
+        admin: relations
+          ? {
+              description:
+                '1.0.0 vergleicht mehrere Abstufungen. 1.1.0 zeigt eine Abstufung in zwei Breiten mit seitlichem Freiraum.',
+            }
+          : { readOnly: true },
       },
       text('title', 'Titel'),
       text('description', 'Erläuterung', false),
@@ -52,7 +57,7 @@ function definition(slug: Comparison['blockType']): Block {
         type: 'array',
         name: 'modes',
         label: 'Varianten in Anzeigereihenfolge',
-        minRows: 2,
+        minRows: relations ? 1 : 2,
         maxRows: 6,
         required: true,
         fields: [

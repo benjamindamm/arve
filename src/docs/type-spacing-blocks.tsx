@@ -18,7 +18,7 @@ export function SpacingScale(block:SpacingScaleData){
   const max=valid?Math.max(...block.steps.map(step=>step.valueRem)):0
   return <section className="spacing-scale"><h2>{block.title}</h2>{block.description&&<p>{block.description}</p>}
     {!valid?<p>Abstandswerte ergänzen oder korrigieren.</p>:<div className="specimen-scroll" role="region" aria-label="Abstandsskala, bei Bedarf seitlich scrollbar" tabIndex={0}>
-      <ul className="spacing-scale-list" style={{minWidth:`calc(${max}rem + 8rem)`}}>{block.steps.map((step,i)=><li key={i}><div><h3>{step.name}</h3><code>{metric(step.valueRem)} rem</code>{step.token&&<span>{step.token}</span>}</div><div className="spacing-scale-track"><span aria-hidden="true" className="spacing-scale-bar" style={{width:step.valueRem+'rem'}}/>{step.usage&&<p>{step.usage}</p>}</div></li>)}</ul>
+      <ul className="spacing-scale-list" style={{'--longest-space':max+'rem'} as CSSProperties}>{block.steps.map((step,i)=><li key={i}><div><h3>{step.name}</h3><code>{metric(step.valueRem)} rem</code>{step.token&&<span>{step.token}</span>}</div><div className="spacing-scale-track"><span aria-hidden="true" className="spacing-scale-bar" style={{width:step.valueRem+'rem'}}/>{step.usage&&<p>{step.usage}</p>}</div></li>)}</ul>
     </div>}
     <p className="specimen-note">Balken in rem, relativ zur Root-Schriftgrösse. Bei Bedarf seitlich scrollen.{block.source&&<> {block.source}</>}</p>
   </section>
@@ -28,16 +28,16 @@ export function SpacingExample(block:SpacingExampleData){
   const values=[['Innenabstand',block.paddingRem],['Label zu Wert',block.labelGapRem],['Wert zu Hilfe',block.helpGapRem],['Zwischen Feldgruppen',block.groupGapRem],['Zum Umfeld',block.outerGapRem]] as const
   return <section className="spacing-example"><h2>{block.title}</h2>{block.description&&<p>{block.description}</p>}
     <dl className="spacing-legend">{values.map(([name,value])=><div key={name}><dt>{name}</dt><dd>{metric(value)} rem</dd></div>)}</dl>
-    {!valid?<p>Abstandswerte ergänzen oder korrigieren.</p>:<div className="specimen-scroll" role="region" aria-label="Statische Abstandsprobe, bei Bedarf seitlich scrollbar" tabIndex={0}>
-      <div className="spacing-scene" style={{gap:block.outerGapRem+'rem',minWidth:`calc(${block.paddingRem*2}rem + 12rem)`}}>
+    {!valid?<p>Abstandswerte ergänzen oder korrigieren.</p>:<div className="spacing-sample" role="group" aria-label="Abstände zwischen Feldgruppen">
+      <div className="spacing-scene" style={{gap:block.outerGapRem+'rem'}}>
         <p className="spacing-neighbor">Benachbarter Bereich</p>
-        <div className="spacing-inset" style={{padding:block.paddingRem+'rem'}}><div className="spacing-groups" style={{gap:block.groupGapRem+'rem'}}>{block.groups.map((group,i)=><div className="spacing-group" key={i}>
+        <div className="spacing-inset" style={{'--group-inset':block.paddingRem+'rem'} as CSSProperties}><div className="spacing-groups" style={{gap:block.groupGapRem+'rem'}}>{block.groups.map((group,i)=><div className="spacing-group" key={i}>
           <div className="spacing-label-value" style={{gap:block.labelGapRem+'rem'}}><p className="spacing-label">{group.label}</p><p className="spacing-value">{group.value}</p></div>
           {group.help&&<p className="spacing-help" style={{marginBlockStart:block.helpGapRem+'rem'}}>{group.help}</p>}
         </div>)}</div></div>
         <p className="spacing-neighbor">Nächster Bereich</p>
       </div>
     </div>}
-    <p className="specimen-note">Statische Feldskizze: markierter Innenraum und freie Abstände zeigen unterschiedliche Beziehungen. Keine bedienbaren Eingaben.{block.source&&<> {block.source}</>}</p>
+    <p className="specimen-note">Statische Feldskizze · Miss den markierten Innenabstand oben und unten. Seitlich rückt der Text bei wenig Platz nach aussen.{block.source&&<> {block.source}</>}</p>
   </section>
 }

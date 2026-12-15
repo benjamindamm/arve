@@ -1,3 +1,4 @@
+import {transactionLock} from '../access/transaction-lock'
 import {type CollectionConfig} from 'payload'
 import {isAdministrator} from '../access/permissions'
 import {normalizeOrigin} from '../modules/embed-validation'
@@ -19,7 +20,9 @@ export const ExtensionOrigins: CollectionConfig = {
     delete: ({req}) => isAdministrator(req.user),
   },
   hooks: {
-    beforeChange: [({data, originalDoc}) => {
+    beforeDelete:[async({req})=>transactionLock(req,198739,1)],
+    beforeChange: [async({data, originalDoc,req}) => {
+      await transactionLock(req,198739,1)
       const value = data.origin ?? originalDoc?.origin
       data.origin = normalizeOrigin(value)
       return data

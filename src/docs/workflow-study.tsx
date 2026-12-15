@@ -1,11 +1,20 @@
+import { LayerStudy } from './layer-study'
+import './layer-study.css'
+import {DecisionStudy, supportsDecision} from './decision-studies'
 import type { Page } from '../payload-types'
+import {WorkflowDecision} from './workflow-decisions'
 import './workflow-study.css'
+import './decision-studies.css'
 
 type WorkflowBlock = Extract<NonNullable<Page['content']>[number], { blockType: 'workflowStudy' }>
 const toneLabels = { normal: 'Schritt', attention: 'Klärung oder Korrektur', success: 'Ergebnis' }
 
 /** All domain content comes from the published CMS block, also returned by MCP. */
-export function WorkflowStudy({ title, summary, steps, caption, source }: WorkflowBlock) {
+export function WorkflowStudy(block: WorkflowBlock) {
+  if(block.blockName==='layer-comparison'||block.blockName==='layer-sequence')return <LayerStudy {...block}/>
+  if(supportsDecision(block.blockName))return <DecisionStudy {...block}/>
+  if(block.blockName==='field-errors'||block.blockName==='exit-states')return <WorkflowDecision {...block}/>
+  const {title,summary,steps,caption,source}=block
   return <figure className="workflow-study">
     <figcaption><p className="workflow-kicker">Ablauf verstehen</p><h2>{title}</h2><p>{summary}</p></figcaption>
     <ul className="workflow-steps">

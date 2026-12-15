@@ -1,3 +1,4 @@
+import {transactionLock} from '../access/transaction-lock'
 import type {CollectionConfig} from 'payload'
 import {administrators} from '../access/permissions'
 
@@ -7,7 +8,8 @@ export const ExtensionOriginBlocks: CollectionConfig = {
   labels: {singular: 'Gesperrte Origin', plural: 'Gesperrte Origins'},
   admin: {group: 'Erweiterungen', useAsTitle: 'origin', defaultColumns: ['origin', 'reason', 'blockedAt'], description: 'Sperrt eine Beispiel-Origin sofort. Inhalte und Freigaben bleiben erhalten.'},
   access: {read: administrators, create: administrators, update: administrators, delete: administrators},
-  hooks: {beforeChange: [({data, req, operation}) => {
+  hooks: {beforeDelete:[async({req})=>transactionLock(req,198739,1)],beforeChange: [async({data, req, operation}) => {
+    await transactionLock(req,198739,1)
     if (operation === 'create' || !data.blockedAt) {
       data.blockedAt = new Date().toISOString()
       data.blockedBy = req.user?.email ?? String(req.user?.id ?? '')

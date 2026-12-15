@@ -12,7 +12,7 @@ try{
  p=await connect(uri,schema,true)
  await p.create({collection:'users',data:{email:'admin@arve.test',password:'Test-only-password-12345'}})
  const a=await p.create({collection:'design-systems',data:{name:'Contract A',slug:'contract-a'}})
- const publisher=await p.create({collection:'users',data:{email:'publisher@arve.test',password:'Test-only-password-12345',memberships:[{designSystem:a.id,role:'publisher'}]}})
+ const publisher=await p.create({collection:'users',data:{accountKind:'human',email:'publisher@arve.test',password:'Test-only-password-12345',memberships:[{designSystem:a.id,role:'publisher'}]}})
  const call=(user:any,extra:any={})=>({user:actor(user),overrideAccess:false,depth:0,...extra})
  await p.create({collection:'contract-bindings',data:{designSystem:a.id,library:'shadcn',defaultRevision:shadcnReferenceRevision}})
  const ref={library:'shadcn',component:'button',revision:shadcnReferenceRevision}

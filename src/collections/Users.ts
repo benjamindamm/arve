@@ -24,13 +24,16 @@ export const Users:CollectionConfig={
   }
   if(operation==='create'){
    const users=await req.payload.count({collection:'users',overrideAccess:true,req})
-   if(users.totalDocs===0)data.isAdministrator=true
+   if(users.totalDocs===0){data.isAdministrator=true;data.accountKind='human'}
+   else if(!data.accountKind)data.accountKind='unknown'
   }
   if(originalDoc?.isAdministrator&&data.isAdministrator===false){
    if(req.user?.id===originalDoc.id)throw new APIError('Die eigene Administratorberechtigung kann nicht entfernt werden.',403)
    const others=await req.payload.count({collection:'users',overrideAccess:true,req,where:{and:[{isAdministrator:{equals:true}},{id:{not_equals:originalDoc.id}}]}})
    if(!others.totalDocs)throw new APIError('Mindestens ein Administrator muss erhalten bleiben.',403)
   }
+  if(operation==='update'&&req.user&&req.user.id===originalDoc?.id&&data.accountKind&&data.accountKind!==originalDoc.accountKind)throw new APIError('Den eigenen Kontotyp darf nur eine andere Administration ändern.',403)
+  if((data.accountKind??originalDoc?.accountKind)==='agent'&&(data.isAdministrator??originalDoc?.isAdministrator))throw new APIError('Agenten dürfen keine Administratoren sein.',403)
   const memberships=data.memberships??originalDoc?.memberships??[]
   const ids=memberships.map((m:any)=>relationID(m.designSystem))
   if(ids.some((id:any)=>!id)||new Set(ids).size!==ids.length)throw new APIError('Jedes Design-System darf nur einmal zugewiesen sein.',400)
@@ -43,9 +46,11 @@ export const Users:CollectionConfig={
   if(user.isAdministrator){const others=await req.payload.count({collection:'users',overrideAccess:true,req,where:{and:[{isAdministrator:{equals:true}},{id:{not_equals:id}}]}});if(!others.totalDocs)throw new APIError('Der letzte Administrator kann nicht gelöscht werden.',403)}
  }]},
  fields:[
+  {name:'accountKind',type:'text',label:'Kontotyp (human, agent, unknown)',validate:(v:string|null|undefined)=>!v||['human','agent','unknown'].includes(v)||'Kontotyp prüfen.',access:{create:({req})=>isAdministrator(req.user),update:({req})=>isAdministrator(req.user)}},
   {name:'isAdministrator',label:'Arve-Administrator',type:'checkbox',defaultValue:false,access:{create:({req})=>isAdministrator(req.user),update:({req})=>isAdministrator(req.user)},admin:{description:'Verwaltet Benutzer und alle Design-Systeme. Nur Administratoren dürfen diese Berechtigung vergeben.'}},
   {name:'memberships',label:'Rechte pro Design-System',labels:{singular:'Systemberechtigung',plural:'Systemberechtigungen'},type:'array',access:{create:({req})=>isAdministrator(req.user),update:({req})=>isAdministrator(req.user)},fields:[
    {name:'designSystem',label:'Design-System',type:'relationship',relationTo:'design-systems',required:true},
+   {name:'assignment',type:'text',label:'Redaktionsauftrag'},
    {name:'role',label:'Rolle',type:'select',options:[...systemRoles],required:true,defaultValue:'reader'},
   ]},
  ],

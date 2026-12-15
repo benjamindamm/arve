@@ -1,6 +1,8 @@
-import { Fragment } from 'react'
+import { WidthPair } from './spacing-width-pair'
+import { Fragment, useId, type CSSProperties } from 'react'
 import { metric } from './type-spacing-data'
 import {
+  comparesWidths,
   measure,
   spacingIssue,
   type Comparison,
@@ -31,7 +33,7 @@ function Grouping({
   const firstSection = data.items.findIndex((row, i) => i > 0 && row.topic)
   return (
     <>
-      <div className="sc-example" style={{ padding: m.paddingRem + 'rem' }}>
+      <div className="sc-example" style={{ '--sc-padding': m.paddingRem + 'rem' } as CSSProperties}>
         {data.items.map((row, i) => (
           <Fragment key={i}>
             {i > 0 && (
@@ -65,41 +67,49 @@ function Grouping({
           </Fragment>
         ))}
       </div>
-      <dl>
-        {[m.relatedRem, m.itemRem, m.topicRem].map((value, i) => (
-          <div key={i}>
-            <dt>
-              {
-                [
-                  'Innerhalb einer Angabe',
-                  'Zwischen Angaben',
-                  'Zwischen Abschnitten',
-                ][i]
-              }
-            </dt>
-            <dd>{measure(value, data.referencePx)}</dd>
-          </div>
-        ))}
-      </dl>
+      {!comparesWidths(data) && (
+        <dl>
+          {[m.relatedRem, m.itemRem, m.topicRem].map((value, i) => (
+            <div key={i}>
+              <dt>
+                {
+                  [
+                    'Innerhalb einer Angabe',
+                    'Zwischen Angaben',
+                    'Zwischen Abschnitten',
+                  ][i]
+                }
+              </dt>
+              <dd>{measure(value, data.referencePx)}</dd>
+            </div>
+          ))}
+        </dl>
+      )}
     </>
   )
 }
 
-function Padding({ data, pad }: { data: Inset; pad: number }) {
+function Padding({ data, pad, mode }: { data: Inset; pad: number; mode: string }) {
+  const stack=data.blockName==='stack-space'
+  const lastId = useId()
   return (
     <>
-      <div className="sc-boxes">
+      {stack && <a className="sc-jump" href={'#' + lastId} aria-label={`Direkt zu «${data.items.at(-1)?.label}» · ${mode}`}>Direkt zu «{data.items.at(-1)?.label}»</a>}
+      <div className="sc-boxes" data-stack={stack||undefined} data-outline={stack&&pad>0||undefined}>
         {data.items.map((row, i) => (
           <Fragment key={i}>
-            {i > 0 && <Gap rem={data.outerRem} />}
-            <div className="sc-box" style={{ padding: pad + 'rem' }}>
+            {i > 0 && <Gap rem={data.outerRem} reference={stack?data.referencePx:undefined} />}
+            <div className="sc-box" style={{ '--sc-inset': pad + 'rem' } as CSSProperties}>
               <div>
-                <strong>{row.label}</strong>
+                {stack ? (
+                  <h3 {...(i === data.items.length - 1 ? {id: lastId, tabIndex: -1} : {})}>{row.label}</h3>
+                ) : <strong>{row.label}</strong>}
                 <div>{row.value}</div>
               </div>
             </div>
           </Fragment>
         ))}
+        {stack&&<span className="sc-spare">Freiraum</span>}
       </div>
       <dl>
         <div>
@@ -121,23 +131,42 @@ export function SpacingComparison(data: Comparison) {
     <section className="sc-probe" data-spacing={data.blockType}>
       <h2>{data.title}</h2>
       {data.description && <p>{data.description}</p>}
+      {!issue && (
+        <p className="sc-inset-note">Miss den Innenabstand oben und unten. Seitlich bleibt Platz zum Lesen.</p>
+      )}
       {issue ? (
         <p>{issue}</p>
       ) : (
         <>
-          <div className="sc-grid">
-            {data.modes.map((m, i) => (
-              <figure key={m.label}>
-                <figcaption>{m.label}</figcaption>
-                {data.blockType === 'spacingRelations' ? (
-                  <Grouping data={data} mode={data.modes[i]} />
-                ) : (
-                  <Padding data={data} pad={m.paddingRem} />
-                )}
-              </figure>
-            ))}
-          </div>
-          <small>Bezugsgrösse · {data.referencePx} px pro rem</small>
+          {comparesWidths(data) ? (
+            <WidthPair>
+              <Grouping data={data} mode={data.modes[0]} />
+            </WidthPair>
+          ) : (
+            <div className="sc-grid">
+              {data.modes.map((m, i) => (
+                <figure key={m.label}>
+                  <figcaption>{m.label}</figcaption>
+                  {data.blockType === 'spacingRelations' ? (
+                    <Grouping data={data} mode={data.modes[i]} />
+                  ) : (
+                    <Padding data={data} pad={m.paddingRem} mode={m.label} />
+                  )}
+                </figure>
+              ))}
+            </div>
+          )}
+          {comparesWidths(data) && (
+            <p className="sc-frame-note">
+              Abstände bei {data.referencePx} px pro rem ·{' '}
+              {measure(data.modes[0].relatedRem, data.referencePx)} innerhalb
+              einer Angabe · {measure(data.modes[0].itemRem, data.referencePx)}{' '}
+              zwischen Angaben ·{' '}
+              {measure(data.modes[0].topicRem, data.referencePx)} zwischen
+              Abschnitten
+            </p>
+          )}
+          {!comparesWidths(data) && <small>Bezugsgrösse · {data.referencePx} px pro rem</small>}
           <details>
             <summary>Werte in rem</summary>
             {data.modes.map((m, i) => (

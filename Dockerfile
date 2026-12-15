@@ -13,9 +13,14 @@ RUN npm ci --no-audit --no-fund
 FROM dependencies AS build
 COPY . .
 # Build without access to an installation's database or production secrets.
-RUN PAYLOAD_SECRET=arve-build-placeholder-not-a-runtime-secret \
-    DATABASE_URI=postgresql://build:build@127.0.0.1:5432/build \
-    npm run build
+ARG ARVE_VERIFIED_BUILD
+RUN if [ -n "$ARVE_VERIFIED_BUILD" ]; then \
+      echo "$ARVE_VERIFIED_BUILD  verified/editorial-build.tar" | sha256sum --check - && \
+      tar -xf verified/editorial-build.tar; \
+    else \
+      PAYLOAD_SECRET=arve-build-placeholder-not-a-runtime-secret \
+      DATABASE_URI=postgresql://build:build@127.0.0.1:5432/build npm run build; \
+    fi
 RUN npm prune --omit=dev --no-audit --no-fund && rm -rf .next/cache
 
 FROM base AS runtime

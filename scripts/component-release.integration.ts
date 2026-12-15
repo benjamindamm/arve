@@ -46,7 +46,7 @@ try{
  assert.deepEqual((await c.query(`SELECT row_to_json(v) AS data FROM "${schema}"._pages_v v ORDER BY id`)).rows,versionsBefore)
  assert.equal(componentReleaseOf(await p.findByID({collection:'design-systems',id:a.id})),null)
  const author=await p.create({collection:'users',data:{email:'release-author@arve.test',password:'Test-only-password-12345',memberships:[{designSystem:a.id,role:'author'}]}})
- const publisher=await p.create({collection:'users',data:{email:'release-publisher@arve.test',password:'Test-only-password-12345',memberships:[{designSystem:a.id,role:'publisher'}]}})
+ const publisher=await p.create({collection:'users',data:{accountKind:'human',email:'release-publisher@arve.test',password:'Test-only-password-12345',memberships:[{designSystem:a.id,role:'publisher'}]}})
  const call=(user:any)=>({user:{...user,collection:'users'},overrideAccess:false})
  await assert.rejects(p.update({collection:'design-systems',id:a.id,data:{componentRelease:expected},...call(author)}))
  await assert.rejects(p.update({collection:'design-systems',id:b.id,data:{componentRelease:expected},...call(publisher)}))

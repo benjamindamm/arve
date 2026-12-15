@@ -54,7 +54,7 @@ try{
  const admin=await p.create({collection:'users',data:{email:'admin@connector.test',password:'Temporary-password-12345'}})
  const system=await p.create({collection:'design-systems',data:{name:'Atlas',slug:'atlas'}})
  const other=await p.create({collection:'design-systems',data:{name:'Other',slug:'other'}})
- const user=async(role:string)=>p.create({collection:'users',data:{email:role+'@connector.test',password:'Temporary-password-12345',memberships:[{designSystem:system.id,role}]}})
+ const user=async(role:string)=>p.create({collection:'users',data:{accountKind:'human',email:role+'@connector.test',password:'Temporary-password-12345',memberships:[{designSystem:system.id,role}]}})
  const author=await user('author'),publisher=await user('publisher')
  const call=(user:any,draft=true)=>({user:{...user,collection:'users'},overrideAccess:false,draft,depth:0})
  const home=await p.create({collection:'pages',data:{title:'Atlas',slug:'atlas',designSystem:system.id,pageType:'overview',structureRole:'home'},...call(publisher)})

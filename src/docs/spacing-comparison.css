@@ -27,36 +27,37 @@
   text-align: start;
   margin: 0 0 0.65rem;
 }
+.sc-probe .sc-example {padding:var(--sc-padding)}
 .sc-probe .sc-example,
 .sc-probe .sc-box {
   border: 1px solid var(--sc-line);
   border-radius: 0.6rem;
 }
-.sc-grid .sc-topic {
+:is(.sc-grid, .sc-widths) .sc-topic {
   display: block;
   font-size: 1rem;
 }
-.sc-grid .sc-key {
+:is(.sc-grid, .sc-widths) .sc-key {
   font-weight: 600;
 }
-.sc-grid .sc-value {
+:is(.sc-grid, .sc-widths) .sc-value {
   border: 1px solid var(--sc-line);
   padding: 0.45rem 0.6rem;
   border-radius: 0.35rem;
 }
-.sc-grid .sc-help,
+:is(.sc-grid, .sc-widths) .sc-help,
 .sc-grid dt,
 .sc-probe small {
   color: var(--muted-foreground);
   font-size: 0.8125rem;
 }
-.sc-grid .sc-space:has(span) {
+:is(.sc-grid, .sc-widths) .sc-space:has(span) {
   position: relative;
   margin-inline-end: 3.1rem;
   background: var(--sc-shade);
   border-inline-end: 2px solid var(--sc-ink);
 }
-.sc-grid .sc-space span {
+:is(.sc-grid, .sc-widths) .sc-space span {
   position: absolute;
   inset-inline-start: calc(100% + 0.4rem);
   top: 50%;
@@ -66,13 +67,15 @@
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
 }
-.sc-grid .sc-key:has(+ .sc-space span) {
+:is(.sc-grid, .sc-widths) .sc-key:has(+ .sc-space span) {
   margin-inline-end: 3.1rem;
 }
-.sc-grid .sc-value {
+:is(.sc-grid, .sc-widths) .sc-value {
   margin-inline-end: 3.1rem;
 }
+.sc-inset-note { display: none; }
 .sc-grid .sc-box {
+  padding: var(--sc-inset);
   background: var(--sc-shade);
 }
 .sc-grid .sc-box > div {
@@ -111,6 +114,12 @@
     row-gap: 0;
     align-items: start;
   }
+  .sc-grid figure:has(> .sc-jump) {
+    grid-row: span 4;
+  }
+  .sc-grid .sc-boxes[data-stack] {
+    align-self: stretch;
+  }
 }
 .sc-probe details {
   font-size: 0.8125rem;
@@ -119,4 +128,131 @@
 .sc-probe summary {
   cursor: pointer;
   width: fit-content;
+}
+
+.sc-widths {
+  display: grid;
+  grid-template-columns: 16rem 26rem;
+  gap: 1.5rem;
+  margin-block: 1rem;
+  align-items: start;
+}
+.sc-widths figure {
+  min-width: 0;
+  margin: 0;
+  font-size: 0.875rem;
+  line-height: 1.4;
+  --gutter: 0px;
+}
+.sc-widths .sc-wide {
+  --gutter: min(3rem, 12cqi);
+}
+.sc-widths figcaption {
+  font-weight: 600;
+  font-size: 0.94rem;
+}
+.sc-ruler {
+  display: flex;
+  padding-block: 0.6rem;
+  font-size: 0.75rem;
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+}
+.sc-ruler > * {
+  padding-bottom: 0.3rem;
+  background:
+    linear-gradient(currentColor, currentColor) bottom center / 100% 1px
+      no-repeat,
+    linear-gradient(currentColor, currentColor) bottom left / 1px 0.4rem
+      no-repeat,
+    linear-gradient(currentColor, currentColor) bottom right / 1px 0.4rem
+      no-repeat;
+}
+.sc-ruler strong {
+  flex: 1;
+}
+.sc-ruler span {
+  width: var(--gutter);
+  color: var(--sc-ink);
+}
+.sc-frame {
+  padding-inline: var(--gutter);
+  background: repeating-linear-gradient(
+    -45deg,
+    transparent 0 4px,
+    var(--sc-shade) 4px 6px
+  );
+}
+.sc-frame .sc-example {
+  background: var(--background);
+  min-width: 0;
+}
+.sc-frame-note {
+  margin-top: 0.5rem;
+  color: var(--muted-foreground);
+  font-size: 0.8125rem;
+}
+@container (width < 43.5rem) {
+  .sc-widths {
+    grid-template-columns: minmax(0, 26rem);
+  }
+  .sc-widths .sc-narrow {
+    width: min(16rem, 65%);
+  }
+}
+@container (width < 24rem) {
+  .sc-widths .sc-wide {
+    --gutter: 8cqi;
+  }
+  .sc-widths .sc-narrow {
+    width: 75%;
+  }
+  .sc-ruler span {
+    font-size: 0;
+  }
+  .sc-widths .sc-value {
+    margin-inline-end: 0;
+  }
+}
+.sc-widths .sc-value {
+  margin-inline-end: 0;
+}
+.sc-widths .sc-space span {
+  color: var(--foreground, currentColor);
+  background: var(--background);
+  line-height: 1;
+}
+.sc-widths .sc-ruler span {
+  color: var(--muted-foreground);
+}
+
+.sc-grid .sc-boxes[data-stack]{flex:auto;display:flex;flex-direction:column}
+.sc-grid [data-stack] .sc-box {background:transparent}
+.sc-grid [data-stack]:not([data-outline]) .sc-box {border:none}
+.sc-grid [data-stack] .sc-box>div {outline:none;background:transparent}
+.sc-grid [data-stack] .sc-space {flex-shrink:0}
+.sc-grid [data-stack] .sc-box h3 {font: inherit;font-weight:600;margin:0;scroll-margin-block-start:6rem}
+.sc-grid [data-stack] .sc-box>div {max-inline-size:48ch}
+.sc-grid .sc-jump {align-self:start;min-height:2.5rem;text-decoration:underline;text-underline-offset:.2em;padding-block:.35rem;margin-bottom:.5rem}
+.sc-grid [data-stack] .sc-spare {flex:1 0 auto;display:grid;place-items:center;min-height:3.2rem;font-size:.8rem;margin-top:.6rem;background:repeating-linear-gradient(135deg,transparent,transparent 5px,var(--sc-shade) 5px,var(--sc-shade) 6px)}
+
+/* The measured gaps remain rem values. When annotations no longer fit, read them below the sample. */
+@container (max-width: 15rem) {
+  .sc-probe :is(.sc-grid, .sc-widths) :is(.sc-key, .sc-value, .sc-space:has(span)) {
+    margin-inline-end: 0;
+  }
+  .sc-probe :is(.sc-grid, .sc-widths) .sc-key:has(+ .sc-space span) { margin-inline-end: 0; }
+  .sc-probe .sc-space span { display:none; }
+  .sc-probe .sc-grid dl > div { flex-wrap:wrap; gap:.15rem .5rem; }
+  .sc-widths .sc-narrow { width:85%; }
+  .sc-probe :is(.sc-grid, .sc-widths) .sc-example { padding-inline:min(3cqi, var(--sc-padding)); }
+  .sc-probe :is(.sc-grid, .sc-widths) .sc-topic { font-size:.9rem; }
+  .sc-widths .sc-wide { --gutter: 4cqi; }
+  .sc-probe :is(.sc-grid, .sc-widths) .sc-value { padding-inline:.22rem; }
+  .sc-probe .sc-frame-note { hyphens:auto; }
+  .sc-inset-note { display:block; font-size:.875rem; color:var(--muted-foreground); }
+  .sc-grid .sc-box {
+    padding-inline: min(var(--sc-inset), 5cqi);
+    hyphens:auto;
+  }
 }

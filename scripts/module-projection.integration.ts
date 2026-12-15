@@ -10,7 +10,7 @@ try{
  p=await connect(uri,schema,true)
  const admin=await p.create({collection:'users',data:{email:'admin@arve.test',password:'Test-only-password-12345'}})
  const a=await p.create({collection:'design-systems',data:{name:'Projection A',slug:'projection-a'}})
- const publisher=await p.create({collection:'users',data:{email:'publisher@arve.test',password:'Test-only-password-12345',memberships:[{designSystem:a.id,role:'publisher'}]}})
+ const publisher=await p.create({collection:'users',data:{accountKind:'human',email:'publisher@arve.test',password:'Test-only-password-12345',memberships:[{designSystem:a.id,role:'publisher'}]}})
  const call=(user:any,extra:any={})=>({user:actor(user),overrideAccess:false,depth:0,...extra})
  const legacy=await publishedModuleState(p,a.id)
  assert.equal(legacy.configurationPublished,false)

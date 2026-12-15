@@ -43,6 +43,22 @@ Der Editor zeigt eine **Live-Vorschau** mit den Entwurfs-Props im selben isolier
 
 Im CMS muss die Beispiel-Origin von der Arve-Origin verschieden sein; root-relative Live-Basen sind nicht zulässig. Die Browser-Hosts starten vor dieser Prüfung keinen Frame. Der Host rendert nur über die registrierte Render-URL, in einem separaten iframe mit `allow-scripts allow-same-origin`, ohne Popups, Top-Level-Navigation oder Downloads. `ready`, `init` und `height` werden mit Origin-, Source-, Instanz- und Schema-Prüfung verarbeitet. Der Frame wiederholt `ready`, bis `init` ankommt; ein schneller lokaler Ladevorgang darf den einmaligen Handshake nicht verlieren. Bei deaktiviertem Modul, gesperrter Origin, Timeout oder Fehler bleibt die gespeicherte Textalternative lesbar.
 
+### Tastaturfokus in hohen Beispielen
+
+Nach `init` kann ein registriertes Paket mit Protokollversion 1 bei einem Fokuswechsel und nach einer Grössenänderung die sichtbare Position des Ziels melden. Ein älterer Host ignoriert die zusätzliche Nachricht. Ein bisheriges Beispiel sendet weiterhin nur `ready` und `height`.
+
+```js
+parent.postMessage({protocol: 'arve-extension', version: 1, type: 'focus', instanceId, top, bottom}, hostOrigin)
+```
+
+`top` und `bottom` sind ganze CSS-Pixel im Sichtfenster des Frames. Runde die Oberkante nach unten und die Unterkante nach oben. Übertrage ausschliesslich diese Geometrie zusammen mit dem Protokollkopf und der zugewiesenen Instanzkennung. Sende an die bei `init` bestätigte Origin. Feldinhalt, Beschriftung und Auswahl bleiben im Frame.
+
+Arve beachtet das Intervall nur bei passender Quelle und Origin, bestätigter Instanz und tatsächlichem Fokus im eingebetteten Beispiel. Es gilt `0 ≤ top < bottom ≤ Framehöhe`. Der Paketblock verschiebt die umgebende Ansicht gerade so weit, dass Bedienelement und Fokusring wieder sichtbar sind. Das einfache URL-Embed ignoriert Positionsmeldungen.
+
+Bei einer Liste mit `aria-activedescendant` zählt der markierte Treffer. Ermittle seine Position bei jedem Wechsel und nach dem Einblenden nochmals. Wenn die ganze Liste oder der Dialog Platz hat, kann Arve den Zusammenhang zeigen. Dafür kann das Paket die beiden zusätzlichen Koordinaten `panelTop` und `panelBottom` mitsenden. Sie müssen das Ziel einschliessen und im Frame liegen. Reicht der Platz im umgebenden Fenster nicht, bleibt der markierte Treffer massgebend.
+
+Für die Prüfung den noch sichtbaren Auslöser ins untere Viertel des Fensters scrollen. Mit Enter öffnen, mit Tab zu den letzten Aktionen gehen, mit Escape schliessen. Wiederhole den Weg in einem kurzen Fenster und auf schmaler Fläche. Die letzte Aktion und der zurückkehrende Fokus müssen lesbar sein. Ein zweites Beispiel im Hintergrund darf den Ausschnitt nicht verschieben.
+
 ## Referenzimplementierung
 
 `examples/shadcn-examples` ist ein separater React-Build mit der Standard-shadcn-Bibliothek: 69 Komponenten, ein Eintrag je Handbuchseite. Er spricht das Protokoll vollständig, prüft `init` nur vom Elternfenster, adressiert `height` an die aus `init` übernommene Host-Origin, wiederholt `ready`, bis der Host antwortet, und meldet die Inhaltshöhe nach jedem `init` erneut.

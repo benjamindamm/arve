@@ -10,7 +10,7 @@ try{
  const admin=await p.create({collection:'users',data:{email:'admin@arve.test',password:'Test-only-password-12345'}})
  const a=await p.create({collection:'design-systems',data:{name:'Enforcement A',slug:'enforcement-a'}})
  const b=await p.create({collection:'design-systems',data:{name:'Enforcement B',slug:'enforcement-b'}})
- const publisher=await p.create({collection:'users',data:{email:'publisher@arve.test',password:'Test-only-password-12345',memberships:[{designSystem:a.id,role:'publisher'}]}})
+ const publisher=await p.create({collection:'users',data:{accountKind:'human',email:'publisher@arve.test',password:'Test-only-password-12345',memberships:[{designSystem:a.id,role:'publisher'}]}})
  const call=(user:any,extra:any={})=>({user:actor(user),overrideAccess:false,depth:0,...extra})
  const palette=(title='Tinte')=>({blockType:'colorPalette',title,colors:[{name:'Tinte',value:'#123456',token:'text',usage:'Lesetext'}],source:'Lokal'})
  const page=await p.create({collection:'pages',data:{title:'Farben',pageType:'foundation',slug:'farben',designSystem:a.id,content:[palette()]},...call(publisher,{draft:true})})

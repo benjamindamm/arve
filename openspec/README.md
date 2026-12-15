@@ -15,7 +15,10 @@ Zuerst [Modularisierung: Befunde und Reihenfolge](modularity-roadmap.md) lesen, 
 | Arve-Produktoberfläche: Portal und Handbuch | [Proposal](changes/arve-product-ui/proposal.md) |
 | Änderungen mit Agenten prüfen | [Proposal](changes/document-editorial-review/proposal.md) · [Seitenentwurf](changes/document-editorial-review/page.md) |
 | Redaktion stabilisieren und von Payload-Updates entkoppeln | [Proposal](changes/stabilize-editorial-system/proposal.md) · [Prioritäten](changes/stabilize-editorial-system/tasks.md) · [Update-Prüfung](changes/stabilize-editorial-system/acceptance.md) |
+| Folgeentwurf zur Redaktion und zu Payload-Updates | [Proposal](changes/harden-editorial-upgrades/proposal.md) · [13 Arbeitspakete](changes/harden-editorial-upgrades/tasks.md) · [Release-Abnahme](changes/harden-editorial-upgrades/acceptance.md) |
+| Freigaben bei unveränderter Ausgabe erhalten | [Proposal](changes/scope-editorial-rechecks/proposal.md) · [Prioritäten](changes/scope-editorial-rechecks/tasks.md) · [Übernahme der 163 Bestandsfälle](changes/scope-editorial-rechecks/acceptance.md) |
 | Arve-Handbuch überarbeiten | [Proposal](changes/improve-arve-handbook/proposal.md) · [Prioritäten](changes/improve-arve-handbook/tasks.md) · [30 Seiten](changes/improve-arve-handbook/pages.md) |
+| UX-Review-Harness auf Basis von UX-Regeln (**Erkundung, keine Entscheidung**) | [Proposal](changes/ux-review-harness/proposal.md) · [Befunde](changes/ux-review-harness/findings.md) · [16 offene Fragen](changes/ux-review-harness/questions.md) |
 
 Alle Entwürfe beschreiben geplantes Verhalten, keine bereits implementierten Funktionen. Die bestehenden Funktionen von Arve 0.3.0 bleiben unverändert. Nur die für den Auftrag relevanten Detaildateien lesen. Gemeinsame Begriffe und Leitplanken stehen im Basis-Einstieg; Folgevorhaben bauen keine zweite Plugin-Architektur.
 

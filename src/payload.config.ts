@@ -1,3 +1,4 @@
+import { ReviewMessages } from './collections/ReviewMessages'
 import {de} from '@payloadcms/translations/languages/de'
 import { postgresAdapter } from '@payloadcms/db-postgres'
 import { lexicalEditor } from '@payloadcms/richtext-lexical'
@@ -26,6 +27,7 @@ export default buildConfig({
   collections: [
     Users,
     PublicationEvents,
+    ReviewMessages,
     DesignSystems,
     SystemModuleConfigurations,
     ExtensionOriginBlocks,

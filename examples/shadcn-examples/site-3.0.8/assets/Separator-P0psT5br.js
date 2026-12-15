@@ -1,0 +1,1 @@
+import{r as a}from"./index-Bh2fjFa1.js";import{$ as n}from"./ui-C0k90HvO.js";const u=a.forwardRef(function(e,t){const{className:i,render:m,orientation:r="horizontal",style:p,...o}=e;return n("div",e,{state:{orientation:r},ref:t,props:[{role:"separator","aria-orientation":r},o]})});export{u as S};

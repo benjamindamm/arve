@@ -18,12 +18,24 @@ Beantworte am konkreten Element:
 - **Zustände:** Was zeigt Verfügbarkeit, Fokus, Fehler und gegebenenfalls Auswahl oder Verarbeitung?
 - **Beschriftung:** Was steht in Label, Hilfe und Rückmeldung?
 - **Bedienung:** Welche Eingaben, Tastaturhandlungen und Fokuswechsel sind vorgesehen?
+- **Touch-Bedienung** – Wie erledigt die Person dieselbe Aufgabe mit dem Finger? Welche Entscheidung muss der Entwurf dafür treffen?
 - **Semantik:** Welche Rolle und welcher zugängliche Name sind erforderlich?
 - **Quellen:** Worauf beruhen die Aussagen, was ist noch nicht nachgewiesen?
 
 In Arve diese Fragen mit den bestehenden Abschnittsschlüsseln `usage`, `example`, `anatomy`, `variants`, `states`, `labels`, `keyboard`, `semantics`, `sources` verbinden. Die Schlüssel strukturieren die Seite; nicht zu jeder Frage lange Texte schreiben. Unbekanntes offen lassen.
 
 Schreibe die konkrete Gestaltungsregel zuerst: Was soll die Person einsetzen, sehen oder tun? Erkläre danach nur die nötige Begründung. Ein Abschnitt ohne eigene Aussage darf leer bleiben; die Vorlage ist kein Auftrag, denselben Hinweis neunmal umzuformulieren. Herkunft und Prüfgrenzen einmal passend einordnen, statt jeden Absatz mit „die Referenz“, „belegt“ oder „keine allgemeine Freigabe“ zu beginnen.
+
+## Touch-Bedienung der Komponente
+
+Berücksichtige Touch bei jeder Komponentenseite, auch ohne eingebettetes Beispiel. Beschreibe den konkreten Weg durch die Aufgabe im Handbuchtext. Ein Bildschirm kann gleichzeitig Touch, Maus und Tastatur unterstützen. Eine schmale Ansicht allein sagt nichts über die Eingabemethode aus.
+
+- Was lässt sich antippen, wie weit reicht das Ziel und welche Nachbaraktion könnte versehentlich ausgelöst werden? Unterscheide sichtbares Zeichen, aktive Fläche und Zwischenraum.
+- Welche Rückmeldung folgt auf Berührung, wann gilt die Auswahl und wie kann man abbrechen oder korrigieren? Bei einem Auswahlfeld etwa klären, ob das Öffnen, das Scrollen der Optionen oder erst das Antippen eines Eintrags den Wert ändert.
+- Wie erreicht man Informationen und Aktionen ohne Hover? Bei einem Diagramm etwa erklären, wie man einen Wert liest und den Hinweis wieder schliesst.
+- Wenn Wischen, Ziehen oder langes Drücken vorkommt, kläre den Konflikt mit Scrollen und einen alternativen Weg. Bei Eingabefeldern berücksichtige, was die Bildschirmtastatur verdeckt.
+
+Wähle nur die relevanten Punkte aus. Ordne Trefferflächen dem Aufbau, Rückmeldungen und Gesten den Zuständen und Entscheidungsgrenzen dem Einsatz zu. Benenne Touch bei Bedarf direkt im passenden Abschnitt. Bei rein statischen Inhalten keine Bedienung erfinden. Belege das Verhalten am Zielsystem und trenne es von Gestaltungsempfehlungen. Übernimm keine pauschalen Mindestmasse aus anderen Systemen.
 
 ## Zeigen statt wiederholen
 

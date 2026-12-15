@@ -7,6 +7,9 @@ const filters = [
   'Geändert',
   'Ohne Veröffentlichung',
   'Darstellung',
+  'Bestand',
+  'Technik',
+  'Änderung',
   'Alle Seiten',
   'Veröffentlicht',
   'Identischer Entwurf',
@@ -30,6 +33,16 @@ export function ReviewList({ rows }: { rows: Row[] }) {
   const filtered = rows.filter((r) => {
     if (
       mode === 'Offen' &&
+      r.status === 'Veröffentlicht' &&
+      (r.checkGroup === 'Bestand' || r.checkGroup === 'Technik') &&
+      check(r) !== 'Klären' &&
+      r.path &&
+      r.issues.length === 1
+    )
+      return false
+    if (['Bestand', 'Technik', 'Änderung'].includes(mode) && mode !== r.checkGroup) return false
+    if (
+      mode === 'Offen' &&
       (!(
         r.count ||
         r.issues.length ||
@@ -41,7 +54,11 @@ export function ReviewList({ rows }: { rows: Row[] }) {
     )
       return false
     if (mode === 'Darstellung' && !r.issues.length) return false
-    if (![filters[0], 'Alle Seiten', 'Darstellung'].includes(mode) && mode !== r.status) return false
+    if (
+      ![filters[0], 'Alle Seiten', 'Darstellung', 'Bestand', 'Technik', 'Änderung'].includes(mode) &&
+      mode !== r.status
+    )
+      return false
     return (
       (!query.get('system') || query.get('system') === r.system) &&
       (!query.get('prüfung') || query.get('prüfung') === check(r)) &&
@@ -100,6 +117,14 @@ export function ReviewList({ rows }: { rows: Row[] }) {
         <strong aria-live="polite">
           {filtered.length} von {rows.length} Seiten
         </strong>
+        {(['Bestand', 'Technik', 'Änderung'] as const).map((group) => {
+          const count = rows.filter((r) => r.checkGroup === group).length
+          return count ? (
+            <a key={group} href={base + '?stand=' + encodeURIComponent(group)}>
+              {group} · {count}
+            </a>
+          ) : null
+        })}
         {query.size > 0 && <a href={base}>Filter zurücksetzen</a>}
       </div>
       {!filtered.length && (

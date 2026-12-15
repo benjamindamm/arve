@@ -13,7 +13,7 @@ try{
  await p.create({collection:'users',data:{email:'admin@arve.test',password:'Test-only-password-12345'}})
  const a=await p.create({collection:'design-systems',data:{name:'Profile A',slug:'profile-a'}})
  const b=await p.create({collection:'design-systems',data:{name:'Profile B',slug:'profile-b'}})
- const publisher=await p.create({collection:'users',data:{email:'publisher@arve.test',password:'Test-only-password-12345',memberships:[{designSystem:a.id,role:'publisher'},{designSystem:b.id,role:'publisher'}]}})
+ const publisher=await p.create({collection:'users',data:{accountKind:'human',email:'publisher@arve.test',password:'Test-only-password-12345',memberships:[{designSystem:a.id,role:'publisher'},{designSystem:b.id,role:'publisher'}]}})
  const call=(user:any,extra:any={})=>({user:actor(user),overrideAccess:false,depth:0,...extra})
  const req=await createLocalReq({user:actor(publisher)},p)
  const profile=(await loadProfiles('profiles'))[0]

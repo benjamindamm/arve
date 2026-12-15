@@ -1,3 +1,4 @@
+import '../../admin/payload-page-controls.css'
 import '../../admin/editor.css'
 import config from '@payload-config'
 import '@payloadcms/next/css'

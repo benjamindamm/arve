@@ -28,7 +28,7 @@ Unter `pairs` die tatsächlich benötigten Anwendungen anlegen:
 | `preview` | `text`, `action`, `boundary` oder `focus`: Was wird gegen die Fläche beurteilt? |
 | `foregroundName`, `foreground` | Name/Rolle und Wert des Textes oder Strichs |
 | `backgroundName`, `background` | Name/Rolle und Wert der direkt angrenzenden Fläche |
-| `sample` | Optional ein kurzer Text der Anwendung |
+| `sample` | Optional ein kurzer Text. Bei `boundary` zeichnet `:info:` die Kontur eines Infosymbols. Ohne Marker erscheint die Feldkontur. |
 | `target` | Tatsächlich gewähltes Ziel zwischen 1 und 21; ohne Entscheidung leer lassen |
 | `context` | Nur die Einschränkung, die für dieses Paar relevant ist |
 
@@ -39,6 +39,12 @@ Zeige die für die Entscheidung wichtigsten Fälle zuerst. Ein Farbwert ist hier
 ein Text wie `var(--text)` wird nicht als gemessene Farbe akzeptiert. Ändert sich
 eine zentrale Palette, müssen betroffene Paare bewusst aktualisiert werden.
 Es besteht noch keine automatische Tokenverknüpfung zwischen den Bausteinen.
+
+Prüfe bei einem eigenständig verständlichen Symbol den Strich gegen die
+angrenzende Fläche. Gib dafür die Anwendung unter `label` an und erkläre in
+`context`, ob das Zeichen die Information allein trägt. Entscheide das Ziel
+für dieses Paar gesondert. Die Symbolprobe verwendet eine Vektorgrafik und
+funktioniert ohne ein bestimmtes Sonderzeichen in der Schrift.
 
 Arve berechnet den Kontrast aus den zwei Werten. Keine gespeicherten Zahlen oder
 manuell gesetzten Prüfergebnisse ergänzen. Ohne Ziel bleibt die Bewertung offen.

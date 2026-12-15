@@ -45,6 +45,9 @@ jobs:
       - run: npm run check:component-specimens
       - run: npm run check:admin-editor
       - run: npm run check:page-tree
+      - run: npm run check:editorial
+      - run: npm run check:review-regressions:db
+      - run: npm run check:module-configurations:db
       - run: npm run check:page-tree:db
       - run: npm run check:layout-specimens:db
       - run: npm run check:component-specimens:db
@@ -57,3 +60,8 @@ jobs:
       - run: npm run check:connector:db
       - run: npm run check:external-links:db
       - run: npm run check:component-release
+
+  editorial-browser:
+    uses: ./.github/workflows/editorial-upgrade.yml
+    with:
+      candidate: ${{ github.sha }}

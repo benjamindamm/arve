@@ -1,0 +1,101 @@
+name: Editorial compatibility
+on:
+  workflow_call:
+    inputs:
+      candidate:
+        type: string
+        required: true
+    outputs:
+      checksum:
+        value: ${{ jobs.matrix.outputs.checksum }}
+        description: SHA256 of the tested application
+      commit:
+        value: ${{ jobs.matrix.outputs.commit }}
+        description: Tested candidate commit
+  schedule:
+    - cron: '17 4 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+jobs:
+  matrix:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    outputs:
+      commit: ${{ steps.resolve.outputs.commit }}
+      checksum: ${{ steps.bundle.outputs.checksum }}
+    env:
+      NEXT_TELEMETRY_DISABLED: '1'
+      PAYLOAD_SECRET: isolated-editorial-build-not-for-deployment
+      DATABASE_URI: postgres://build:build@127.0.0.1:5432/build
+      ARVE_RUN_ID: ${{ github.run_id }}-${{ github.run_attempt }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ inputs.candidate || github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - id: resolve
+        env:
+          APPROVED: ${{ vars.ARVE_EDITORIAL_REFERENCE }}
+        run: |
+          set -euo pipefail
+          [[ "$APPROVED" =~ ^[0-9a-f]{40}$ ]]
+          base=$(git rev-parse --verify "$APPROVED^{commit}")
+          tip=$(git rev-parse HEAD)
+          test "$tip" != "$base"
+          git merge-base --is-ancestor "$base" "$tip"
+          ref="$RUNNER_TEMP/editorial-reference"
+          mkdir "$ref"
+          git archive "$base" | tar -xf - -C "$ref"
+          echo "commit=$tip" >> "$GITHUB_OUTPUT"
+          echo "ARVE_TEST_COMMIT=$tip" >> "$GITHUB_ENV"
+          echo "ARVE_REFERENCE_COMMIT=$base" >> "$GITHUB_ENV"
+          echo "ARVE_REFERENCE_DIR=$ref" >> "$GITHUB_ENV"
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '24'
+          cache: npm
+      - name: Build both locked applications
+        run: |
+          set -euo pipefail
+          for dir in "$ARVE_REFERENCE_DIR" "$GITHUB_WORKSPACE"; do
+            (
+              cd "$dir"
+              sha256sum package-lock.json src/payload-types.ts 'src/app/(payload)/admin/importMap.js' > "$RUNNER_TEMP/generated"
+              npm ci
+              npm run generate:importmap
+              npm run generate:types
+              sha256sum -c "$RUNNER_TEMP/generated"
+              npm run typecheck
+              npm run check:editorial
+              npm run build
+            )
+          done
+      - run: npx --no-install playwright install --with-deps chromium
+      - run: npm run check:editorial:output
+      - run: npm run check:editorial:compat
+      - name: Require this run and both exact commits
+        run: node scripts/editorial/gate.mjs .runtime/editorial-report/results.json "$ARVE_TEST_COMMIT" "$ARVE_REFERENCE_COMMIT" "$ARVE_RUN_ID"
+      - id: bundle
+        run: |
+          tar --exclude=.next/cache -cf "$RUNNER_TEMP/editorial-build.tar" .next public
+          echo "checksum=$(sha256sum "$RUNNER_TEMP/editorial-build.tar" | cut -d' ' -f1)" >> "$GITHUB_OUTPUT"
+      - uses: actions/upload-artifact@v6
+        with:
+          name: editorial-build-${{ steps.resolve.outputs.commit }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/editorial-build.tar
+          if-no-files-found: error
+          retention-days: 2
+      - uses: actions/upload-artifact@v6
+        if: always()
+        with:
+          name: editorial-compatibility-${{ github.run_attempt }}
+          include-hidden-files: true
+          path: .runtime/editorial-report
+          if-no-files-found: error
+      - if: failure()
+        run: |
+          echo "::error::Editorial compatibility failed. Release blocked. Check the approved reference and attached report."
+          echo "Editorial compatibility failed for $ARVE_TEST_COMMIT" >> "$GITHUB_STEP_SUMMARY"

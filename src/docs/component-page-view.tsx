@@ -1,3 +1,4 @@
+import {BreakableTitle} from './breakable-title'
 import {componentReleaseOf} from './component-release'
 import {EditorialPage} from './editorial-page'
 import { SiteAnchor } from './site-anchor'
@@ -51,6 +52,18 @@ export function ComponentPageView({system, page, pageId, documentation, designSy
     ? editorialContent.find(block => block.blockType === 'extensionExample')
       ?? editorialContent.find(block => block.blockType === 'externalEmbed' && block.sectionKey === 'example')
     : undefined
+  // Respect explicit section bindings. Older examples without a matching
+  // section still belong to the original example slot.
+  const sections = new Set(page.templateSections.map(section => section.key))
+  const extras = Object.fromEntries(page.templateSections.map(({key}) => {
+    const blocks = editorialContent.filter(block => {
+      if (block.blockType === 'text') return key === 'example' && block.sectionKey === key
+      if (block.blockType !== 'extensionExample' && block.blockType !== 'externalEmbed') return false
+      if (block.sectionKey && sections.has(block.sectionKey)) return block.sectionKey === key
+      return key === 'example' && block === exampleBlock
+    })
+    return [key, blocks.length ? <Content blocks={blocks} system={system} /> : null]
+  }))
   const useSharedHandbook = !canonical && usesComponentStandard
   // An empty demo group must not count as a configured example.
   const demo = page.demo?.key ? page.demo : undefined
@@ -62,10 +75,10 @@ export function ComponentPageView({system, page, pageId, documentation, designSy
       <EditorialPage pageId={pageId} draft={draft} componentRelease={componentReleaseOf(designSystem)} className="article component-documentation" externalLinks={page.externalLinks} editorial={page.editorial} heading={<>
         <ComponentHashLinks pagePath={draft ? draftPreviewHref(pageId) : page.path}/>
         <HandbookContext system={system} name={designSystem.name} tree={documentation.tree} current={draft?.publishedHref ?? page.path} />
-        <h1>{page.title}</h1>
-        {page.summary && <p className="lead">{page.summary}</p>}
+        <h1 data-review-field="title"><BreakableTitle title={page.title}/></h1>
+        {page.summary && <p className="lead" data-review-field="summary">{page.summary}</p>}
       </>}>
-        <p className="component-reference-label">Gestaltungsreferenz{demo ? ' · mit lokalem Beispiel zum Ausprobieren' : usesComponentStandard ? ' · mit statischem Beispiel' : ''}</p>
+        <p className="component-reference-label">Gestaltungsreferenz{demo ? ' · mit lokalem Beispiel zum Ausprobieren' : exampleBlock ? ' · mit eingebettetem Beispiel' : usesComponentStandard ? ' · mit statischem Beispiel' : ''}</p>
         <nav aria-label="Auf dieser Komponentenseite" className="component-jumps">
           {canonical
             ? <>{page.templateSections.map(section => <SiteAnchor key={section.key} href={'#' + section.key}>{section.label}</SiteAnchor>)}<SiteAnchor href="#nachweise">Nachweise</SiteAnchor></>
@@ -74,7 +87,7 @@ export function ComponentPageView({system, page, pageId, documentation, designSy
               <SiteAnchor href="#weiterarbeiten">Weiterarbeiten</SiteAnchor>
               <SiteAnchor href="#nachweise">Nachweise</SiteAnchor></>}
         </nav>
-        {canonical ? <CanonicalPageSections sections={page.templateSections} extras={exampleBlock ? {example: <Content blocks={[exampleBlock]} />} : {}} /> : useSharedHandbook ? <ComponentHandbook component={component} contract={contract ?? undefined} content={editorialContent as unknown as Page['content']} demo={demo ?? undefined} /> : <>
+        {canonical ? <CanonicalPageSections sections={page.templateSections} extras={extras} /> : useSharedHandbook ? <ComponentHandbook component={component} contract={contract ?? undefined} content={editorialContent as unknown as Page['content']} demo={demo ?? undefined} /> : <>
         <TemplateContent sections={page.templateSections} />
         <Content blocks={editorialContent} />
         </>}

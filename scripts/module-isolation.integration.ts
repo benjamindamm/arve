@@ -13,7 +13,7 @@ try{
  await p.create({collection:'users',data:{email:'admin@arve.test',password:'Test-only-password-12345'}})
  const a=await p.create({collection:'design-systems',data:{name:'Isolation A',slug:'isolation-a'}})
  const b=await p.create({collection:'design-systems',data:{name:'Isolation B',slug:'isolation-b'}})
- const publisherA=await p.create({collection:'users',data:{email:'publisher-a@arve.test',password:'Test-only-password-12345',memberships:[{designSystem:a.id,role:'publisher'}]}})
+ const publisherA=await p.create({collection:'users',data:{accountKind:'human',email:'publisher-a@arve.test',password:'Test-only-password-12345',memberships:[{designSystem:a.id,role:'publisher'}]}})
  const call=(user:any,extra:any={})=>({user:actor(user),overrideAccess:false,depth:0,...extra})
  for(const system of [a,b]){
   const home=await p.create({collection:'pages',data:{title:'Start '+system.slug,slug:system.slug+'-home',designSystem:system.id,pageType:'overview',_status:'published',editorialStatus:'checked',content:[]}})

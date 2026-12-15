@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import { test } from 'node:test'
-import { catalogueMeta, effectiveCatalogueMeta, searchCatalogue } from './component-catalogue-data'
+import { catalogueHint, labelCatalogue, catalogueMeta, effectiveCatalogueMeta, searchCatalogue } from './component-catalogue-data'
 import type { Entry } from './published-documentation'
 
 const snapshot = JSON.parse(readFileSync('scripts/content/handbook-snapshot.json', 'utf8'))
@@ -35,4 +35,21 @@ test('matching slugs in other systems never inherit shadcn claims', () => {
   assert.equal(searchCatalogue([entry], 'Land').length, 0)
   assert.equal(searchCatalogue([entry], 'Originaltext').length, 1)
   assert.equal(catalogueMeta({ slug: 'future', path: '/systems/shadcn/components/future' }).group, 'other')
+})
+
+test('intro link text and category hints stay within the actual catalogue', () => {
+  const products: Entry[] = ['alpha','beta'].map(system => ({
+    path: '/systems/' + system + '/components/time', title: 'Zeit', slug: 'time', kind: 'component', catalogue: { group: 'choose' },
+  }))
+  const intro = [{ body: { root: { children: [
+    { type: 'link', fields: { url: products[0].path + '#sample' }, children: [{text:'Wähle '}, { children: [{text:'die Uhrzeit'}] }] },
+    { type: 'link', fields: { url: 'https://external.invalid'+products[1].path }, children: [{text:'Datum'}] },
+  ] } } }]
+  const labelled = labelCatalogue(products, intro)
+  assert.deepEqual(searchCatalogue(labelled, 'Uhrzeit').map(entry => entry.path), [products[0].path])
+  assert.equal(searchCatalogue(labelled, 'Datum').length, 0)
+  assert.equal(searchCatalogue(products, 'Uhrzeit').length, 0)
+  assert.equal(catalogueHint(labelled, 'choose', 'Ort, Datum, Uhrzeit'), 'Uhrzeit')
+  assert.equal(catalogueHint([labelled[1]], 'choose', 'Ort, Datum, Uhrzeit'), 'Zeit')
+  assert.equal(catalogueHint(labelled, 'data', 'Uhrzeit'), '')
 })

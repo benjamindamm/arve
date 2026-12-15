@@ -315,7 +315,7 @@ export async function ArveGuide({ section = '' }: { section?: string }) {
                   ['Version als Entwurf wiederherstellen', 1],
                   ['Freigeben und veröffentlichen', 2],
                   ['Veröffentlichung zurückziehen oder Seite löschen', 2],
-                  ['Portalvergleich „Änderungen prüfen“ öffnen', 3],
+                  ['Portalvergleich „Änderungen prüfen“ öffnen', 1],
                 ].map(([action, min]) => (
                   <tr key={action}>
                     <th scope="row">{action}</th>
@@ -330,8 +330,8 @@ export async function ArveGuide({ section = '' }: { section?: string }) {
             </table>
           </div>
           <p>
-            Autoren können Versionen im CMS ansehen. Für den visuellen Vergleich im Portal brauchst du ein
-            Administratorkonto.
+            Autoren sehen eigene und zugewiesene Entwürfe im Portal. Herausgeber prüfen alle Entwürfe
+            ihres Systems. Nur bestätigte menschliche Konten können freigeben und veröffentlichen.
           </p>
           <h2>Rechte zuweisen</h2>
           <p>

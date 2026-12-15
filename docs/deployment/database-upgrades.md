@@ -15,6 +15,7 @@ Neue, leere Datenbanken erhalten das vollständige Schema beim Erststart. Besteh
 | Komponentenproben für Varianten und Zustände | `npm run db:component-specimens` | `npm run db:component-specimens -- --apply` |
 | Wiederverwendbare Layoutproben | `npm run db:layout-specimens` | `npm run db:layout-specimens -- --apply` |
 | Systemmodulkonfiguration | `npm run db:module-configurations` | `npm run db:module-configurations -- --apply` |
+| [Prüfnachweise, Kontotypen und Gespräche](editorial-updates.md#bestehende-installationen) | `npm run db:editorial-evidence` | `npm run db:editorial-evidence -- --apply` |
 | Portable Block-IDs | `npm run db:page-block-ids` | `npm run db:page-block-ids -- --apply` |
 | Profil-Kapitelzuordnung an Seiten | `npm run db:profile-chapter-key` | `npm run db:profile-chapter-key -- --apply` |
 | Gesperrte Beispiel-Origins | `npm run db:extension-origin-blocks` | `npm run db:extension-origin-blocks -- --apply` |

@@ -22,6 +22,9 @@ export function FoundationsOverview({ content, cards: explicit }: { content: Pag
     return block.blockType === 'study' && block.kind !== 'overview' && href ? [{ block, href }] : []
   })
   const rest = blocks.filter((block, index) => block.blockType !== 'presentationCard' && (explicit?.length ? true : !(block.blockType === 'study' && block.kind !== 'overview' && firstLink(blocks[index + 1])) && !(index > 0 && blocks[index - 1].blockType === 'study' && (blocks[index - 1] as { kind?: string }).kind !== 'overview' && firstLink(block))))
+  const tasks = rest.filter(block => (block.blockType === 'text' && block.blockName === 'overview-task') || (block.blockType === 'extensionExample' && block.blockName === 'overview-example'))
+  const studies = rest.filter(block => block.blockType === 'study')
+  const sources = rest.filter(block => block.blockType !== 'study' && block.blockName !== 'interaction-overview' && !tasks.includes(block))
   const interaction = explicit?.length ? undefined : blocks.find(block => block.blockName === 'interaction-overview')
   const interactionCopy = interaction?.blockType === 'text' ? interaction.body.root.children.slice(0, 2).map(node => (node.children as {text?:string}[] | undefined)?.map(child=>child.text??'').join('')??'') : []
   const cards = explicit?.length ? explicit : legacyCards.map(({block, href}) => ({
@@ -34,7 +37,8 @@ export function FoundationsOverview({ content, cards: explicit }: { content: Pag
   return <div className="foundations-overview">
     <FoundationCards cards={overviewCards} />
     <p className="fo-caption">Die Vorschauen sind schematisch. Beispiele und vorhandene Werte findest du auf den Themenseiten.</p>
-    <details className="fo-study"><summary>{explicit?.length ? 'Ausführliche Studien' : 'Beispiel: Informationen ordnen und die nächste Aktion hervorheben'}</summary><Content blocks={rest.filter(block => block.blockType === 'study')}/></details>
-    <details className="fo-sources"><summary>Quelle und Geltungsbereich</summary><Content blocks={rest.filter(block => block.blockType !== 'study' && block.blockName !== 'interaction-overview')}/></details>
+    {tasks.length > 0 && <Content blocks={tasks}/>}
+    {studies.length > 0 && <details className="fo-study"><summary>{explicit?.length ? 'Ausführliche Studien' : 'Beispiel: Informationen ordnen und die nächste Aktion hervorheben'}</summary><Content blocks={studies}/></details>}
+    {sources.length > 0 && <details className="fo-sources"><summary>Quelle und Geltungsbereich</summary><Content blocks={sources}/></details>}
   </div>
 }

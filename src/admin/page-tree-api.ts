@@ -1,7 +1,8 @@
+import {placeDraft} from '../editorial/operations'
 import {isPageType} from '../docs/page-types'
 import {APIError,initTransaction,commitTransaction,killTransaction,type Endpoint,type PayloadRequest} from 'payload'
 import {hasSystemRole,relationID} from '../access/permissions'
-import {transactionLock} from '../access/transaction-lock'
+import {lockSystemPages} from '../access/transaction-lock'
 import type {TreePage} from './page-tree-model'
 const headers={'Cache-Control':'private, no-store','X-Content-Type-Options':'nosniff'}
 const id=(v:unknown)=>{if(!/^[1-9]\d*$/.test(String(v))||!Number.isSafeInteger(Number(v)))throw new APIError('Ungültige Kennung.',400);return Number(v)}
@@ -29,15 +30,16 @@ export async function writePagePlacement(req:PayloadRequest){
  const pageID=body.page==null?undefined:id(body.page)
  const ownTransaction=await initTransaction(req)
  try{
-  await transactionLock(req,198734,1011)
+  await lockSystemPages(req,system,...(pageID?[pageID]:[]))
   await req.payload.findByID({collection:'design-systems',id:system,depth:0,overrideAccess:false,req})
   if(parent){const p=await req.payload.findByID({collection:'pages',id:parent,draft:true,depth:0,overrideAccess:false,req});if(relationID(p.designSystem)!==system)throw new APIError('Die übergeordnete Seite gehört zu einem anderen Design-System.',400)}
-  if(pageID){const page=await req.payload.findByID({collection:'pages',id:pageID,draft:true,depth:0,overrideAccess:false,req});if(relationID(page.designSystem)!==system)throw new APIError('Die Seite gehört zu einem anderen Design-System.',400);if(typeof body.expectedUpdatedAt!=='string'||page.updatedAt!==body.expectedUpdatedAt)throw new APIError('Die Seite wurde inzwischen geändert. Bitte den Seitenbaum neu laden.',409)}
+  let current
+  if(pageID){const page=await req.payload.findByID({collection:'pages',id:pageID,draft:true,depth:0,overrideAccess:false,req});current=page;if(relationID(page.designSystem)!==system)throw new APIError('Die Seite gehört zu einem anderen Design-System.',400);if(typeof body.expectedUpdatedAt!=='string'||page.updatedAt!==body.expectedUpdatedAt)throw new APIError('Die Seite wurde inzwischen geändert. Bitte den Seitenbaum neu laden.',409)}
   const siblings=await req.payload.find({collection:'pages',where:{and:[{designSystem:{equals:system}},...(parent?[{parent:{equals:parent}}]:[{or:[{parent:{exists:false}},{parent:{equals:null}}]}]),...(pageID?[{id:{not_equals:pageID}}]:[])]},draft:true,pagination:false,depth:0,select:{order:true},overrideAccess:false,req})
   const orders=siblings.docs.map(p=>p.order??0),order=body.position==='first'?Math.min(0,...orders)-10:Math.max(0,...orders)+10
   if(!Number.isFinite(order))throw new APIError('Die Reihenfolge konnte nicht bestimmt werden.',400)
   let page
-  if(pageID)page=await req.payload.update({collection:'pages',id:pageID,data:{parent,order,_status:'draft'},draft:true,depth:0,overrideAccess:false,req})
+  if(pageID&&current)page=await placeDraft({read:async()=>current!,save:data=>req.payload.update({collection:'pages',id:pageID,data,draft:true,depth:0,overrideAccess:false,req})},body.expectedUpdatedAt,parent,order)
   else{
    if(typeof body.title!=='string'||!body.title.trim()||body.title.length>512||typeof body.slug!=='string'||!/^[a-z][a-z0-9-]{0,159}$/.test(body.slug)||!isPageType(body.pageType))throw new APIError('Titel, URL-Kennung und Seitentyp prüfen.',400)
    page=await req.payload.create({collection:'pages',data:{title:body.title.trim(),slug:body.slug,pageType:body.pageType,designSystem:system,parent,order,_status:'draft'},draft:true,depth:0,overrideAccess:false,req})

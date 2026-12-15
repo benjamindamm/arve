@@ -1,6 +1,5 @@
-import {APIError,type CollectionBeforeChangeHook,type CollectionBeforeOperationHook} from 'payload'
+import {APIError,type CollectionBeforeChangeHook} from 'payload'
 import {relationID} from './permissions'
-import {transactionLock} from './transaction-lock'
 
 export type HierarchyNode = {structureRole?: string | null; chapterRole?: string | null}
 
@@ -18,11 +17,6 @@ export function hierarchyIssue(page: HierarchyNode, parent: HierarchyNode | null
   return 'Unbekannte Strukturrolle: ' + role
 }
 
-/** All page writes acquire this lock before per-document publication locks. */
-export const lockPageHierarchy:CollectionBeforeOperationHook=async({args,operation})=>{
- if(['create','update','restoreVersion'].includes(operation))await transactionLock((args as any).req,198734,1011)
- return args
-}
 export const validatePageHierarchy:CollectionBeforeChangeHook=async({data,originalDoc,req})=>{
  // Seeded and migrated content is code-controlled and validated by its own checks.
  // Authenticated editorial writes are always checked.
@@ -46,20 +40,18 @@ export const validatePageHierarchy:CollectionBeforeChangeHook=async({data,origin
    if(homes.docs.some(page=>page.id!==originalDoc?.id))throw new APIError(prefix+'Je Design-System ist genau eine Startseite erlaubt.',400)
   }
   let current=parent;const seen=new Set<number>(originalDoc?.id?[originalDoc.id]:[])
-  let direct=true
+  let directIssue:string|null=null
   while(current){
    if(seen.has(current))throw new APIError(draft?'Eine Seite kann nicht unter sich selbst oder einer ihrer Unterseiten liegen.':'Diese Veröffentlichung würde einen Kreis erzeugen. Zuerst die geänderte übergeordnete Struktur veröffentlichen.',400)
    seen.add(current)
    const page=await req.payload.findByID({collection:'pages',id:current,draft,depth:0,overrideAccess:true,disableErrors:true,req})
    if(!page||relationID(page.designSystem)!==system)throw new APIError('Die übergeordnete Seite muss zum selben Design-System gehören.',400)
    if(!draft&&page._status!=='published')throw new APIError('Die übergeordnete Seite zuerst veröffentlichen.',400)
-   if(direct){
-    const issue=hierarchyIssue({structureRole:role,chapterRole},page)
-    if(issue)throw new APIError(prefix+issue,400)
-    direct=false
-   }
+   if(current===parent)directIssue=hierarchyIssue({structureRole:role,chapterRole},page)
    current=relationID(page.parent)
   }
+  // Detect cycles before reporting a secondary placement error.
+  if(directIssue)throw new APIError(prefix+directIssue,400)
   // Drafts may be placed step by step; only publication requires a canonical parent.
   if(!parent&&!draft){
    const issue=hierarchyIssue({structureRole:role,chapterRole},null)

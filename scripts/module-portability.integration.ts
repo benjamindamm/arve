@@ -11,7 +11,7 @@ try{
  p=await connect(uri,schema,true)
  await p.create({collection:'users',data:{email:'admin@arve.test',password:'Test-only-password-12345'}})
  const a=await p.create({collection:'design-systems',data:{name:'Portable A',slug:'portable-a'}})
- const publisher=await p.create({collection:'users',data:{email:'publisher@arve.test',password:'Test-only-password-12345',memberships:[{designSystem:a.id,role:'publisher'}]}})
+ const publisher=await p.create({collection:'users',data:{accountKind:'human',email:'publisher@arve.test',password:'Test-only-password-12345',memberships:[{designSystem:a.id,role:'publisher'}]}})
  const call=(user:any,extra:any={})=>({user:actor(user),overrideAccess:false,depth:0,...extra})
  const home=await p.create({collection:'pages',data:{title:'Start',slug:'portable-a-home',designSystem:a.id,pageType:'overview',_status:'published',editorialStatus:'checked',content:[]}})
  await p.update({collection:'design-systems',id:a.id,data:{home:home.id}})

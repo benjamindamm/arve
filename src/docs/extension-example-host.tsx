@@ -5,6 +5,7 @@ import {frameMessage, heightBounds, initMessage} from '../modules/extension-prot
 import {ExampleAlternative} from './extension-example-fallback'
 import {exampleFrameAllowed} from '../modules/frame-policy'
 import {staticPublication} from './site-path'
+import {revealExampleFocus} from './example-focus'
 import {frameDeadline} from '../modules/frame-deadline'
 
 type Props = {renderUrl: string; props?: unknown; alternative: {title?: string | null; text?: string | null}}
@@ -53,6 +54,8 @@ export function ExtensionExampleHost({renderUrl, props, alternative}: Props) {
         target.postMessage(initMessage(instanceId, props ?? {}), origin)
         setState('ready')
         deadline.finish()
+      } else if (message.type === 'focus') {
+        revealExampleFocus(frame.current, message)
       } else {
         setHeight(Math.min(heightBounds.max, Math.max(heightBounds.min, message.height)))
       }
@@ -74,7 +77,7 @@ export function ExtensionExampleHost({renderUrl, props, alternative}: Props) {
         key={`${attempt}:${propsKey}`}
         ref={frame}
         src={renderUrl}
-        title="Externes Beispiel"
+        title={alternative.title?.trim() || 'Externes Beispiel'}
         sandbox="allow-scripts allow-same-origin allow-forms"
         referrerPolicy="origin"
         loading="lazy"

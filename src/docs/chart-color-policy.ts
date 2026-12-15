@@ -13,7 +13,7 @@ export const chartPalettes:Record<string,{label:string;refs:ChartColorRef[];labe
  single:{label:'Eine Reihe, eine Identität',refs:[ref('blue')],labels:['Messwert']},
  categorical:{label:'Drei Kategorien · keine Rangfolge',refs:[ref('blue'),ref('purple'),ref('neutral')],labels:['A','B','C']},
  sequential:{label:'Eine geordnete Grösse',refs:['20','40','50','70','90'].map(s=>ref('blue',s)),labels:['Niedrig','','','','Hoch']},
- diverging:{label:'Abweichung ohne Gut-/Schlechtwertung',refs:[ref('purple'),ref('purple','40'),ref('neutral','20'),ref('blue','40'),ref('blue')],labels:['Unter Bezug','','Bezug: 0','','Über Bezug']},
+ diverging:{label:'Abweichung ohne Wertung',refs:[ref('purple'),ref('purple','40'),ref('neutral','20'),ref('blue','40'),ref('blue')],labels:['Unter Bezug','','Bezug: 0','','Über Bezug']},
  semantic:{label:'Zustand zusätzlich benennen',refs:[ref('green'),ref('red')],labels:['✓ Innerhalb der Grenze','! Grenze überschritten']},
  reference:{label:'Hauptwert und Vergleich',refs:[ref('blue'),ref('neutral')],labels:['Hauptwert','Referenz · gestrichelt']},
 }

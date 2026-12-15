@@ -8,6 +8,7 @@ import {
   type Decision,
   type Evidence,
 } from './model'
+import { Discussion } from './discussion'
 import { DecisionDialog } from './decision'
 import { target, prepare, evidence } from './frame'
 
@@ -359,9 +360,48 @@ export function Comparison({ detail }: { detail: Detail }) {
               ))}
             </>
           )}
+          {tab === 'Felder' && draft && <Discussion detail={detail} />}
           {tab === 'Beispiele' && (
             <>
               <h2>Beispiele und sichtbare Ausgabe</h2>
+              {row.issues.map((text) => (
+                <p key={text} className="rv-warning">
+                  {text}
+                </p>
+              ))}
+              {row.checkGroup === 'Technik' && (
+                <p>
+                  Der Betrieb kann die Ausgabe erneut vergleichen. <a href="">Nachweis neu laden</a>
+                </p>
+              )}
+              {row.checkGroup === 'Bestand' && (
+                <p>Die frühere Freigabe ist unvollständig belegt. Die Veröffentlichung bleibt erhalten.</p>
+              )}
+              {detail.findings?.map((f) => (
+                <details key={f.width}>
+                  <summary>{f.reason}</summary>
+                  {(
+                    [
+                      ['Vorher', f.before],
+                      ['Nachher', f.after],
+                      ['Unterschied', f.diff],
+                    ] as const
+                  ).map(
+                    ([label, id]) =>
+                      id && (
+                        <figure key={label}>
+                          <figcaption>{label}</figcaption>
+                          <img
+                            loading="lazy"
+                            style={{ maxWidth: '100%' }}
+                            alt={label + ' · ' + f.reason}
+                            src={'/redaktion/aenderungen/' + row.id + '/nachweis?bild=' + id}
+                          />
+                        </figure>
+                      ),
+                  )}
+                </details>
+              ))}
               {warnings.map((text, i) => (
                 <p className="rv-warning" key={i}>
                   {text}
@@ -439,7 +479,7 @@ export function Comparison({ detail }: { detail: Detail }) {
                   s && (
                     <section key={i}>
                       <b>
-                        {modes[i]} · {s.version}
+                        {modes[i]} · {s.version.slice(0, 10)}
                       </b>{' '}
                       · {date(s.date)} {s.by}
                       {!observed[i] && <p role="status">Vorschau fehlt oder lädt noch.</p>}

@@ -21,6 +21,7 @@ Grenzen: 20 Synonyme (je 80 Zeichen), 20 Guidance-Einträge, 40 Patterns, 20 Rel
 
 - Der Server normalisiert die Struktur bei jedem Speichern und lehnt unbekannte Felder, ungültige Kennungen und Überschreitungen ab.
 - Bei authentifizierten Speicherungen müssen Zielseiten im **selben System veröffentlicht** sein, Abschnitte als Blocknamen existieren und Guidance-Abschnitte auf der eigenen Seite liegen. Vertrauensvolle Seeds prüfen nur die Form.
+- Als Ziel gilt der gespeicherte Slug oder die Abschnittskennung ohne Systempräfix. Zu `demo-layout` im System `demo` passt auch `layout`. Bei Namensgleichheit hat der vollständige gespeicherte Slug Vorrang. Speichern und Lesen verwenden dieselbe Zuordnung.
 - Metadaten sind Teil des Freigabehashes und des Systemexports. Entwürfe werden nicht indiziert; die Suche liest nur veröffentlichte Seiten.
 - Umbenannte oder entfernte Ziele werden nicht stillschweigend umgebogen: die Speicherung schlägt fehl, bis die Referenz korrigiert ist.
 

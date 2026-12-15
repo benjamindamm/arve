@@ -1,5 +1,7 @@
 # Redaktion und Betrieb
 
+[Agentenkonten einrichten, Payload-Updates prüfen und den vorherigen Stand wiederherstellen](deployment/editorial-updates.md)
+
 ## Inhalte pflegen
 
 - **Seiten bearbeiten:** Texte und Beispiele im CMS unter **Seiten** ändern. Seitentyp, übergeordnete Seite und Sortierung bestimmen die Gliederung.
@@ -10,15 +12,17 @@
 - **Layouts zeigen:** **Layoutprobe** mit eigenen Bereichen, Breiten und Umbruchregeln befüllen. Breite und schmale Anordnung sind beschriftete Schemata; optionale Bereiche können entfallen. [Autorenhinweise](../.agents/skills/arve-page-layouts-handbook/references/cms-layout-probes.md)
 - **Veröffentlichen:** Entwurf speichern, prüfen und freigeben. Portal und MCP zeigen weiterhin die veröffentlichte Fassung, bis die neue veröffentlicht ist.
 
-Im Portal können angemeldete Administratoren über **Veröffentlicht** und **Entwurf** zwischen den gespeicherten Seitenfassungen wechseln. **Bearbeiten** öffnet die zugehörige Seite im CMS. Eine noch unveröffentlichte Seite lässt sich über **Entwurf im Portal ansehen** im CMS öffnen. Nach dem Speichern über die API führt `/redaktion/vorschau/<seiten-id>` zur Vorschau. Sie zeigt den zuletzt gespeicherten Entwurf. Der Quellenbereich bleibt direkt unter der Redaktionsleiste erreichbar.
+Im Portal können Autoren für eigene oder zugewiesene Entwürfe, Herausgeber im jeweiligen System und Administratoren systemübergreifend über **Veröffentlicht** und **Entwurf** zwischen den gespeicherten Seitenfassungen wechseln. **Bearbeiten** öffnet die zugehörige Seite im CMS. Eine noch unveröffentlichte Seite lässt sich über **Entwurf im Portal ansehen** im CMS öffnen. Nach dem Speichern über die API führt `/redaktion/vorschau/<seiten-id>` zur Vorschau. Sie zeigt den zuletzt gespeicherten Entwurf. Der Quellenbereich bleibt direkt unter der Redaktionsleiste erreichbar.
 
-Auf dem Admin-Dashboard sehen Administratoren unter **Zur Freigabe** die neuesten Entwürfe der Systemseiten mit dem Status **Im Review**. Die Zahl in der Überschrift zählt alle offenen Freigaben. Unter der Liste steht die Trefferzahl für das gewählte Design-System und die Titelsuche. **Vergleichen** öffnet die jeweilige Seite. Nach Freigabe, Veröffentlichung oder Rückgabe zur Klärung verschwindet der Eintrag bei der nächsten Aktualisierung. Die Liste lädt beim Öffnen, bei der Rückkehr zum Tab und einmal pro Minute im sichtbaren Tab.
+Auf dem Admin-Dashboard sehen Herausgeber und Administratoren unter **Zur Freigabe** die neuesten Entwürfe der Systemseiten mit dem Status **Im Review**. Die Zahl in der Überschrift zählt die sichtbaren offenen Freigaben. Unter der Liste steht die Trefferzahl für das gewählte Design-System und die Titelsuche. **Vergleichen** öffnet die jeweilige Seite. Nach Freigabe, Veröffentlichung oder Rückgabe zur Klärung verschwindet der Eintrag bei der nächsten Aktualisierung. Die Liste lädt beim Öffnen, bei der Rückkehr zum Tab und einmal pro Minute im sichtbaren Tab.
 
-Über **Änderungen prüfen** im Admin oder **Vergleichen** im Redaktionskopf gelangen Administratoren zu `/redaktion/aenderungen`. Die Liste startet mit offenen Fällen einschliesslich fehlender Beispielpakete. **Geändert** zeigt Veröffentlichungen mit abweichendem Entwurf auch nach der persönlichen Prüfung. **Alle Seiten** umfasst die erreichbaren Seiten der Systeme. Die Suche berücksichtigt Titel, Kapitel und Pfad.
+Über **Änderungen prüfen** im Admin oder **Vergleichen** im Redaktionskopf gelangen berechtigte Redaktionskonten zu `/redaktion/aenderungen`. Die Liste startet mit offenen Fällen einschliesslich fehlender Beispielpakete. **Geändert** zeigt Veröffentlichungen mit abweichendem Entwurf auch nach der persönlichen Prüfung. **Alle Seiten** umfasst die erreichbaren Seiten der Systeme. Die Suche berücksichtigt Titel, Kapitel und Pfad.
 
 In der Vorschau wechselt **Nebeneinander** zur geteilten Ansicht. **Feldrahmen anzeigen** markiert die geänderten Bereiche, die Pfeiltasten in der Leiste springen zwischen Änderungen. **Felder** zeigt frühere und neue Werte. **Beispiele** nennt Paket, aufgelöste Adresse und Zustand. Ein Paket mit «Bereit» hat den Start bestätigt. Die Aufgabe im Beispiel muss die Redaktion selbst ausprobieren.
 
-**Meine Prüfung** speichert Notiz und Verzeichnis der Ausgabe als persönliche Payload-Einstellung. Nur die jeweils letzte Entscheidung pro Seite und Konto bleibt erhalten. Eine veränderte Fassung, ein neuer Arve-Build oder ein geänderter aufgelöster Beispielverweis erfordert eine erneute Beurteilung. Die Veröffentlichung bleibt ein eigener Schritt im Editor. [Prüfumfang und Grenzen](handbook/editorial-review/change-review-concept.md#stand-der-umsetzung)
+Nach dem Veröffentlichen öffnet **Nächste Freigabe prüfen** den Vergleich des zuletzt geänderten offenen Entwurfs im selben Design-System. Sind dort alle Freigaben erledigt, schlägt Arve eine Seite aus einem anderen System mit Freigaberecht vor. Die Zahl umfasst alle offenen Freigaben des Kontos. **Erneut laden** aktualisiert bei einem Fehler nur diese Liste. Die Veröffentlichung wird dabei nicht wiederholt.
+
+**Meine Prüfung** speichert Notiz und Verzeichnis der Ausgabe als persönliche Payload-Einstellung. Nur die jeweils letzte Entscheidung pro Seite und Konto bleibt erhalten. Eine veränderte Fassung, ein neuer Arve-Build oder ein geänderter aufgelöster Beispielverweis erfordert eine erneute Beurteilung. Die persönliche Notiz erteilt keine Freigabe. Bestätigte menschliche Herausgeber und Administratoren können im Vergleich und im CMS freigeben und veröffentlichen. Unter **Felder → Gemeinsames Gespräch** können berechtigte Personen und Agenten Rückfragen und Antworten pro Version festhalten. Nur menschliche Herausgeber und Administratoren können Aufgaben protokollieren oder Gespräche abschliessen. Ein Beitrag ändert weder Inhalt noch Freigabe. [Prüfumfang und Grenzen](handbook/editorial-review/change-review-concept.md#stand-der-umsetzung)
 
 ## Module und Strukturprofile
 
@@ -58,7 +62,7 @@ Im CMS unter **Benutzer → Rechte pro Design-System** die Rolle zuweisen:
 
 **Arbeitsweg:** Entwurf speichern → „Im Review“ → Herausgeber prüft und speichert „Geprüft“ als Entwurf → unverändert veröffentlichen. Jede Inhaltsänderung hebt die Freigabe auf. Ein Autor kann eine bestehende Veröffentlichung als Entwurf überarbeiten; öffentlich bleibt die bisherige Fassung sichtbar. Dieselbe Person darf prüfen und veröffentlichen; ein verpflichtendes Vier-Augen-Prinzip besteht nicht.
 
-Administratoren können unter **Änderungen prüfen** direkt am Seitenvergleich entscheiden. **Entwurf übernehmen…** öffnet einen Dialog. **Nur freigeben** lässt den Entwurf unveröffentlicht. **Freigeben und veröffentlichen** übernimmt die gesamte Fassung in einer Transaktion. **Änderungen anfordern** ersetzt den redaktionellen Hinweis am Entwurf. Dieser kann später öffentlich sichtbar sein. Unter **Meine Notizen** bleiben Markierungen privat. Hat sich der verglichene Stand geändert, muss die Redaktion den Vergleich neu laden.
+Menschliche Herausgeber und Administratoren können unter **Änderungen prüfen** direkt am Seitenvergleich entscheiden. **Entwurf übernehmen…** öffnet einen Dialog. **Nur freigeben** lässt den Entwurf unveröffentlicht. **Freigeben und veröffentlichen** übernimmt die gesamte Fassung in einer Transaktion. **Änderungen anfordern** ersetzt den redaktionellen Hinweis am Entwurf. Dieser kann später öffentlich sichtbar sein. Unter **Meine Notizen** bleiben Markierungen privat. Hat sich der verglichene Stand geändert, muss die Redaktion den Vergleich neu laden.
 
 Seiten und Implementierungen behalten neue gespeicherte Versionen ohne automatische Begrenzung. Wiederherstellungen über das CMS und die REST-API werden immer als Entwurf angelegt und benötigen eine neue Freigabe. Der **Veröffentlichungsverlauf** speichert Person, Aktion, Version und Inhalts-Hash. Seine Einträge sind über CMS und APIs nicht veränderbar. Privilegierter Datenbank- und Serverzugriff bleibt vertrauenswürdig; dies ist keine externe revisionssichere Archivierung. Frühere, bereits bereinigte Versionen sind nicht wiederherstellbar.
 
@@ -92,6 +96,8 @@ Prüfen mit `npm run check:publishing:db` und `npm run check:publishing:migratio
 Auf einer privaten lokalen Entwicklungsinstanz verlängert `ARVE_LOCAL_LONG_SESSIONS=1` im Arve-Prozess neue und erneuerte Sitzungen auf 365 Tage. In Docker die Variable nur im lokalen Compose-Override unter `services.arve.environment` setzen. Ohne diese Einstellung gilt der Payload-Standard von zwei Stunden. Abmelden beendet die Sitzung weiterhin. Bereits ausgestellte Sitzungen behalten beim Abschalten der Option zunächst ihre Laufzeit.
 
 Die CMS-Felder stehen in `src/collections/Pages.ts`, die typabhängigen Vorlagen in `src/docs/page-templates.ts`. Änderungen im CMS liegen in PostgreSQL; `npm run reference:capture` übernimmt den veröffentlichten Referenzstand bewusst in den versionierten Export.
+
+Bei Updates bestehender Installationen zuerst die [Migration für Kontotyp und Prüfnachweis](deployment/editorial-updates.md#bestehende-installationen) einplanen. API-Clients lesen vor Änderungen mit `draft=true` die aktuelle Fassung und senden ihr `updatedAt` als `expectedRevision` mit. Bei HTTP 409 beide Stände vergleichen.
 
 Payload bietet unter `/api/pages` und den weiteren Sammlungen eine REST-API. API-Schlüssel verwenden `Authorization: users API-Key <Schlüssel>`.
 

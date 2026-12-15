@@ -1,5 +1,5 @@
 import config from '@payload-config'
-import { getPayload, type Payload, type Where } from 'payload'
+import { getPayload, type Payload, type PayloadRequest, type Where } from 'payload'
 import { publishedModuleState } from '../modules/publication-state'
 import {projectModuleContent} from '../modules/content-state'
 import {assetSetBelongsToSystem} from '../contracts/asset-set-access'
@@ -8,15 +8,12 @@ import type { Page } from '../payload-types'
 import type { DocumentationData } from './documentation-data'
 
 /** Live data adapter resolves example bindings; the renderer stays Payload- and filesystem-free. */
-export async function resolveExamples(payload: any, pages: any[], system: number) {
-  pages = projectModuleContent(pages, await publishedModuleState(payload, system))
-  const staticExamplesBase = process.env.ARVE_EXAMPLE_PUBLIC_BASE ? normalizeExamplesBase(process.env.ARVE_EXAMPLE_PUBLIC_BASE) : null
+export async function resolveExamples(payload: any, pages: any[], system: number, req?:PayloadRequest, installed?:any[]) {
+  pages = projectModuleContent(pages, await publishedModuleState(payload, system, req))
   const blocks = pages.flatMap(page => page.content ?? [])
   if (!blocks.some(block => block.blockType === 'extensionExample' || block.blockType === 'externalEmbed')) return pages
-  const blocked = (await payload.find({collection: 'extension-origin-blocks' as any, pagination: false, depth: 0, overrideAccess: true})).docs.map((doc: any) => doc.origin)
-  const allowed = (await payload.find({collection: 'extension-origins' as any, where: {enabled: {equals: true}}, pagination: false, depth: 0, overrideAccess: true})).docs.map((doc: any) => doc.origin)
-  let packages: any[] = []
-  if (blocks.some(block => block.blockType === 'extensionExample')) {
+  let packages: any[] = installed ?? []
+  if (!installed && blocks.some(block => block.blockType === 'extensionExample')) {
     try {
       const {loadPackagesFromEnv} = await import('../modules/package-intake')
       packages = await loadPackagesFromEnv()
@@ -24,8 +21,16 @@ export async function resolveExamples(payload: any, pages: any[], system: number
       packages = []
     }
   }
+  return (await exampleProjection(payload, req, packages))(pages)
+}
+
+// The closure belongs to one read or transaction. Never share origin policy across requests.
+export async function exampleProjection(payload: any, req: PayloadRequest | undefined, packages: any[]) {
+  const staticExamplesBase = process.env.ARVE_EXAMPLE_PUBLIC_BASE ? normalizeExamplesBase(process.env.ARVE_EXAMPLE_PUBLIC_BASE) : null
+  const blocked = (await payload.find({req,collection: 'extension-origin-blocks' as any, pagination: false, depth: 0, overrideAccess: true})).docs.map((doc: any) => doc.origin)
+  const allowed = (await payload.find({req,collection: 'extension-origins' as any, where: {enabled: {equals: true}}, pagination: false, depth: 0, overrideAccess: true})).docs.map((doc: any) => doc.origin)
   const {resolveExampleBlocks} = await import('../modules/example-resolution')
-  return resolveExampleBlocks(pages, {allowed, blocked, packages, staticExamplesBase}) as any
+  return (pages: any[]) => resolveExampleBlocks(pages, {allowed, blocked, packages, staticExamplesBase}) as any
 }
 
 export async function projectHandbookPage(payload: Payload, page: Page, system: number) {

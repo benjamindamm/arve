@@ -1,5 +1,5 @@
 import type {Access, CollectionConfig} from 'payload'
-import {capturePublicationIntent, enforcePublication, publicationField, recordPublicationEvent} from '../access/publication'
+import {revisionField,capturePublicationIntent, enforcePublication, publicationField, recordPublicationEvent} from '../access/publication'
 import {hasSystemRole, isAdministrator, pageRead, scope} from '../access/permissions'
 import {restoreDraftEndpoint} from '../access/restore-draft'
 import {editorialStates} from '../docs/editorial'
@@ -24,6 +24,7 @@ export const SystemModuleConfigurations: CollectionConfig = {
     afterChange: [recordPublicationEvent],
   },
   fields: [
+    revisionField,
     publicationField,
     {name: 'designSystem', label: 'Design-System', type: 'relationship', relationTo: 'design-systems', required: true, unique: true, index: true},
     {name: 'modules', label: 'Modulbindungen', type: 'array', labels: {singular: 'Modulbindung', plural: 'Modulbindungen'}, fields: [

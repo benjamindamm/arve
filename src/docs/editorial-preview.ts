@@ -1,15 +1,8 @@
-import config from '@payload-config'
-import { getPayload } from 'payload'
-import { isAdministrator } from '../access/permissions'
+import { editorialSession } from '../access/editorial-session'
+export {editorialSession} from '../access/editorial-session'
 import { projectHandbookPage } from './payload-data'
 import { editorialPageId } from './editorial-preview-paths'
 import { relationId } from './systems'
-
-export async function editorialSession(headers: Headers) {
-  const payload = await getPayload({ config })
-  const { user } = await payload.auth({ headers })
-  return user && isAdministrator(user) ? { payload, user } : null
-}
 
 export async function readEditorialDraft(rawId: string, headers: Headers) {
   const id = editorialPageId(rawId)

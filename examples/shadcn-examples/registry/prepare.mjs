@@ -38,6 +38,7 @@ for (const folder of ['ui', 'hooks']) {
 }
 write(target + '/index.js', modules.map((key) => 'export * from "./ui/' + key + '"').join('\n'))
 const keys = entries.map((e) => e.id)
+if (process.argv.includes('--originals')) keys.push('accordion')
 const css = ['tokens.css', ...keys.map((k) => 'components/' + k + '/layout.css')]
   .map((p) => get(library + '/' + p).replace(/^@import.*$/gm, ''))
   .join('\n')
@@ -52,28 +53,30 @@ write(
 )
 for (const n of ['Regular', 'Medium', 'SemiBold'])
   copy(library + '/assets/fonts/Inter-' + n + '.ttf', target + '/Inter-' + n + '.ttf')
-const archive = repo + '/examples/shadcn-handbook/site-1.0.0/'
-const comparisons = {}
-for (const k of keys) {
-  const html = get(archive + k + '.html')
-  const start = html.indexOf('<details class="compare">')
-  if (start < 0) throw Error(k)
-  comparisons[k] = html.slice(start, html.indexOf('</main>'))
+if (!process.argv.includes('--originals')) {
+  const archive = repo + '/examples/shadcn-handbook/site-1.0.0/'
+  const comparisons = {}
+  for (const k of keys) {
+    const html = get(archive + k + '.html')
+    const start = html.indexOf('<details class="compare">')
+    if (start < 0) throw Error(k)
+    comparisons[k] = html.slice(start, html.indexOf('</main>'))
+  }
+  write(target + '/comparisons.json', JSON.stringify(comparisons))
+  write(
+    target + '/comparison.css',
+    [
+      'component-comparisons-contract',
+      'component-comparisons',
+      'comparisons/forms-feedback',
+      'comparisons/navigation-layers',
+      'comparisons/data-content',
+    ]
+      .map((name) => get(repo + '/src/docs/' + name + '.css'))
+      .join('\n')
+      .replace(/^@import.*$/gm, ''),
+  )
 }
-write(target + '/comparisons.json', JSON.stringify(comparisons))
-write(
-  target + '/comparison.css',
-  [
-    'component-comparisons-contract',
-    'component-comparisons',
-    'comparisons/forms-feedback',
-    'comparisons/navigation-layers',
-    'comparisons/data-content',
-  ]
-    .map((name) => get(repo + '/src/docs/' + name + '.css'))
-    .join('\n')
-    .replace(/^@import.*$/gm, ''),
-)
 write(
   target + '/licenses.txt',
   get(source + '/LICENSE.md.source') + '\n' + get(repo + '/examples/shadcn-accordion/Inter-LICENSE.txt'),

@@ -21,6 +21,7 @@ export function ColorPage({content, presentation='palette', system}: {content:Pa
  const sectionStyle={background:n.background,color:n.foreground,'--cp-surface':n.surface,'--cp-border':n.border,'--cp-muted':n.muted,'--cp-focus':n.focus,'--cp-contrast-ground':n.background} as CSSProperties
  const roleToken=(r:typeof palette.roles[number])=>r.group==='action'?'button-'+r.id:'support-'+r.id
  return <div className="color-page">
+  <Content blocks={blocks.filter(b=>b.blockType==="workflowStudy")}/>
   {presentation==='palette'&&<div className="cp-intro">{(()=>{const b=map.get('col-intro');return b?.blockType==='text'?<RichText data={{...b.body,root:{...b.body.root,children:b.body.root.children.slice(1,2)}}}/>:null})()}</div>}
   {presentation==='usage'&&<section id={heading('col-roles')} className="cp-section">
    {text('col-roles')}

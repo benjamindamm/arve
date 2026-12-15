@@ -1,4 +1,4 @@
-import type {Payload} from 'payload'
+import type {Payload,PayloadRequest} from 'payload'
 import {arveRegistry} from './native'
 import {resolveModules, type ModuleBinding, type ModuleState} from './resolve'
 
@@ -29,8 +29,8 @@ export function snapshotModuleState(seed: {moduleConfiguration?: {published: boo
 }
 
 /** Shared published resolution for portal, search, MCP and exports. */
-export async function publishedModuleState(payload: Payload, system: number | string): Promise<PublishedModuleState> {
-  const configs = await payload.find({collection: 'system-module-configurations' as any, where: {and: [{designSystem: {equals: system}}, {_status: {equals: 'published'}}]}, draft: false, limit: 1, depth: 0, overrideAccess: true})
+export async function publishedModuleState(payload: Payload, system: number | string,req?:PayloadRequest): Promise<PublishedModuleState> {
+  const configs = await payload.find({req,collection: 'system-module-configurations' as any, where: {and: [{designSystem: {equals: system}}, {_status: {equals: 'published'}}]}, draft: false, limit: 1, depth: 0, overrideAccess: true})
   const configuration = configs.docs[0] as any
   if (!configuration) {
     return {configurationPublished: false, revision: null, modules: resolveModules({registry: arveRegistry, configurationPublished: false}).map(resolution => ({moduleId: resolution.moduleId, state: resolution.state, reason: resolution.reason}))}

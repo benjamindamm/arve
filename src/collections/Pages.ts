@@ -1,4 +1,4 @@
-import {validatePageHierarchy,lockPageHierarchy} from '../access/page-hierarchy'
+import {validatePageHierarchy} from '../access/page-hierarchy'
 import {validatePublishedStructure} from '../access/page-structure-hook'
 import {pageTreeEndpoints} from '../admin/page-tree-api'
 import {pageEditorFields} from '../admin/editor-fields'
@@ -6,7 +6,8 @@ import {externalLinksField} from './external-links'
 import {homeTemplateField} from './home-template'
 import {restoreDraftEndpoint} from '../access/restore-draft'
 import {pageAccess} from '../access/permissions'
-import {publicationField,capturePublicationIntent,enforcePublication,recordPublicationEvent} from '../access/publication'
+import {lockPages} from '../access/transaction-lock'
+import {revisionField,publicationField,capturePublicationIntent,enforcePublication,recordPublicationEvent} from '../access/publication'
 import type { CollectionConfig, Field } from 'payload'
 import {pageTypeKeys, pageTypeLabels} from '../docs/page-types'
 import { pageTemplates } from '../docs/page-templates'
@@ -28,9 +29,12 @@ export const Pages: CollectionConfig = {
   endpoints:[...pageTreeEndpoints,restoreDraftEndpoint('pages')],
   access: pageAccess,
   versions: { drafts: true, maxPerDoc: 0 },
-  hooks: { beforeOperation:[lockPageHierarchy,capturePublicationIntent],beforeValidate:[validatePublishedStructure],beforeChange:[enforcePublication,assignPortableBlockIds,enforceModuleBlocks,validateExampleBlocks,validateExternalEmbedBlocks,validatePresentationBinding,validatePresentationCards,validateSearchMetadata,validatePageHierarchy],afterChange:[recordPublicationEvent] },
+  hooks: { beforeDelete:[async({req,id})=>lockPages(req,Number(id))],beforeOperation:[capturePublicationIntent],beforeValidate:[validatePublishedStructure],beforeChange:[enforcePublication,assignPortableBlockIds,enforceModuleBlocks,validateExampleBlocks,validateExternalEmbedBlocks,validatePresentationBinding,validatePresentationCards,validateSearchMetadata,validatePageHierarchy],afterChange:[recordPublicationEvent] },
   fields: pageEditorFields([
+    revisionField,
     publicationField,
+    {name:'editorialAssignee',type:'number',label:'Zugewiesenes Autorenkonto (ID)',admin:{position:'sidebar'}},
+
     homeTemplateField,
     { name: 'title', label: 'Titel', type: 'text', required: true },
     {name:'editorialStatus',label:'Redaktioneller Stand',type:'select',defaultValue:'draft',options:editorialStates.map(({value,label})=>({value,label})),admin:{position:'sidebar',components:{Field:'/src/admin/editorial-status-field#EditorialStatusField'},description:'Wird im Portal und über MCP angezeigt. Nur Herausgeber setzen „Geprüft“: Inhalt zuerst als Entwurf speichern, dann prüfen und erneut speichern.'}},

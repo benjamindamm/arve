@@ -1,6 +1,7 @@
 'use client'
 import './approval-queue.css'
 
+import {systemIDs} from '../editorial/roles'
 import Link from 'next/link'
 import { useEffect, useState } from 'react'
 import { useAuth, useConfig } from '@payloadcms/ui'
@@ -221,7 +222,7 @@ export function AuthorDashboard() {
   const { user } = useAuth()
   return (
     <>
-      {user?.isAdministrator && (
+      {user && (user.isAdministrator || systemIDs({...user,collection:'users'},'publisher').length>0) && (
         <ApprovalQueue key={user.id} api={config.routes.api} />
       )}
       <section className="arve-author-start">

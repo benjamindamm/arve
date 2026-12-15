@@ -7,8 +7,11 @@
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview",
     "build:registry": "node registry/prepare.mjs && vite build --config registry/vite.config.mjs",
+    "build:handbook": "node registry/prepare.mjs --originals && vite build --config handbook/vite.config.mjs",
     "build:comparisons": "node registry/prepare.mjs && ARVE_COMPARISONS=1 vite build --config registry/vite.config.mjs",
-    "build:spacing": "node registry/prepare.mjs && vite build --config registry/spacing/vite.config.mjs",
+    "build:spacing": "node registry/prepare.mjs && vite build --config registry/spacing/vite.config.mjs && vite build --config registry/icon-targets/vite.config.mjs",
+    "build:review": "node registry/prepare.mjs && vite build --config registry/review/vite.config.mjs",
+    "build:decisions": "node registry/prepare.mjs && vite build --config registry/decisions/vite.config.mjs",
     "build:interaction": "node registry/prepare.mjs && vite build --config registry/interaction/vite.config.mjs",
     "build:motion": "node registry/prepare.mjs && vite build --config registry/motion/vite.config.mjs"
   },

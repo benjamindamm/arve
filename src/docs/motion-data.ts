@@ -19,7 +19,7 @@ export type Role = {
   reduced: string
 }
 type Header = { title: string; alternativeText: string; revision: string }
-export type Roles = Header & { blockType: 'motionRoles'; samples: Role[] }
+export type Roles = Header & { blockType: 'motionRoles'; blockName?: string | null; samples: Role[] }
 export type Timing = Header & { slowFactor: number } & (
     | ({
         blockType: 'motionDuration'

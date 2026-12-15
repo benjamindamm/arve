@@ -1,0 +1,49 @@
+@import url("fonts.css");
+
+:root {
+  color-scheme: light;
+  color: #171717;
+  font: 400 16px/1.625 Inter, system-ui, sans-serif;
+  font-synthesis: none;
+}
+* { box-sizing: border-box; }
+body, h1, h2, p, dl, dd, figure { margin: 0; }
+main {
+  max-inline-size: 42rem;
+  padding: .75rem 1rem;
+  border: 1px solid #e5e5e5;
+  border-radius: .5rem;
+  background: #fafafa;
+}
+.caption { color: #525252; font: 600 .8125rem/1.4 Inter, system-ui, sans-serif; }
+.families, .columns { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .75rem; }
+.families dl { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: .125rem .5rem; align-items: baseline; }
+.families dt, .scale dt { color: #525252; font-size: .8125rem; }
+.families dd, .scale dd { overflow-wrap: anywhere; }
+.families section + section > .caption:not(:first-child) { margin-block-start: .5rem; }
+.mono { font: 500 .875rem/1.25rem "Geist Mono", monospace; }
+.scale > div { display: grid; grid-template-columns: 4.2rem minmax(0, 1fr); gap: .45rem; align-items: baseline; }
+.scale > div + div { border-block-start: 1px solid #e5e5e5; }
+.scale dd { line-height: 1.15; padding-block: .12rem; }
+.hierarchy { max-inline-size: 34rem; }
+.hierarchy h1 { font-size: 2rem; line-height: 1.25; font-weight: 600; overflow-wrap: anywhere; }
+.hierarchy h2 { font-size: 1.5rem; line-height: 1.333; font-weight: 600; margin-block: .55rem .125rem; }
+.lead { margin-block-start: .15rem; }
+.detail { margin-block-start: .375rem; color: #525252; font-size: .75rem; line-height: 1rem; }
+.column-example figure + figure { border-inline-start: 1px solid #e5e5e5; padding-inline-start: .75rem; }
+.amounts { display: inline-grid; justify-items: end; font-size: 1.125rem; line-height: 1.5; margin-block-start: .25rem; }
+.amounts span { white-space: nowrap; }
+.tabular .amounts { font-variant-numeric: tabular-nums; }
+@media(max-width: 29rem) {
+  main { padding: .65rem .75rem; }
+  .families, .columns { grid-template-columns: 1fr; gap: .55rem; }
+  .families section + section, .column-example figure + figure { border: 0; border-block-start: 1px solid #e5e5e5; padding: .45rem 0 0; }
+}
+body { container-type: inline-size; }
+.hierarchy { overflow-wrap: anywhere; hyphens: auto; }
+@container (max-width: 18rem) {
+  main { padding-inline: 10px; }
+  .scale > div, .families dl { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  .amounts span { white-space: normal; }
+  .hierarchy h2 { hyphens: manual; }
+}

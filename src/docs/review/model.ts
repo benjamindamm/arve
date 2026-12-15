@@ -44,12 +44,14 @@ export type Row = {
   areas: string[]
   count: number
   issues: string[]
+  checkGroup?: string
   date: string
   decision?: Decision
   stale: boolean
   stamp: string
 }
 export type Detail = {
+  canDecide?: boolean
   editorialNote?: string | null
   row: Row
   published?: Side
@@ -57,6 +59,7 @@ export type Detail = {
   changes: Change[]
   edit: string
   release: string
+  findings?: import('../../editorial/continuity').Finding[]
 }
 export const preferenceKey = (id: number) => 'arve-review-' + id
 const names: Record<string, string> = {

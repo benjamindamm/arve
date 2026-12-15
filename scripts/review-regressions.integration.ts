@@ -15,17 +15,17 @@ const schema='handbook_bootstrap_review_regressions_'+Date.now()+'_'+process.pid
 let p:any
 try {
  p=await connect(uri,schema,true)
- const admin=await p.create({collection:'users',data:{email:'admin@arve.test',password:'Review-only-password-12345'}})
+ const admin=await p.create({collection:'users',data:{accountKind:'human',email:'admin@arve.test',password:'Review-only-password-12345'}})
  const a=await p.create({collection:'design-systems',data:{name:'Review A',slug:'review-a'}})
  const b=await p.create({collection:'design-systems',data:{name:'Review B',slug:'review-b'}})
- const publisher=await p.create({collection:'users',data:{email:'publisher@arve.test',password:'Review-only-password-12345',memberships:[{designSystem:a.id,role:'publisher'}]}})
- const author=await p.create({collection:'users',data:{email:'author@arve.test',password:'Review-only-password-12345',memberships:[{designSystem:a.id,role:'author'}]}})
+ const publisher=await p.create({collection:'users',data:{accountKind:'human',email:'publisher@arve.test',password:'Review-only-password-12345',memberships:[{designSystem:a.id,role:'publisher'}]}})
+ const author=await p.create({collection:'users',data:{accountKind:'human',email:'author@arve.test',password:'Review-only-password-12345',memberships:[{designSystem:a.id,role:'author'}]}})
  const call=(user:any,draft=true)=>({user:{...user,collection:'users'},overrideAccess:false,draft,depth:0})
  const publish=async(collection:string,id:number)=>{
   await p.update({collection,id,data:{editorialStatus:'checked'},...call(publisher)})
   return p.update({collection,id,data:{_status:'published'},...call(publisher,false)})
  }
- await p.create({collection:'extension-origins',data:{origin:'https://examples.test',enabled:true}})
+ const origin=await p.create({collection:'extension-origins',data:{origin:'https://examples.test',enabled:true}})
  const embed={blockType:'externalEmbed',url:'https://examples.test/demo',title:'Demo',alternativeText:'Lesbare Alternative'}
  const page=await p.create({collection:'pages',data:{title:'Action',slug:'review-a-action',pageType:'component',component:'action',designSystem:a.id,content:[embed]},...call(publisher)})
  const source=await p.create({collection:'pages',data:{title:'Private B',slug:'review-b-private',pageType:'component',component:'private',designSystem:b.id,content:[]},draft:true})
@@ -35,6 +35,8 @@ try {
  }
  const first=await makeSet(page.id,'Approved file'),second=await makeSet(page.id,'Changed file'),foreign=await makeSet(source.id,'Private draft B')
  await p.update({collection:'pages',id:page.id,data:{contractAssets:first.id},...call(publisher)})
+ await assert.rejects(publish('pages',page.id),/Externe Ausgabe/)
+ await p.update({collection:'extension-origins',id:origin.id,data:{enabled:false}})
  const approved=await publish('pages',page.id)
  await p.update({collection:'design-systems',id:a.id,data:{home:page.id}})
  await assert.rejects(p.update({collection:'pages',id:page.id,data:{contractAssets:second.id,_status:'published'},...call(publisher,false)}),/noch nicht freigegeben/)

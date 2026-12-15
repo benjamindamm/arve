@@ -22,6 +22,12 @@
 .spacing-scale-track { padding-block:.4rem; }
 .spacing-scale-track p { margin:.4rem 0 0; font-size:.875rem; }
 .spacing-scale-bar { display:block; height:.75rem; background:var(--text); border-radius:2px; }
+@media (forced-colors: active) {
+  .spacing-scale-bar {
+    forced-color-adjust: none;
+    background: CanvasText;
+  }
+}
 .spacing-legend { display:flex; flex-wrap:wrap; gap:.75rem 1.5rem; font-size:.875rem; margin:1rem 0 1.5rem; }
 .spacing-legend dt { color:var(--muted-foreground); }
 .spacing-legend dd { margin:.2rem 0 0; font-weight:600; }
@@ -36,3 +42,29 @@
 .spacing-example .spacing-help { font-size:.875rem; color:var(--muted-foreground); }
 .spacing-example .spacing-neighbor { background:var(--background); padding:.5rem .75rem; font-size:.875rem; }
 @media(max-width:600px) { .type-sample-list>li { grid-template-columns:minmax(0,1fr); grid-template-areas:"role" "specimen" "meta"; gap:.75rem; }.type-composition { padding:1rem; }.spacing-legend { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); } }
+
+.spacing-scale { container-type:inline-size; }
+.spacing-scale-list { min-width: calc(var(--longest-space) + 8rem); }
+@container (max-width: 16rem) {
+  .spacing-scale-list { min-width: var(--longest-space); }
+  .spacing-scale .spacing-scale-list > li { grid-template-columns:minmax(0,1fr); gap:0; }
+  .spacing-scale .spacing-scale-track { padding-block: .25rem; }
+}
+
+.spacing-sample { container-type:inline-size; min-width:0; }
+.spacing-scene, .spacing-groups, .spacing-label-value { grid-template-columns:minmax(0,1fr); }
+.spacing-sample .spacing-inset {
+  padding-block:var(--group-inset);
+  padding-inline:min(var(--group-inset), 6cqi);
+}
+@container (width < 14rem) {
+  .spacing-sample .spacing-scene { padding-inline:.2rem; }
+  .spacing-sample :is(.spacing-value,.spacing-neighbor) { padding-inline:.25rem; }
+  .spacing-sample :is(.spacing-label,.spacing-help) { hyphens:auto; }
+}
+
+.spacing-example {container-type:inline-size}
+@container (width < 16rem) {
+  .spacing-example .spacing-legend {display:grid;grid-template-columns:minmax(0,1fr);gap:.625rem}
+  .spacing-example .spacing-legend dd {margin-block-start:0}
+}

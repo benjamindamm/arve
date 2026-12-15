@@ -149,3 +149,49 @@
     grid-template-columns: 1fr;
   }
 }
+
+/* Keep the live message mounted without leaving an empty row in the dialog. */
+.edit-dialog [role='status']:empty {
+  position: absolute;
+}
+.interaction
+  :is(
+    button,
+    [role='checkbox'],
+    [role='radio'],
+    [data-slot='input']
+  ):focus-visible,
+.edit-dialog :is(.cn-button, [data-slot='input']):focus-visible {
+  outline: 2px solid var(--foreground);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 2px var(--background);
+}
+
+/* Keep a visible boundary at rest. Checked controls keep the component's own fill. */
+@media (forced-colors: none) {
+  :is(.interaction, .edit-dialog)
+    :is(
+      [data-slot='input']:not([aria-invalid='true']),
+      [role='radio'][aria-checked='false'],
+      [role='checkbox'][aria-checked='false'],
+      .cn-button-variant-outline
+    ) {
+    border-color: #737373;
+  }
+}
+
+@media (forced-colors: active) {
+  .interaction [data-slot='radio-group-indicator'] > span {
+    background: CanvasText;
+  }
+  .interaction [role='radio']:focus-visible,
+  .interaction .sample [data-signal='2'] .cn-button {
+    outline: 2px solid Highlight;
+    outline-offset: 2px;
+  }
+  .interaction .strong-link,
+  .interaction .sample [data-signal='3'] .cn-button {
+    outline: 1px solid ButtonText;
+    outline-offset: -2px;
+  }
+}

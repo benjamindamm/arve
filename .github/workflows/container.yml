@@ -19,7 +19,14 @@ concurrency:
   group: arve-container
   cancel-in-progress: false
 jobs:
+  editorial:
+    permissions:
+      contents: read
+    uses: ./.github/workflows/editorial-upgrade.yml
+    with:
+      candidate: ${{ github.event.release.tag_name || format('arve-v{0}', inputs.version) }}
   build:
+    needs: editorial
     if: github.event_name == 'workflow_dispatch' || startsWith(github.event.release.tag_name, 'arve-v')
     strategy:
       fail-fast: false
@@ -51,6 +58,7 @@ jobs:
         with:
           ref: ${{ steps.version.outputs.tag }}
           persist-credentials: false
+      - run: test "$(git rev-parse HEAD)" = "${{ needs.editorial.outputs.commit }}"
       - name: Require the released tag
         run: test "$(git describe --tags --exact-match)" = "${{ steps.version.outputs.tag }}"
       - name: Refuse to overwrite a versioned image
@@ -70,13 +78,22 @@ jobs:
           '
       - name: Authenticate image publication
         run: echo "$DOCKERHUB_TOKEN" | docker login docker.io -u bndamm --password-stdin
+      - uses: actions/download-artifact@v7
+        with:
+          name: editorial-build-${{ needs.editorial.outputs.commit }}-${{ github.run_attempt }}
+          path: verified
+      - name: Verify exact editorial build before packaging
+        env:
+          EXPECTED: ${{ needs.editorial.outputs.checksum }}
+        run: |
+          echo "$EXPECTED  verified/editorial-build.tar" | sha256sum --check -
       - name: Build the released commit on its native architecture
         env:
           VERSION: ${{ steps.version.outputs.version }}
         run: |
-          docker build --pull \
+          docker build --pull --build-arg ARVE_VERIFIED_BUILD="${{ needs.editorial.outputs.checksum }}" \
             --build-arg ARVE_VERSION="$VERSION" \
-            --build-arg ARVE_REVISION="$GITHUB_SHA" \
+            --build-arg ARVE_REVISION="$(git rev-parse HEAD)" \
             -t arve:release-test .
       - name: Test first start, JSON import, MCP and restart
         run: node scripts/docker-smoke.mjs arve:release-test
@@ -111,6 +128,7 @@ jobs:
           docker logout ghcr.io || true
           docker logout docker.io || true
   examples:
+    needs: editorial
     if: ${{ (github.event_name == 'workflow_dispatch' && !inputs.skip_examples) || startsWith(github.event.release.tag_name, 'arve-v') }}
     strategy:
       fail-fast: false
@@ -144,6 +162,7 @@ jobs:
           ref: ${{ steps.version.outputs.tag }}
           persist-credentials: false
       - uses: docker/setup-qemu-action@v3
+      - run: test "$(git rev-parse HEAD)" = "${{ needs.editorial.outputs.commit }}"
       - uses: docker/setup-buildx-action@v3
       - name: Refuse to overwrite a versioned example image
         env:

@@ -9,6 +9,10 @@
 .docs-nav > .docs-tree > li + li { margin-top: 8px; }
 .docs-tree .docs-tree { border-left: 1px solid var(--border); margin: 6px 0 0 10px; padding-left: 6px; }
 .article h1 { max-width: 24ch; font-size: clamp(30px, 3.2vw, 42px); line-height: 1.12; letter-spacing: -.045em; margin-bottom: 24px; }
+.compound-prefix:lang(de)::after {content:"\00ad"}
+@media (max-width: 400px) {
+  .docs-layout .article h1 {font-size: clamp(1.25rem, 1rem + 3.2vw, 1.875rem); hyphens:auto; text-wrap:balance;}
+}
 .article > .lead { max-width: 65ch; font-size: 18px; line-height: 1.65; color: var(--muted-foreground); margin: 0 0 48px; }
 .article > .rich-text { max-width: 65ch; margin-block: 56px; }
 .article > .rich-text h2 { font-size: clamp(22px, 2.5vw, 27px); line-height: 1.3; margin: 48px 0 20px; letter-spacing: -.025em; }
@@ -183,3 +187,207 @@
 }
 .handbook-dialog-guidance { margin-top:1.5rem; padding-top:1rem; border-top:1px solid var(--border); }
 .handbook-dialog-guidance p { font-size:.8rem; color:var(--muted-foreground); }
+
+.article details > summary {
+  cursor:pointer;
+  min-block-size: 2.5rem;
+  padding-block: .55rem;
+}
+.article .handbook-outline li a { display:block; min-block-size:2rem; padding-block:.2rem; }
+
+/* Retain the column headers in the accessibility tree when text no longer fits side by side. */
+.study-column { display:none; }
+@container (max-width: 22rem) {
+  .article :is(.collection-studies,.decision-study,.workflow-decision) table:has(.study-column) {
+    display:block; width:100%;
+    thead { position:absolute; clip-path:inset(50%); width:1px; height:1px; overflow:hidden; }
+    tbody, tbody tr, tbody tr > :is(th,td) {display:block; width:100%; text-align:start; border:0;}
+    tbody tr {border-bottom:1px solid var(--border); padding-block:.5rem;}
+    tbody tr > th {font-weight:650; background:var(--muted); padding:.35rem;}
+    tbody tr > td {padding:.3rem 0;}
+    .study-column {display:block; color:var(--muted-foreground); font-size:.8125rem; font-weight:500;}
+  }
+}
+
+.handbook-chapter-access > button {
+  min-width: 0;
+  min-height: 2.5rem;
+  height: auto;
+  max-width: 100%;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  line-height: 1.35;
+  text-align: start;
+  padding-block: .45rem;
+  padding-inline: min(10px, .65rem);
+  gap: .35rem;
+}
+.handbook-chapter-access > button > svg {flex-shrink: 0;}
+
+.documentation-sidebar .docs-guidance {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  hyphens: auto;
+}
+.documentation-sidebar .docs-guidance ul { grid-template-columns: minmax(0, 1fr); }
+
+/* These controls also render in a portal. Keep their keyboard cue outside the utility layers. */
+.site-menu-popup {
+  width: min(15.5rem, calc(100vw - 32px));
+}
+.site-menu-popup [role="menuitem"] {
+  min-width: 0;
+  padding-inline: min(.75rem, 9px);
+  gap: min(.75rem, 12px);
+  hyphens: auto;
+  overflow-wrap: anywhere;
+}
+.site-menu-popup [role="menuitem"]:last-child {
+  flex-wrap: wrap;
+  row-gap: .15rem;
+}
+.site-menu-popup [role="menuitem"]:is([data-highlighted], :focus-visible) {
+  outline: 3px solid var(--foreground, #18181b);
+  outline-offset: -3px;
+}
+.site-menu-trigger:focus-visible,
+.handbook-chapter-button:focus-visible,
+.handbook-dialog :is(button, input, .handbook-dialog-scroll):focus-visible {
+  outline: 3px solid var(--foreground, #18181b);
+  outline-offset: 3px;
+}
+
+/* Keep the search, the close button and a scrollable result region in the visible viewport. */
+.handbook-dialog[data-slot="dialog-content"] {
+  width: min(620px, calc(100% - 24px));
+  padding: clamp(12px, 4vw, 24px);
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: auto auto minmax(0, 1fr) auto;
+  container-type: inline-size;
+}
+.handbook-dialog [data-slot="dialog-header"] {
+  padding-right: 52px;
+  min-height: 44px;
+  justify-content: center;
+}
+.handbook-dialog [data-slot="dialog-title"] {
+  margin-block:0;
+  line-height: 1.15;
+  overflow-wrap:anywhere;
+}
+.handbook-dialog > [data-slot="dialog-close"] {
+  top: clamp(8px, 3vw, 18px);
+  right: clamp(8px, 3vw, 18px);
+  width: 44px;
+  height: 44px;
+}
+.handbook-dialog [data-slot="field"] {
+  min-width: 0;
+  margin-top: 12px;
+  gap: 6px;
+}
+.handbook-dialog [data-slot="field"] input {
+  padding: 6px 10px;
+  height: auto;
+  min-height: 44px;
+}
+.handbook-dialog .handbook-dialog-scroll {
+  overflow-wrap:anywhere;
+  margin-top:14px;
+  padding-inline-end:6px;
+}
+.handbook-dialog .docs-tree, .handbook-dialog .docs-tree > li {
+  min-width:0;
+}
+.handbook-dialog .docs-nav {min-width:0; padding-block:0;}
+.handbook-dialog .handbook-search-results :is(span,small) { font-size:max(.75rem,12px); }
+.handbook-dialog [data-slot="dialog-footer"] {
+  padding-top:12px;
+  margin-top:10px;
+}
+.handbook-dialog [data-slot="dialog-footer"] button {
+  min-height:44px;
+  height:auto;
+  padding:6px 12px;
+  white-space:normal;
+}
+@container (width < 21rem) {
+  .handbook-dialog .chapter-title-detail { display:none; }
+  .handbook-dialog [data-slot="dialog-footer"] {display:none;}
+  .handbook-dialog .docs-nav details > summary {padding-inline:4px; font-size:max(14px,.75rem);}
+  .handbook-dialog .docs-nav ul {padding-left:0;}
+  .handbook-dialog .docs-nav details ul {margin-left:6px; padding-left:6px;}
+}
+/* Keep the search label readable when the results take focus in a short window. */
+.handbook-dialog[data-compact="true"] [data-slot="field"] {
+  display: grid;
+  grid-template-columns: fit-content(38%) minmax(0, 1fr);
+  align-items: center;
+  gap: 8px;
+  margin-top: 8px;
+}
+.handbook-dialog[data-compact="true"] [data-slot="field-label"] {
+  min-width: 0;
+  font-size: max(14px, .75rem);
+  line-height: 1.15;
+  overflow-wrap: anywhere;
+  white-space: normal;
+}
+.handbook-dialog[data-compact="true"] .chapter-title-detail {display:none}
+.handbook-dialog[data-compact="true"] .handbook-dialog-scroll {margin-top:10px}
+
+/* The focus ring belongs inside the scroll area, including on short mobile views. */
+.handbook-dialog .handbook-dialog-scroll :is(a,summary):focus-visible {
+  outline: 3px solid var(--foreground, #18181b);
+  outline-offset: -3px;
+}
+.handbook-dialog .handbook-search-results a:focus-visible strong {
+  text-decoration: underline;
+  text-underline-offset: .15em;
+}
+.handbook-dialog[data-compact="true"] {
+  row-gap: 0;
+}
+.handbook-dialog[data-compact="true"] .handbook-result-count {
+  margin-top: 0;
+}
+.handbook-dialog[data-compact="true"] .handbook-search-results a {
+  padding: 8px;
+  min-height: 44px;
+  gap: 2px;
+}
+.handbook-dialog[data-compact="true"] .handbook-search-results strong {
+  grid-row: 1;
+  font-size: max(.875rem, 16px);
+  line-height: 1.25;
+}
+.handbook-dialog[data-compact="true"] .handbook-search-results a > span {
+  line-height: 1.25;
+}
+.handbook-dialog[data-compact="true"] .handbook-search-results a[data-title-match] > small {
+  display: none;
+}
+
+.documentation-sidebar .docs-nav,
+.handbook-dialog .docs-nav,
+:is(.documentation-sidebar,.handbook-dialog) .docs-tree {
+  min-width:0;
+  grid-template-columns:minmax(0,1fr);
+  overflow-wrap:anywhere;
+  hyphens:auto;
+}
+:is(.documentation-sidebar,.handbook-dialog) .docs-tree :is(li,summary,a) {
+  min-width:0;
+  white-space:normal;
+}
+.docs-desktop-menu .scroll-area-viewport {padding-inline-end:max(12px,.875rem);}
+@media (min-width:1101px) {
+  .docs-layout.shell {grid-template-columns:clamp(232px,14.5rem,30vw) minmax(0,1fr);}
+}
+
+.editorial-page {container-name:handbook-page;container-type:inline-size}
+@container handbook-page (width < 14rem) {
+  .docs-layout .article h1 {font-size:1rem;line-height:1.2;max-width:100%}
+  .docs-layout .article .dv-section h2,
+  .docs-layout .article .decision-study h2 {font-size:1.07rem}
+}

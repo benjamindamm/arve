@@ -1,0 +1,1106 @@
+@source "./";
+#root {
+  padding: 0 10px;
+}
+#live {
+  padding: 12px 3px;
+  max-width: 36rem;
+}
+#live :where(.sample, .stack, .samples, .line, [data-slot='input-group']) {
+  min-width: 0;
+}
+#live :where(.line, .between, .sample) > * {
+  max-width: 100%;
+}
+.samples {
+  display: grid;
+  gap: 18px 22px;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
+  align-items: start;
+}
+.samples.wide {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+}
+.sample {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  align-items: flex-start;
+}
+.sample-label {
+  font-size: 0.76rem;
+  color: var(--muted-foreground);
+  line-height: 1.4;
+  font-weight: 500;
+}
+/* Component geometry comes from the bound styles, including icon-only buttons. */
+#live .cn-button {
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+#live a[href^='#'] {
+  text-underline-offset: 3px;
+}
+#live [data-slot='table-container']:focus-visible,
+:where(body) :focus-visible {
+  outline: 2px solid var(--foreground);
+  outline-offset: 2px;
+}
+/* A primary button's own text colour disappears against the surrounding surface. */
+.cn-button:focus-visible {
+  outline: 2px solid var(--foreground);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 2px var(--background);
+}
+/* Popup items can be portalled, or highlighted while the input keeps DOM focus. */
+:is([role='menuitem'], [role='menuitemradio'], [role='menuitemcheckbox'], [role='option']):is(
+  [data-highlighted],
+  :focus-visible
+),
+[data-slot='command-item'][aria-selected='true'] {
+  outline: 2px solid var(--foreground);
+  outline-offset: -2px;
+}
+#live [data-slot='table-container'] {
+  max-width: 100%;
+}
+[data-slot='dialog-content'],
+[data-slot='alert-dialog-content'],
+[data-slot='popover-content'],
+[data-slot='hover-card-content'],
+[data-slot='sheet-content'],
+[data-slot='drawer-content'],
+[data-slot='dropdown-menu-content'],
+[data-slot='menubar-content'],
+[data-slot='context-menu-content'] {
+  max-width: min(24rem, calc(100vw - 24px));
+  overflow-wrap: anywhere;
+}
+:is(
+  [data-slot='dialog-content'],
+  [data-slot='alert-dialog-content'],
+  [data-slot='sheet-content'],
+  [data-slot='popover-content']
+) {
+  overflow-y: auto;
+  max-height: calc(100dvh - 12px);
+}
+:is(
+    [data-slot='dialog-content'],
+    [data-slot='alert-dialog-content'],
+    [data-slot='sheet-content'],
+    [data-slot='drawer-content']
+  )
+  .stack {
+  gap: 10px;
+}
+#root:has([data-slot='hover-card-trigger'][data-popup-open]),
+body:has([data-slot='hover-card-content']) #root {
+  min-height: 200px;
+}
+body:has([role='dialog'], [role='alertdialog']) #root {
+  min-height: 420px;
+}
+body:has([data-slot='tooltip-content']) #root {
+  min-height: 115px;
+}
+/* Keep empty live regions in the accessibility tree before the first update.
+   Visually they must leave no empty row in the example. */
+#live :is(output, .feedback):empty,
+#live[data-part='service'] [role='status']:empty,
+[data-slot='dialog-content'] .feedback:empty {
+  display: block;
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  clip-path: inset(50%);
+}
+#live output {
+  line-height: 1.5;
+  font-size: 13px;
+}
+#live h3 {
+  font-weight: 600;
+}
+#live .cn-button-variant-link,
+.profile-link {
+  text-decoration: underline;
+}
+#live .profile {
+  font-size: 13px;
+  border-top: 1px solid var(--border);
+  padding: 10px 2px;
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+#live .tap-row {
+  min-height: 44px;
+  gap: 12px;
+  cursor: pointer;
+}
+#live :is(fieldset, form) {
+  min-width: 0;
+  max-width: 100%;
+}
+#live [data-slot='button'][aria-disabled='true'],
+#live [role='switch'][aria-disabled='true'] {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+#live :is([data-slot='button'], [role='switch'])[aria-busy='true'] {
+  cursor: wait;
+}
+#live [data-slot='input-otp-slot'] {
+  --ui-input-otp-slot-size: clamp(20px, calc((100vw - 70px) / 6), 36px);
+}
+#live .grid-projects {
+  align-items: stretch;
+}
+#live .grid-projects [data-slot='card'] {
+  min-width: 0;
+}
+#live .compact-empty [data-slot='empty'] {
+  padding: 0.8rem;
+  gap: 8px;
+}
+#live .compact-empty [data-slot='empty-header'] {
+  gap: 4px;
+}
+#live [data-slot='code-block-header'] {
+  flex-wrap: wrap;
+  gap: 4px;
+}
+#live [data-slot='code-block'] {
+  min-width: 0;
+}
+#live [data-slot='code-block-content']:last-child {
+  border-end-start-radius: inherit;
+  border-end-end-radius: inherit;
+}
+#live [data-slot='attachment-title'] {
+  max-width: 100%;
+}
+#live [data-slot='attachment'] {
+  gap: 10px;
+}
+#live [data-slot='attachment-content'] {
+  max-width: 100%;
+}
+#live [data-slot='attachment-actions'] {
+  flex-wrap: wrap;
+}
+#live [data-slot='accordion-trigger'] {
+  text-align: start;
+  padding-block: 10px;
+}
+#live [data-slot='scroll-area']:focus-within {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
+}
+#live article[tabindex='-1']:focus {
+  outline: 2px solid currentColor;
+  outline-offset: -2px;
+  padding-inline: 5px;
+}
+#live [data-slot='message-footer'] {
+  flex-wrap: wrap;
+}
+#live [data-slot='attachment'] {
+  width: 100%;
+  max-inline-size: 100%;
+}
+#live [data-slot='attachment-content'] {
+  flex-basis: 10rem;
+}
+#live [data-slot='attachment'][data-orientation='vertical'] [data-slot='attachment-content'] {
+  flex-basis: auto;
+  width: 100%;
+}
+#live [data-slot='attachment-title'],
+#live [data-slot='attachment-description'] {
+  white-space: normal;
+  overflow-wrap: anywhere;
+  overflow: visible;
+  line-height: 1.45;
+}
+#live [data-slot='bubble-reactions'] {
+  position: static;
+  transform: none;
+  translate: none;
+  margin: 6px 0 0;
+}
+#live [data-slot='alert-description'] {
+  display: grid;
+  gap: 10px;
+  justify-items: start;
+}
+#live [data-slot='alert-title'] {
+  line-height: 1.4;
+  margin-bottom: 3px;
+}
+#live [data-slot='accordion-trigger'] {
+  min-height: var(--ui-accordion-trigger-min-height);
+}
+#live :is([data-slot='item-title'], [data-slot='item-description']) {
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+/* The contract layout already positions both dialog types with transform. */
+:is([data-slot='dialog-content'], [data-slot='alert-dialog-content']) {
+  translate: none;
+}
+/* These examples show a single notice, whose content may change height with the user's font settings. */
+body:has(#live[data-case='toast']) :is([data-slot='toast'], [data-slot='toast-content']) {
+  height: auto;
+}
+[data-slot='toast-content'] {
+  display: grid;
+  overflow-wrap: anywhere;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 10px;
+}
+[data-slot='toast-content'] > [data-slot='toast-action'] {
+  grid-area: 2 / 1 / auto / -1;
+  justify-self: start;
+  max-width: 100%;
+  min-height: 32px;
+  height: auto;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+[data-slot='toast-content'] > [data-slot='toast-close'] {
+  grid-area: 1/2;
+  width: 36px;
+  height: 36px;
+}
+body:has(#live[data-case='toast']) #root {
+  min-height: 0;
+}
+#live[data-case='toast'] {
+  padding-bottom: var(--notice-space, 158px);
+}
+#live [data-slot='button-group'] button {
+  min-width: 0;
+  flex-shrink: 1;
+}
+#live [data-slot='label'] {
+  line-height: 1.45;
+}
+/* Match the exported avatar and the inset of the contact link at every text size. */
+#live [data-slot='skeleton'].contact-name {
+  margin-inline-start: 11px;
+  inline-size: min(112px, calc(100% - 56px));
+}
+#live [data-slot='skeleton'].ui-skeleton-avatar {
+  flex: none;
+  inline-size: 32px;
+  block-size: 32px;
+}
+/* Here the shape of the placeholder is the subject of the comparison. */
+#live [data-slot='skeleton'] {
+  background-color: color-mix(in srgb, var(--foreground) 26%, var(--background));
+}
+@media (forced-colors: active), (prefers-contrast: more) {
+  #live [data-slot='skeleton'] {
+    outline: 1px solid CanvasText;
+    outline-offset: -1px;
+    animation: none;
+  }
+}
+/* A shorter action or status must not move the loaded rows up a line. */
+[data-reserve-label] {
+  display: grid;
+  min-inline-size: 0;
+  align-items: center;
+}
+[data-reserve-label]::before,
+[data-reserve-label] > span {
+  grid-area: 1 / 1;
+}
+[data-reserve-label]::before {
+  content: attr(data-reserve-label);
+  visibility: hidden;
+}
+/* The shortcut has its own space below the last visible message. */
+#live [data-slot='message-scroller-button'] {
+  flex: 0 0 auto;
+  position: static;
+  align-self: center;
+  margin: 6px 0 3px;
+  inline-size: 40px;
+  block-size: 40px;
+  translate: none;
+}
+#live [data-slot='message-scroller-button'][data-active='false'] {
+  visibility: hidden;
+}
+#live [data-slot='bubble-group'] {
+  gap: 6px;
+}
+#live [data-slot='bubble-group'] > [data-slot='bubble'] {
+  margin-block: 0;
+}
+#live .scale-ends {
+  flex-wrap: nowrap;
+}
+#live [data-slot='scroll-area'].horizontal-plan {
+  block-size: max(82px, 5.125rem);
+}
+#live [data-slot='trace-line'][data-status='pending'] {
+  opacity: 1;
+  color: var(--muted-foreground);
+}
+#live .head-break {
+  display: flex;
+  gap: 10px;
+}
+#live .head-break [data-slot='separator'] {
+  min-height: 20px;
+}
+@media (max-width: 300px) {
+  #live .head-break {
+    flex-direction: column;
+    gap: 3px;
+  }
+  #live .head-break [data-slot='separator'] {
+    display: none;
+  }
+}
+#live [data-slot='breadcrumb-item'] {
+  min-width: 0;
+  max-width: 100%;
+}
+#live [data-slot='breadcrumb-link'] {
+  display: inline-flex;
+  align-items: center;
+  min-height: 32px;
+}
+#live [data-slot='breadcrumb-page'] {
+  white-space: normal;
+  line-height: 1.6;
+}
+#live [data-slot='carousel'] {
+  min-width: 0;
+}
+#live [data-slot='carousel'] [aria-disabled='true'] {
+  cursor: default;
+  opacity: 0.45;
+}
+#live [data-slot='carousel-content'] {
+  min-width: 0;
+}
+#live [data-slot='command'] {
+  height: auto;
+  min-height: 0;
+}
+[data-slot='command-item'] {
+  min-height: 36px;
+}
+[data-slot='command-shortcut'] {
+  display: none;
+}
+#live [data-slot='kbd-group'] {
+  white-space: nowrap;
+}
+#live [data-slot='pagination-content'] {
+  display: flex;
+  gap: 2px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+#live [data-slot='pagination-item'] > * {
+  width: clamp(24px, 9.5vw, 34px);
+  height: 34px;
+  padding-inline: 0;
+}
+#live [data-slot='pagination-item'] > [data-slot='pagination-ellipsis'] {
+  width: 18px;
+}
+#live [data-slot='pagination-item'] > [aria-current='page'] {
+  border: 1px solid var(--foreground);
+}
+#live .text-tools {
+  align-items: flex-start;
+  gap: 14px;
+}
+#live .text-tools:has([data-orientation='vertical']) {
+  flex-direction: column;
+}
+#live [data-slot='toggle-group'][data-orientation='vertical'] {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+}
+#live [data-slot='toggle-group-item'] {
+  min-height: 36px;
+}
+#live [data-slot='tabs-content']:focus-visible {
+  outline-offset: 3px;
+}
+#live .destination {
+  padding: 8px 2px;
+  min-width: 0;
+}
+#live .nav-layout {
+  align-items: flex-start;
+  flex-wrap: wrap;
+  gap: 12px;
+  overflow: visible;
+  padding: 4px;
+}
+.nav-panel[data-slot='sidebar'] {
+  padding: 5px;
+  width: min(11rem, 100%);
+  height: auto;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+}
+.nav-panel.rail[data-slot='sidebar'] {
+  width: auto;
+}
+.nav-panel [data-slot='sidebar-menu-button'] {
+  min-height: 40px;
+}
+.nav-panel.rail [data-slot='sidebar-menu-button'] {
+  justify-content: center;
+  width: 40px;
+}
+.nav-panel [data-slot='sidebar-menu-button'][aria-current='page'] {
+  background: var(--accent);
+  color: var(--accent-foreground);
+  box-shadow: inset 3px 0 var(--foreground);
+}
+.nav-panel [data-slot='sidebar-menu-button']:focus-visible {
+  outline-offset: -2px;
+}
+.nav-entries {
+  display: grid;
+  min-width: min(10rem, 80vw);
+  gap: 6px;
+  padding: 6px;
+}
+[data-slot='navigation-menu-link'] {
+  min-height: 36px;
+  display: flex;
+  align-items: center;
+  padding: 6px 10px;
+}
+[data-slot='navigation-menu-link'][aria-current='page'] {
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+[data-slot='navigation-menu-link']:focus-visible {
+  outline: 2px solid currentColor !important;
+  outline-offset: -2px;
+}
+body:has([data-slot='navigation-menu-content']) #root {
+  min-height: 285px;
+}
+#live [data-slot='trace-title'] {
+  white-space: normal;
+  overflow: visible;
+  line-height: 1.5;
+  text-align: start;
+}
+#live [data-slot='trace-collapsible-trigger'] {
+  height: auto;
+  align-items: flex-start;
+  text-align: start;
+}
+#live [data-slot='tabs-list'] {
+  width: max-content;
+  max-width: 100%;
+}
+#live button[data-slot='tabs-trigger'] {
+  white-space: nowrap;
+  flex-shrink: 0;
+  min-width: max-content;
+}
+#live [data-slot='carousel'] {
+  padding-inline: 2px;
+}
+#live [data-slot='carousel-item'] [data-slot='card-content'] {
+  padding-bottom: 14px;
+}
+#live [data-slot='carousel'] [data-slot='button'] {
+  min-height: 34px;
+}
+#live [data-slot='carousel'] [data-slot='carousel-item'] [data-slot='button']:focus-visible {
+  outline-offset: -2px;
+}
+#live [data-slot='badge'][href] {
+  min-height: 34px;
+  text-decoration: underline;
+}
+@media (max-width: 400px) {
+  #live[data-case='item'][data-part='task'] [data-slot='item'] {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    row-gap: 6px;
+  }
+  #live[data-case='item'][data-part='task'] [data-slot='item-actions'] {
+    grid-column: 2;
+    flex-wrap: wrap;
+  }
+}
+#live [data-slot='item-actions'] [aria-pressed='true'] {
+  background: var(--accent);
+}
+#live [data-slot='calendar'],
+.date-panel [data-slot='calendar'] {
+  --cell-size: clamp(26px, calc((100vw - 64px) / 7), 38px);
+  margin: auto;
+}
+#live [data-slot='calendar'] [data-day],
+.date-panel [data-slot='calendar'] [data-day] {
+  min-width: 0;
+  min-height: 0;
+  padding: 0;
+  aspect-ratio: 1;
+}
+#live [data-slot='calendar'] .rdp-button_previous,
+#live [data-slot='calendar'] .rdp-button_next {
+  padding: 0;
+}
+#live [data-slot='calendar'] button[data-day]:focus-visible,
+.date-panel [data-day]:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: -3px;
+}
+[data-slot='popover-content'].date-panel {
+  width: max-content;
+  max-width: calc(100vw - 16px);
+  padding: 6px;
+}
+#live [data-slot='table-caption'] {
+  caption-side: top;
+  margin: 0 0 0.6rem;
+  text-align: left;
+  font-weight: 600;
+  color: var(--foreground);
+}
+#live .numeric {
+  text-align: right;
+  white-space: nowrap;
+}
+#live [data-slot='table-head'][scope='row'] {
+  color: var(--foreground);
+}
+#live .wide-projects {
+  width: calc(4 * var(--project-col, 72px));
+  table-layout: fixed;
+  border-collapse: separate;
+  border-spacing: 0;
+}
+#live .wide-projects :is([scope='row'], [id='project']) {
+  position: sticky;
+  inset-inline-start: 0;
+  background: var(--background);
+  box-shadow: 1px 0 var(--border);
+  z-index: 1;
+}
+#live .wide-projects :is(td, th) {
+  padding-inline: 6px;
+  line-height: 1.45;
+  height: auto;
+  padding-block: 6px;
+  font-size: 0.8125rem;
+  border-bottom: 1px solid var(--border);
+}
+#live .wide-projects #cost {
+  text-align: center;
+}
+#live[data-case='data-table'] td {
+  min-width: 0;
+}
+#live[data-case='data-table'] [data-slot='table-head']:first-child {
+  width: 32px;
+}
+#live[data-case='data-table'] :is(td, th) [role='checkbox'] {
+  position: relative;
+}
+#live[data-case='data-table'] :is(td, th) [role='checkbox']::after {
+  content: '';
+  position: absolute;
+  inset: -7px;
+}
+[data-slot='dialog-content']:has([data-slot='command']) {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  max-block-size: calc(100dvh - 16px);
+  overflow-y: auto;
+  padding: 14px;
+}
+[data-slot='dialog-content'] [data-slot='command'] {
+  flex-shrink: 0;
+  min-height: 192px;
+  height: auto;
+}
+[data-slot='dialog-content'] [data-slot='command-list'] {
+  min-height: 125px;
+}
+[data-slot='dialog-content'] [data-slot='command'] [data-slot='command-input-wrapper'] {
+  flex-shrink: 0;
+}
+#live .chart-case {
+  gap: 8px;
+  max-width: 30rem;
+  width: 100%;
+  margin: auto;
+}
+#live .chart-case figcaption p {
+  font-size: 13px;
+}
+#live .chart-case .values :is(th, td) {
+  height: auto;
+  padding: 3px 5px;
+  line-height: 1.5;
+  font-size: 13px;
+}
+#live .chart-case .values [data-slot='table-caption'] {
+  margin-bottom: 0.25rem;
+  font-size: 13px;
+}
+#live .chart-case .values th[scope='row'] {
+  font-weight: 400;
+}
+#live .chart-case .values th[scope='col'] {
+  white-space: normal;
+}
+#live .chart-case .values .numeric {
+  white-space: normal;
+}
+#live .chart-case .takeaway {
+  font-size: 14px;
+  line-height: 1.45;
+}
+#live .chart-case .tip-value {
+  display: flex;
+  justify-content: space-between;
+  gap: 15px;
+}
+#live .chart-case .series-swatch {
+  display: inline-block;
+  vertical-align: baseline;
+  width: 10px;
+  height: 10px;
+  border-radius: 2px;
+  margin-inline-end: 6px;
+}
+#live .chart-case .plot {
+  min-width: 0;
+}
+#live .chart-case [data-slot='chart'] {
+  display: block;
+  aspect-ratio: auto;
+}
+#live .chart-case .recharts-surface:focus-visible {
+  outline: 2px solid var(--foreground) !important;
+  outline-offset: 2px;
+}
+#live .chart-case .recharts-cartesian-axis-tick text {
+  fill: var(--foreground);
+}
+#live .cn-chart-tooltip {
+  background: white;
+  color: var(--foreground);
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  padding: 8px;
+  line-height: 1.5;
+  min-width: min(136px, 70vw);
+  max-width: calc(100vw - 54px);
+}
+#live .chart-case .recharts-tooltip-wrapper {
+  z-index: 3;
+  pointer-events: none;
+}
+#live [data-slot='breadcrumb-item'] {
+  gap: 6px;
+}
+#live [data-slot='pagination-item'] > * {
+  width: clamp(29px, 11vw, 36px);
+  height: 36px;
+}
+#live [data-slot='pagination-item'] > [data-slot='pagination-ellipsis'] {
+  width: 14px;
+}
+/* The host measures the root only. Base UI portals live outside it. */
+body:has(
+    [data-open]:is([role='dialog'], [role='alertdialog'], [role='menu'], [role='listbox']),
+    [data-slot='drawer-content'][data-state='open']
+  )
+  #root {
+  min-height: 400px;
+}
+/* Reserve space before the calendar focuses a day. The full month and the
+   closing action must remain visible after the parent resizes the frame. */
+#root:has(#live[data-case='date-picker'] [aria-expanded='true']) {
+  min-height: max(520px, 31rem);
+}
+/* Equal initials must remain legible, even at increased text sizes. */
+#live .unknown-owner {
+  flex-wrap: nowrap;
+}
+#live .unknown-owner > :last-child {
+  overflow-wrap: anywhere;
+}
+#live [data-slot='avatar-group'] {
+  gap: 3px;
+}
+#live [data-slot='avatar-group'] > * {
+  margin-inline: 0;
+}
+#live [data-slot='combobox-empty']:empty {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  clip-path: inset(50%);
+}
+#live [data-slot='combobox-empty']:not(:empty) {
+  padding: 0;
+  color: var(--foreground);
+}
+[data-slot='combobox-content'][data-empty] {
+  padding: 0;
+  border-width: 0;
+  box-shadow: none;
+  pointer-events: none;
+}
+#live[data-case='data-table'] button[aria-expanded] {
+  padding-inline: 5px;
+  overflow-wrap: normal;
+  white-space: nowrap;
+}
+[data-slot='popover-content'].date-panel {
+  display: flex;
+  flex-direction: column;
+  max-height: min(var(--available-height, 100dvh), calc(100dvh - 12px));
+  gap: 8px;
+}
+.date-panel .calendar-scroll {
+  overflow-y: auto;
+  min-height: 0;
+  scroll-padding-block: 6px;
+}
+.date-panel .between {
+  flex-shrink: 0;
+}
+#live[data-case='data-table'] [scope='col'].numeric {
+  white-space: normal;
+  line-height: 1.2;
+}
+#live[data-case='data-table'] td[colspan] {
+  white-space: normal;
+}
+#live [aria-label='Projektdaten seitlich verschieben'] {
+  scroll-snap-type: x mandatory;
+  scroll-padding-inline-start: var(--project-col);
+}
+#live .wide-projects tbody tr:first-child td {
+  scroll-snap-align: start;
+}
+#live [aria-label='Projektdaten seitlich verschieben'] .wide-projects #cost {
+  height: 0;
+  border: 0;
+  padding-block: 0;
+}
+#live .wide-projects th {
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+#live .wide-projects td {
+  scroll-snap-stop: always;
+}
+/* Local foreground adjustment on subtle surfaces, without changing the source tokens. */
+#live
+  :is(
+    .cn-avatar-group-count,
+    .cn-code-block-footer,
+    [data-slot='kbd'],
+    [data-slot='tabs-trigger']:not([data-active])
+  ) {
+  color: color-mix(in srgb, var(--muted-foreground) 80%, var(--foreground));
+}
+body [role='alertdialog'] .cn-button-variant-destructive,
+#live
+  :is(
+    .cn-badge-variant-destructive,
+    .cn-code-block-line-variant-removed [data-slot='code-block-line-content']
+  ) {
+  color: color-mix(in srgb, var(--destructive) 80%, var(--foreground));
+}
+#live [data-slot='bubble-reactions'] {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  flex-wrap: wrap;
+}
+
+/* The numbers reflow between two reserved targets. Adjacent pages never replace an arrow. */
+#live .steady-pages {
+  --step: clamp(29px, 11vw, 36px);
+  width: min(100%, 340px);
+  flex-wrap: nowrap;
+  min-height: 36px;
+}
+#live .steady-pages > :first-child {
+  margin-inline-end: auto;
+}
+#live .steady-pages > :last-child {
+  margin-inline-start: auto;
+}
+#live .steady-pages > .empty-step {
+  flex: 0 0 var(--step);
+}
+#live .steady-pages [data-slot='pagination-link'] {
+  width: var(--step);
+  font-size: min(0.875rem, 18px);
+}
+#live[data-case='radio-group'] [role='radio'][aria-checked='false']:not(:disabled) {
+  border-color: color-mix(in srgb, var(--foreground) 58%, var(--background));
+}
+
+/* Draw one focus ring around the field, leaving its icon and any separate button clear. */
+:is(#live, [data-slot='dialog-content']) [data-slot='input-group']:has(:is(input, textarea):focus-visible) {
+  outline: 2px solid var(--foreground);
+  outline-offset: 2px;
+  box-shadow: none;
+}
+:is(#live, [data-slot='dialog-content']) [data-slot='input-group'] :is(input, textarea):focus-visible {
+  outline: none;
+  box-shadow: none;
+}
+
+/* Local contrast treatment for the examples. Keep the bound control, geometry and error colours. */
+@media (forced-colors: none) {
+  :is(
+      #live,
+      [data-slot='dialog-content'],
+      [data-slot='sheet-content'],
+      [data-slot='popover-content'],
+      [data-slot='drawer-content']
+    )
+    :is(
+      [data-slot='input'],
+      [data-slot='textarea'],
+      [data-slot='select-trigger'],
+      [data-slot='native-select'],
+      [data-slot='input-group'],
+      [role='checkbox'][aria-checked='false'],
+      [role='radio'][aria-checked='false'],
+      [data-slot='questionnaire-input'],
+      [data-slot='questionnaire-choice'],
+      [data-slot='questionnaire-choice-indicator'],
+      [data-slot='toggle'],
+      [data-slot='toggle-group-item'],
+      .cn-button-variant-outline
+    ):not(
+      :disabled,
+      [data-disabled],
+      [aria-disabled='true'],
+      [aria-invalid='true'],
+      :has([aria-invalid='true'])
+    ) {
+    border-color: #737373;
+  }
+  #live .cn-input-otp:not(:has(input[aria-invalid='true'])) [data-slot='input-otp-slot'] {
+    border-color: #737373;
+  }
+  #live [data-slot='input-otp-slot'][data-active='true'] {
+    outline: 2px solid var(--foreground);
+    outline-offset: -2px;
+  }
+  #live [data-slot='questionnaire-choice']:has(input:focus-visible) {
+    outline: 2px solid var(--foreground);
+    outline-offset: 2px;
+    box-shadow: none;
+  }
+  #live [data-slot='switch'][aria-checked='false']:not([data-disabled]),
+  #live [data-slot='slider-track'],
+  #live [data-slot='scroll-area-thumb'] {
+    background-color: #808080;
+  }
+  #live [data-slot='tabs-list']:not([data-variant='line']) [role='tab'][aria-selected='true'] {
+    box-shadow: inset 0 0 0 1px #737373;
+  }
+  #live :is([data-slot='toggle-group-item'], [data-slot='toggle']):is([aria-pressed='true'], [data-pressed]) {
+    text-decoration: underline 2px;
+    text-underline-offset: 0.18em;
+  }
+}
+
+/* Preserve the order of the actions and move whole buttons when the available width shrinks. */
+#live [data-slot='questionnaire-actions'] {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  justify-content: flex-end;
+}
+#live [data-slot='questionnaire-actions'] button {
+  flex: none;
+  max-width: 100%;
+  white-space: normal;
+}
+#live [data-slot='questionnaire-previous'] {
+  margin-inline-end: auto;
+}
+@media (width < 19rem) {
+  #live [data-slot='questionnaire-actions'][data-step='parts'] [data-slot='questionnaire-next'] {
+    flex-basis: 100%;
+  }
+}
+
+/* F6 lands on the viewport before Tab enters the notification. Match the actual first notice. */
+[data-slot='toast-viewport'] {
+  height: var(--toast-frontmost-height, 0px);
+  border-radius: var(--radius);
+}
+
+/* Let the field grow, then keep its caret reachable even in a short preview. */
+#live textarea {
+  max-block-size: 224px;
+  overflow-y: auto;
+}
+
+#live .initials-width {
+  position: absolute;
+  top: 0;
+  left: 0;
+  visibility: hidden;
+  white-space: nowrap;
+  width: max-content;
+}
+#live .initials-width::before {
+  content: attr(data-letters);
+}
+#live [data-slot='avatar-fallback'],
+#live [data-slot='avatar-group-count'] {
+  white-space: nowrap;
+}
+
+@media (forced-colors: active) {
+  /* Keep state cues when the reader's colour scheme replaces fills and shadows. */
+  #live
+    :is(
+      [data-slot='switch'],
+      [data-slot='slider-track'],
+      [data-slot='progress-track'],
+      [data-slot='avatar-fallback'],
+      [data-slot='avatar-group-count'],
+      [data-slot='aspect-ratio'],
+      [data-slot='attachment-media']
+    ) {
+    outline: 1px solid CanvasText;
+    outline-offset: -1px;
+  }
+  #live
+    :is(
+      [data-slot='switch-thumb'],
+      [data-slot='slider-range'],
+      [data-slot='progress-indicator'],
+      [data-slot='scroll-area-thumb'],
+      [data-slot='avatar-badge'],
+      .cn-radio-group-indicator-icon,
+      [data-slot='questionnaire-choice-indicator-dot']
+    ) {
+    background-color: CanvasText;
+  }
+  #live [data-slot='slider-thumb'] {
+    outline: 2px solid ButtonText;
+    outline-offset: -2px;
+    background: Canvas;
+  }
+  #live
+    :is(
+      [role='tab'][aria-selected='true'],
+      button[data-selected-single='true'],
+      [aria-pressed='true'],
+      [data-slot='pagination-link'][aria-current='page']
+    ) {
+    text-decoration: underline 2px;
+    text-underline-offset: 0.17em;
+  }
+  #live
+    :is(
+      [role='switch'],
+      [role='slider'],
+      [data-slot='slider-thumb'],
+      [role='radio'],
+      [role='checkbox'],
+      [role='tab']
+    ):focus-visible {
+    outline: 2px solid Highlight;
+    outline-offset: 2px;
+  }
+  #live .chart-case .series-swatch {
+    forced-color-adjust: none;
+    outline: 1px solid CanvasText;
+    outline-offset: -1px;
+  }
+}
+
+/* Keep the focus outline inside the scrollport, even on the first and last item. */
+#live
+  :is(
+    [data-slot='tabs-trigger'],
+    [data-slot='toggle-group-item'],
+    [data-slot='code-block-content'],
+    [data-slot='message-scroller-viewport']
+  ):focus-visible {
+  outline: 2px solid var(--foreground);
+  outline-offset: -4px;
+}
+@media (forced-colors: active) {
+  #live
+    :is(
+      [data-slot='tabs-trigger'],
+      [data-slot='toggle-group-item'],
+      [data-slot='code-block-content'],
+      [data-slot='message-scroller-viewport']
+    ):focus-visible {
+    outline-color: Highlight;
+  }
+}
+
+/* Keep the focus outline legible on controls that remain in the tab order while unavailable. */
+#live :is(button, [role='switch'], [role='link'], a)[aria-disabled='true']:focus-visible {
+  opacity: 1;
+  outline-color: var(--foreground);
+}
+@media (forced-colors: none) {
+  #live [data-slot='switch'][aria-checked='false'][data-disabled] {
+    background-color: #8c8c8c;
+    opacity: 1;
+    border-color: #525252;
+    border-style: dashed;
+  }
+  #live [data-slot='progress-track'] {
+    box-shadow: inset 0 0 0 1px #737373;
+  }
+  #live button:not([role='switch'])[aria-disabled='true']:focus-visible {
+    background-color: var(--muted);
+    color: var(--foreground);
+    border-color: currentColor;
+    border-style: dashed;
+  }
+}
+@media (forced-colors: active) {
+  #live :is(button, [role='switch'], [role='link'], a)[aria-disabled='true']:focus-visible {
+    outline-color: Highlight;
+  }
+}

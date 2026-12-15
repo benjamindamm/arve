@@ -8,7 +8,7 @@ Arve MUST das Kapitel „Änderungen mit Agenten prüfen“ als Produktdokumenta
 - **THEN** sieht sie die Anleitung mit einem fiktiven Vergleich ohne CMS-Sitzung, private Daten oder Aufruf einer Redaktionsroute
 
 ### Requirement: Vergleich und fachliche Probe
-Das Kapitel MUST den Weg vom begrenzten Agentenauftrag über die beiden Einstiegspunkte für Administratoren bis zur Bedienprobe zeigen.
+Das Kapitel MUST den Weg vom begrenzten Agentenauftrag über die beiden Einstiegspunkte für berechtigte Redaktionskonten bis zur Bedienprobe zeigen.
 
 #### Scenario: Unveränderter Text bei geändertem Verhalten
 - **WHEN** das Beispiel erfolgreich startet, aber die erste Antwort beim Öffnen der zweiten verschwindet

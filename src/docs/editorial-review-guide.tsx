@@ -32,9 +32,13 @@ export function EditorialReviewGuide() {
 
       <h2>Was hat sich geändert?</h2>
       <p>
-        Öffne als Administrator im Admin <strong>Änderungen prüfen</strong> und wähle die Seite. In der
-        Redaktionsvorschau führt <strong>Vergleichen</strong> direkt zum Vergleich. Fehlt dir dieser Zugang,
-        bitte einen Administrator um den Vergleich und gib ihm die Prüffrage mit.
+        Öffne im Admin <strong>Änderungen prüfen</strong> und wähle die Seite. In der
+        Redaktionsvorschau führt <strong>Vergleichen</strong> direkt zum Vergleich. Als Autor siehst du eigene und zugewiesene Entwürfe, als Herausgeber alle Entwürfe deines Systems.
+      </p>
+      <p>
+        Unter <strong>Felder → Gemeinsames Gespräch</strong> bleiben Rückfragen, Aufträge und Antworten mit
+        der jeweiligen Version verbunden. Eine erledigte Rückfrage ändert die Freigabe nicht.
+        Persönliche Notizen bleiben in deinem Konto.
       </p>
       <p>
         Wie vor einem Git-Merge prüfst du die Unterschiede zwischen zwei Fassungen. Arve zeigt die
@@ -86,13 +90,15 @@ export function EditorialReviewGuide() {
       <Task text={correction} label="Korrekturauftrag kopieren" />
       <p>
         Öffne nach der Korrektur den Vergleich erneut und wiederhole die Probe. <strong>Erneut prüfen</strong>{' '}
-        kann auch erscheinen, wenn sich die Arve-Version oder der Verweis auf das geladene Beispiel geändert
-        hat.
+        zeigt an, dass die frühere Freigabe für diese Ausgabe noch nicht belegt ist. Unter <strong>Beispiele</strong> siehst du den Grund und verfügbare Vergleichsbilder.
+      </p>
+      <p>
+        Unter <strong>Änderung</strong> findest du abweichende Ausgaben. <strong>Technik</strong> bündelt fehlende Vergleichsnachweise für den Betrieb. <strong>Bestand</strong> zeigt ältere Freigaben mit unvollständiger Historie. Eine nachweislich unveränderte Seite behält ihre Freigabe nach einem Update. Alle drei Ansichten sind über die Änderungsliste erreichbar.
       </p>
 
       <h2>Wie übernehme ich den Entwurf?</h2>
       <p>
-        Öffne als Administrator <strong>Entwurf übernehmen…</strong>. Erst der zweite Klick im Dialog
+        Öffne mit einem bestätigten menschlichen Herausgeber- oder Administratorkonto <strong>Entwurf übernehmen…</strong>. Erst der zweite Klick im Dialog
         bestätigt die Entscheidung für die gesamte Fassung.
       </p>
       <ul>

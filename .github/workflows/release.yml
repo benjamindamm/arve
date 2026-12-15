@@ -16,6 +16,10 @@ concurrency:
   group: arve-release
   cancel-in-progress: false
 jobs:
+  editorial:
+    uses: ./.github/workflows/editorial-upgrade.yml
+    with:
+      candidate: ${{ github.sha }}
   verify:
     runs-on: ubuntu-latest
     services:
@@ -122,7 +126,7 @@ jobs:
           if-no-files-found: error
           include-hidden-files: true
   publish:
-    needs: verify
+    needs: [verify, editorial]
     runs-on: ubuntu-latest
     permissions:
       contents: write
@@ -148,6 +152,7 @@ jobs:
             echo "Release already exists; refusing to overwrite it." >&2
             exit 1
           fi
+      - run: test "$RELEASE_COMMIT" = "${{ needs.editorial.outputs.commit }}"
       - name: Verify artifact checksums
         working-directory: release
         run: sha256sum --check SHA256SUMS

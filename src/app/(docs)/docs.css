@@ -14,6 +14,15 @@
 }
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; }
+/* Lazy examples above a heading can resize during a smooth jump. Let native
+   scroll anchoring follow the target immediately, without moving the reader later. */
+/* A Tab into a long outline can start a scroll before Enter changes :target.
+   Finish moving to the focused link immediately so that it cannot undo the jump. */
+html:has(article :target, .content-outline:focus-within, .component-jumps:focus-within) {
+  scroll-behavior: auto;
+}
+/* A sliver of a resizing frame above the target must not become the anchor. */
+article:has(:target) iframe { overflow-anchor: none; }
 body { margin: 0; background: var(--background); color: var(--text); }
 @layer base {
   a { color: inherit; text-decoration: none; }
@@ -130,9 +139,9 @@ body { margin: 0; background: var(--background); color: var(--text); }
 .token-swatch { height: 42px; border: 1px solid var(--border); border-radius: 4px; }
 .grid-example { display: grid; grid-template-columns: repeat(var(--grid-columns), minmax(0, 1fr)); gap: var(--grid-gap); margin-block: 24px; }
 .grid-example span { min-height: 64px; background: var(--panel); border: 1px solid var(--border); border-radius: 4px; }
-.spacing-scale { display: flex; gap: 20px; flex-wrap: wrap; list-style: none; padding: 0; }
-.spacing-scale li { display: grid; gap: 6px; align-content: end; font-size: 13px; }
-.spacing-scale span { display: block; width: var(--size); height: 8px; border-radius: 2px; background: var(--primary); }
+ul.spacing-scale { display: flex; gap: 20px; flex-wrap: wrap; list-style: none; padding: 0; }
+ul.spacing-scale li { display: grid; gap: 6px; align-content: end; font-size: 13px; }
+ul.spacing-scale span { display: block; width: var(--size); height: 8px; border-radius: 2px; background: var(--primary); }
 @media (max-width: 1023px) {
   :root { --grid-columns: 8; --grid-gap: 16px; }
   .grid-example span:nth-child(n+9) { display: none; }
@@ -144,6 +153,13 @@ body { margin: 0; background: var(--background); color: var(--text); }
 .component-index { display: grid; gap: 8px; padding: 0; list-style: none; }
 .component-index a { display: block; border: 1px solid var(--border); border-radius: var(--radius); padding: 10px 14px; }
 .component-index a:hover { background: var(--muted); }
+/* Keep a populated search field distinct from the results after focus moves on. */
+.handbook-dialog input[type="search"],
+.component-catalogue input[type="search"],
+.pattern-catalogue .pattern-search input,
+.pattern-catalogue .pattern-category select {
+  border-color: color-mix(in srgb, var(--foreground) 60%, var(--background));
+}
 .demo-input { display: grid; gap: 6px; }
 .demo-input input { font: inherit; padding: 8px 10px; border: 1px solid var(--border); border-radius: var(--radius); }
 .demo-input input:focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; }

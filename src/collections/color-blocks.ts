@@ -31,7 +31,7 @@ export const contrastComparisonBlock:Block={
     color('foreground','Text- / Strichfarbe'),
     {name:'backgroundName',label:'Name der angrenzenden Fläche',type:'text',required:true},
     color('background','Angrenzende Fläche'),
-    {name:'sample',label:'Beispieltext',type:'text',maxLength:160},
+    {name:'sample',label:'Beispieltext',type:'text',maxLength:160,admin:{description:'Für die Kontur eines Infosymbols wähle «Kontur gegen Fläche» und gib :info: ein. Leer zeigt die Feldkontur.'}},
     {name:'target',label:'Gewähltes Kontrastziel',type:'number',min:1,max:21,admin:{description:'Z. B. 4,5. Leer lassen, solange kein Ziel festgelegt ist. Ergebnis wird aus den Farben berechnet.'}},
     {name:'context',label:'Geltung / Einschränkung',type:'textarea'},
   ]},provenance],

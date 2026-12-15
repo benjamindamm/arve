@@ -23,6 +23,6 @@
 | A8 | Gleiche Seite in Liste, Detail und Entscheidung prüfen. Abhängigkeiten einzeln verändern. Zwei Prüfer speichern persönliche Notizen. | Gleicher Prüfstand für dieselben Daten. Keine zweite Anmeldung oder Listenabfrage im Schreibpfad. Änderungen werden erkannt. Notizen bleiben privat und ändern keine Freigabe. |
 | A9 | Gleiche Daten und Filter vor und nach Optimierung messen. Unveränderten Neubau, geänderten Renderer, CSS, Paket, Pfad und Inhalt getrennt prüfen. | Keine fehlenden oder doppelten Treffer. Sortierung, Zählung und Prüfstände bleiben korrekt. Im Zweifel markiert Arve eine frühere Prüfung als veraltet. |
 
-## Vorhandene und geplante Prüfungen
+## Prüfprogramme und Ergebnisse
 
-Ausgangspunkt sind `npm run typecheck`, `npm run build`, `npm run check:admin-editor`, `npm run check:page-tree` sowie `node --import tsx --test src/docs/review/*.test.ts`. Nur isoliert laufen `npm run check:page-tree:db`, `npm run check:publishing:db`, `npm run check:publishing:migration` und `npm run check:review-regressions:db`. Die zusätzlichen Vertrags-, Parallelitäts-, HTTP-, Browser- und Rückkehrprüfungen sind geplante Arbeit. Die historischen Ergebnisse im Review ersetzen keinen Kandidatenlauf.
+Die [Betriebsanleitung](../../../docs/deployment/editorial-updates.md) beschreibt den Ablauf für Referenz, Kandidat und Rückkehr. Der [Umsetzungsnachweis](verification.md) ordnet die lokalen Ergebnisse den Prüfungen A1 bis A9 zu. Für jeden neuen Payload-Versionssatz ist der Vergleich erneut auszuführen.

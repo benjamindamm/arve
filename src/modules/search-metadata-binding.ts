@@ -1,6 +1,7 @@
 import {APIError, type CollectionBeforeChangeHook} from 'payload'
 import {relationID} from '../access/permissions'
 import {normalizeSearchMetadata, type SearchMetadata} from '../docs/search-metadata'
+import {searchTargetIndex} from '../docs/systems'
 
 /** Normalize the bounded metadata; authenticated saves also validate targets and sections. */
 export const validateSearchMetadata: CollectionBeforeChangeHook = async ({data, originalDoc, req}) => {
@@ -21,7 +22,7 @@ export const validateSearchMetadata: CollectionBeforeChangeHook = async ({data, 
     if (!pageSections.has(pattern.patternId)) throw new APIError(`Suchmetadaten: Pattern ${pattern.patternId} fehlt auf dieser Seite.`, 400)
   }
   const pages = await req.payload.find({collection: 'pages', where: {designSystem: {equals: system}}, pagination: false, depth: 0, draft: false, overrideAccess: true, req})
-  const bySlug = new Map(pages.docs.map(page => [page.slug, page]))
+  const bySlug = searchTargetIndex(pages.docs)
   const checkTarget = (target: string, section: string | undefined, path: string) => {
     const page = bySlug.get(target)
     if (!page) throw new APIError(`${path}: Zielseite ${target} ist nicht veröffentlicht.`, 400)

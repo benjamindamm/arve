@@ -1,0 +1,16 @@
+.decision {container-type:inline-size;max-width:42rem;margin:auto;display:grid;grid-template-columns:minmax(0,1fr);gap:1rem;overflow-wrap:anywhere}
+.decision section,.decision fieldset {padding:.75rem;border:1px solid var(--border);border-radius:8px;display:grid;grid-template-columns:minmax(0,1fr);gap:.6rem;min-width:0}
+.decision .tight {width:100%;max-width:19rem}
+.decision legend {font-weight:600}
+.decision .split {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,14rem),1fr));gap:.75rem}
+.decision .line {display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:.5rem}
+.decision :focus-visible,.decision [tabindex="-1"]:focus {outline:2px solid currentColor;outline-offset:2px}
+.decision .jump:not(:focus) {position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+.decision .side {display:flex;align-items:center;flex-wrap:wrap;gap:1rem}
+.decision .side>div {width:auto}
+.decision .side>span {flex:1;min-width:min(100%,16rem)}
+.decision output {font-size:.8125rem}
+.decision [data-slot=card-title]{white-space:normal;overflow-wrap:anywhere}
+.decision [data-slot=navigation-menu-list]{flex-wrap:wrap}
+.decision :is(button,[data-slot=input]){min-height:36px}
+@media(pointer:coarse){.decision :is(button,[data-slot=input]){min-height:44px}}

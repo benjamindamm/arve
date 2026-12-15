@@ -3,9 +3,27 @@ export const layoutArrangements=['main-sidebar','grid','single','sections'] as c
 export const layoutRegionRoles=['header','navigation','main','aside','card','section','footer'] as const
 export const regionLabels={header:'Kopfbereich',navigation:'Navigation',main:'Hauptinhalt',aside:'Zusatzinfos',card:'Karte',section:'Abschnitt',footer:'Abschluss'} as const
 export type LayoutRegion={role:typeof layoutRegionRoles[number];label:string;content?:string|null;actionLabel?:string|null}
-export type LayoutSpecimenData={blockType:'layoutSpecimen';title:string;description?:string|null;arrangement:typeof layoutArrangements[number];containerMaxRem:number;gapRem:number;breakpointRem?:number|null;narrowGapRem?:number|null;mainMinRem?:number|null;sidebarRem?:number|null;singleMaxRem?:number|null;columns?:number|null;narrowColumns?:number|null;showNarrow?:boolean|null;behavior?:string|null;regions:LayoutRegion[];source?:string|null}
+export type LayoutSpecimenData={blockName?:string|null;blockType:'layoutSpecimen';title:string;description?:string|null;arrangement:typeof layoutArrangements[number];containerMaxRem:number;gapRem:number;breakpointRem?:number|null;narrowGapRem?:number|null;mainMinRem?:number|null;sidebarRem?:number|null;singleMaxRem?:number|null;columns?:number|null;narrowColumns?:number|null;showNarrow?:boolean|null;behavior?:string|null;regions:LayoutRegion[];source?:string|null}
+export function collectionComparison(b:LayoutSpecimenData){
+  if(b.blockName!=='collection-comparison'||b.arrangement!=='sections')return
+  const header=b.regions[0], detail=b.regions.at(-1), rows=b.regions.slice(1,-1)
+  if(header?.role!=='header'||!header.content||detail?.role!=='footer'||!detail.content)return
+  if(rows.length<2||rows.some(row=>row.role!=='section'||!row.content))return
+  const selected=rows.find(row=>row.label===detail.label)
+  if(!selected||new Set(rows.map(row=>row.label)).size!==rows.length)return
+  return {header,rows,selected,detail}
+}
+// A named specimen opts into a left-hand navigation rail. Other navigation regions stay full-width.
+export function navigationFrame(block:LayoutSpecimenData){
+  return block.blockName==='navigation-frame' && block.arrangement==='main-sidebar'
+}
+export function comparesCardPriority(block: LayoutSpecimenData) {
+  return block.blockName === 'grid-priorities' && block.arrangement === 'grid'
+    && (block.columns ?? 0)>1 && block.regions.length>=2
+    && block.regions.every(region=>region.role==='card')
+}
 export function hasNarrowLayout(block:LayoutSpecimenData){
-  return block.showNarrow!==false&&(block.arrangement==='main-sidebar'&&block.regions.some(r=>r.role==='aside')||block.arrangement==='grid'&&(block.columns??1)!==(block.narrowColumns??1)||block.arrangement==='single'&&(block.singleMaxRem??block.containerMaxRem)<block.containerMaxRem)
+  return block.showNarrow!==false&&(navigationFrame(block)||block.arrangement==='main-sidebar'&&block.regions.some(r=>r.role==='aside')||block.arrangement==='grid'&&(block.columns??1)!==(block.narrowColumns??1)||block.arrangement==='single'&&(block.singleMaxRem??block.containerMaxRem)<block.containerMaxRem)
 }
 /** Shared by CMS validation, portable imports and rendering. Never invent missing rules. */
 export function layoutSpecimenIssue(value:unknown):string|undefined{
@@ -24,6 +42,13 @@ export function layoutSpecimenIssue(value:unknown):string|undefined{
   if(b.arrangement==='main-sidebar'&&count('main')!==1)return 'Main+Sidebar benötigt genau einen Hauptinhalt.'
   const order=(role:string)=>role==='header'?0:role==='navigation'?1:role==='aside'?3:role==='footer'?4:2
   if(b.regions.some((r,i)=>i>0&&order(r.role)<order(b.regions[i-1].role)))return 'Bereiche in Lesereihenfolge ordnen: Kopf, Navigation, Inhalt, Zusatzinfos, Abschluss.'
+  if(b.blockName==='navigation-frame'){
+    if(!navigationFrame(b)||!count('navigation')||count('aside'))return 'Für den Seitenrahmen Navigation und Hauptinhalt als zwei Bereiche anlegen.'
+    if(!b.regions.find(r=>r.role==='navigation')?.content?.trim())return 'Navigationsziele für beide Breiten eintragen.'
+    if(b.mainMinRem==null||b.sidebarRem==null)return 'Mindestbreite des Hauptinhalts und Navigationsbreite ergänzen.'
+    const required=b.mainMinRem+b.sidebarRem+b.gapRem
+    if(required>b.containerMaxRem||(b.breakpointRem!=null&&b.breakpointRem<required))return 'Hauptinhalt, Navigation und Abstand müssen in die breite Anordnung passen.'
+  }
   if(b.arrangement==='main-sidebar'&&count('aside')){
     if(b.mainMinRem==null||b.sidebarRem==null)return 'Mindestbreite des Hauptinhalts und Breite der Zusatzinfos ergänzen.'
     const required=b.mainMinRem+b.sidebarRem+b.gapRem
@@ -44,7 +69,20 @@ export function layoutSpecimenIssue(value:unknown):string|undefined{
   }
 }
 export function layoutSpecimenText(b:LayoutSpecimenData){
-  const lines=[b.title,b.description??'',`Anordnung: ${b.arrangement}`,`Maximaler Container ${metric(b.containerMaxRem)} rem; Bereichsabstand ${metric(b.gapRem)} rem`]
+  const comparison=collectionComparison(b)
+  if(comparison){
+    const {header,rows,detail}=comparison
+    return [b.title,b.description,'Liste, Tabelle und Liste mit Detail',
+      ...rows.map(row=>[header.label+' · '+row.label,header.content+' · '+row.content,
+        row.actionLabel&&((header.actionLabel||'Aktion')+' · '+row.actionLabel)].filter(Boolean).join(', ')),
+      'Detail · '+detail.label,detail.content,b.behavior,b.source].filter(Boolean).join('\n')
+  }
+  const lines=[b.title,b.description??'',`Anordnung: ${b.arrangement}`,`${b.breakpointRem===b.containerMaxRem?'Breite der Skizze':'Maximaler Container'} ${metric(b.containerMaxRem)} rem · Bereichsabstand ${metric(b.gapRem)} rem`]
+  if(comparesCardPriority(b))lines.push('Gleiche Karten in derselben Reihenfolge. Im zweiten Raster erhält die erste Karte bei genügend Platz zwei Spalten.')
+  if(navigationFrame(b)&&b.sidebarRem!=null&&b.mainMinRem!=null) {
+    lines.push(`Navigation seitlich ${metric(b.sidebarRem)} rem`,`Hauptinhalt mindestens ${metric(b.mainMinRem)} rem`,`Bei voller Breite bleiben ${metric(b.containerMaxRem-b.sidebarRem-b.gapRem)} rem für den Hauptinhalt.`)
+    if(hasNarrowLayout(b))lines.push('Schmal steht die Navigation vor dem Hauptinhalt.')
+  }
   if(b.arrangement==='main-sidebar'&&b.regions.some(r=>r.role==='aside')){
     if(b.mainMinRem!=null)lines.push(`Hauptinhalt mindestens ${metric(b.mainMinRem)} rem`)
     if(b.sidebarRem!=null)lines.push(`Zusatzinfos ${metric(b.sidebarRem)} rem`)

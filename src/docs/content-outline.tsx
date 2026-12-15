@@ -10,7 +10,11 @@ export function blockTitle(block: Block): string | undefined {
  }
 }
 export function blockAnchor(block: Block) {
- return 'abschnitt-'+(blockTitle(block)??'').toLowerCase().normalize('NFD').replace(/\p{M}/gu,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')
+ const slug=(blockTitle(block)??'').toLowerCase().normalize('NFD').replace(/\p{M}/gu,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')
+ if (slug) return 'abschnitt-'+slug
+ // Untitled blocks can occur several times on a page, including in separate Content calls.
+ const key = ('blockId' in block && block.blockId) || block.id
+ return key ? 'block-'+key : undefined
 }
 export function ContentOutline({content}:{content: Block[] | null | undefined}) {
  const headings=(content??[]).flatMap(block=>{const title=blockTitle(block);return title?[{title,id:blockAnchor(block)}]:[]})

@@ -1,3 +1,4 @@
+import {rejectWrongVersion} from './editorial/version-rollback'
 import assert from 'node:assert/strict'
 import pg from 'pg'
 import {createLocalReq} from 'payload'
@@ -9,10 +10,10 @@ let p:any
 const actor=(u:any)=>({...u,collection:'users'})
 try{
  p=await connect(uri,schema,true)
- const admin=await p.create({collection:'users',data:{email:'admin@arve.test',password:'Test-only-password-12345'}})
+ const admin=await p.create({collection:'users',data:{accountKind:'human',email:'admin@arve.test',password:'Test-only-password-12345'}})
  const a=await p.create({collection:'design-systems',data:{name:'System A',slug:'system-a'}})
  const b=await p.create({collection:'design-systems',data:{name:'System B',slug:'system-b'}})
- const makeUser=(email:string,role:string,system=a)=>p.create({collection:'users',data:{email:email+'@arve.test',password:'Test-only-password-12345',memberships:[{designSystem:system.id,role}]}})
+ const makeUser=(email:string,role:string,system=a)=>p.create({collection:'users',data:{accountKind:'human',email:email+'@arve.test',password:'Test-only-password-12345',memberships:[{designSystem:system.id,role}]}})
  const author=await makeUser('author','author'),publisher=await makeUser('publisher','publisher'),publisherB=await makeUser('publisher-b','publisher',b),reader=await makeUser('reader','reader')
  const call=(user:any,extra:any={})=>({user:actor(user),overrideAccess:false,depth:0,...extra})
  const configFor=(system:any,extra:any={})=>({designSystem:system.id,modules:[{moduleId:'arve.color-specimens',moduleVersion:'0.3.0',moduleApiVersion:1,enabled:true}],...extra})
@@ -20,6 +21,7 @@ try{
  await assert.rejects(p.create({collection:'system-module-configurations',data:configFor(a),...call(author,{draft:true})}),'Only publishers may create a configuration')
  const config=await p.create({collection:'system-module-configurations',data:configFor(a),...call(publisher,{draft:true})})
  assert.equal(config._status,'draft')
+ await rejectWrongVersion(p,'system-module-configurations',config.id,()=>p.update({collection:'system-module-configurations',id:config.id,data:{editorialStatus:'checked'},...call(publisher,{draft:true})}))
  await assert.rejects(p.create({collection:'system-module-configurations',data:configFor(a),...call(publisher,{draft:true})}),'At most one configuration per system')
  await assert.rejects(p.update({collection:'system-module-configurations',id:config.id,data:{modules:[{moduleId:'arve.unknown',moduleVersion:'1.0.0',moduleApiVersion:1,enabled:true}]},...call(publisher,{draft:true})}),/nicht installiert/)
  await p.update({collection:'system-module-configurations',id:config.id,data:{editorialStatus:'checked'},...call(publisher,{draft:true})})

@@ -19,14 +19,14 @@ export function EditorialPage({editorial,children,className='',as:Tag='article',
   {heading}
   <div className="editorial-bar">
     <div className="editorial-meta">
-      {draft && <strong className="editorial-preview-label">Entwurfsvorschau</strong>}
+      {draft && <strong className="editorial-preview-label">Entwurfs&shy;vorschau</strong>}
       <small>{demo?'Demo · redaktioneller Stand':'Redaktioneller Stand'}</small>
       <EditorialBadge editorial={editorial}/>
     </div>
     {draft ? <EditorialDraftActions draft={draft}/> : !staticPublication && pageId ? <PublishedEditorialActions pageId={pageId}/> : null}
   </div>
-  {(editorial.note||editorial.owner)&&<div className="editorial-context">{editorial.note&&<p><strong>{editorial.status==='clarify'?'Offen:':'Redaktion:'} </strong>{editorial.note}</p>}{editorial.owner&&<p>Zuständig: {editorial.owner}</p>}</div>}
-  {externalLinks.length>0 && <div className="editorial-sources">
+  {(editorial.note||editorial.owner)&&<div className="editorial-context" data-review-field="context">{editorial.note&&<p><strong>{editorial.status==='clarify'?'Offen:':'Redaktion:'} </strong>{editorial.note}</p>}{editorial.owner&&<p>Zuständig: {editorial.owner}</p>}</div>}
+  {externalLinks.length>0 && <div className="editorial-sources" data-review-field="externalLinks">
     <div className="page-sources-desktop"><p>Quellen</p><SourceLinks links={externalLinks}/></div>
     <details className="page-sources-mobile"><summary>Quellen ({externalLinks.length})</summary><SourceLinks links={externalLinks}/></details>
   </div>}

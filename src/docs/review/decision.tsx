@@ -1,10 +1,92 @@
 'use client'
-import { useRef, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import type { Detail } from './model'
 import { localDate } from './model'
+import type { Approval } from './next-approval'
 import type { Action } from './action'
 
 const labels = { publish: 'Jetzt veröffentlichen', approve: 'Nur freigeben', clarify: 'Änderungen anfordern' }
+function Published({ row }: { row: Detail['row'] }) {
+  const [next, setNext] = useState<Approval | null | 'error'>()
+  const [attempt, retry] = useState(0)
+  const heading = useRef<HTMLHeadingElement>(null)
+  useEffect(() => {
+    heading.current?.focus()
+  }, [])
+  useEffect(() => {
+    const controller = new AbortController()
+    setNext(undefined)
+    fetch('/redaktion/aenderungen/' + row.id + '/naechste', { cache: 'no-store', signal: controller.signal })
+      .then(async (response) => {
+        if (!response.ok) throw Error()
+        const { next } = await response.json()
+        if (next !== null && (!Number.isSafeInteger(next?.id) || next.id <= 0 || next.id === row.id))
+          throw Error()
+        if (!controller.signal.aborted) setNext(next)
+      })
+      .catch(() => {
+        if (!controller.signal.aborted) setNext('error')
+      })
+    return () => controller.abort()
+  }, [row.id, attempt])
+
+  return (
+    <>
+      <div className="rv-success">
+        <svg aria-hidden="true" width="32" height="32" viewBox="0 0 32 32">
+          <circle cx="16" cy="16" r="16" fill="currentColor" opacity=".13" />
+          <path
+            d="M9 16l5 5 9-10"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="2.5"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          />
+        </svg>
+        <div>
+          <h2 id="decision-title" ref={heading} tabIndex={-1}>
+            Fassung veröffentlicht
+          </h2>
+          <p>
+            {row.system} · {row.title}
+          </p>
+        </div>
+      </div>
+      <div className="rv-followup" aria-live="polite" aria-atomic="true">
+        {next === undefined ? (
+          <p>Offene Freigaben werden geladen …</p>
+        ) : next === 'error' ? (
+          <>
+            <p>Die Freigabeliste ist gerade nicht erreichbar.</p>
+            <button onClick={() => retry((n) => n + 1)}>Erneut laden</button>
+          </>
+        ) : next ? (
+          <a className="rv-next" href={'/redaktion/aenderungen/' + next.id}>
+            <span>
+              <small>
+                {next.system} · {next.remaining} {next.remaining === 1 ? 'Freigabe offen' : 'Freigaben offen'}{' '}
+                insgesamt
+              </small>
+              <strong>{next.title}</strong>
+            </span>
+            <span className="rv-next-label">
+              Nächste Freigabe prüfen <span aria-hidden="true">→</span>
+            </span>
+          </a>
+        ) : (
+          <p>Keine weiteren Seiten zur Freigabe.</p>
+        )}
+      </div>
+      <div className="rv-finish-links">
+        {row.path && <a href={row.path}>Seite ansehen</a>}
+        <a href="/redaktion/aenderungen">Alle Änderungen</a>
+        <button onClick={() => location.reload()}>Zurück zum Vergleich</button>
+      </div>
+    </>
+  )
+}
+
 export function DecisionDialog({
   detail,
   stand,
@@ -23,8 +105,9 @@ export function DecisionDialog({
   const [saving, busy] = useState(false)
   const [error, fail] = useState('')
   const [done, finish] = useState(false)
-  if (!draft) return null
+  if (!draft || !detail.canDecide) return null
   const approved = row.editorial === 'Freigegeben'
+  const recheck = row.editorial === 'Erneut prüfen'
   const confirm = action === 'publish' && !approved ? 'Freigeben und veröffentlichen' : labels[action]
   async function submit() {
     if (saving || done || stand) return
@@ -61,39 +144,34 @@ export function DecisionDialog({
         className="rv-primary"
         onClick={() => {
           fail('')
-          choose('publish')
+          choose(recheck ? 'approve' : 'publish')
           dialog.current?.showModal()
         }}
       >
-        {approved ? 'Veröffentlichen…' : 'Entwurf übernehmen…'}
+        {approved ? 'Veröffentlichen…' : recheck ? 'Erneut prüfen…' : 'Entwurf übernehmen…'}
       </button>
       <dialog
         className="rv-decision"
+        data-published={done && action === 'publish'}
         ref={dialog}
         aria-labelledby="decision-title"
         onCancel={(e) => {
           if (saving || done) e.preventDefault()
+          if (done && action === 'publish') location.reload()
         }}
       >
-        {done ? (
+        {done && action === 'publish' ? (
+          <Published row={row} />
+        ) : done ? (
           <>
             <h2 id="decision-title">
-              {action === 'publish'
-                ? 'Fassung veröffentlicht'
-                : action === 'approve'
-                  ? 'Entwurf freigegeben'
-                  : 'Änderungen angefordert'}
+              {action === 'approve' ? 'Entwurf freigegeben' : 'Änderungen angefordert'}
             </h2>
             <p role="status">
               {row.title} ·{' '}
-              {action === 'publish'
-                ? 'Die neue Fassung ist jetzt öffentlich.'
-                : published
-                  ? 'Die öffentliche Seite bleibt unverändert.'
-                  : 'Die Seite bleibt unveröffentlicht.'}
+              {published ? 'Die öffentliche Seite bleibt unverändert.' : 'Die Seite bleibt unveröffentlicht.'}
             </p>
             <div className="rv-actions">
-              {action === 'publish' && row.path && <a href={row.path}>Seite ansehen ↗</a>}
               <button className="rv-primary" onClick={() => location.reload()}>
                 Zurück zum Vergleich
               </button>
@@ -108,7 +186,7 @@ export function DecisionDialog({
             <fieldset disabled={saving}>
               <legend>Entscheidung für diese Fassung</legend>
               {(['publish', 'approve', 'clarify'] as const).map((a) =>
-                a === 'approve' && approved ? null : (
+                (a === 'approve' && approved) || (a === 'publish' && recheck) ? null : (
                   <label className="rv-choice" key={a}>
                     <input
                       type="radio"

@@ -1,0 +1,59 @@
+.icon-targets {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-evenly;
+  gap: 20px 12px;
+  padding-block: 4px;
+  font-variant-numeric: tabular-nums;
+}
+.sample {
+  text-align: center;
+  min-width: 108px;
+}
+.sample strong {
+  font-weight: 600;
+}
+.dimensions, .sample output {
+  color: #525252;
+  font-size: 13px;
+}
+.controls {
+  display: grid;
+  height: 82px;
+  place-content: end center;
+  margin-bottom: 8px;
+}
+.distance {
+  text-align: center;
+  font-size: 12px;
+  color: #245187;
+}
+.distance::after {
+  content: '';
+  display: block;
+  width: 8px;
+  height: 7px;
+  border-inline: 1px solid;
+  background: linear-gradient(currentColor,currentColor) center / 100% 1px no-repeat;
+  margin: 1px auto 3px;
+}
+.pair {
+  display: flex;
+  gap: 8px;
+  background: linear-gradient(#dceafd,#dceafd) center / 8px 100% no-repeat;
+}
+.pair button:focus-visible {
+  outline: 2px solid #245187;
+  outline-offset: 2px;
+}
+@media (max-width: 395px) {
+  .icon-targets {display: grid;gap: 12px;}
+  .sample {
+    display: grid;
+    grid-template-columns: minmax(90px, 1fr) 108px;
+    text-align: start;
+    align-content: center;
+    column-gap: 16px;
+  }
+  .controls {grid-column: 2; grid-row: 1 / 4; margin: 0; height: auto; place-content: center;}
+}

@@ -10,12 +10,13 @@ import {
   type Motion,
 } from './motion-data'
 
-function RolePicker({ block }: { block: Roles }) {
+function MotionRoles({ block }: { block: Roles }) {
+  const comparison = block.blockName === 'motion-role-comparison'
   const [selected, select] = useState<number | null>(null)
-  useEffect(() => select(0), [])
+  useEffect(() => { if (!comparison) select(0) }, [comparison])
   return (
     <>
-      {selected !== null && (
+      {!comparison && selected !== null && (
         <div
           role="group"
           aria-label="Bewegungsrolle auswählen"
@@ -33,12 +34,13 @@ function RolePicker({ block }: { block: Roles }) {
           ))}
         </div>
       )}
-      <div aria-live="polite" aria-atomic="true">
+      <div className={comparison ? 'mv-role-grid' : undefined}
+        aria-live={comparison ? undefined : "polite"} aria-atomic={comparison ? undefined : true}>
         {block.samples.map((r, i) =>
-          selected === null || selected === i ? (
+          comparison || selected === null || selected === i ? (
             <div key={r.label}>
               <p className="mv-note">
-                {selected === null && <strong>{r.label} · </strong>}
+                {(comparison || selected === null) && <strong>{r.label}{!comparison && " · "}</strong>}
                 {r.trigger}
               </p>
               <div className="mv-pair">
@@ -242,7 +244,7 @@ export function MotionSpecimen(block: Motion) {
           <small>{issue}</small>
         </>
       ) : block.blockType === 'motionRoles' ? (
-        <RolePicker block={block} />
+        <MotionRoles block={block} />
       ) : (
         <Tracks block={block} />
       )}

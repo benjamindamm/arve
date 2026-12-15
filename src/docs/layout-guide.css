@@ -4,3 +4,26 @@
 .lg-links{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 32px}.lg-links li{min-width:0;border-top:1px solid var(--border)}.lg-links a{display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:64px;padding:16px 0;color:var(--foreground);font-size:16px;text-decoration:none}.lg-links a:hover{text-decoration:underline;text-underline-offset:4px}.lg-links a:focus-visible{outline:2px solid #21618c;outline-offset:3px}@media(max-width:600px){.lg-links{grid-template-columns:1fr}.lg-links a{min-height:56px;font-size:15px}}
 
 .lg-review-facts{margin:24px 0;font-size:14px}.lg-review-facts>div{display:grid;grid-template-columns:100px 1fr;gap:12px;padding:14px 0;border-top:1px solid var(--border)}.lg-review-facts dt{color:var(--muted-foreground)}.lg-review-facts dd{margin:0}@media(max-width:600px){.lg-review-facts>div{grid-template-columns:1fr;gap:5px}}
+
+.layout-guide > .lg-sketch-choice {
+  display:grid;grid-template-columns:minmax(4rem,22%) minmax(0,1fr);align-items:center;
+  gap:clamp(1rem,3vw,2rem);margin:0;padding-block:1.2rem;border-top:1px solid var(--border);
+}
+.lg-sketch {display:grid;gap:.36rem;border:1px solid var(--border);border-radius:.4rem;padding:.6rem;min-height:5.5rem;aspect-ratio:1.55;max-height:8rem;width:100%}
+.lg-sketch i {border:1px solid color-mix(in srgb,currentColor 42%,transparent);background:color-mix(in srgb,currentColor 6%,transparent);border-radius:.15rem}
+.lg-sketch-grid {grid-template-columns:repeat(3,minmax(0,1fr))}
+.lg-sketch-grid i:first-child,.lg-sketch-grid i:last-child {grid-column:span 2}
+.lg-sketch-main-sidebar {grid-template-columns:2fr 1fr}
+.lg-sketch-main-sidebar i:first-child,.lg-sketch-single i {background:color-mix(in srgb,currentColor 15%,transparent)}
+.lg-sketch-choice .rich-text {overflow-wrap:anywhere}
+.layout-guide .lg-sketch-choice h2 {font-size:1.14rem;line-height:1.32;margin:0 0 .35rem}
+.layout-guide .lg-sketch-choice p {margin:.25rem 0;font-size:.96rem}
+.lg-sketch-choice a {display:inline-block;padding-block:.4rem}
+@media(max-width:30rem){.lg-sketch {gap:.2rem;padding:.3rem;min-height:3.3rem}}
+
+.layout-guide:has(> .lg-sketch-choice) {container-type:inline-size}
+@container (width < 21rem) {
+  .layout-guide > .lg-sketch-choice {grid-template-columns:minmax(0,1fr); gap:.65rem; padding-block:.95rem}
+  .layout-guide .lg-sketch {width:min(100%, 7rem, 144px);min-height:0;gap:5px;padding:8px}
+  .layout-guide .lg-sketch-choice h2 {font-size:max(22px, 1.06rem)}
+}

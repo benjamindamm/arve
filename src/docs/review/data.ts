@@ -1,7 +1,13 @@
+import { continuityStore } from '../../access/continuity'
+import { pageCheck } from '../../editorial/continuity'
+import type { PayloadRequest, Where } from 'payload'
 import { createHash } from 'node:crypto'
-import { readFile } from 'node:fs/promises'
+import { rendererRevision, evidenceResolver } from '../../access/output-evidence'
 import type { Page } from '../../payload-types'
-import { editorialSession } from '../editorial-preview'
+import { hasSystemRole, isAdministrator, systemIDs } from '../../editorial/roles'
+import { reviewStamp } from '../../editorial/review-stamp'
+import { reviewNotes } from './preferences'
+import { editorialSession } from '../../access/editorial-session'
 import { draftPreviewHref } from '../editorial-preview-paths'
 import { pagePath, relationId } from '../systems'
 import { resolveExamples } from '../payload-data'
@@ -17,22 +23,6 @@ import {
 } from './model'
 
 const digest = (data: unknown) => createHash('sha256').update(JSON.stringify(data)).digest('hex')
-function valid(v: any): v is Decision {
-  return (
-    ['Geprüft', 'Klären'].includes(v?.status) &&
-    typeof v.stamp === 'string' &&
-    typeof v.note === 'string' &&
-    typeof v.date === 'string' &&
-    Number.isFinite(Date.parse(v.date)) &&
-    Array.isArray(v.evidence) &&
-    v.evidence.every(
-      (e: any) =>
-        Array.isArray(e?.items) &&
-        e.items.every((i: unknown) => typeof i === 'string') &&
-        Array.isArray(e.states),
-    )
-  )
-}
 function pathFor(slug: string, p: Parameters<typeof pagePath>[1], pages: Parameters<typeof pagePath>[2]) {
   if (p.structureRole === 'home') return '/systems/' + encodeURIComponent(slug)
   try {
@@ -41,11 +31,55 @@ function pathFor(slug: string, p: Parameters<typeof pagePath>[1], pages: Paramet
     return ''
   }
 }
+export type Session = NonNullable<Awaited<ReturnType<typeof editorialSession>>>
+
 export async function reviewData(headers: Headers, id?: number) {
   const session = await editorialSession(headers)
   if (!session) return null
+  return sessionReview(session, id)
+}
+
+export async function sessionReview(session: Session, id?: number) {
+  const notes = await reviewNotes(session, id)
+  const { rows, detail } = await readReview(session, id, notes)
+  return { rows, detail }
+}
+
+/** Only the stamp and the selected draft cross the decision boundary. */
+export async function currentReview(session: Session, id: number, req?: PayloadRequest) {
+  return (await readReview(session, id, undefined, req)).stand
+}
+
+// Cache only document bodies. Re-read visible IDs, revisions, dependencies and
+// personal notes on each list request. Details and decisions always bypass it.
+const bodies = new WeakMap<object, Map<string, Map<number, Page>>>()
+export function resetReviewIndex(payload: object) {
+  bodies.delete(payload)
+}
+async function loadPages(session: Session, id?: number, req?: PayloadRequest) {
   const { payload, user } = session
-  const read = { user, overrideAccess: false, depth: 0, pagination: false } as const
+  const read = { req, user, overrideAccess: false, depth: 0, pagination: false } as const
+  const selectedPage = id
+    ? await payload.findByID({
+        collection: 'pages',
+        id,
+        draft: true,
+        depth: 0,
+        overrideAccess: false,
+        user,
+        req,
+        disableErrors: true,
+        select: { designSystem: true },
+      })
+    : null
+  const systemId = selectedPage && relationId(selectedPage.designSystem)
+  const scoped = user.collection === 'users' && !isAdministrator(user)
+  if (id && (!systemId || (scoped && !hasSystemRole(user, systemId, 'author')))) return
+  const scope: Where = systemId
+    ? { designSystem: { equals: systemId } }
+    : scoped
+      ? { designSystem: { in: systemIDs(user, 'author') } }
+      : {}
   // Paths need the hierarchy. Load the full document only for the selected pair.
   const tree = {
     title: true,
@@ -58,39 +92,87 @@ export async function reviewData(headers: Headers, id?: number) {
     _status: true,
     updatedAt: true,
   } as const
-  const [systems, publishedTree, currentTree, prefs, packages, release] = await Promise.all([
-    payload.find({ ...read, collection: 'design-systems' }),
-    payload.find({
-      ...read,
-      collection: 'pages',
-      select: tree,
-      draft: false,
-      where: { _status: { equals: 'published' } },
-    }),
-    payload.find({ ...read, collection: 'pages', select: tree, draft: true }),
-    payload.find({ ...read, collection: 'payload-preferences', where: { key: { like: 'arve-review-' } } }),
-    loadPackagesFromEnv().catch(() => []),
-    process.env.NODE_ENV === 'development'
-      ? Promise.resolve('Entwicklung')
-      : readFile('.next/BUILD_ID', 'utf8')
-          .then((s) => s.trim())
-          .catch(() => 'Entwicklung'),
-  ])
+  // Sequential reads also work on a single PostgreSQL transaction connection.
+  const systems = await payload.find({
+    ...read,
+    collection: 'design-systems',
+    where: systemId
+      ? { id: { equals: systemId } }
+      : scoped
+        ? { id: { in: systemIDs(user, 'author') } }
+        : undefined,
+  })
+  const publishedTree = await payload.find({
+    ...read,
+    collection: 'pages',
+    select: tree,
+    draft: false,
+    where: { ...scope, _status: { equals: 'published' } },
+  })
+  const currentTree = await payload.find({
+    ...read,
+    collection: 'pages',
+    select: tree,
+    where: scope,
+    draft: true,
+  })
   const drafts = currentTree.docs
     .filter((p) => p._status === 'draft' && (!id || p.id === id))
     .map((p) => p.id)
-  const [publicPages, latest] = await Promise.all([
-    payload.find({
-      ...read,
-      collection: 'pages',
-      draft: false,
-      where: { _status: { equals: 'published' }, ...(id ? { id: { equals: id } } : {}) },
-    }),
-    drafts.length
-      ? payload.find({ ...read, collection: 'pages', draft: true, where: { id: { in: drafts } } })
-      : { docs: [] },
-  ])
-  const saved = new Map(prefs.docs.map((p) => [p.key, p.value]))
+  const indexed = !id && !req && process.env.ARVE_REVIEW_FULL !== '1'
+  const cache = bodies.get(payload) ?? new Map<string, Map<number, Page>>()
+  const staged = new Map<string, Map<number, Page>>()
+  async function hydrate(draft: boolean, visible: { id: number; updatedAt: string }[]) {
+    const key = digest([user.id, user.memberships, user.isAdministrator, user.accountKind, draft])
+    const previous = indexed ? cache.get(key) : undefined
+    const rows = new Map<number, Page>()
+    const ids = visible.flatMap((row) => {
+      const old = previous?.get(row.id)
+      if (!old || !row.updatedAt || old.updatedAt !== row.updatedAt) return [row.id]
+      rows.set(row.id, old)
+      return []
+    })
+    if (ids.length) {
+      const result = await payload.find({
+        ...read,
+        collection: 'pages',
+        draft,
+        where: { id: { in: ids }, ...(!draft ? { _status: { equals: 'published' as const } } : {}) },
+      })
+      for (const page of result.docs) rows.set(page.id, page)
+    }
+    staged.set(key, rows)
+    return { docs: visible.flatMap((p) => rows.get(p.id) ?? []) }
+  }
+  const publicPages = await hydrate(
+    false,
+    publishedTree.docs.filter((p) => !id || p.id === id),
+  )
+  const latest = await hydrate(
+    true,
+    currentTree.docs.filter((p) => drafts.includes(p.id)),
+  )
+  if (indexed) {
+    if (cache.size >= 12) cache.clear()
+    for (const [key, rows] of staged) cache.set(key, rows)
+    bodies.set(payload, cache)
+  }
+  return { systems, publishedTree, currentTree, drafts, publicPages, latest }
+}
+
+async function readReview(
+  session: Session,
+  id: number | undefined,
+  notes?: Map<string, Decision>,
+  req?: PayloadRequest,
+) {
+  const { payload } = session
+  const result = await loadPages(session, id, req)
+  if (!result) return { rows: [], detail: undefined, stand: undefined }
+  const { systems, publishedTree, currentTree, drafts, publicPages, latest } = result
+  const packages = await loadPackagesFromEnv().catch(() => [])
+  const release = await rendererRevision()
+  const index = await continuityStore.read()
   const rows: Row[] = []
   let detail: Detail | undefined
   for (const system of systems.docs) {
@@ -105,7 +187,15 @@ export async function reviewData(headers: Headers, id?: number) {
     const candidates = selected.flatMap((p) =>
       [publishedByID.get(p.id), p._status === 'draft' ? p : undefined].filter((x): x is Page => !!x),
     )
-    const projected = await resolveExamples(payload, candidates, system.id)
+    const resolveEvidence = await evidenceResolver(
+      payload,
+      system.id,
+      req,
+      packages,
+      release,
+      id ? undefined : publishedByID,
+    )
+    const projected = await resolveExamples(payload, candidates, system.id, req, packages)
     function side(p: Page, href: string): Side {
       const data = projected[candidates.indexOf(p)]
       const examples: Example[] = (data.content ?? []).flatMap((b: any) => {
@@ -133,7 +223,7 @@ export async function reviewData(headers: Headers, id?: number) {
       return {
         href,
         date: p.updatedAt,
-        version: digest(p).slice(0, 10),
+        version: digest(p),
         examples,
         media,
         by: p._status === 'published' ? (p.publication?.publishedBy ?? undefined) : undefined,
@@ -143,9 +233,31 @@ export async function reviewData(headers: Headers, id?: number) {
       const old = publishedByID.get(p.id)
       const published = old ? side(old, pathFor(system.slug, old, pub)) : undefined
       const draft = p._status === 'draft' ? side(p, draftPreviewHref(p.id)) : undefined
-      const changes = draft ? changesBetween(old, p) : []
-      const issues = new Set<string>()
+
       const path = pathFor(system.slug, p, current)
+      const targets = (p.content ?? []).flatMap((b) =>
+        b.blockType === 'presentationCard' ? [b.pageSlug] : [],
+      )
+      const links = current
+        .filter((t) => targets.includes(t.slug))
+        .map((t) => [t.id, pathFor(system.slug, t, current)])
+        .sort()
+      const evidence = await resolveEvidence(p)
+      const prior = old && draft ? await resolveEvidence(old) : evidence
+      const check =
+        p.editorialStatus === 'checked' ? pageCheck(p, evidence, system.updatedAt, index) : undefined
+      const stamp = reviewStamp(
+        release,
+        system.updatedAt,
+        [published, prior.hash],
+        check ? [draft, evidence.hash, check.valid, check.entry?.run] : [draft, evidence.hash],
+        path,
+        links,
+      )
+      const needsReview = !!check && !check.valid
+      if (!notes) return { stand: { stamp, page: p, needsReview }, rows: [], detail: undefined }
+      const issues = new Set<string>(evidence.unresolved)
+      if (check?.message) issues.add(check.message)
       if (!path || (published && !published.href)) issues.add('Pfad nicht auflösbar')
       if (published && published.href !== path) issues.add('Pfad geändert')
       for (const ex of [...(published?.examples ?? []), ...(draft?.examples ?? [])])
@@ -159,14 +271,7 @@ export async function reviewData(headers: Headers, id?: number) {
                   ? 'deaktiviert'
                   : 'nicht verfügbar'),
           )
-      const targets = (p.content ?? []).flatMap((b) =>
-        b.blockType === 'presentationCard' ? [b.pageSlug] : [],
-      )
       if (targets.some((slug) => !current.some((page) => page.slug === slug))) issues.add('Kartenziel fehlt')
-      const links = current
-        .filter((t) => targets.includes(t.slug))
-        .map((t) => [t.id, pathFor(system.slug, t, current)])
-        .sort()
       if (
         links.some(([targetId, targetPath]) => {
           const previous = pub.find((t) => t.id === targetId)
@@ -174,9 +279,8 @@ export async function reviewData(headers: Headers, id?: number) {
         })
       )
         issues.add('Kartenziel im Entwurf')
-      const stamp = digest([release, system.updatedAt, published, draft, path, links])
-      const value = saved.get(preferenceKey(p.id)),
-        decision = valid(value) ? value : undefined
+      const changes = draft ? changesBetween(old, p) : []
+      const decision = notes.get(preferenceKey(p.id))
       const stale = !!decision && decision.stamp !== stamp
       if (stale) issues.add('Prüfstand geändert')
       let chapter: (typeof current)[number] = p
@@ -199,7 +303,7 @@ export async function reviewData(headers: Headers, id?: number) {
               draft: 'Entwurf',
               review: 'Im Review',
               clarify: 'Änderungen angefordert',
-              checked: 'Freigegeben',
+              checked: needsReview ? 'Erneut prüfen' : 'Freigegeben',
             }[p.editorialStatus ?? 'draft']
           : undefined,
         status: !published
@@ -213,23 +317,28 @@ export async function reviewData(headers: Headers, id?: number) {
         areas: [...new Set(changes.map((c) => c.label.split(' → ')[0]))].slice(0, 3),
         stamp,
         issues: [...issues],
+        checkGroup: check?.group,
         decision,
         stale,
       }
       rows.push({ ...row, decision: decision && { ...decision, note: '', evidence: [] } })
       if (id === p.id)
         detail = {
+          canDecide:
+            session.user.accountKind === 'human' && hasSystemRole(session.user, system.id, 'publisher'),
           row,
           published,
           draft,
           changes,
           editorialNote: p.editorialNote,
           edit: payload.config.routes.admin + '/collections/pages/' + p.id,
+          findings: check?.entry?.findings,
           release,
         }
     }
   }
   return {
+    stand: undefined,
     rows: rows.sort((a, b) => Number(!!b.count) - Number(!!a.count) || b.date.localeCompare(a.date)),
     detail,
   }

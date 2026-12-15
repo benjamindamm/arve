@@ -13,6 +13,7 @@ import {
   DialogTitle,
   DialogDescription,
 } from '../../.bound'
+import { useExampleFocus } from '../../handbook/example-focus'
 import { useArveExtension } from '../../src/protocol'
 import '../../src/index.css'
 import '../../.bound/layout.css'
@@ -259,10 +260,15 @@ function Rename() {
                 ref={field}
                 id="name"
                 maxLength={60}
+                required
+                aria-invalid={!draft.trim() || undefined}
+                aria-describedby={!draft.trim() ? 'name-error' : undefined}
                 value={draft}
                 onChange={(e) => edit(e.target.value)}
               />
-              {!draft.trim() && <small>Gib einen Namen ein.</small>}
+              <small role="status" id="name-error">
+                {!draft.trim() && 'Gib einen Namen ein.'}
+              </small>
               <div className="line">
                 <Button
                   type="button"
@@ -332,6 +338,7 @@ const entries = {
   availability: Availability,
 }
 function App() {
+  useExampleFocus()
   useArveExtension()
   const Example =
     entries[new URLSearchParams(location.search).get('entry')] ?? Recognition

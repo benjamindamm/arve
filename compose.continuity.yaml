@@ -1,0 +1,12 @@
+# Optional, operator-owned snapshot directory. The application can only read it.
+services:
+  arve:
+    environment:
+      ARVE_CONTINUITY_DIR: /run/arve/continuity
+    volumes:
+      - type: bind
+        source: ${ARVE_CONTINUITY_DIRECTORY:?Set ARVE_CONTINUITY_DIRECTORY}
+        target: /run/arve/continuity
+        read_only: true
+        bind:
+          create_host_path: false

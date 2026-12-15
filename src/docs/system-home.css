@@ -1,4 +1,5 @@
-.system-home { max-width: 1080px; padding-block: 44px 8px; }
+.system-home { max-width: 1080px; padding-block: 44px 8px; overflow-wrap: anywhere; }
+.system-home :is(.system-home-task, .system-home-reference-grid, .system-home-example) :is(a, h3 > span) { min-width: 0; max-width: 100%; }
 .system-home h1 { margin: 10px 0 16px; font-size: clamp(30px, 3vw, 40px); line-height: 1.15; letter-spacing: -.04em; }
 .system-home p { margin: 0; color: var(--muted-foreground); line-height: 1.6; }
 .system-home-intro { margin-bottom: 44px; }
@@ -17,6 +18,10 @@
 .system-home-task a:hover { text-decoration-color: currentColor; }
 .system-home-task a > span { flex: 0 0 auto; }
 .system-home-reference { margin-top: 40px; }
+.system-home-notes .rich-text { max-width: 74ch; overflow-wrap: anywhere; }
+.system-home-notes .rich-text p + p { margin-top: 1em; }
+.system-home-notes .rich-text a { color: var(--foreground); text-decoration: underline; text-underline-offset: .18em; }
+.system-home-notes .rich-text a:hover { text-decoration-thickness: .14em; }
 .system-home-reference-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 48px; }
 .system-home-reference-grid h3 { color: var(--muted-foreground); font-size: 12px; font-weight: 500; margin-bottom: 10px; }
 .system-home-reference-grid ul { list-style: none; padding: 0; margin: 0; }
@@ -64,3 +69,5 @@
 .system-home-reference-grid h3{gap:9px;min-height:24px}
 .system-home-topic-label{display:flex;align-items:center;gap:12px;min-width:0}
 .system-home-topic-label>span{min-width:0;overflow-wrap:anywhere}
+
+.system-home-intro .system-home-jump { display:inline-block; padding-block:.5rem; text-decoration:underline; text-underline-offset:.18em; color:var(--foreground); }

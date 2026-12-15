@@ -1,7 +1,7 @@
 import {restoreDraftEndpoint} from '../access/restore-draft'
 import {implementationAccess} from '../access/permissions'
 import {editorialStates} from '../docs/editorial'
-import {publicationField,capturePublicationIntent,enforcePublication,recordPublicationEvent} from '../access/publication'
+import {revisionField,publicationField,capturePublicationIntent,enforcePublication,recordPublicationEvent} from '../access/publication'
 import { ValidationError, type CollectionConfig } from 'payload'
 
 export const platforms = [
@@ -38,6 +38,7 @@ export const Implementations: CollectionConfig = {
     return data
   }] },
   fields: [
+    revisionField,
     {...publicationField,fields:[{type:'collapsible',label:'Freigabenachweis',admin:{initCollapsed:true},fields:publicationField.fields}]},
     {name:'editorialStatus',label:'Redaktioneller Stand',type:'select',defaultValue:'draft',options:editorialStates.map(({value,label})=>({value,label})),admin:{position:'sidebar',components:{Field:'/src/admin/editorial-status-field#EditorialStatusField'},description:'Für die Veröffentlichung: Inhalt als Entwurf speichern, als Herausgeber prüfen und „Geprüft“ erneut als Entwurf speichern.'}},
     { name: 'name', type: 'text', label: 'Name', required: true },

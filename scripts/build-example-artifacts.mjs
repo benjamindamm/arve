@@ -1,3 +1,4 @@
+import {createHash} from 'node:crypto'
 import {cp, mkdir, readFile, readdir, rm, stat} from 'node:fs/promises'
 import {spawnSync} from 'node:child_process'
 import path from 'node:path'
@@ -88,7 +89,7 @@ async function extractDirectory(manifest, target) {
 }
 
 const artifacts = []
-for (const {manifest} of await readManifests()) {
+for (const {manifest,filename} of await readManifests()) {
   if (!manifest.static) continue
   const target = path.join(outputRoot, manifest.id, manifest.version)
   await rm(target, {recursive: true, force: true})
@@ -103,7 +104,13 @@ for (const {manifest} of await readManifests()) {
   }
   if (!(await stat(path.join(target, 'index.html')).catch(() => null))) throw Error(`Static artifact has no index.html: ${manifest.id}@${manifest.version}`)
   const files = await walk(target)
-  artifacts.push({packageId: manifest.id, version: manifest.version, files: files.length, bytes: (await Promise.all(files.map(async file => (await stat(file)).size))).reduce((sum, size) => sum + size, 0)})
+  const manifestHash=createHash('sha256').update(await readFile(filename)).digest('hex')
+  const digest=createHash('sha256')
+  for(const file of files.sort()){
+    const bytes=createHash('sha256').update(await readFile(file)).digest('hex')
+    digest.update(JSON.stringify([path.relative(target,file),bytes]))
+  }
+  artifacts.push({manifestHash,sha256:digest.digest('hex'),packageId: manifest.id, version: manifest.version, files: files.length, bytes: (await Promise.all(files.map(async file => (await stat(file)).size))).reduce((sum, size) => sum + size, 0)})
 }
 
 console.log(JSON.stringify({status: 'PASS', basePath, artifacts}, null, 2))

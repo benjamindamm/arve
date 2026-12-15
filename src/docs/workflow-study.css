@@ -27,3 +27,26 @@
 .message-pair dd { margin: 0; font-weight: 600; line-height: 1.75; }
 .message-reason { max-width: 65ch; line-height: 1.8; margin: 24px 0 0; }
 @container(max-width:640px) { .message-pair { grid-template-columns: 1fr; gap: 16px; } }
+
+.workflow-decision { min-width:0; container-type:inline-size; overflow-wrap:anywhere; }
+.workflow-decision > p { max-width:70ch; font-size:.9375rem; line-height:1.6; margin:1rem 0; }
+.workflow-decision small { display:block; color:var(--muted-foreground); font-size:.8125rem; }
+.workflow-problems,.workflow-fields,.workflow-decision table { font-size:.875rem; line-height:1.5; }
+.workflow-problems { padding:.875rem 1rem; border:1px solid var(--border); border-inline-start:3px solid currentColor; border-radius:.375rem; }
+.workflow-problems ul { list-style:none; margin:.25rem 0 0; padding:0; }
+.workflow-problems li { margin:0; }
+.workflow-problems a { display:inline-block; padding-block:.4rem; color:inherit; text-decoration:underline; text-underline-offset:.16em; }
+.workflow-fields { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,14rem),1fr)); gap:1rem; margin-top:1.25rem; }
+.workflow-fields label { display:block; font-weight:600; }
+.workflow-fields input { display:block; width:100%; min-width:0; font:inherit; background:var(--background); color:inherit; padding:.5rem .625rem; border:1px solid var(--destructive,currentColor); border-radius:.375rem; margin:.375rem 0; scroll-margin-block:min(8rem,25svh); }
+.workflow-fields input:focus,.workflow-problems a:focus-visible { outline:2px solid currentColor; outline-offset:3px; }
+.workflow-fields span { display:block; font-size:.8125rem; }
+.workflow-decision table { border-collapse:collapse; table-layout:fixed; width:100%; }
+.workflow-decision :is(td,th) { padding:.75rem; text-align:start; vertical-align:top; border-bottom:1px solid var(--border); }
+.workflow-decision thead { background:var(--muted); }
+.workflow-decision th:first-child { width:24%; }
+@container (max-width:29rem) {
+  .workflow-decision table { font-size:.8125rem; }
+  .workflow-decision :is(td,th) { padding:.5rem .25rem; hyphens:auto; }
+  .workflow-decision th:first-child { width:28%; }
+}

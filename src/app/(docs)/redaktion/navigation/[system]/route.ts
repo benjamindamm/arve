@@ -1,3 +1,4 @@
+import { hasSystemRole } from '../../../../../editorial/roles'
 import { editorialSession } from '../../../../../docs/editorial-preview'
 import type { EditorialNavigation, EditorialNavigationEntry, EditorialOverviewCard } from '../../../../../docs/editorial-navigation'
 import { draftPreviewHref, editorialPageId } from '../../../../../docs/editorial-preview-paths'
@@ -14,7 +15,7 @@ export async function GET(request: Request, {params}: {params: Promise<{system: 
   const {docs: [designSystem]} = await payload.find({
     collection: 'design-systems', where: {slug: {equals: system}}, limit: 1, ...access,
   })
-  if (!designSystem) return new Response(null, {status: 404, headers})
+  if (!designSystem||!hasSystemRole(user,designSystem.id,'author')) return new Response(null, {status: 404, headers})
 
   const sort = ['order', 'title']
   const pages = {collection: 'pages', pagination: false, sort, ...access} as const

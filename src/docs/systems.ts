@@ -21,6 +21,19 @@ export function sectionSlug(system: string, slug: string) {
   return slug.startsWith(system + '-') ? slug.slice(system.length + 1) : slug
 }
 
+/** Search references can use either the stored slug or the public section key.
+ * Callers supply published pages from one system only. Exact slugs take precedence. */
+export function searchTargetIndex<T extends { slug: string; system?: string | null }>(pages: readonly T[], system?: string) {
+  const targets = new Map(pages.map(page => [page.slug, page]))
+  for (const page of pages) {
+    const prefix = system ?? page.system
+    if (!prefix) continue
+    const section = sectionSlug(prefix, page.slug)
+    if (!targets.has(section)) targets.set(section, page)
+  }
+  return targets
+}
+
 type PagePathNode = Pick<Page, 'slug' | 'component'> & Partial<Pick<Page,'id'|'parent'|'pathMode'|'structureRole'>>
 
 /** Components keep stable addresses; editorial descendants follow their actual CMS hierarchy. */

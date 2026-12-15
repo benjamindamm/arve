@@ -28,7 +28,7 @@ export function ExternalEmbedHost({url, title, height, alternative}: Props) {
       const message = frameMessage(event.data, instanceId)
       if (!message) return
       if (message.type === 'ready') target.postMessage(initMessage(instanceId, {}), origin)
-      else setFrameHeight(Math.min(heightBounds.max, Math.max(heightBounds.min, message.height)))
+      else if (message.type === 'height') setFrameHeight(Math.min(heightBounds.max, Math.max(heightBounds.min, message.height)))
     }
     window.addEventListener('message', listener)
     return () => window.removeEventListener('message', listener)
