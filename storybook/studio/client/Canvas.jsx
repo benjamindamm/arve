@@ -1,0 +1,175 @@
+import React, { useEffect, useRef, useState } from 'react'
+import { PanelTop, ArrowUpRight, ImageOff } from 'lucide-react'
+import { Status, picture } from './shared'
+
+export function Canvas({
+  view,
+  side,
+  section,
+  jump,
+  highlight,
+  bridge,
+  onNavigate,
+  onRender,
+  onPosition,
+  onFind,
+  sync,
+  live,
+}) {
+  const version = view.versions[side]
+  const frame = useRef()
+  const [nonce] = useState(() => crypto.randomUUID())
+  const [loaded, setLoaded] = useState(false)
+  const [failed, setFailed] = useState(false)
+  const name = {
+    target: view.targetPublished ? 'Veröffentlicht' : 'Original',
+    incoming: 'Entwurf',
+    result: 'Ergebnis',
+    base: 'Ausgangslage',
+  }[side]
+  const args = {
+    nonce,
+    stamp: version?.stamp,
+    section,
+    kind: highlight ? (side === 'target' ? 'before' : 'after') : null,
+  }
+  const post = (message) =>
+    frame.current?.contentWindow?.postMessage({ ...args, ...message }, location.origin)
+  const current = useRef()
+  current.current = ({ origin, source, data }) => {
+    if (
+      !version ||
+      origin !== location.origin ||
+      source !== frame.current?.contentWindow ||
+      data?.nonce !== nonce
+    )
+      return
+    if (data.type === 'arve/ready') {
+      const images = Object.fromEntries(
+        (version.images ?? []).map((image) => [image.path, picture(view, side, image.path)]),
+      )
+      post({
+        type: 'show',
+        verify: side === 'result',
+        data: version.page,
+        nav: version.model,
+        images,
+        url: view.library?.url,
+        jump: Boolean(section),
+      })
+    } else if (data.type === 'arve/find') onFind()
+    else if (data.stamp === version.stamp) {
+      if (data.type === 'arve/position') onPosition(data.section)
+      if (data.type === 'arve/position' && sync) {
+        for (const [key, target] of Object.entries(bridge.current))
+          if (key !== side)
+            target({ type: 'scroll', section: data.section, ratio: data.ratio, offset: data.offset })
+      }
+      if (data.type === 'arve/rendered') {
+        setLoaded(true)
+        setFailed(data.missing)
+        onRender(side, !data.missing && !data.pending)
+      }
+      if (data.type === 'arve/navigate') {
+        const { id, mode, fragment } = data.target
+        if (mode === 'story') {
+          if (view.library?.stories.some((s) => s.id === id))
+            window.open(view.library.url + '/?path=/story/' + encodeURIComponent(id), '_blank', 'noopener')
+        } else {
+          const row = version.model.nav.find((p) => p.docsId === id)
+          if (row) onNavigate(row.id, fragment)
+        }
+      }
+    }
+  }
+  useEffect(() => {
+    if (!version) {
+      onRender(side, true)
+      return
+    }
+    onRender(side, false)
+    const receive = (e) => current.current(e)
+    window.addEventListener('message', receive)
+    return () => {
+      window.removeEventListener('message', receive)
+      delete bridge.current[side]
+    }
+  }, [])
+  useEffect(() => {
+    bridge.current[side] = post
+  })
+  useEffect(() => {
+    if (side !== 'incoming' || !loaded || !version) return
+    const timer = setTimeout(() => post({ type: 'edit', live }), 90)
+    return () => clearTimeout(timer)
+  }, [live, loaded])
+  useEffect(() => {
+    if (loaded) post({ type: 'highlight', jump: Boolean(jump) })
+  }, [section, jump, highlight])
+  useEffect(() => {
+    if (loaded || !version) return
+    const timer = setTimeout(() => {
+      setFailed(true)
+      onRender(side, false)
+    }, 9000)
+    return () => clearTimeout(timer)
+  }, [loaded])
+  const img = version?.images?.find((i) => i.path === highlight?.field)
+  return (
+    <section className="canvas" aria-label={name} data-side={side}>
+      <header>
+        <span className="pane-name">
+          <PanelTop />
+          {name}
+        </span>
+        {side === 'result' && <Status status={view.selected.status} />}
+        {side === 'incoming' && <span className="origin">{view.draft.origin}</span>}
+        {side === 'target' && view.library && version?.page.docsId && (
+          <a
+            className="external"
+            href={view.library.url + '/?path=/docs/' + version.page.docsId}
+            title="In Storybook öffnen"
+            target="_blank"
+            rel="noopener"
+          >
+            Storybook <ArrowUpRight />
+          </a>
+        )}
+      </header>
+      {failed && (
+        <p className="failure" role="alert">
+          Vorschau unvollständig. Bitte Verbindung und Beispiel prüfen.
+        </p>
+      )}
+      {version ? (
+        <>
+          {highlight?.kind === 'image' && (
+            <div className="image-stage">
+              {img ? (
+                <>
+                  <img src={picture(view, side, img.path)} alt={img.alt} />
+                  <p>
+                    {img.alt || 'Dekorativ'} · {img.path}
+                  </p>
+                </>
+              ) : (
+                <p>Dieses Bild ist hier nicht zugeordnet.</p>
+              )}
+            </div>
+          )}
+          <iframe
+            ref={frame}
+            hidden={highlight?.kind === 'image'}
+            title={name + ' · ' + view.selected.title}
+            src={'/preview.html#' + nonce}
+          />
+        </>
+      ) : (
+        <div className="absent">
+          <ImageOff />
+          <p>Diese Seite ist in der Fassung nicht enthalten.</p>
+        </div>
+      )}
+    </section>
+  )
+}

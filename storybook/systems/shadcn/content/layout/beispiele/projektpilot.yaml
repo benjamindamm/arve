@@ -1,0 +1,60 @@
+sample-layouts-project:
+  type: extensionExample
+  packageId: dev.arve.shadcn-examples
+  packageVersion: 3.0.11
+  entryId: layouts
+  propsSchemaVersion: 1
+  props:
+    part: project
+  alternativeTitle: Alpen umbenennen und zum bisherigen Ergebnis zurückkehren
+  alternativeText: Das aktive Projekt P-101 kann umbenannt werden. Die Suche bleibt beim Rückweg erhalten. In
+    der Liste lässt sich ein neues Projekt erstellen. P-102 ist archiviert und nur lesbar.
+sample-layouts-fieldpair:
+  type: extensionExample
+  packageId: dev.arve.shadcn-examples
+  packageVersion: 3.0.11
+  entryId: layouts
+  propsSchemaVersion: 1
+  props:
+    part: fieldpair
+  alternativeTitle: Ein gültiger und ein leer abgesendeter Name
+  alternativeText: Links oder oben steht der bestätigte Name. Im zweiten Feld steht die Meldung «Einen
+    Projektnamen eingeben». Beide Felder prüfen auch Längen über 80 Zeichen.
+sample-layouts-unknown:
+  type: extensionExample
+  packageId: dev.arve.shadcn-examples
+  packageVersion: 3.0.11
+  entryId: layouts
+  propsSchemaVersion: 1
+  props:
+    part: unknown
+  alternativeTitle: Eine offene Anfrage verlassen und wieder aufrufen
+  alternativeText: Die Anfrage 42 betrifft den neuen Namen Alpen Nord. Die Warnung ist auf «Auf Seite bleiben»
+    fokussiert. Nach der Rückkehr gibt es weder eine erneute Übermittlung noch eine Aktion zum Verwerfen.
+exit-states:
+  type: workflowStudy
+  title: Kann ich den Vorgang verlassen?
+  summary: Prüfe vor dem Verlassen zuerst, ob schon eine Anfrage unterwegs ist.
+  steps:
+    - key: row-0
+      title: Lokal geändert
+      description: Der neue Name steht nur im Formular.
+      next: «Weiterbearbeiten» erhält den Text. «Verwerfen» kehrt zum Detail oder beim Erstellen zur Liste zurück.
+      tone: normal
+    - key: row-1
+      title: Wird gesendet
+      description: Name und Anfrage gehören zusammen. Erneutes Senden ist gesperrt.
+      next: Warne vor dem Gehen. Es stoppt die Anfrage nicht.
+      tone: normal
+    - key: row-2
+      title: Abgelehnt
+      description: Der bestätigte Name gilt weiter. Die Eingabe bleibt erhalten.
+      next: Zeige den Grund. Erst nach Ablehnung und Korrektur darf die Person erneut senden.
+      tone: normal
+    - key: row-3
+      title: Ergebnis offen
+      description: Die Anfrage kann angenommen worden sein. Eingabe und Nummer bleiben zugeordnet.
+      next: Warne vor dem Gehen. Sperre bei Rückkehr Bearbeiten, Senden und Verwerfen bis zur Klärung.
+      tone: normal
+  caption: Erst nach bestätigter Annahme zeigt das Detail «Änderungen gespeichert» oder «Projekt erstellt».
+  source: Lokale Studie · Beispieldaten

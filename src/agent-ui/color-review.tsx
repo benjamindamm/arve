@@ -3,8 +3,8 @@ import {useRef,useState} from 'react'
 import {decisionText,inkOn,type ColorReview} from './color-discussion'
 import './color-review.css'
 
-type Props={review:ColorReview;send?:(text:string)=>Promise<'accepted'|'rejected'>;stale?:boolean;inactiveMessage?:string}
-export function ColorReviewCard({review,send,stale=false,inactiveMessage}:Props){
+type Props={review:ColorReview;send?:(text:string)=>Promise<'accepted'|'rejected'>;stale?:boolean;inactiveMessage?:string;boundary?:string}
+export function ColorReviewCard({review,send,stale=false,inactiveMessage,boundary}:Props){
   const [choice,setChoice]=useState(''),[note,setNote]=useState('')
   const [phase,setPhase]=useState<'editing'|'sending'|'sent'|'unknown'|'copied'|'copy-error'|'rejected'>('editing')
   const [error,setError]=useState('')
@@ -15,7 +15,7 @@ export function ColorReviewCard({review,send,stale=false,inactiveMessage}:Props)
   async function deliver(){
     if(pending.current||locked)return
     let text:string
-    try{text=decisionText(review,{choice,note})}catch(e){setError((e as Error).message);return}
+    try{text=decisionText(review,{choice,note},boundary)}catch(e){setError((e as Error).message);return}
     if(!send){try{await navigator.clipboard.writeText(text);setPhase('copied')}catch{setPhase('copy-error')}return}
     pending.current=true;setPhase('sending')
     try{const result=await send(text);setPhase(result==='rejected'?'rejected':'sent')}catch{setPhase('unknown')}finally{pending.current=false}
@@ -39,7 +39,7 @@ export function ColorReviewCard({review,send,stale=false,inactiveMessage}:Props)
       <div className="color-review-other">{[['change','Anders lösen'],['open','Noch offen']].map(([value,label])=><label key={value}><input type="radio" name={'color-'+review.snapshot} value={value} checked={choice===value} onChange={()=>{setChoice(value);edit()}}/>{label}</label>)}</div>
       <label className="color-review-note">{choice==='change'?'Gewünschte Änderung':'Anmerkung (optional)'}<textarea value={note} maxLength={600} rows={2} onChange={e=>{setNote(e.target.value);edit()}}/></label>
     </fieldset>
-    <p className="color-review-boundary">Die Auswahl gilt für diesen Gesprächsstand. Im CMS wird nichts gespeichert oder veröffentlicht.</p>
+    <p className="color-review-boundary">{boundary??'Die Auswahl gilt für diesen Gesprächsstand. Im CMS wird nichts gespeichert oder veröffentlicht.'}</p>
     {error&&<p role="alert">{error}</p>}
     <button className="color-review-submit" type="button" disabled={locked||!choice||(choice==='change'&&!note.trim())} onClick={deliver}>{phase==='sending'?'Wird übergeben …':send?'Ins Gespräch übernehmen':'Ergebnis kopieren'}</button>
     <div role="status" className="color-review-feedback">
@@ -50,6 +50,6 @@ export function ColorReviewCard({review,send,stale=false,inactiveMessage}:Props)
       {phase==='copy-error'&&'Kopieren nicht möglich. Öffne den Ergebnistext und kopiere ihn manuell.'}
     </div>
     {(phase==='sent'||phase==='unknown')&&!stale&&<button className="color-review-reset" type="button" onClick={()=>{setPhase('editing');setError('')}}>Antwort überarbeiten</button>}
-    {choice&&<details className="color-review-result"><summary>Ergebnistext ansehen</summary><pre>{(()=>{try{return decisionText(review,{choice,note})}catch{return 'Bitte die gewünschte Änderung ergänzen.'}})()}</pre></details>}
+    {choice&&<details className="color-review-result"><summary>Ergebnistext ansehen</summary><pre>{(()=>{try{return decisionText(review,{choice,note},boundary)}catch{return 'Bitte die gewünschte Änderung ergänzen.'}})()}</pre></details>}
   </section>
 }

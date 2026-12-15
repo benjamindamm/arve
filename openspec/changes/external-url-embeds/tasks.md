@@ -40,7 +40,7 @@ Der Paketblock bleibt als erweiterte Option bestehen. Der URL-Block ist der naht
 ## 6. Vorschau im Seiteneditor
 
 - [x] URL-Embeds unter «Quellen und Beispiele» aus dem laufenden Formular anzeigen. Die Vorschau im Inhaltsblock und den gemeinsamen abgesicherten Host beibehalten. Editor- und Modultests prüfen.
-- [x] TrenoSelect unter «Quellen und Beispiele» bedienen. Bei einer ungespeicherten, nicht erlaubten URL erscheint die Textalternative. Nach dem Zurücksetzen kehrt das Beispiel wieder. Der gespeicherte Seitenstand blieb identisch. Auf der shadcn-Seite Button erscheint keine leere URL-Vorschau. Produktionsbuild und 91 Editor- und Modultests sind bestanden.
+- [x] Die Auswahlkomponente des zweiten Systems unter «Quellen und Beispiele» bedienen. Bei einer ungespeicherten, nicht erlaubten URL erscheint die Textalternative. Nach dem Zurücksetzen kehrt das Beispiel wieder. Der gespeicherte Seitenstand blieb identisch. Auf der shadcn-Seite Button erscheint keine leere URL-Vorschau. Produktionsbuild und 91 Editor- und Modultests sind bestanden.
 
 ## Abschluss (8. Dezember 2026)
 

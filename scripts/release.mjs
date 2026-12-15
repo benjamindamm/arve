@@ -31,11 +31,16 @@ function isNewer(next,current){
  const different=a.findIndex((n,i)=>n!==b[i])
  return different>=0&&a[different]>b[different]
 }
-export function checkRelease({manifest,lock,mcp,changelog},requested,{publishing=false}={}){
+export function checkRelease({manifest,lock,mcp,storybook,changelog},requested,{publishing=false}={}){
  versionParts(manifest.version)
  assert.equal(mcp?.version,manifest.version,'MCP package version differs from Arve')
  assert.equal(lock.version,manifest.version,'Lockfile version differs')
  assert.equal(lock.packages?.['']?.version,manifest.version,'Root package lock version differs')
+ if(storybook){
+  assert.equal(storybook.manifest.version,manifest.version,'Storybook package version differs from Arve')
+  assert.equal(storybook.lock.version,manifest.version,'Storybook lockfile version differs')
+  assert.equal(storybook.lock.packages?.['']?.version,manifest.version,'Storybook root lock version differs')
+ }
  const entries=parseChangelog(changelog)
  assert.equal(entries[1]?.version,manifest.version,'Current Arve version must match newest changelog release')
  if(requested!==undefined)assert.equal(requested,manifest.version,'Requested version differs from prepared Arve version')
@@ -50,6 +55,12 @@ export function prepareRelease(state,next,date=new Date().toLocaleDateString('en
  assert(!entries.some(e=>e.version===next),'Version already exists in changelog')
  const updated={manifest:structuredClone(state.manifest),lock:structuredClone(state.lock),mcp:structuredClone(state.mcp),changelog:state.changelog.replace(/^## \[Unreleased\]\s*\n/m,`## [Unreleased]\n\n## [${next}] - ${date}\n\n`)}
  updated.manifest.version=next;updated.mcp.version=next;updated.lock.version=next;updated.lock.packages[''].version=next
+ if(state.storybook){
+  updated.storybook=structuredClone(state.storybook)
+  updated.storybook.manifest.version=next
+  updated.storybook.lock.version=next
+  updated.storybook.lock.packages[''].version=next
+ }
  checkRelease(updated,next,{publishing:true})
  return updated
 }
@@ -57,10 +68,24 @@ export async function releaseCommand(args,root=process.cwd()){
  const [command,...rest]=args
  assert(['check','prepare'].includes(command),'Use check [--version X.Y.Z] [--notes FILE] or prepare X.Y.Z')
  const state={mcp:JSON.parse(await readFile(resolve(root,'packages/arve-mcp/package.json'),'utf8')),manifest:JSON.parse(await readFile(resolve(root,'package.json'),'utf8')),lock:JSON.parse(await readFile(resolve(root,'package-lock.json'),'utf8')),changelog:await readFile(resolve(root,'CHANGELOG.md'),'utf8')}
+ // Source distributions of the Payload container omit the Storybook workspace.
+ const readOptional=async file=>readFile(resolve(root,'storybook',file),'utf8').catch(error=>{
+  if(error.code!=='ENOENT')throw error
+  return null
+ })
+ const [manifest,lock]=await Promise.all(['package.json','package-lock.json'].map(readOptional))
+ if(manifest!==null||lock!==null){
+  assert(manifest&&lock,'Incomplete Storybook package')
+  state.storybook={manifest:JSON.parse(manifest),lock:JSON.parse(lock)}
+ }
  if(command==='prepare'){
   assert.equal(rest.length,1,'prepare requires exactly one version')
   const next=prepareRelease(state,rest[0])
-  for(const [file,value]of [['packages/arve-mcp/package.json',JSON.stringify(next.mcp,null,2)+'\n'],['package.json',JSON.stringify(next.manifest,null,2)+'\n'],['package-lock.json',JSON.stringify(next.lock,null,2)+'\n'],['CHANGELOG.md',next.changelog]])await writeFile(resolve(root,file),value)
+  const extra=next.storybook?[
+   ['storybook/package.json',JSON.stringify(next.storybook.manifest,null,2)+'\n'],
+   ['storybook/package-lock.json',JSON.stringify(next.storybook.lock,null,2)+'\n'],
+  ]:[]
+  for(const [file,value]of [...extra,['packages/arve-mcp/package.json',JSON.stringify(next.mcp,null,2)+'\n'],['package.json',JSON.stringify(next.manifest,null,2)+'\n'],['package-lock.json',JSON.stringify(next.lock,null,2)+'\n'],['CHANGELOG.md',next.changelog]])await writeFile(resolve(root,file),value)
   console.log(`Arve ${rest[0]} prepared. Review and commit the changes; nothing has been published.`)
  }else{
   let requested,notesPath

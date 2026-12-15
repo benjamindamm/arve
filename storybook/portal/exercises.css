@@ -1,0 +1,134 @@
+.manual .gd-demo {
+  margin: 24px 0;
+  padding: clamp(14px, 2.7vw, 28px);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  container-type: inline-size;
+  font-size: 15px;
+  background: #f8faf9;
+}
+.manual .gd-demo h3,
+.manual legend {
+  font-size: 17px;
+  font-weight: 650;
+  margin: 0 0 10px;
+}
+.manual .guide-caption {
+  font-size: 13px;
+  color: #53605d;
+}
+.manual fieldset {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+.manual .gd-demo label {
+  display: block;
+  font-weight: 550;
+  box-shadow: none;
+  background: transparent;
+  border: none;
+  margin: 10px 0 4px;
+}
+.manual input {
+  flex: none;
+}
+.manual .gd-demo :is(input:not([type='checkbox'], [type='radio']), select, textarea) {
+  width: 100%;
+  max-width: 30rem;
+  min-height: 44px;
+  font: inherit;
+  background: white;
+  border: 1px solid #8a9693;
+  border-radius: 7px;
+  padding: 7px 10px;
+  display: block;
+  margin: 5px 0 14px;
+  appearance: auto;
+}
+.manual .gd-demo [aria-invalid='true'] {
+  border-color: #a13220;
+}
+.manual input:is([type='checkbox'], [type='radio']) {
+  height: 18px;
+  width: 18px;
+  accent-color: var(--accent);
+}
+.manual .gd-demo .gd-option {
+  display: flex;
+  min-height: 44px;
+  gap: 8px;
+  margin: 0;
+  font-weight: 400;
+}
+.manual .gd-demo button,
+.manual .copy {
+  font-size: 14px;
+  line-height: 1.4;
+  font-weight: 550;
+  min-height: 44px;
+  max-width: 100%;
+  border: 1px solid #c3cdca;
+  background: white;
+  padding: 9px 12px;
+}
+.manual .gd-demo button:is(:hover, [aria-pressed='true']),
+.manual .copy:hover {
+  color: white;
+  background: var(--accent);
+}
+.manual button:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+.manual .gd-demo [role='status'] {
+  font-size: 14px;
+  padding: 8px 0;
+  color: #31483f;
+}
+.manual :focus-visible {
+  outline: 3px solid #14655b;
+  outline-offset: 2px;
+}
+.manual .gd-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 14px 0;
+}
+.manual .gd-options,
+.manual .arve-guide-cards {
+  display: grid;
+  gap: 18px;
+}
+.manual .arve-guide-cards section {
+  min-width: 0;
+  padding: 16px;
+  background: white;
+  border-radius: 8px;
+}
+.manual [data-marks='true'] h4 {
+  border-left: 3px solid var(--accent);
+  padding: 8px;
+  background: var(--wash);
+}
+.manual .gd-demo dialog {
+  margin: auto;
+  padding: 24px;
+  max-width: min(90vw, 440px);
+}
+.manual .gd-scroll {
+  overflow: auto;
+}
+.manual .gd-scroll :is(th, td) {
+  white-space: nowrap;
+}
+@container (min-width:36rem) {
+  .manual .gd-options {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .manual .arve-guide-cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}

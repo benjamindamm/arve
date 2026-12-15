@@ -1,0 +1,271 @@
+.handbook {
+  --background: #fff;
+  --foreground: #191c20;
+  --panel: #fff;
+  --text: #191c20;
+  --border: #d9dfe4;
+  --line: var(--border);
+  --muted: #f5f7f9;
+  --muted-foreground: #535f6c;
+  --destructive: #ab2626;
+  --ring: #086dae;
+  color: var(--foreground);
+  font:
+    16px/1.65 'Nunito Sans',
+    -apple-system,
+    BlinkMacSystemFont,
+    'Segoe UI',
+    sans-serif;
+  overflow-wrap: anywhere;
+  min-width: 0;
+}
+.handbook *,
+.handbook *::before,
+.handbook *::after {
+  box-sizing: border-box;
+}
+.handbook :where(h1, h2, h3, figure, p, ul, ol) {
+  margin: 0;
+}
+.handbook :where(ul, ol) {
+  padding-inline-start: 1.3em;
+}
+.handbook :where(h1, h2, h3) {
+  line-height: 1.25;
+  font-weight: 700;
+  text-wrap: balance;
+}
+.handbook > h1 {
+  margin: 0.15em 0 0.32em;
+  letter-spacing: -0.035em;
+  font-size: clamp(28px, 5vw, 38px);
+}
+.handbook :where(h2) {
+  margin: 1.6em 0 0.6em;
+  font-size: 23px;
+  letter-spacing: -0.02em;
+}
+.handbook :where(h3) {
+  margin: 1.35em 0 0.5em;
+  font-size: 18px;
+}
+.handbook :where(p, ol, ul) {
+  margin: 0.7em 0;
+  max-width: 76ch;
+}
+.handbook :where(a) {
+  color: #086da7;
+  text-decoration: underline;
+  text-underline-offset: 0.17em;
+}
+.handbook a:hover {
+  color: #084a77;
+}
+.handbook :where(a, button, summary):focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 3px;
+}
+.handbook nav {
+  margin-bottom: 0.7em;
+  font-size: 14px;
+  font-weight: 600;
+}
+.handbook nav a {
+  text-decoration: none;
+}
+.handbook .jumps {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 18px;
+  line-height: 1.5;
+  margin-top: 1.25rem;
+}
+.handbook .jumps a {
+  padding: 6px 0;
+}
+.handbook .jumps a:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.handbook .jump-list {
+  border: 0;
+  padding: 0;
+}
+.handbook .jump-list summary {
+  display: none;
+}
+.handbook #weiterarbeiten li {
+  margin-bottom: 0.6rem;
+}
+.handbook #weiterarbeiten li p {
+  margin: 0;
+  font-size: 14px;
+  color: var(--muted-foreground);
+}
+.handbook .lead {
+  font-size: 18px;
+  line-height: 1.55;
+  color: var(--muted-foreground);
+  max-width: 65ch;
+}
+.handbook details {
+  border-top: 1px solid var(--border);
+  padding: 0.35em 0;
+}
+.handbook summary {
+  cursor: pointer;
+  min-height: 44px;
+  padding-block: 10px;
+  font-weight: 650;
+}
+.handbook section[id],
+.handbook span[id] {
+  scroll-margin-top: 2em;
+}
+.handbook section > span[id] {
+  display: block;
+}
+.handbook .sample-frame {
+  margin: 1.5em 0 2em;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--background);
+  min-width: 0;
+}
+.handbook .sample-frame figcaption {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 4px 1rem;
+  padding: 10px 16px;
+  border-bottom: 1px solid var(--border);
+  font-size: 14px;
+}
+.handbook .sample-frame iframe {
+  border: none;
+  width: 100%;
+  display: block;
+  border-radius: 0 0 8px 8px;
+}
+.handbook iframe[hidden] {
+  display: none;
+}
+.handbook .sample-frame [role='status'] {
+  padding: 16px;
+}
+.handbook .directory,
+.handbook .fo-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(17rem, 100%), 1fr));
+  align-items: stretch;
+  gap: 14px;
+  margin: 1.5em 0 2em;
+}
+.handbook .directory a {
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  color: inherit;
+  padding: 16px;
+  text-decoration: none;
+}
+.handbook .directory a:hover,
+.handbook .fo-card:hover {
+  border-color: var(--muted-foreground);
+}
+.handbook .directory span {
+  display: block;
+  margin-top: 4px;
+  font-size: 14px;
+  color: var(--muted-foreground);
+}
+.handbook .catalogue-miniature {
+  display: block;
+  height: 52px;
+  margin-bottom: 14px;
+  color: #3b4856;
+}
+.handbook .references {
+  margin-top: 2.5rem;
+  border-top: 1px solid var(--border);
+  font-size: 14px;
+}
+.handbook .references img {
+  max-width: 100%;
+}
+.handbook .references h2 {
+  font-size: 18px;
+}
+.handbook .references > p {
+  color: var(--muted-foreground);
+}
+.handbook .sketch {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 6px;
+  width: min(16rem, 100%);
+  margin: 1em 0;
+}
+.handbook .sketch.main-sidebar {
+  grid-template-columns: 2fr 1fr;
+}
+.handbook .sketch.grid {
+  grid-template-columns: 1fr 1fr;
+}
+.handbook .sketch i {
+  height: 2rem;
+  border-radius: 4px;
+  background: #e2ebf4;
+  border: 1px solid #8babc6;
+}
+.handbook .sketch.single i,
+.handbook .sketch.main-sidebar i {
+  height: 5rem;
+}
+.handbook .dv-page {
+  margin: 1.5em 0;
+}
+.handbook .global-links ul {
+  columns: 16rem;
+}
+.handbook .global-links li {
+  break-inside: avoid;
+  margin-bottom: 0.45em;
+}
+@media (max-width: 600px) {
+  .handbook .jump-list {
+    border-block: 1px solid var(--border);
+    margin-top: 20px;
+  }
+  .handbook .jump-list summary {
+    display: list-item;
+    font-size: 15px;
+  }
+  .handbook .jumps {
+    gap: 0 14px;
+    margin-top: 0;
+    font-size: 14px;
+  }
+  .handbook .jumps a {
+    padding-block: 11px;
+  }
+  .sbdocs-wrapper:has(.handbook) {
+    padding: 24px 14px;
+  }
+  .sbdocs-content:has(.handbook) {
+    min-width: 0;
+  }
+  .handbook .sample-frame figcaption {
+    padding: 8px 10px;
+  }
+  .handbook .sample-frame figcaption a {
+    padding-block: 6px;
+  }
+}
+.handbook .arve-picture {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  border-radius: 8px;
+  margin: 1rem 0;
+}

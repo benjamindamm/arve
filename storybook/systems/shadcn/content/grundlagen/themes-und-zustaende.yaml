@@ -1,0 +1,259 @@
+sample-foundations-theme:
+  type: extensionExample
+  packageId: dev.arve.shadcn-examples
+  packageVersion: 3.0.11
+  entryId: foundations
+  propsSchemaVersion: 1
+  props:
+    part: theme
+  alternativeTitle: Dieselbe Eingabe in Hell und Dunkel
+  alternativeText: Zwei Felder mit der Adresse alex.example.ch. Ein fehlendes @ ist am Hinweis und an der
+    Feldgrenze zu erkennen. Der Fokus liegt ausserhalb der Kontur. Die ausgewählte Zustellung hat ein Häkchen.
+contrast-pairs-fields:
+  type: contrastComparison
+  title: Feldgrenze und Fokus prüfen
+  description: Die Messkarten isolieren die Farbtöne. Im Beispiel liegt der 2 px breite Ring mit Abstand
+    ausserhalb des Felds. Er grenzt in dieser Probe an die Grundfläche. Wird das Feld auf eine Karte versetzt,
+    muss der Kontrast erneut gemessen werden.
+  initiallyVisible: 6
+  pairs:
+    - label: Feldgrenze · Hell
+      preview: boundary
+      foregroundName: Feldgrenze
+      foreground: "#737373"
+      backgroundName: Grundfläche
+      background: "#FFFFFF"
+      target: 3
+    - label: Feldgrenze · Dunkel
+      preview: boundary
+      foregroundName: Feldgrenze
+      foreground: "#737373"
+      backgroundName: Grundfläche
+      background: "#0A0A0A"
+      target: 3
+    - label: Fokusring · Hell
+      preview: focus
+      foregroundName: Fokusring
+      foreground: "#21618C"
+      backgroundName: Grundfläche
+      background: "#FFFFFF"
+      target: 3
+    - label: Fokusring · Dunkel
+      preview: focus
+      foregroundName: Fokusring
+      foreground: "#B8DBF2"
+      backgroundName: Grundfläche
+      background: "#0A0A0A"
+      target: 3
+    - label: Fehlergrenze · Hell
+      preview: boundary
+      foregroundName: Fehlergrenze
+      foreground: "#943126"
+      backgroundName: Grundfläche
+      background: "#FFFFFF"
+      target: 3
+    - label: Fehlergrenze · Dunkel
+      preview: boundary
+      foregroundName: Fehlergrenze
+      foreground: "#F1948A"
+      backgroundName: Grundfläche
+      background: "#0A0A0A"
+      target: 3
+sample-foundations-layers:
+  type: extensionExample
+  packageId: dev.arve.shadcn-examples
+  packageVersion: 3.0.11
+  entryId: foundations
+  propsSchemaVersion: 1
+  props:
+    part: layers
+  alternativeTitle: Dieselbe Menüebene vor zwei Karten
+  alternativeText: Auf hellem Grund liegt ein weisses Menü über einer hellgrauen Karte. Im dunklen Theme ist die
+    Karte dunkler als die Menüfläche. Kontur und Schrift bleiben erkennbar.
+contrast-pairs-press:
+  type: contrastComparison
+  title: Die Hauptaktion in drei Zuständen
+  description: Die Farbwerte wechseln, das Verb bleibt gleich.
+  initiallyVisible: 6
+  pairs:
+    - label: Normal · Hell
+      preview: action
+      foregroundName: Text
+      foreground: "#FFFFFF"
+      backgroundName: Aktionsfläche
+      background: "#21618C"
+      sample: Speichern
+      target: 4.5
+    - label: Normal · Dunkel
+      preview: action
+      foregroundName: Text
+      foreground: "#07151F"
+      backgroundName: Aktionsfläche
+      background: "#B8DBF2"
+      sample: Speichern
+      target: 4.5
+    - label: Hover · Hell
+      preview: action
+      foregroundName: Text
+      foreground: "#FFFFFF"
+      backgroundName: Aktionsfläche
+      background: "#184665"
+      sample: Speichern
+      target: 4.5
+    - label: Hover · Dunkel
+      preview: action
+      foregroundName: Text
+      foreground: "#07151F"
+      backgroundName: Aktionsfläche
+      background: "#DCEDF9"
+      sample: Speichern
+      target: 4.5
+    - label: Gedrückt · Hell
+      preview: action
+      foregroundName: Text
+      foreground: "#FFFFFF"
+      backgroundName: Aktionsfläche
+      background: "#0F2B3D"
+      sample: Speichern
+      target: 4.5
+    - label: Gedrückt · Dunkel
+      preview: action
+      foregroundName: Text
+      foreground: "#07151F"
+      backgroundName: Aktionsfläche
+      background: "#F3F9FD"
+      sample: Speichern
+      target: 4.5
+contrast-pairs-all:
+  type: contrastComparison
+  title: Rollenpaare nachschlagen
+  description: Primär gewichtet die Hauptaktion, Sekundär eine ergänzende Aktion. Eine destruktive Aktion
+    benennt den Verlust. Hinweise, Erfolg, Warnung und Fehler tragen eine eigene Bezeichnung.
+  initiallyVisible: 14
+  pairs:
+    - label: Primär · Hell
+      preview: action
+      foregroundName: Text
+      foreground: "#FFFFFF"
+      backgroundName: Fläche
+      background: "#21618C"
+      sample: Änderungen speichern
+      target: 4.5
+      context: "Kontur #21618C · Hover #184665 · Gedrückt #0F2B3D"
+    - label: Primär · Dunkel
+      preview: action
+      foregroundName: Text
+      foreground: "#07151F"
+      backgroundName: Fläche
+      background: "#B8DBF2"
+      sample: Änderungen speichern
+      target: 4.5
+      context: "Kontur #85C1E9 · Hover #DCEDF9 · Gedrückt #F3F9FD"
+    - label: Sekundär · Hell
+      preview: action
+      foregroundName: Text
+      foreground: "#472954"
+      backgroundName: Fläche
+      background: "#F9F5FB"
+      sample: Vorschau öffnen
+      target: 4.5
+      context: "Kontur #633974 · Hover #EEE3F3 · Gedrückt #DCC5E5"
+    - label: Sekundär · Dunkel
+      preview: action
+      foregroundName: Text
+      foreground: "#EEE3F3"
+      backgroundName: Fläche
+      background: "#2B1933"
+      sample: Vorschau öffnen
+      target: 4.5
+      context: "Kontur #C39BD3 · Hover #472954 · Gedrückt #472954"
+    - label: Destruktiv · Hell
+      preview: action
+      foregroundName: Text
+      foreground: "#FFFFFF"
+      backgroundName: Fläche
+      background: "#943126"
+      sample: Entwurf löschen
+      target: 4.5
+      context: "Kontur #943126 · Hover #6A231C · Gedrückt #411511"
+    - label: Destruktiv · Dunkel
+      preview: action
+      foregroundName: Text
+      foreground: "#200B08"
+      backgroundName: Fläche
+      background: "#F7C0BB"
+      sample: Entwurf löschen
+      target: 4.5
+      context: "Kontur #F1948A · Hover #FBE1DE · Gedrückt #FEF4F3"
+    - label: Information · Hell
+      preview: text
+      foregroundName: Text
+      foreground: "#184665"
+      backgroundName: Fläche
+      background: "#F3F9FD"
+      sample: i Änderungen werden automatisch gespeichert.
+      target: 4.5
+      context: "Kontur #21618C"
+    - label: Information · Dunkel
+      preview: text
+      foregroundName: Text
+      foreground: "#DCEDF9"
+      backgroundName: Fläche
+      background: "#0F2B3D"
+      sample: i Änderungen werden automatisch gespeichert.
+      target: 4.5
+      context: "Kontur #85C1E9"
+    - label: Erfolg · Hell
+      preview: text
+      foregroundName: Text
+      foreground: "#12502C"
+      backgroundName: Fläche
+      background: "#F2FAF5"
+      sample: ✓ Änderungen gespeichert.
+      target: 4.5
+      context: "Kontur #196F3D"
+    - label: Erfolg · Dunkel
+      preview: text
+      foregroundName: Text
+      foreground: "#DAF1E4"
+      backgroundName: Fläche
+      background: "#0B311B"
+      sample: ✓ Änderungen gespeichert.
+      target: 4.5
+      context: "Kontur #7DCEA0"
+    - label: Warnung · Hell
+      preview: text
+      foregroundName: Text
+      foreground: "#704808"
+      backgroundName: Fläche
+      background: "#FEF9F1"
+      sample: "! Nicht gespeicherte Änderungen gehen verloren."
+      target: 4.5
+      context: "Kontur #9C640C"
+    - label: Warnung · Dunkel
+      preview: text
+      foregroundName: Text
+      foreground: "#FDEED7"
+      backgroundName: Fläche
+      background: "#442C05"
+      sample: "! Nicht gespeicherte Änderungen gehen verloren."
+      target: 4.5
+      context: "Kontur #F8C471"
+    - label: Fehler · Hell
+      preview: text
+      foregroundName: Text
+      foreground: "#6A231C"
+      backgroundName: Fläche
+      background: "#FEF4F3"
+      sample: × Die E-Mail-Adresse enthält kein @.
+      target: 4.5
+      context: "Kontur #943126"
+    - label: Fehler · Dunkel
+      preview: text
+      foregroundName: Text
+      foreground: "#FBE1DE"
+      backgroundName: Fläche
+      background: "#411511"
+      sample: × Die E-Mail-Adresse enthält kein @.
+      target: 4.5
+      context: "Kontur #F1948A"

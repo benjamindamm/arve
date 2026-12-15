@@ -1,0 +1,49 @@
+ms-reference:
+  type: layoutSpecimen
+  title: Lageplan daneben zeigen
+  description: Lass den Plan sichtbar, wenn der Blick bei jedem Eintrag zwischen Text und Plan wechselt.
+  arrangement: main-sidebar
+  containerMaxRem: 42
+  gapRem: 1.5
+  showNarrow: true
+  regions:
+    - role: main
+      label: Projekt Garten
+      content: |-
+        Nordtor · Weg zum Hochbeet verbreitern
+        Südtor · Bank am Teich versetzen
+    - role: aside
+      label: Lageplan
+      content: |-
+        Nordtor · am Hochbeet
+        Südtor · am Teich
+  behavior: Bei wenig Platz folgt der Plan auf die Vorschläge. Wird die Liste lang, stelle die Ortsangabe direkt
+    zum jeweiligen Vorschlag. So entfällt das Hin- und Herscrollen.
+ms-on-demand:
+  type: layoutSpecimen
+  title: Lageplan bei Bedarf öffnen
+  description: Wenn die Vorschläge für sich verständlich sind, nutze die ganze Breite. Platziere den Aufruf
+    dort, wo die Frage nach dem Ort entsteht.
+  arrangement: main-sidebar
+  containerMaxRem: 42
+  gapRem: 1.5
+  showNarrow: false
+  regions:
+    - role: main
+      label: Projekt Garten
+      content: |-
+        Nordtor · Weg zum Hochbeet verbreitern
+        Südtor · Bank am Teich versetzen
+      actionLabel: Lageplan öffnen
+  behavior: Die Skizze markiert den Aufruf. Öffne und schliesse den Lageplan im Beispiel darunter.
+sample-layouts-garden:
+  type: extensionExample
+  packageId: dev.arve.shadcn-examples
+  packageVersion: 3.0.11
+  entryId: layouts
+  propsSchemaVersion: 1
+  props:
+    part: garden
+  alternativeTitle: Den Weg zwischen den Toren nachsehen
+  alternativeText: Der Lageplan zeigt vom Nordtor aus zuerst das Hochbeet, dann den Teich und das Südtor.
+    Schliessen gibt den Fokus an den Aufruf zurück.

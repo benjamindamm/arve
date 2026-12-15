@@ -1,0 +1,41 @@
+result-history:
+  type: workflowStudy
+  title: Welcher Stand ist noch gültig?
+  summary: Behalte nach einem Ladefehler die letzte bestätigte Zahl mit ihrer Uhrzeit sichtbar.
+  steps:
+    - key: row-0
+      title: 09.30 Uhr
+      description: 12 Projekte
+      next: Erfolgreich geladen
+      tone: normal
+    - key: row-1
+      title: 09.45 Uhr
+      description: 12 Projekte · Stand 09.30 Uhr
+      next: Aktualisierung fehlgeschlagen
+      tone: normal
+  caption: Zeige den späteren Zeitpunkt nur an der Fehlermeldung. Biete dort einen neuen Versuch mit denselben
+    Filtern an.
+  source: Gestaltungsbeispiel · Beispieldaten
+sample-patterns-refresh:
+  type: extensionExample
+  packageId: dev.arve.shadcn-examples
+  packageVersion: 3.0.11
+  entryId: patterns
+  propsSchemaVersion: 1
+  props:
+    part: refresh
+  alternativeTitle: Was darf ich mit dem alten Stand tun?
+  alternativeText: Von zwölf Projekten sind acht aktiv. Nach dem fehlgeschlagenen Abruf bleibt die Aufteilung
+    lesbar. Nach einem erfolgreichen neuen Abruf steht der Fokus auf 13 Projekten. Die Bestätigung ist ein
+    separater Schritt.
+sample-patterns-missing:
+  type: extensionExample
+  packageId: dev.arve.shadcn-examples
+  packageVersion: 3.0.11
+  entryId: patterns
+  propsSchemaVersion: 1
+  props:
+    part: missing
+  alternativeTitle: Drei Auswege bei einer leeren Ansicht
+  alternativeText: Im ersten Fall kann man ein Projekt anlegen. Im zweiten bringt das Zurücksetzen der Suche
+    Alpen und Berg zurück. Im dritten nennt die Meldung die Anlaufstelle für das Leserecht.

@@ -1,5 +1,7 @@
 # Arve veröffentlichen
 
+Seit 0.8.0 enthält das Repository zusätzlich den [Storybook- und Studio-Piloten](../storybook/README.md). Das private Paket unter `storybook/` hat ein separates Lockfile. Die bisherigen Container, die MCP-Veröffentlichung und die über GitHub Pages ausgelieferte Website bauen die bestehende Payload-Anwendung. Studio, private Arbeitskopien und Nachweise werden dort nicht veröffentlicht.
+
 Die Arve-Version steht zentral in `package.json`. `package-lock.json`, Menü und statischer Export verwenden denselben Stand. Der Changelog beschreibt Änderungen für Anwender und Betreiber. Git-Tags und GitHub-Releases halten den zugehörigen Code fest.
 
 GitHub Pages bleibt auf `main`: Es gibt genau eine aktive Website. Ein Release erstellt keine zweite Website und setzt die laufende Website nicht zurück.
@@ -29,7 +31,7 @@ npm run release:prepare -- 0.2.1
 npm run check:release
 ```
 
-Das Skript prüft zuerst alle Eingaben. Es verschiebt die Einträge aus **Unreleased** in einen datierten Release-Abschnitt und aktualisiert Arve, Lockfile und MCP-Paket gemeinsam. Es erstellt keinen Commit oder Tag und veröffentlicht nichts. Danach die Änderungen prüfen, testen, committen und nach `main` pushen.
+Das Skript prüft zuerst alle Eingaben. Es verschiebt die Einträge aus **Unreleased** in einen datierten Release-Abschnitt und aktualisiert Arve, das MCP-Paket sowie das private Storybook-Paket mit beiden Lockfiles gemeinsam. Es erstellt keinen Commit oder Tag und veröffentlicht nichts. Danach die Änderungen prüfen, testen, committen und nach `main` pushen.
 
 Wir beginnen mit stabilen Nummern im Format `X.Y.Z`:
 

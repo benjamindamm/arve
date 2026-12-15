@@ -1,4 +1,3 @@
-const { chromium } = require('playwright')
 const assert = require('node:assert/strict')
 const { resolve } = require('node:path')
 const fs = require('node:fs')
@@ -42,7 +41,7 @@ function controls(p) {
   }
   return { role, button, click, key, esc, visible, focus }
 }
-async function layers(p) {
+async function layers(p, { load, controls, settle, assert }) {
   const { role, button, click, key, esc, visible, focus } = controls(p)
   for (const name of ['dialog', 'sheet']) {
     await load(p, name)
@@ -132,11 +131,12 @@ const suites = {
   tables: (p) => require('./table-tests.cjs')(p, { load, controls, settle, assert }),
   navigation: (p) => require('./navigation-tests.cjs')(p, { load, controls, settle, assert }),
   review: (p) => require('./review-tests.cjs')(p, { load, controls, settle, assert }),
-  layers,
+  layers: (p) => layers(p, { load, controls, settle, assert }),
   information: (p) => require('./information-tests.cjs')(p, { load, controls, settle, assert }),
   inputs: (p) => require('./forms-tests.cjs')(p, { load, controls, settle, assert }),
 }
 async function run() {
+  const { chromium } = require('playwright')
   const b = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH || undefined })
   try {
     const p = await b.newPage({
@@ -161,7 +161,9 @@ async function run() {
     await b.close()
   }
 }
-run().catch((e) => {
+// Reuse the interaction checks against native Storybook canvases.
+module.exports = { controls, settle, layers }
+if (require.main === module) run().catch((e) => {
   console.error(e, errors)
   process.exitCode = 1
 })

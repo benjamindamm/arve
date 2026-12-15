@@ -16,6 +16,17 @@ test('preparation moves only pending notes and updates both root versions',()=>{
  assert.match(checkRelease(after,'0.1.1',{publishing:true}).notes,/Feldkorrektur/)
  assert.doesNotMatch(checkRelease(after,'0.1.1').notes,/Erste Basis/)
 })
+test('keep the optional Storybook package and its own lockfile aligned with Arve',()=>{
+ const fixture=state()
+ fixture.storybook={manifest:{version:'0.1.0'},lock:structuredClone(fixture.lock)}
+ const next=prepareRelease(fixture,'0.2.0')
+ assert.equal(next.storybook.manifest.version,'0.2.0')
+ assert.equal(next.storybook.lock.version,'0.2.0')
+ assert.equal(next.storybook.lock.packages[''].version,'0.2.0')
+ assert.equal(fixture.storybook.lock.version,'0.1.0')
+ next.storybook.lock.version='0.1.0'
+ assert.throws(()=>checkRelease(next),/Storybook lockfile/)
+})
 test('publication rejects pending changes, mismatches and absent release notes',()=>{
  assert.throws(()=>checkRelease(state(),'0.1.0',{publishing:true}),/Unreleased/)
  const prepared=prepareRelease(state(),'0.2.0','2026-12-01')

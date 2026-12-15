@@ -1,0 +1,42 @@
+collection-comparison:
+  type: layoutSpecimen
+  title: Liste, Tabelle oder Liste mit Detail?
+  description: Wer den Lageplan sucht, braucht andere Angaben als jemand, der herausfinden will, welche
+    Unterlagen noch Arbeit erfordern.
+  arrangement: sections
+  containerMaxRem: 65
+  gapRem: 1.5
+  showNarrow: false
+  regions:
+    - role: header
+      label: Unterlage
+      content: Stand
+      actionLabel: Nächster Schritt
+    - role: section
+      label: Lageplan
+      content: Entwurf
+      actionLabel: Ergänzen
+    - role: section
+      label: Rückfragen
+      content: Zur Prüfung
+      actionLabel: Prüfen
+    - role: section
+      label: Sitzung
+      content: Erledigt
+      actionLabel: Keiner
+    - role: footer
+      label: Rückfragen
+      content: Am Nordtor fehlt ein stufenloser Zugang. Ist die Rampe im neuen Lageplan eingezeichnet?
+  behavior: ""
+  source: Statischer Vergleich mit Beispieldaten.
+sample-layouts-worklist:
+  type: extensionExample
+  packageId: dev.arve.shadcn-examples
+  packageVersion: 3.0.11
+  entryId: layouts
+  propsSchemaVersion: 1
+  props:
+    part: worklist
+  alternativeTitle: Von der Frist zur Aufgabe und zurück
+  alternativeText: Die Aufgaben von Alex sind nach Frist sortiert. Für den Lageplan muss der Filter auf alle
+    Personen erweitert werden. Nach dem Öffnen und Zurückgehen ist der Titel als zuletzt geöffnet markiert.

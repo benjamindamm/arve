@@ -4,6 +4,18 @@
 
 ## [Unreleased]
 
+## [0.8.0] - 2026-12-15
+
+### Hinzugefügt
+- Handbuch auf Markdown-Basis mit eigenständigem Storybook, Composition und der shadcn-Referenz mit 116 Dokumentationsseiten und 144 Stories.
+- Arve-Portal mit systemübergreifender Abschnittssuche, eigener Navigation und 33 Produktanleitungen.
+- Arve Studio als lokaler Pilot für visuelle Vergleiche, Rückfragen, einzelne Seitenfreigaben und selektive Übernahme. Ein optionaler Editor unterstützt Textkorrekturen und Bilder.
+- Dateibetrieb ohne eigene Datenbank und optionaler Git-Adapter mit Versionsverlauf, Drei-Wege-Vergleich und Schutz bei konkurrierenden Änderungen.
+
+### Hinweise zum Betrieb
+- Starte im Ordner `storybook/` mit `npm ci` und `npm run studio:core`. Die Demo verwendet eine eigene Kopie. Bestehende Installationen mit Payload, öffentliche Seiten und ihre Freigaben werden nicht automatisch auf Studio umgestellt.
+- Vor einem Kundeneinsatz bleiben Geräte- und Bedienungstests sowie die Anbindung der tatsächlichen Identitäts-, Anbieter- und Auslieferungsdienste offen.
+
 ## [0.7.1] - 2026-12-10
 
 ### Behoben

@@ -89,7 +89,7 @@ Belegschlüssel (Abschnittsnamen dienen als Suchanker):
 
 - **F:** [foundations-release.ts](../../../scripts/content/foundations-release.ts), insbesondere `page('farben')`, `page('typografie')`, `page('form-und-ebenen')` und die übrigen gleichnamigen Unterthemen.
 - **C:** [components-release.ts](../../../scripts/content/components-release.ts), `component('button'|'input'|'checkbox'|'switch')`, jeweils „Was das vorhandene Beispiel zeigt“ beziehungsweise „Lokale Vorschau und noch offene Zusammenstellung“.
-- **D:** [button.ts](../../../src/demos/shadcn/button.ts), `ButtonDemoComponent`, und [controls.ts](../../../src/demos/shadcn/controls.ts), `ControlDemo`. Die Dateien belegen die eingebundenen Demo-Elemente, nicht das gesamte Verhalten importierter Bibliotheken.
+- **D:** [button.tsx](../../../src/demos/shadcn/button.tsx), `ButtonDemo`, und [controls.tsx](../../../src/demos/shadcn/controls.tsx), `ControlDemo`. Die Dateien belegen die eingebundenen Demo-Elemente, nicht das gesamte Verhalten importierter Bibliotheken.
 
 | Punkte | Status und begrenzter Befund | Beleg / nächste Ergänzung |
 |---|---|---|

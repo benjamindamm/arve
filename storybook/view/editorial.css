@@ -1,0 +1,43 @@
+[data-status] {
+  --tone: #737373;
+  --bg: #f0f1f1;
+}
+[data-status='review'] {
+  --tone: #21618c;
+  --bg: #eaf3fa;
+}
+[data-status='clarify'] {
+  --tone: #9c640c;
+  --bg: #fff4dd;
+}
+[data-status='checked'] {
+  --tone: #196f3d;
+  --bg: #e8f4eb;
+}
+.status {
+  color: var(--tone);
+  background: var(--bg);
+}
+.status[data-status='draft'],
+.status[data-status='unassigned'] {
+  color: #555;
+}
+.status svg {
+  width: 14px;
+  height: 14px;
+}
+.dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--tone);
+  flex: none;
+}
+:is(.app, .editorial-frame)[data-status]:not([data-status='checked'])::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  border: 4px solid var(--tone);
+  z-index: 12;
+}

@@ -1,0 +1,33 @@
+timeline-gap:
+  type: workflowStudy
+  title: Messlücke im April
+  summary: Am 3. April wurden 80 Stück gezählt, am 24. April 96. Vom 4. bis 23. April fehlt jede Messung.
+  steps:
+    - key: row-0
+      title: Tag
+      description: Stück
+      tone: normal
+    - key: row-1
+      title: 3. Apr.
+      description: "80"
+      next: "3"
+      tone: normal
+    - key: row-2
+      title: 24. Apr.
+      description: "96"
+      next: "24"
+      tone: attention
+  caption: Lass die Verbindung offen. Eine Linie würde einen gleichmässigen Anstieg nahelegen, den die Daten
+    nicht belegen.
+  source: Gestaltungsbeispiel · Beispieldaten
+sample-dataviz-newyear:
+  type: extensionExample
+  packageId: dev.arve.shadcn-examples
+  packageVersion: 3.0.11
+  entryId: dataviz
+  propsSchemaVersion: 1
+  props:
+    part: newyear
+  alternativeTitle: Zwei Messungen über die Jahresgrenze
+  alternativeText: Am 17. Dezember 2026 waren es 79.6 Liter. Am 14. Januar 2027 waren es 96.4 Liter. Die Punkte
+    bleiben getrennt. Das Kontrollkästchen blendet nur die Zielmarke bei 90 Litern aus.

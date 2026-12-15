@@ -1,0 +1,630 @@
+exit-with-changes:
+  type: presentationCard
+  title: Bearbeitung abbrechen oder Änderungen verwerfen?
+  summary: Beim Abbruch mit Änderungen schützt «Weiterbearbeiten» die Eingabe. Verwerfen entfernt nur die
+    ungespeicherte Änderung. Zum Projektpilot.
+  preview: interaction
+  pageSlug: shadcn-projektpilot
+delete-object:
+  type: presentationCard
+  title: Ein Projekt endgültig löschen
+  summary: Das Entfernen der Dateien ist unumkehrbar. Mit «Abbrechen» im Alert Dialog bleiben das Projekt und
+    die Dateien erhalten.
+  preview: interaction
+  pageSlug: shadcn-alert-dialog
+search-empty:
+  type: presentationCard
+  title: Suchen und Filtern ohne Treffer
+  summary: Behalte die Suchanfrage im Feld. Zeige, welcher Filter die Auswahl einschränkt und wie alle Einträge
+    wieder erscheinen.
+  preview: interaction
+  pageSlug: shadcn-suchen-filtern
+empty-or-failed:
+  type: presentationCard
+  title: Laden, leer und Fehler unterscheiden
+  summary: Keine Treffer, noch keine Einträge oder ein fehlgeschlagener Abruf? Entscheide, wann eine neue Suche
+    hilft und wann ein erneuter Abruf nötig ist.
+  preview: interaction
+  pageSlug: shadcn-laden-leer-fehler
+form-check:
+  type: presentationCard
+  title: Fehler im Formular korrigieren
+  summary: Führe von der Fehlerübersicht zur Eingabe und bewahre den Rest. Lass Änderungen vor dem Senden prüfen.
+  preview: interaction
+  pageSlug: shadcn-formulare-validierung
+wait-progress:
+  type: presentationCard
+  title: Fortschritt beim Hochladen zeigen
+  summary: Entscheide zwischen Platzhalter, laufender Rückmeldung und messbarem Fortschritt. Zeige, was
+    währenddessen bedienbar bleibt.
+  preview: interaction
+  pageSlug: shadcn-laden-und-fortschritt
+UX-001:
+  type: workflowStudy
+  title: Filter anwenden
+  summary: Bewegungen mit mehreren Kriterien eingrenzen.
+  steps:
+    - key: "1"
+      title: Suchkriterien festlegen
+      description: Mehrere Kriterien auswählen, bevor die Suche sie anwendet.
+      tone: normal
+    - key: "2"
+      title: Kriterien anwenden
+      description: Die Suche übernimmt die gewählten Kriterien.
+      tone: normal
+    - key: "3"
+      title: Aktive Filter erkennen
+      description: Aktive Kriterien bleiben bei den Ergebnissen sichtbar.
+      tone: normal
+  caption: "Kategorie: Finden · Tags: context, filters"
+  source: "Kandidat · Referenzaufnahme 20.11.2026 · Interaktionen beobachtet. Beobachtungsgrenzen: Zurücksetzen
+    leert zunächst nur die eingegebenen Kriterien; erst erneutes Anwenden setzt auch die Suche zurück. Belegt
+    ist nur, dass die Oberfläche die Kriterien übernimmt: Ergebniswerte und Datumsbereich waren fachlich nicht
+    verlässlich."
+UX-002:
+  type: workflowStudy
+  title: Liste sofort filtern
+  summary: Angezeigte Zeilen schnell durchsuchen.
+  steps:
+    - key: "1"
+      title: Suchtext eingeben
+      description: Vorhandene Zeilen unmittelbar eingrenzen.
+      tone: normal
+    - key: "2"
+      title: Suchergebnisse ansehen
+      description: Passt keine Zeile zum Suchtext, bleibt die Liste leer.
+      tone: normal
+    - key: "3"
+      title: Suchtext leeren
+      description: Die Zeilen werden wieder sichtbar.
+      tone: normal
+  caption: "Kategorie: Finden · Tags: ohne Tags"
+  source: "Kandidat · Referenzaufnahme 20.11.2026 · Interaktionen beobachtet. Beobachtungsgrenzen: Keine
+    fachliche Suchkorrektheit oder Persistenz belegt. Nach einem Fehler-Rückweg war der lokale Filter leer;
+    eine reguläre Detailrückkehr blieb blockiert."
+UX-003:
+  type: workflowStudy
+  title: Zeitraum oder Konten auswählen
+  summary: Zeitraum der Analyse wählen.
+  steps:
+    - key: "1"
+      title: Auswahl öffnen
+      description: Zeitraum oder Kontenauswahl öffnen.
+      tone: normal
+    - key: "2"
+      title: Optionen eingrenzen
+      description: Die Optionssuche grenzt die Auswahl sofort ein.
+      tone: normal
+    - key: "3"
+      title: Konten auswählen
+      description: Eine gemeinsame Kontenansicht wählen.
+      tone: normal
+  caption: "Kategorie: Auswählen · Tags: ohne Tags"
+  source: "Kandidat · Referenzaufnahme 20.11.2026 · Interaktionen beobachtet. Beobachtungsgrenzen: Kontenauswahl
+    und sofortige Suche in den Optionen bedient; bei fehlenden Treffern erschien keine Erklärung. Ob ein
+    korrigierter Zeitraum erfolgreich übernommen wurde, wurde nicht gesondert ausgewertet. Keine umfassende
+    Prüfung der Barrierefreiheit."
+UX-004:
+  type: workflowStudy
+  title: Ungültigen Datumsbereich korrigieren
+  summary: Verstehen, warum das Von-Datum nicht nach dem Bis-Datum liegen darf.
+  steps:
+    - key: "1"
+      title: Ungültigen Zeitraum eingeben
+      description: Das Von-Datum liegt nach dem Bis-Datum.
+      tone: normal
+    - key: "2"
+      title: Prüfung auslösen
+      description: Der Dialog bleibt mit feldnaher Meldung offen; Werte bleiben erhalten.
+      tone: normal
+    - key: "3"
+      title: Reihenfolge korrigieren
+      description: Die Datumsreihenfolge berichtigen.
+      tone: normal
+  caption: "Kategorie: Eingeben · Tags: ohne Tags"
+  source: "Kandidat · Referenzaufnahme 20.11.2026 · Interaktionen beobachtet. Beobachtungsgrenzen: Korrigiertes
+    Anwenden wurde ausgelöst, der Erfolg danach nicht gesondert belegt. Tastatur und Screenreader ungeprüft."
+UX-005:
+  type: workflowStudy
+  title: Bedingte Felder anzeigen
+  summary: Einen Termin für die Ausführung festlegen.
+  steps:
+    - key: "1"
+      title: Ausführung zu einem Termin wählen
+      description: Die Terminoption blendet Datum und Kalender ein.
+      tone: normal
+    - key: "2"
+      title: Datum eingeben
+      description: Das Datum für die geplante Ausführung ändern.
+      tone: normal
+    - key: "3"
+      title: Option wechseln
+      description: Bei sofortiger Ausführung verschwindet das Datumsfeld. Wird die Terminoption erneut gewählt,
+        bleibt das eingegebene Datum erhalten.
+      tone: normal
+  caption: "Kategorie: Eingeben · Tags: conditional, responsive"
+  source: "Kandidat · Referenzaufnahme 20.11.2026 · Interaktionen beobachtet. Beobachtungsgrenzen: Das Datum
+    blieb nur im selben, noch nicht abgesendeten Formular nachweislich erhalten; auch in der schmalen Ansicht
+    beobachtet. Validierung, erneutes Aufrufen und dauerhafte Speicherung bleiben offen. Das Formular wurde
+    nicht abgesendet."
+UX-006:
+  type: workflowStudy
+  title: Import beginnen und abbrechen
+  summary: Vor der Dateiauswahl verstehen, wie die Daten verwendet werden.
+  steps:
+    - key: "1"
+      title: Import öffnen
+      description: Den Einstieg zum Dateiimport wählen.
+      tone: normal
+    - key: "2"
+      title: Datenverwendung nachlesen
+      description: Vor der Dateiauswahl den Hinweis zur Verwendung der Daten lesen.
+      tone: normal
+    - key: "3"
+      title: Import abbrechen
+      description: Den Informationsdialog abbrechen.
+      tone: normal
+  caption: "Kategorie: Verstehen · Tags: dialog, import"
+  source: "Kandidat · Referenzaufnahme 20.11.2026 · Interaktionen beobachtet. Beobachtungsgrenzen: Rückkehrziel
+    nicht belastbar bestätigt. Keine Datei ausgewählt und kein Import bestätigt."
+UX-008:
+  type: workflowStudy
+  title: Status und Auswege erklären
+  summary: Den Verarbeitungsstatus einer Datei und mögliche nächste Schritte erkennen.
+  steps:
+    - key: "1"
+      title: Status lesen
+      description: Eine Übersicht mit Verarbeitungszuständen öffnen.
+      tone: normal
+    - key: "2"
+      title: Bedeutung einordnen
+      description: Text, Symbol und Legende zusammen lesen.
+      tone: normal
+    - key: "3"
+      title: Nächsten Schritt erkennen
+      description: Erkennen, wo sich Details öffnen lassen oder ein Rückweg angeboten wird.
+      tone: normal
+  caption: "Kategorie: Zustände · Tags: error, processing, table"
+  source: "Kandidat · Referenzaufnahme 20.11.2026 · Interaktionen beobachtet. Beobachtungsgrenzen: Keine Datei
+    übertragen und den Verlauf einer Verarbeitung nicht beobachtet. Fehlerdetails klärten die Ursache nicht.
+    Bei Nichtverfügbarkeit war ein Rückweg sichtbar; er wurde nicht genutzt."
+UX-009:
+  type: workflowStudy
+  title: Mehrere Einträge auswählen
+  summary: Zeilen markieren, auf die anschliessend eine gemeinsame Aktion angewendet werden kann.
+  steps:
+    - key: "1"
+      title: Zeilen markieren
+      description: Eine oder mehrere sichtbare Zeilen wählen.
+      tone: normal
+    - key: "2"
+      title: Auswahlumfang prüfen
+      description: Passende Folgeaktionen werden aktiv.
+      tone: normal
+    - key: "3"
+      title: Auswahl ändern
+      description: Alle Zeilen auswählen oder Markierungen entfernen.
+      tone: normal
+  caption: "Kategorie: Auswählen · Tags: batch-selection, bulk, checkbox, disabled, selection"
+  source: "Kandidat · Referenzaufnahme 20.11.2026 · Interaktionen beobachtet. Beobachtungsgrenzen: Keine
+    gemeinsame Aktion ausgeführt und keinen Wechsel zwischen Listenseiten geprüft. Das Filterverhalten
+    unterschied sich je Ansicht: Markierungen blieben teils erhalten, andernorts wurden sie beim erneuten
+    Anwenden entfernt. An der Checkbox im Tabellenkopf war visuell kein Zustand für eine teilweise Auswahl
+    erkennbar; die Semantik wurde nicht geprüft."
+UX-010:
+  type: workflowStudy
+  title: Liste sortieren
+  summary: Aufträge in einer anderen Reihenfolge betrachten.
+  steps:
+    - key: "1"
+      title: Sortierung öffnen
+      description: Die Sortierauswahl öffnen.
+      tone: normal
+    - key: "2"
+      title: Reihenfolge wählen
+      description: Einen anderen Sortiermodus wählen.
+      tone: normal
+    - key: "3"
+      title: Gewählte Sortierung erkennen
+      description: Die gewählte Sortierung bleibt im Steuerelement sichtbar.
+      tone: normal
+  caption: "Kategorie: Finden · Tags: sort, table"
+  source: "Kandidat · Referenzaufnahme 20.11.2026 · Interaktionen beobachtet. Beobachtungsgrenzen: Fachlicher
+    Reihenfolgewechsel der Demodaten nicht bewiesen. Bei einer Detailrückkehr blieb der Währungsfilter
+    erhalten, die Sortierung fiel auf den Standard zurück. Kein allgemeiner Persistenznachweis."
+UX-011:
+  type: workflowStudy
+  title: Aktionen zu einem Eintrag öffnen
+  summary: Aktionen zu einem Objekt finden.
+  steps:
+    - key: "1"
+      title: Menü öffnen
+      description: Das Menü eines Eintrags öffnen.
+      tone: normal
+    - key: "2"
+      title: Aktionen lesen
+      description: Die auf dieses Objekt bezogenen Optionen ansehen.
+      tone: normal
+    - key: "3"
+      title: Menü verlassen
+      description: Ohne Folgeaktion zurückkehren.
+      tone: normal
+  caption: "Kategorie: Handeln · Tags: overflow, table"
+  source: "Kandidat · Referenzaufnahme 20.11.2026 · Interaktionen beobachtet. Beobachtungsgrenzen: Keine
+    Änderung, Kopie, Löschung oder Kündigung ausgeführt. Bestätigung und Rücknahme nicht geprüft."
+UX-012:
+  type: workflowStudy
+  title: Hilfe im Arbeitskontext öffnen
+  summary: Karteninhalt erklären lassen.
+  steps:
+    - key: "1"
+      title: Hilfe öffnen
+      description: Hilfe direkt im Arbeitsbereich wählen.
+      tone: normal
+    - key: "2"
+      title: Erklärung lesen
+      description: Die Erläuterung im Hilfebereich lesen.
+      tone: normal
+    - key: "3"
+      title: Hilfe schliessen
+      description: Die Hilfe schliessen und zum Arbeitsbereich zurückkehren.
+      tone: normal
+  caption: "Kategorie: Verstehen · Tags: ohne Tags"
+  source: "Kandidat · Referenzaufnahme 20.11.2026 · Interaktionen beobachtet. Beobachtungsgrenzen: Auch bei 390
+    × 844 gesehen. Weiterführende Hilfe und Fokusverhalten ungeprüft."
+UX-013:
+  type: workflowStudy
+  title: Vom Diagramm zur Tabelle wechseln
+  summary: Analyse als Werte statt Grafik lesen.
+  steps:
+    - key: "1"
+      title: Diagramm ansehen
+      description: Die grafische Analyse öffnen.
+      tone: normal
+    - key: "2"
+      title: Tabelle wählen
+      description: Zur tabellarischen Darstellung wechseln.
+      tone: normal
+    - key: "3"
+      title: Werte lesen
+      description: Datums- und Zahlenwerte in Spalten lesen.
+      tone: normal
+  caption: "Kategorie: Verstehen · Tags: ohne Tags"
+  source: "Kandidat · Referenzaufnahme 20.11.2026 · Interaktionen beobachtet. Beobachtungsgrenzen: Desktop
+    beobachtet; numerische Gleichheit und vollständige Barrierefreiheit nicht nachgewiesen."
+UX-014:
+  type: workflowStudy
+  title: Weitere Informationen aufklappen
+  summary: Zunächst verkürzte Dokumentliste vollständig lesen.
+  steps:
+    - key: "1"
+      title: Kurzfassung lesen
+      description: Eine verkürzte Informationsliste ansehen.
+      tone: normal
+    - key: "2"
+      title: Weitere Einträge aufklappen
+      description: Die Aktion zum Anzeigen weiterer Einträge auslösen.
+      tone: normal
+    - key: "3"
+      title: Mehr Inhalt lesen
+      description: Zusätzliche Einträge werden sichtbar.
+      tone: normal
+  caption: "Kategorie: Verstehen · Tags: ohne Tags"
+  source: "Kandidat · Referenzaufnahme 20.11.2026 · Interaktionen beobachtet. Beobachtungsgrenzen: Bei der Liste
+    keine Aktion zum Einklappen gesehen; Dokumente nicht geöffnet. Eine nachgeprüfte Accordionvariante öffnete
+    sich schmal mit Enter und zeigte den erweiterten Zustand; keine vollständige Tastatur- oder
+    Screenreaderprüfung."
+UX-016:
+  type: workflowStudy
+  title: Navigationsebenen öffnen und verlassen
+  summary: Sich zwischen den Ebenen der Navigation orientieren.
+  steps:
+    - key: "1"
+      title: Menü öffnen
+      description: Das kompakte Hauptmenü öffnen.
+      tone: normal
+    - key: "2"
+      title: Ebene wechseln
+      description: Eine Bereichsebene öffnen.
+      tone: normal
+    - key: "3"
+      title: Zurück oder schliessen
+      description: Zur Hauptebene oder zur Ausgangsansicht zurückkehren.
+      tone: normal
+  caption: "Kategorie: Navigieren · Tags: ohne Tags"
+  source: "Kandidat · Referenzaufnahme 20.11.2026 · Interaktionen beobachtet. Beobachtungsgrenzen: Bei 390
+    Pixeln beobachtet; kein Unterziel in der schmalen Probe gewählt. Fokus und Verlauf ungeprüft."
+UX-017:
+  type: workflowStudy
+  title: Nulltreffer erklären
+  summary: Verstehen, warum die Suche keine Ergebnisse zeigt.
+  steps:
+    - key: "1"
+      title: Kriterien lesen
+      description: Die aktiven Suchkriterien ansehen.
+      tone: normal
+    - key: "2"
+      title: Nulltreffer einordnen
+      description: Eine Meldung erklärt die fehlenden Treffer.
+      tone: normal
+    - key: "3"
+      title: Kriterien zurücksetzen
+      description: Nach Rücksetzung und erneutem Anwenden erscheint die Liste wieder.
+      tone: normal
+  caption: "Kategorie: Zustände · Tags: empty, filters"
+  source: "Kandidat · Referenzaufnahme 20.11.2026 · Darstellung beobachtet. Beobachtungsgrenzen: Zunächst
+    vorhandene Leerzustände nur angesehen. Die Nachprüfung erzeugte Nulltreffer mit einer repräsentativen
+    Kategorie und stellte die Liste wieder her; keine fachliche Filterkorrektheit über alle Kriterien."
+UX-018:
+  type: workflowStudy
+  title: Nach Aufgaben navigieren
+  summary: Die passende Seite anhand der eigenen Aufgabe finden.
+  steps:
+    - key: "1"
+      title: Bereich öffnen
+      description: Die Übersichtsseite eines Bereichs aufrufen.
+      tone: normal
+    - key: "2"
+      title: Aufgabe erkennen
+      description: Beschriftete Aufgabengruppen und Kurztexte lesen.
+      tone: normal
+    - key: "3"
+      title: Ziel öffnen
+      description: Eine der angebotenen Seiten für die gewählte Aufgabe öffnen.
+      tone: normal
+  caption: "Kategorie: Navigieren · Tags: dashboard, navigation"
+  source: "Kandidat · Referenzaufnahme 20.11.2026 · Interaktionen beobachtet. Beobachtungsgrenzen: Nur sichtbare
+    Ziele und einzelne Unterziele geprüft; nicht alle Ziele wurden geprüft. Die Kachel allein ist kein
+    eigenständiger Ablauf."
+UX-019:
+  type: workflowStudy
+  title: Tabs durch kompakte Auswahl ersetzen
+  summary: Die Auswahl der Übertragsart in breiten und schmalen Ansichten erkennen.
+  steps:
+    - key: "1"
+      title: Tabs in der breiten Ansicht ansehen
+      description: Die Ansichtsarten stehen nebeneinander als Tabs.
+      tone: normal
+    - key: "2"
+      title: Auswahl in der schmalen Ansicht ansehen
+      description: Eine kompakte Auswahl ersetzt die Tabreihe.
+      tone: normal
+    - key: "3"
+      title: Gewählte Übertragsart erkennen
+      description: Die aktuelle Art bleibt beschriftet.
+      tone: normal
+  caption: "Kategorie: Navigieren · Tags: responsive, tabs"
+  source: "Kandidat · Referenzaufnahme 20.11.2026 · Darstellung beobachtet. Beobachtungsgrenzen: Nur sichtbare
+    Anordnung breit und schmal; kein Wechsel zu einer anderen Art ausgeführt. Die Vorschau ist ein
+    Darstellungsvergleich."
+UX-020:
+  type: workflowStudy
+  title: Werte in einer Tabelle bearbeiten
+  summary: Bearbeitbare Werte direkt in der Zeile einer Vorlage erkennen.
+  steps:
+    - key: "1"
+      title: Vorlage finden
+      description: Eine Vorlage in der Liste ansehen.
+      tone: normal
+    - key: "2"
+      title: Zeilenfelder erkennen
+      description: Die bearbeitbaren Werte stehen in derselben Tabellenzeile wie die Vorlage.
+      tone: normal
+    - key: "3"
+      title: Aktion zum Erstellen erkennen
+      description: Die Aktion zum Erstellen aus der Vorlage ist von den bearbeitbaren Feldern getrennt erkennbar.
+      tone: normal
+  caption: "Kategorie: Bearbeiten · Tags: inline, template"
+  source: "Kandidat · Referenzaufnahme 20.11.2026 · Darstellung beobachtet. Beobachtungsgrenzen: Nur sichtbare
+    Felder und Aktion; keine Werte geändert. Speicherung, Autosave und Validierung unbekannt."
+UX-021:
+  type: workflowStudy
+  title: Auswirkungen vor einer Aktion anzeigen
+  summary: Eine künftige Kontobelastung einschätzen.
+  steps:
+    - key: "1"
+      title: Konto und Fälligkeit ansehen
+      description: Konto und Fälligkeit ansehen.
+      tone: normal
+    - key: "2"
+      title: Summen vergleichen
+      description: Guthaben, Auftragssumme und erwarteten Saldo vergleichen.
+      tone: normal
+    - key: "3"
+      title: Links zu Details erkennen
+      description: Für die einzelnen Auftragstypen lassen sich jeweils eigene Details aufrufen.
+      tone: normal
+  caption: "Kategorie: Verstehen · Tags: forecast, summary"
+  source: "Kandidat · Referenzaufnahme 20.11.2026 · Darstellung beobachtet. Beobachtungsgrenzen: Nur sichtbare
+    Vorschau; keine Berechnung oder Detailnavigation geprüft. Werte nicht übernommen."
+UX-022:
+  type: workflowStudy
+  title: In einen eingebetteten Arbeitsbereich wechseln
+  summary: Sich in einem eingebetteten Rechnungsportal orientieren.
+  steps:
+    - key: "1"
+      title: Arbeitsbereich öffnen
+      description: Ein eingebettetes Rechnungsportal aufrufen.
+      tone: normal
+    - key: "2"
+      title: Eigene Navigation erkennen
+      description: Die Portalnavigation und ihre Ansichten erkennen.
+      tone: normal
+    - key: "3"
+      title: Navigationen unterscheiden
+      description: Übergeordnete und eingebettete Navigation auseinanderhalten.
+      tone: normal
+  caption: "Kategorie: Navigieren · Tags: context, iframe"
+  source: "Kandidat · Referenzaufnahme 20.11.2026 · Darstellung beobachtet. Beobachtungsgrenzen: Nur sichtbare
+    Einbettung; Unterziele und Rechnungsaktionen ungeprüft. Kein belegter vollständiger Wechsel- oder
+    Rückweg."
+UX-023:
+  type: workflowStudy
+  title: Bearbeitung öffnen und abbrechen
+  summary: Mögliche Vertragsänderung ansehen und verlassen.
+  steps:
+    - key: "1"
+      title: Detail öffnen
+      description: Die Details eines Eintrags öffnen.
+      tone: normal
+    - key: "2"
+      title: Bearbeitung ansehen
+      description: Die Bearbeitung mit bestehender Auswahl öffnen.
+      tone: normal
+    - key: "3"
+      title: Ohne Änderung abbrechen
+      description: Die Bearbeitung abbrechen, ohne Werte zu ändern.
+      tone: normal
+  caption: "Kategorie: Bearbeiten · Tags: ohne Tags"
+  source: "Kandidat · Referenzaufnahme 20.11.2026 · Interaktionen beobachtet. Beobachtungsgrenzen: Keine Auswahl
+    geändert. Damit ist weder das Verwerfen geänderter Werte noch das Verhalten beim Speichern belegt."
+UX-024:
+  type: workflowStudy
+  title: Alternativen vergleichen
+  summary: Angebote anhand gleicher Kriterien vergleichen.
+  steps:
+    - key: "1"
+      title: Alternativen lesen
+      description: Mehrere Angebote nebeneinander ansehen.
+      tone: normal
+    - key: "2"
+      title: Kriterien vergleichen
+      description: Gleiche Bedingungen und Kosten gegenüberstellen.
+      tone: normal
+    - key: "3"
+      title: Handlungsmöglichkeiten unterscheiden
+      description: Information und Abschluss als getrennte Wege erkennen.
+      tone: normal
+  caption: "Kategorie: Verstehen · Tags: comparison"
+  source: "Kandidat · Referenzaufnahme 20.11.2026 · Darstellung beobachtet. Beobachtungsgrenzen: Nur breite
+    Darstellung angesehen; kein Wechsel oder Abschluss. Entscheidungsqualität und fachliche Richtigkeit nicht
+    geprüft."
+UX-025:
+  type: workflowStudy
+  title: Eine Einführung durchgehen
+  summary: Einstieg in zentrale Funktionen erhalten.
+  steps:
+    - key: "1"
+      title: Einführung öffnen
+      description: Die schrittweise Einführung in die Funktionen starten.
+      tone: normal
+    - key: "2"
+      title: Schritte durchgehen
+      description: Vorwärts, zurück oder direkt zu einem Schritt wechseln.
+      tone: normal
+    - key: "3"
+      title: Einführung schliessen
+      description: Die Einführung verlassen.
+      tone: normal
+  caption: "Kategorie: Verstehen · Tags: dialog, onboarding"
+  source: "Kandidat · Referenzaufnahme 20.11.2026 · Interaktionen beobachtet. Beobachtungsgrenzen: In der
+    breiten Ansicht fünf Informationsschritte nachgeprüft, in der schmalen nur Schritt 1–2. Enter und Escape
+    in einer schmalen Ansicht ausprobiert; der Fokus war danach am Einstieg sichtbar. Keine vollständige
+    Tastatur- oder Screenreaderprüfung. Die Einführung erläutert Funktionen; sie führt nicht durch den
+    Abschluss einer Transaktion."
+UX-026:
+  type: workflowStudy
+  title: Weitere Einträge laden
+  summary: Eine lange Auftragsliste weiter durchsuchen.
+  steps:
+    - key: "1"
+      title: Erste Zeilen lesen
+      description: Die zunächst angezeigten Zeilen der Liste ansehen.
+      tone: normal
+    - key: "2"
+      title: Weitere anzeigen
+      description: Die Aktion für weitere Zeilen auslösen.
+      tone: normal
+    - key: "3"
+      title: Weitere Zeilen lesen
+      description: Weitere Zeilen erscheinen. Die Aktion zum Nachladen wird erneut angeboten.
+      tone: normal
+  caption: "Kategorie: Finden · Tags: show-more-disclosure, table"
+  source: "Kandidat · Referenzaufnahme 20.11.2026 · Interaktionen beobachtet. Beobachtungsgrenzen: Die Liste
+    wuchs von sechs auf zwölf Zeilen. Ob der Server weitere Listenseiten liefert, wie viele Einträge es
+    insgesamt gibt, wie das Listenende aussieht und wie sich die angezeigte Anzahl zurücksetzen lässt, ist
+    nicht belegt."
+UX-027:
+  type: workflowStudy
+  title: Erforderliche nächste Handlung anzeigen
+  summary: Erkennen, warum ein Auftrag noch offen ist und welcher Schritt nötig ist.
+  steps:
+    - key: "1"
+      title: Status lesen
+      description: Status und gegebenenfalls Frist am Eintrag lesen.
+      tone: normal
+    - key: "2"
+      title: Handlungsbedarf erkennen
+      description: Verstehen, welcher nächste Schritt offen ist.
+      tone: normal
+    - key: "3"
+      title: Aktion zuordnen
+      description: Die passende Möglichkeit zum Hochladen oder Öffnen von Details erkennen.
+      tone: normal
+  caption: "Kategorie: Zustände · Tags: deadline, row-action"
+  source: "Kandidat · Referenzaufnahme 20.11.2026 · Darstellung beobachtet. Beobachtungsgrenzen: Nur vorhandene
+    Zustände angesehen; keine weiteren Bearbeitungsschritte oder Freigaben ausgeführt. Nicht jede betrachtete
+    Variante zeigte eine Frist."
+UX-028:
+  type: workflowStudy
+  title: Von einer Mitteilung zur Aufgabe wechseln
+  summary: Den Link von einer neuen Mitteilung zum zugehörigen Arbeitsbereich erkennen.
+  steps:
+    - key: "1"
+      title: Neuigkeit erkennen
+      description: Eine Mitteilung mit einer Anzeige für die Anzahl ungelesener Einträge ansehen.
+      tone: normal
+    - key: "2"
+      title: Typ unterscheiden
+      description: Dokument und Nachricht unterscheiden.
+      tone: normal
+    - key: "3"
+      title: Zielbereich erkennen
+      description: Den zugehörigen Arbeitsbereich als Link erkennen.
+      tone: normal
+  caption: "Kategorie: Navigieren · Tags: ohne Tags"
+  source: "Kandidat · Referenzaufnahme 20.11.2026 · Darstellung beobachtet. Beobachtungsgrenzen:
+    Zielverknüpfungen nicht direkt betätigt. Kein Wechsel des Gelesenstatus belegt."
+UX-029:
+  type: workflowStudy
+  title: Eintrag aus einer Übersicht öffnen
+  summary: Die Details einer Versicherung ansehen.
+  steps:
+    - key: "1"
+      title: Eintrag finden
+      description: Einen Eintrag in der Übersicht wählen.
+      tone: normal
+    - key: "2"
+      title: Details öffnen
+      description: Die thematisch gegliederten Details öffnen.
+      tone: normal
+    - key: "3"
+      title: Zur Übersicht zurückkehren
+      description: Mit dem sichtbaren Rückweg zur Übersicht zurückkehren.
+      tone: normal
+  caption: "Kategorie: Navigieren · Tags: ohne Tags"
+  source: "Kandidat · Referenzaufnahme 20.11.2026 · Interaktionen beobachtet. Beobachtungsgrenzen: Die Details
+    eines repräsentativen Vertrags geöffnet; keine vollständige Fachprüfung. Bei einer gesondert geprüften
+    Rückkehr blieb der Filter erhalten, die Sortierung wurde auf den Standard zurückgesetzt. Die
+    Scrollposition wurde nicht verglichen. Browser-Zurück blieb ungeprüft; die fachliche Zuordnung der
+    Demowerte ist nicht belegt."
+UX-030:
+  type: workflowStudy
+  title: Verbrauch gegenüber einem Ziel anzeigen
+  summary: Verbrauch und Überschreitung eines Limits erkennen.
+  steps:
+    - key: "1"
+      title: Budget ansehen
+      description: Eine Budgetübersicht ansehen.
+      tone: normal
+    - key: "2"
+      title: Verbrauch vergleichen
+      description: Prozent, Balken sowie verbrauchten und verfügbaren Betrag vergleichen.
+      tone: normal
+    - key: "3"
+      title: Überschreitung erkennen
+      description: Eine vorhandene Überschreitung an Text und Darstellung erkennen.
+      tone: normal
+  caption: "Kategorie: Zustände · Tags: budget, progress, threshold"
+  source: "Kandidat · Referenzaufnahme 20.11.2026 · Darstellung beobachtet. Beobachtungsgrenzen: Nur vorhandene
+    Zustände; kein Budget verändert und kein Zustandsübergang ausgelöst."

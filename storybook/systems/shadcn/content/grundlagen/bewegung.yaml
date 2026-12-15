@@ -1,0 +1,110 @@
+motion-role-comparison:
+  type: motionRoles
+  revision: 1.0.0
+  title: Was die Bewegung vermittelt
+  alternativeText: Ein Tastendruck zeigt, dass die Eingabe angekommen ist. Erst eine bestätigte Antwort erlaubt
+    die Meldung «Gespeichert». Ein statischer Hinweis vermittelt dasselbe Ergebnis.
+  samples:
+    - label: Bedienreaktion
+      trigger: Du drückst die Taste «Speichern».
+      before: Speichern
+      after: Taste gedrückt
+      meaning: Beim Drücken gibt die Taste kurz nach. Damit bestätigst du den Tastendruck. Ob das Speichern gelingt,
+        ist noch offen.
+      reduced: Zeige den gedrückten Zustand sofort.
+    - label: Zustandswechsel
+      trigger: Du schaltest die Hinweise ein.
+      before: Hinweise aus
+      after: Hinweise an
+      meaning: Der Schalter bewegt sich in die neue Position. So lässt sich die Änderung direkt der gewählten Option
+        zuordnen.
+      reduced: Wechsle die Position direkt und behalte die Beschriftung bei.
+    - label: Bestätigung
+      trigger: Der Server bestätigt die Speicherung.
+      before: Wird gespeichert …
+      after: ✓ Gespeichert
+      meaning: Blende den Haken erst ein, wenn der Server das Speichern bestätigt hat.
+      reduced: Zeige Haken und Erfolgstext gleichzeitig.
+    - label: Verarbeitung
+      trigger: Du sendest eine Anfrage ab.
+      before: Anfrage gesendet
+      after: Wird verarbeitet …
+      meaning: Ein laufender Indikator zeigt, dass die Antwort aussteht. Zeige einen Prozentwert nur bei messbarem
+        Fortschritt.
+      reduced: Lass den Status stehen, bis sich das Ergebnis ändert.
+    - label: Orientierung
+      trigger: Du wählst einen Kontakt aus.
+      before: Kontakt ausgewählt
+      after: Kontaktdetails offen
+      meaning: Öffne die Details direkt unter dem Namen. So bleibt sichtbar, zu wem die Angaben gehören.
+      reduced: Zeige die Details sofort am selben Ort.
+    - label: Aufmerksamkeit
+      trigger: Eine neue Rückfrage trifft ein.
+      before: Posteingang
+      after: 1 neue Rückfrage
+      meaning: Hebe den neuen Eintrag einmal kurz hervor. Dauerndes Blinken stört beim Lesen.
+      reduced: Kennzeichne den Eintrag dauerhaft als «Neu».
+motionDuration:
+  type: motionDuration
+  revision: 1.0.0
+  title: Drei Zeitspannen
+  alternativeText: Auf derselben Strecke kommt das erste Element nach 150 ms an, das zweite nach 300 ms, das
+    dritte nach 600 ms. Alle bremsen vor dem Ziel ab.
+  slowFactor: 4
+  startX: 0.2
+  startY: 0
+  endX: 0
+  endY: 1
+  samples:
+    - label: Kurz
+      duration: 150
+    - label: Mittel
+      duration: 300
+    - label: Lang
+      duration: 600
+sample-foundations-travel:
+  type: extensionExample
+  packageId: dev.arve.shadcn-examples
+  packageVersion: 3.0.11
+  entryId: foundations
+  propsSchemaVersion: 1
+  props:
+    part: travel
+  alternativeTitle: Kurzer Weg, langer Weg und direkte Endlage
+  alternativeText: Ein Tastendruck zeigt das Detail und bewegt die drei Marker. Während der Bewegung lässt sich
+    die Richtung umkehren. Die letzte Spur erreicht das Ziel sofort.
+motionCurves:
+  type: motionCurves
+  revision: 1.0.0
+  title: Drei Verläufe
+  alternativeText: Alle drei Wege dauern 600 ms. Linear bleibt das Tempo konstant. Beim Abbremsen ist der Anfang
+    schneller. Der dritte Verlauf beginnt und endet langsam.
+  slowFactor: 4
+  duration: 600
+  samples:
+    - label: Gleichmässig
+      startX: 0
+      startY: 0
+      endX: 1
+      endY: 1
+    - label: Abbremsen
+      startX: 0.2
+      startY: 0
+      endX: 0
+      endY: 1
+    - label: Sanft starten und enden
+      startX: 0.4
+      startY: 0
+      endX: 0.2
+      endY: 1
+sample-foundations-contact:
+  type: extensionExample
+  packageId: dev.arve.shadcn-examples
+  packageVersion: 3.0.11
+  entryId: foundations
+  propsSchemaVersion: 1
+  props:
+    part: contact
+  alternativeTitle: Kurze und lange Kontaktdetails
+  alternativeText: Ein Auslöser zeigt die kurzen und langen Kontaktdaten für Alex Beispiel gleichzeitig. Der
+    Fokus bleibt auf der Taste. Bei reduzierter Bewegung erscheinen die Angaben sofort.

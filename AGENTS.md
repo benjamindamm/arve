@@ -2,6 +2,12 @@
 
 Bearbeite den konkreten Nutzerauftrag. Plane, implementiere und veröffentliche nicht gleichzeitig ohne entsprechenden Auftrag. Aktuelle Nutzeranweisungen gehen diesen Hinweisen vor.
 
+## Zwei Betriebsarten
+
+Für das dateibasierte Arve unter `storybook/` gelten [Storybook](storybook/README.md), [Studio](storybook/studio/README.md) und der [Quellvertrag](storybook/studio/format.md). Die Systemquellen liegen in Markdown und YAML. Produktanleitungen liegen unter [docs/arve-handbuch](docs/arve-handbuch/). Für diese Arbeiten sind weder Payload noch seine Start- und Seed-Skripte erforderlich. Private Arbeitsstände und Nachweise gehören ausserhalb des öffentlichen Builds.
+
+Die folgenden Regeln zu CMS, Datenbank, Seeds und MCP betreffen die [bestehende Payload-Anwendung](docs/payload-einstieg.md). Die Trennung von Systemdaten und Produktcode, der Schutz von Entwürfen und der Ausschluss von Kundendaten aus Git gelten für beide Betriebsarten.
+
 ## Gezielt einsteigen
 
 | Aufgabe | Zuerst lesen |

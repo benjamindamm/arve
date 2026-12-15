@@ -148,7 +148,7 @@ export function ReviewExample() {
           <p>
             <strong>{decision}</strong> ·{' '}
             {decision === 'Persönlich geprüft'
-              ? 'Die Freigabe im CMS steht noch aus.'
+              ? 'Die fachliche Freigabe steht noch aus.'
               : decision === 'Erneut prüfen'
                 ? 'Öffne beide Fragen noch einmal.'
                 : 'Gib die Notiz selbst im Gespräch weiter.'}

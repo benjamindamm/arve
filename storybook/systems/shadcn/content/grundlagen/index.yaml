@@ -1,0 +1,116 @@
+card-palette:
+  type: presentationCard
+  title: Farbe
+  summary: Rolle und Farbwert finden. Den Kontrast zum tatsächlichen Hintergrund messen.
+  preview: palette
+  pageSlug: shadcn-farben
+card-typography:
+  type: presentationCard
+  title: Typografie
+  summary: Schrift und Grösse nach Aufgabe wählen. Titel, Lesetext und Zahlen setzen.
+  preview: typography
+  pageSlug: shadcn-typografie
+card-spacing:
+  type: presentationCard
+  title: Abstände
+  summary: Felder gruppieren. Feste Lücken vom freien Rand unterscheiden.
+  preview: spacing
+  pageSlug: shadcn-abstaende
+card-shape:
+  type: presentationCard
+  title: Form und Ebenen
+  summary: Mit Form und Kontur gliedern. Den Rückweg aus einer Ebene festlegen.
+  preview: shape
+  pageSlug: shadcn-form-und-ebenen
+card-icons:
+  type: presentationCard
+  title: Icons
+  summary: Zeichengrösse, Strich und sichtbare Beschriftung auf das Tippziel abstimmen.
+  preview: icons
+  pageSlug: shadcn-icons
+card-motion:
+  type: presentationCard
+  title: Bewegung
+  summary: Dauer und Weg nach Bedeutung und Häufigkeit wählen. Ruhe bei reduzierter Bewegung prüfen.
+  preview: motion
+  pageSlug: shadcn-bewegung
+card-themes:
+  type: presentationCard
+  title: Themes und Zustände
+  summary: Text, Fokus und Auswahl in beiden Themes und bei Systemfarben erkennen.
+  preview: themes
+  pageSlug: shadcn-themes-und-zustaende
+card-interaction:
+  type: presentationCard
+  title: Interaktion
+  summary: Bedienbarkeit, Auswahl und Tastaturfokus auseinanderhalten.
+  preview: interaction
+  pageSlug: shadcn-interaktion
+study-colors:
+  type: study
+  kind: colors
+  title: Farbe
+  explanation: Auf hellem Grund erreichen Lesetext, Aktion und Zusatzinfo 19,80 zu 1, 17,18 zu 1 und 4,74 zu 1.
+    Auf dunklem Grund sind es 18,97 zu 1, 14,23 zu 1 und 7,85 zu 1. Die Zusatzinfo hat in beiden Ansichten die
+    kleinste Reserve.
+  source: Farbpaare aus dem lokalen Theme-Export für Hell und Dunkel.
+study-typography:
+  type: study
+  kind: typography
+  title: Typografie
+  explanation: Der grösste Text nennt die Aufgabe «Angaben prüfen und Änderungen bestätigen». Darunter folgen
+    Abschnittstitel, Erklärung und ein kurzer Hinweis an der Adresse. Mehr Wort- und Zeilenabstand lässt den
+    Absatz höher werden. In der Rechnung stehen Grundbetrag 1’240.00, Zusatz 28.50 und Total 1’268.50
+    rechtsbündig untereinander.
+study-spacing:
+  type: study
+  kind: spacing
+  title: Abstände
+  explanation: Im ersten Formular steht «So erscheint dein Name im Profil» direkt beim Namen. Bis zur
+    E-Mail-Adresse ist mehr Luft. Im zweiten Formular steht der Hinweis genau zwischen beiden Angaben. Die
+    gestrichelte Linie um die Lupe macht sichtbar, wo ein Tipp die Suche noch erreicht.
+study-shape:
+  type: study
+  kind: shape
+  title: Form und Ebenen
+  explanation: Titel und Abstand gruppieren Name und E-Mail. Eine Kontur schliesst die Gruppe ein, ein Schatten
+    hebt das vorübergehende Aktionsmenü davon ab. Die Checkbox hat 4 px Radius, der kleine Button 6 px,
+    Eingabefeld und Standardbutton je 10 px. Der Schalter hat Pillenform.
+  source: Radien der Komponenten aus dem Export.
+study-icons:
+  type: study
+  kind: icons
+  title: Icons
+  explanation: Neben «Suchen» ist die Lupe dekorativ. Steht sie allein, braucht sie den zugänglichen Namen
+    «Suchen». Beim ungewohnten Sternzeichen bleibt die Handlung ohne sichtbaren Text unklar.
+study-motion:
+  type: study
+  kind: motion
+  title: Bewegung
+  explanation: A steht zuerst links, passiert die Mitte und endet rechts. Die einmalige Bewegung dauert hier 600
+    ms, damit du den Weg verfolgen kannst. Bei reduzierter Bewegung siehst du sofort die rechte Endposition.
+study-themes:
+  type: study
+  kind: themes
+  title: Themes und Zustände
+  explanation: In Hell und Dunkel markiert ein Haken die gewählte E-Mail. Der Fokus liegt auf der Adresse
+    «alex.example.com». Der Hinweis «Ersetze den ersten Punkt durch @» erklärt, warum «Speichern» noch
+    gesperrt ist.
+study-overview:
+  type: study
+  kind: overview
+  title: Interaktion · Profil ändern
+  explanation: Unter «Dein Profil» folgen Name und E-Mail-Adresse mit je einem eigenen Hinweis. Mehr Abstand
+    trennt die zwei Feldgruppen. Die gefüllte Aktion «Änderungen speichern» schliesst den Ablauf ab. Der Pfeil
+    steht neben der Beschriftung.
+overview-example:
+  type: extensionExample
+  packageId: dev.arve.shadcn-examples
+  packageVersion: 3.0.11
+  entryId: foundations
+  propsSchemaVersion: 1
+  props:
+    part: finish
+  alternativeTitle: Bericht in zwei Themes speichern
+  alternativeText: Die Hauptaktion und der Fokus wechseln die Farben, die Handlung bleibt gleich. Nach dem
+    Speichern bleibt der Text mit einem Häkchen ohne Bewegung stehen. Die Probe speichert lokal.

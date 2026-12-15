@@ -1,0 +1,55 @@
+html {
+  scrollbar-width: thin;
+  scroll-padding: 28px;
+  background: #fff;
+  color: #202b29;
+}
+body {
+  margin: 0;
+  font:
+    15px/1.6 system-ui,
+    sans-serif;
+}
+#root {
+  padding: clamp(20px, 5.3vw, 60px);
+  max-width: 900px;
+  margin: 0 auto;
+}
+.handbook [data-changed] {
+  position: relative;
+  isolation: isolate;
+}
+.handbook [data-changed]::before {
+  position: absolute;
+  inset: -12px -14px;
+  content: '';
+  background: #ecf7f1;
+  border-radius: 8px;
+  border-inline-start: 3px solid #488864;
+  z-index: -1;
+}
+.handbook [data-changed='before']::before {
+  background: #fdf1ee;
+  border-color: #c37562;
+}
+.handbook [data-changed] > h2:first-of-type {
+  margin-top: 1.65em;
+}
+.handbook img.picture-error {
+  background: #fff1ed;
+}
+@media (max-width: 650px) {
+  #root {
+    padding: 24px clamp(20px, 5.5vw, 34px) 60px;
+  }
+  .handbook {
+    font-size: 15px;
+    line-height: 1.6;
+  }
+  .handbook > h1 {
+    font-size: 29px;
+  }
+  .handbook h2 {
+    font-size: 21px;
+  }
+}

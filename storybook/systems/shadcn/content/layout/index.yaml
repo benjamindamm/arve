@@ -1,0 +1,30 @@
+layout-trefferliste:
+  type: layoutSpecimen
+  title: Was rückt bei wenig Platz nach unten?
+  description: Für die Terminwahl zählt das Datum. Es bleibt beim Treffer. Der Treffpunkt ist erst nach der
+    Auswahl wichtig und rückt bei wenig Platz von rechts unter die Liste.
+  arrangement: main-sidebar
+  containerMaxRem: 42
+  gapRem: 1.5
+  showNarrow: true
+  regions:
+    - role: header
+      label: 1 · Filter
+      content: Begehungen im Mai
+    - role: main
+      label: 2 · Treffer
+      content: |-
+        12. Mai · Garten · ausgewählt
+        19. Mai · Innenhof
+        26. Mai · Spielplatz
+    - role: aside
+      label: 3 · Ort
+      content: |-
+        Garten, 12. Mai
+        Am Nordtor
+  behavior: Rechne mit der Breite im Inhaltsbereich. Bei 46 rem bleiben nach einer 6 rem breiten zusätzlichen
+    Leiste nur 40 rem. Die beiden Bereiche brauchen zusammen 42 rem. Das Fenster kann gleich gross bleiben und
+    die Anordnung wechselt trotzdem. Prüfe mit langen Namen und vergrösserter Schrift, ob jedes Datum
+    eindeutig zum Termin gehört.
+  source: Die Masse zeigen den Umbruch aus «Hauptinhalt mit Zusatzbereich». Bei 42 rem erhält die Liste doppelt
+    so viel Platz wie der Hinweis.

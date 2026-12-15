@@ -1,0 +1,46 @@
+legend-order:
+  type: workflowStudy
+  title: Bleibt die Reihe nach dem Filtern erkennbar?
+  summary: Anfragen je Kanal. Nach dem Ausblenden der Post ist die Reihenfolge umgekehrt. Die Balken behalten
+    den Massstab des vollständigen Bestands.
+  steps:
+    - key: row-0
+      title: ● Portal
+      description: "24"
+      next: "#21618C"
+      tone: normal
+    - key: row-1
+      title: ■ Post
+      description: "8"
+      next: "#525252"
+      tone: attention
+    - key: row-2
+      title: ▲ Telefon
+      description: "16"
+      next: "#633974"
+      tone: normal
+  caption: Telefon bleibt violett und trägt das Dreieck. Prüfe in Graustufen, ob Dreieck und Kreis auch nach dem
+    Wechsel von Reihenfolge und Anzahl eindeutig zuzuordnen sind.
+  source: Lokale Studie · Beispieldaten
+sample-dataviz-light:
+  type: extensionExample
+  packageId: dev.arve.shadcn-examples
+  packageVersion: 3.0.11
+  entryId: dataviz
+  propsSchemaVersion: 1
+  props:
+    part: light
+  alternativeTitle: Welche Stufe steht für die höchste Belegung?
+  alternativeText: Auf Weiss sind 20 Plätze mit Blau 90 am dunkelsten. Auf dem dunklen Prüfhintergrund sind 20
+    Plätze mit Blau 20 am hellsten. Höhe, Kontur und Zahlen zeigen die Reihenfolge ebenfalls.
+sample-dataviz-conflict:
+  type: extensionExample
+  packageId: dev.arve.shadcn-examples
+  packageVersion: 3.0.11
+  entryId: dataviz
+  propsSchemaVersion: 1
+  props:
+    part: conflict
+  alternativeTitle: Wie markiere ich die Auswahl, wenn Blau schon einen Kanal bezeichnet?
+  alternativeText: Die Balken sind in beiden Ansichten gleich. Portal bleibt blau. Nur in der zweiten Grafik
+    umrahmt eine dunkle Linie die 24 Anfragen des ausgewählten Kanals.

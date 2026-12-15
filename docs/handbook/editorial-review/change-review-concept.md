@@ -24,8 +24,8 @@ Illustrative Zeilen, keine aktuellen Messwerte.
 | System und Seite | Veröffentlichung | Arbeitsstand | Auswirkung | Prüfung |
 |---|---|---|---|---|
 | shadcn · Accordion | Version A | Entwurf B | Illustration durch Live-Beispiel ersetzt | Offen |
-| Treno · Grundlagen | Version C | Entwurf D | Karte hinzugefügt | Geprüft |
-| Treno · Neue Seite | Noch nie veröffentlicht | Entwurf E | Erstfassung | Offen |
+| Beispielsystem · Grundlagen | Version C | Entwurf D | Karte hinzugefügt | Geprüft |
+| Beispielsystem · Neue Seite | Noch nie veröffentlicht | Entwurf E | Erstfassung | Offen |
 | shadcn · Ladezustände | Version F | Unverändert | Beispiel lädt nicht | Klären |
 
 Eine Zeile pro Seite. Änderungen an gemeinsamen Paketen oder Darstellungen lassen sich nach Ursache gruppieren. Jede betroffene Seite bleibt einzeln erreichbar. Bei verschobenen Elternseiten zeigt die Liste auch indirekt geänderte Pfade oder Karten. Unbekannte Auswirkungen werden als ungeprüft ausgewiesen. Eine neu gespeicherte identische Fassung allein zählt nicht als inhaltliche Änderung. Eine zurückgezogene Veröffentlichung bleibt von einer Erstfassung unterscheidbar, soweit der Verlauf das belegt.
@@ -112,7 +112,7 @@ Offen zur Entscheidung bleibt, ob eine ungeklärte Abweichung eine spätere Frei
 
 ## Stand der Umsetzung
 
-Die [Admin-Arbeitsliste](../../../src/app/(docs)/redaktion/aenderungen/page.tsx) und der [Vergleich](../../../src/docs/review/comparison.tsx) sind durch die Redaktionssitzung und die Rechte im jeweiligen System geschützt. Die Veröffentlichung und die Entwurfsvorschau behalten ihre eigenen URLs. Der Vergleich lädt beide Ansichten mit dem aktuellen Arve-Stand. Auf der veröffentlichten Seite unterdrückt er die zusätzlichen Entwurfseinträge. Die Vorschau blendet die umgebende Navigation aus. Die angegebene Breite bezieht sich auf das Vorschaufenster.
+Die [Admin-Arbeitsliste](../../../src/app/%28docs%29/redaktion/aenderungen/page.tsx) und der [Vergleich](../../../src/docs/review/comparison.tsx) sind durch die Redaktionssitzung und die Rechte im jeweiligen System geschützt. Die Veröffentlichung und die Entwurfsvorschau behalten ihre eigenen URLs. Der Vergleich lädt beide Ansichten mit dem aktuellen Arve-Stand. Auf der veröffentlichten Seite unterdrückt er die zusätzlichen Entwurfseinträge. Die Vorschau blendet die umgebende Navigation aus. Die angegebene Breite bezieht sich auf das Vorschaufenster.
 
 Der [Feldvergleich](../../../src/docs/review/model.ts) verwendet Block- und Zeilenkennungen. Bei einem Ersatz mit neuer Kennung erscheinen Entfernung und Ergänzung getrennt. Formatierter Text bleibt auf Blockebene zusammen. Das normale Lesen aller unveränderten Inhalte erfolgt in der Vorschau. Eine zusätzliche Rohansicht aller unveränderten Felder und die Wahl zweier beliebiger historischer Versionen gehören zu möglichen späteren Erweiterungen. «Ohne Veröffentlichung» trifft keine Aussage über ältere, zurückgezogene Freigaben.
 
@@ -129,7 +129,7 @@ Die Markierung unter «Meine Notizen» gilt nur für das eigene Konto. Sie wird 
 
 ### Kontrolle im lokalen CMS am 13. Dezember 2026
 
-BrowserNeo zeigte den Einstieg im Admin und drei veröffentlichte Seiten mit Änderungen sowie vier Entwürfe ohne Veröffentlichung unter insgesamt 166 Seiten. Auf der Treno-Grundlagenübersicht zeigte die linke Vorschau vier Karten, die rechte acht. Die vier Ergänzungen wurden nur rechts markiert. Der Sprung aus dem Feldvergleich führte zur Icons-Karte. Beim shadcn-Entwurf «Icons» meldeten alle fünf Paketbeispiele nach dem Scrollen «Bereit». Die URLs waren sichtbar. 70 Seiten mit nicht verfügbaren Paketen blieben als eigene Prüffälle sichtbar. Keine Prüfentscheidung oder Inhaltsänderung wurde im laufenden CMS gespeichert.
+BrowserNeo zeigte den Einstieg im Admin und drei veröffentlichte Seiten mit Änderungen sowie vier Entwürfe ohne Veröffentlichung unter insgesamt 166 Seiten. Auf der Grundlagenübersicht des zweiten Systems zeigte die linke Vorschau vier Karten, die rechte acht. Die vier Ergänzungen wurden nur rechts markiert. Der Sprung aus dem Feldvergleich führte zur Icons-Karte. Beim shadcn-Entwurf «Icons» meldeten alle fünf Paketbeispiele nach dem Scrollen «Bereit». Die URLs waren sichtbar. 70 Seiten mit nicht verfügbaren Paketen blieben als eigene Prüffälle sichtbar. Keine Prüfentscheidung oder Inhaltsänderung wurde im laufenden CMS gespeichert.
 
 Der lokale Container verwendet das Image `arve:editorial-review-2`. Die laufende Compose-Konfiguration, die Datenbank und die Paketverzeichnisse blieben erhalten. Der lokale Docker-Builder unterstützt `COPY --chmod` nicht. Für das lokale Image wurde das Entrypoint-Skript mit denselben Ausführungsrechten vorbereitet. Bei einer Neuerstellung mit Compose das Image über `ARVE_IMAGE` auswählen oder den aktuellen Arbeitsstand neu bauen. Ein Neustart des vorhandenen Containers behält das Image.
 
@@ -144,6 +144,6 @@ Die persönliche Markierung blieb bisher leicht mit der CMS-Freigabe zu verwechs
 - **Nur freigeben** speichert den geprüften Entwurf. Die öffentliche Fassung bleibt unberührt.
 - **Änderungen anfordern** setzt den Entwurf auf «Zu klären». Die verpflichtende Rückmeldung ersetzt den bisherigen redaktionellen Hinweis und kann später öffentlich erscheinen. Die private Notiz bleibt getrennt.
 
-Der [Endpunkt](../../../src/app/(docs)/redaktion/aenderungen/[id]/entscheidung/route.ts) verlangt ein bestätigtes menschliches Konto mit Herausgeberrechten im System oder Administrationsrechten und eine JSON-Anfrage derselben Website. Er liest nach der Dokumentsperre den aktuellen Vergleich erneut. Die Fassung muss zum übergebenen Vergleichsschlüssel passen. Der Browser übermittelt Entscheidung und gegebenenfalls Hinweis. Der Seiteninhalt kommt aus der Datenbank. Payload prüft Zugriffsrechte, Inhaltshash und Freigabe und protokolliert die Änderungen. Ein Fehler bei der Veröffentlichung rollt auch die direkt vorher erteilte Freigabe zurück.
+Der [Endpunkt](../../../src/app/%28docs%29/redaktion/aenderungen/[id]/entscheidung/route.ts) verlangt ein bestätigtes menschliches Konto mit Herausgeberrechten im System oder Administrationsrechten und eine JSON-Anfrage derselben Website. Er liest nach der Dokumentsperre den aktuellen Vergleich erneut. Die Fassung muss zum übergebenen Vergleichsschlüssel passen. Der Browser übermittelt Entscheidung und gegebenenfalls Hinweis. Der Seiteninhalt kommt aus der Datenbank. Payload prüft Zugriffsrechte, Inhaltshash und Freigabe und protokolliert die Änderungen. Ein Fehler bei der Veröffentlichung rollt auch die direkt vorher erteilte Freigabe zurück.
 
 In einer getrennten PostgreSQL-Instanz wurden Freigabe mit späterer Veröffentlichung, direkte Veröffentlichung, Erstveröffentlichung, Rückmeldung, Ablehnung eines veralteten Standes und Rollback bei unzulässiger Abschnittsstruktur geprüft. Die laufende Redaktion ist von diesen Testfällen getrennt.

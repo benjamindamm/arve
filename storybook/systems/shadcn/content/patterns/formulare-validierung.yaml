@@ -1,0 +1,35 @@
+result-history:
+  type: workflowStudy
+  title: Darf ich erneut senden?
+  summary: Während der Übermittlung bleibt die Eingabe sichtbar. Verhindere einen zweiten Versand. Entscheidend
+    ist danach die Antwort auf diese Anfrage.
+  steps:
+    - key: row-0
+      title: Bestätigt
+      description: «Anfrage 42 ist eingegangen.»
+      next: Nenne Eingang und nächsten Schritt. Erst jetzt darf das Formular einer Bestätigung weichen.
+      tone: success
+    - key: row-1
+      title: Abgelehnt
+      description: «Der Termin ist belegt. Wähle einen anderen.»
+      next: Behalte die übrigen Angaben. Nach der Korrektur ist ein neuer Versuch möglich.
+      tone: attention
+    - key: row-2
+      title: Ausgang unbekannt
+      description: «Wir wissen noch nicht, ob die Anfrage ankam.»
+      next: Bewahre die Eingabe. Kläre zuerst den Stand. Erneutes Senden könnte einen zweiten Auftrag auslösen.
+      tone: attention
+  caption: Eine gültige Eingabe bestätigt weder den Eingang noch die Ausführung.
+  source: Lokale Studie · Beispieldaten
+sample-patterns-inquiry:
+  type: extensionExample
+  packageId: dev.arve.shadcn-examples
+  packageVersion: 3.0.11
+  entryId: patterns
+  propsSchemaVersion: 1
+  props:
+    part: inquiry
+  alternativeTitle: Eine Kontaktanfrage korrigieren
+  alternativeText: Ohne Name und E-Mail-Adresse führen zwei Links zu den fehlerhaften Feldern. Fehlt nur eine
+    Angabe, erhält sie den Fokus. Die freiwillige Nachricht bleibt stehen. Eine gültige Anfrage erhält die
+    Nummer 42.

@@ -1,0 +1,101 @@
+formen:
+  type: externalEmbed
+  title: Buttonformen und verbundene Optionen
+  height: 370
+  alternativeText: Dieselbe Schaltfläche «Speichern» mit 6 und 10 px Rundung. In der verbundenen Gruppe ist
+    «Liste» als aktive Ansicht gefüllt.
+  asset: formen/formen.html
+sample-foundations-rings:
+  type: extensionExample
+  packageId: dev.arve.shadcn-examples
+  packageVersion: 3.0.11
+  entryId: foundations
+  propsSchemaVersion: 1
+  props:
+    part: rings
+  alternativeTitle: Zwei Eckenradien, Pille und Kreis
+  alternativeText: Vier Exporttasten und eine verbundene Gruppe. Auf den Exporttasten folgt die 2 px breite
+    Aussenkontur mit 2 px Abstand dem Umriss. Pille und Kreis sind lokale Formvergleiche.
+flaechen:
+  type: externalEmbed
+  title: Dieselben Kontaktangaben offen und in einer Card
+  height: 380
+  alternativeText: Eine offene Gruppe und eine Card zeigen dieselbe Überschrift und dasselbe E-Mail-Feld. Der
+    Abstand in der Card trennt Feld- und Kartenkante.
+  asset: formen/flaechen.html
+grenzen:
+  type: externalEmbed
+  title: Kontur, Schatten und Kombination in Hell und Dunkel
+  height: 310
+  alternativeText: Auf hellem und dunklem Untergrund steht jeweils dieselbe Fläche mit Kontur, mit Schatten und
+    mit beiden Signalen nebeneinander.
+  asset: formen/grenzen.html
+layer-comparison:
+  type: workflowStudy
+  title: Am Auslöser, am Rand oder in der Mitte
+  summary: Woran bleibt die neue Fläche verankert?
+  steps:
+    - key: popover
+      title: Popover
+      description: Freigabe
+      next: |-
+        Nur dein Team
+        Sichtbarkeit der Datei
+      tone: normal
+    - key: sheet
+      title: Modales Sheet
+      description: Projektfilter
+      next: |-
+        Status · Aktiv
+        Team · Alle
+      tone: normal
+    - key: dialog
+      title: Modaler Dialog
+      description: |-
+        Projekt archivieren?
+        Es verschwindet aus der aktiven Liste.
+      next: |-
+        Abbrechen
+        Archivieren
+      tone: normal
+  caption: Beim Popover bleibt die Seite bedienbar. Die Abdunklung zeigt, wo Eingaben im Hintergrund gesperrt sind.
+  source: Schema · Lage der Flächen
+layer-sequence:
+  type: workflowStudy
+  title: Der Weg zur Formatliste
+  summary: Welche Ebene nimmt die nächste Eingabe an?
+  steps:
+    - key: menu
+      title: Menü
+      description: Aktionen
+      next: Projekt exportieren
+      tone: normal
+    - key: field
+      title: Dialog
+      description: Projekt exportieren
+      next: |-
+        Format
+        PDF
+      tone: normal
+    - key: options
+      title: Offene Liste
+      description: Projekt exportieren
+      next: |-
+        Format
+        PDF
+        CSV
+      tone: normal
+  caption: Der Rahmen folgt dem Fokus vom Feld in die Liste. Beim Schliessen führt der Weg über das Feld zurück
+    zu «Aktionen».
+  source: Schematische Darstellung · Position und Fokus
+sample-foundations-export:
+  type: extensionExample
+  packageId: dev.arve.shadcn-examples
+  packageVersion: 3.0.11
+  entryId: foundations
+  propsSchemaVersion: 1
+  props:
+    part: export
+  alternativeTitle: Vom Menü zum Format und zurück
+  alternativeText: Aktionen öffnet das Menü. Projekt exportieren öffnet einen Dialog mit dem Feld Format. Escape
+    schliesst zuerst die offene Auswahlliste, danach den Dialog. Der Fokus kehrt zu Aktionen zurück.

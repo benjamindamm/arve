@@ -1,0 +1,123 @@
+space-grouping:
+  type: spacingRelations
+  revision: 1.0.0
+  title: Welche Angaben gehören zusammen?
+  description: Vergleiche dieselben vier Angaben. Wo erkennst du schneller, dass mit «Kontakt» ein neuer
+    Abschnitt beginnt? Achte auf den Abstand nach der Hilfe zur Referenz.
+  referencePx: 16
+  modes:
+    - label: Nach Zugehörigkeit abgestuft
+      paddingRem: 1.5
+      relatedRem: 0.5
+      itemRem: 1
+      topicRem: 2
+    - label: Gleichmässige Abstände
+      paddingRem: 1.5
+      relatedRem: 1
+      itemRem: 1
+      topicRem: 1
+  items:
+    - topic: Persönliche Angaben
+      label: Name
+      value: Alex Beispiel
+      help: So erscheint dein Name im Profil.
+    - label: Referenz
+      value: AB-2026-124
+      help: Diese Angabe hilft bei der Zuordnung.
+    - topic: Kontakt
+      label: E-Mail-Adresse
+      value: a@example.org
+      help: Für Nachrichten zu deinem Konto.
+    - label: Kontaktweg
+      value: E-Mail
+      help: Du kannst diese Angabe später ändern.
+form-width-comparison:
+  type: spacingRelations
+  revision: 1.1.0
+  title: Wohin mit der zusätzlichen Breite?
+  description: Beide Formulare enthalten dieselben Angaben. Die Hilfe kann umbrechen. Miss die nächste Lücke ab
+    ihrer letzten Zeile. Ist die Eingabe breit genug, bleibt der zusätzliche Raum seitlich frei.
+  referencePx: 16
+  modes:
+    - label: Nach Zugehörigkeit abgestuft
+      paddingRem: 1.5
+      relatedRem: 0.5
+      itemRem: 1
+      topicRem: 2
+  items:
+    - topic: Persönliche Angaben
+      label: Name
+      value: Alex Beispiel
+      help: So erscheint dein Name im Profil und in der Liste deines Teams.
+    - label: Referenz
+      value: AB-2026-124
+      help: Diese Angabe hilft bei der Zuordnung.
+    - topic: Kontakt
+      label: E-Mail-Adresse
+      value: a@example.org
+      help: Für Nachrichten zu deinem Konto.
+space-inset:
+  type: spacingInset
+  revision: 1.0.0
+  title: Wie viel Platz braucht der Inhalt am Rand?
+  description: Der Innenabstand beginnt an der Kante der Fläche. In den drei Proben ändert er sich von 8 über 24
+    auf 48 px. Zwischen den beiden Flächen bleiben 32 px. Der äussere Seitenrand wird getrennt festgelegt.
+  referencePx: 16
+  outerRem: 2
+  modes:
+    - label: 8 px
+      paddingRem: 0.5
+    - label: 24 px
+      paddingRem: 1.5
+    - label: 48 px
+      paddingRem: 3
+  items:
+    - label: Kontakt
+      value: Über diese Adresse erreichen wir dich bei Rückfragen.
+    - label: Hinweise
+      value: Wir warnen dich per E-Mail.
+space-scale:
+  type: spacingScale
+  title: Welche Stufe passt?
+  description: Die Skala zeigt eine Auswahl in Schritten von 0,25 rem. Die Pixelwerte beziehen sich auf 16 px pro rem.
+  steps:
+    - name: 0 px
+      valueRem: 0
+      usage: Bündige Flächen
+    - name: 4 px
+      valueRem: 0.25
+      usage: Feine optische Korrektur
+    - name: 8 px
+      valueRem: 0.5
+      usage: Beschriftung, Wert und Hilfe
+    - name: 12 px
+      valueRem: 0.75
+      usage: Angaben in der kompakten Ansicht
+    - name: 16 px
+      valueRem: 1
+      usage: Angaben im selben Thema
+    - name: 24 px
+      valueRem: 1.5
+      usage: Innenraum oder kompakter Themenwechsel
+    - name: 32 px
+      valueRem: 2
+      usage: Neues Thema
+    - name: 48 px
+      valueRem: 3
+      usage: Grosszügiger Innenraum
+    - name: 64 px
+      valueRem: 4
+      usage: Grosse Abschnitte mit eigenem Einstieg
+space-targets:
+  type: extensionExample
+  packageId: dev.arve.shadcn-targets
+  packageVersion: 1.0.0
+  entryId: targets
+  propsSchemaVersion: 1
+  props:
+    size: 44
+    gapRem: 0.5
+    iconRem: 1.25
+  alternativeTitle: Zeichen und Bedienfläche
+  alternativeText: Minus und Plus ändern die Anzahl. Jedes Zeichen misst 1,25 rem und sitzt in einer 44 × 44 px
+    grossen Taste. Dazwischen liegen 0,5 rem.

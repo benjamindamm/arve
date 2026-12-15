@@ -1,0 +1,19 @@
+import { Meta } from '@storybook/addon-docs/blocks'
+
+<Meta title="Arve/Start" />
+
+# Design-Systeme
+
+Wähle ein Handbuch oder öffne in der Seitenleiste direkt ein Kapitel. Jede Bibliothek hat eigene Regeln und interaktive Beispiele.
+
+<ul>
+  {__HANDBOOKS__.map(book => <li key={book.href}><a href={book.href} target="_top">{book.title} Handbuch öffnen</a></li>)}
+</ul>
+
+## Im Handbuch
+
+- **Grundlagen** zeigen, wie Farben, Schrift, Abstände und Bewegung zusammenspielen.
+- **Layouts und Patterns** helfen dir, eine Seite zu gliedern oder einen Ablauf zu gestalten.
+- **Komponenten** erklären, wann ein Element passt und wie es sich bedienen lässt.
+
+Über die Suche gelangst du direkt zu einer Komponente. Probiere zum Beispiel „Button“.

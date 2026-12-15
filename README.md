@@ -2,119 +2,66 @@
 
 # Arve
 
-**UX für Teams und Agenten.**
+**Das Design-System-Handbuch für Design, Entwicklung und KI-Agenten.**
 
-Arve ist ein gemeinsames UX-Handbuch für Design und Entwicklung. Teams dokumentieren Gestaltung und Bedienregeln im Browser. KI-Agenten finden dieselben veröffentlichten Vorgaben über MCP und können sie bei ihrer Arbeit verwenden.
+Arve verbindet Gestaltungsregeln, echte Komponentenbeispiele und die redaktionelle Freigabe. Fachtexte liegen als Markdown im Projekt. Designerinnen und Designer können Änderungen im Browser vergleichen, kombinieren und freigeben. Entwickler und Agenten bearbeiten dieselben Quellen mit ihren eigenen Werkzeugen.
 
-Eine Instanz verwaltet mehrere Design-Systeme mit eigenen Seitenbäumen, Inhalten und Komponenten. Das vollständige **shadcn-Handbuch mit 69 Komponenten** ist als Referenz enthalten und lässt sich als Ausgangspunkt für ein eigenes System kopieren.
+[Handbuch](docs/arve-handbuch/index.md) · [Studio ausprobieren](#studio-ausprobieren) · [Betrieb](storybook/studio/README.md) · [Changelog](CHANGELOG.md) · [Releases](https://github.com/benjamindamm/arve/releases)
 
-[Live-Referenz](https://benjamindamm.github.io/arve/) · [Arve-Handbuch](https://benjamindamm.github.io/arve/handbuch/) · [Changelog](CHANGELOG.md) · [Releases](https://github.com/benjamindamm/arve/releases)
+## Was zusammengehört
 
-## Was Arve bietet
+| Aufgabe | Einstieg |
+| --- | --- |
+| Regeln finden und Beispiele ausprobieren | Das [Arve-Portal](docs/arve-storybook-portal.md) bietet Navigation, Abschnittssuche und den direkten Wechsel zu Storybook. |
+| Komponenten und Eigenschaften untersuchen | [Storybook](storybook/README.md) stellt Docs, Stories und die nativen Werkzeuge bereit. Composition verbindet mehrere eigenständige Bibliotheken. |
+| Einen Vorschlag prüfen | [Arve Studio](docs/arve-handbuch/studio.md) zeigt Original, Entwurf und Ergebnis. Text, Bilder und Beispiele lassen sich getrennt beurteilen. |
+| Dokumentation erstellen | [Seitentypen und Autoren-Skills](.agents/skills/README.md) geben Struktur und fachliche Fragen vor. [Markdown und YAML](storybook/studio/format.md) bleiben direkt lesbar. |
 
-- **Ein Handbuch für das Team:** Grundlagen, Layouts, UX-Patterns und Komponenten mit anschaulichen Beispielen.
-- **Zuschaltbare Module pro Design-System:** Farb-, Typografie-, Abstands-, Layout- und Komponentenproben sowie optionale UI Contracts; freigegeben wird die Auswahl pro System.
-- **Strukturprofile für neue Systeme:** versionierte Kapitel, Seitentypen und Autorenfragen; bestätigte Anwendung erzeugt nur fehlende Entwürfe, ohne Inhalte zu überschreiben.
-- **Eine gemeinsame Quelle für Agenten:** Suche und gezielter Abruf veröffentlichter Regeln über MCP.
-- **Redaktion mit Verantwortung:** Entwürfe, Seitenhistorie und Rechte pro Design-System; Autoren bearbeiten, Herausgeber veröffentlichen.
+Das mitgelieferte [shadcn-Handbuch](storybook/systems/shadcn/content/index.md) umfasst fünf Kapitel, 116 Dokumentationsseiten und 144 Stories. Es dient als Referenz. Andere Systeme können eigene Inhalte und Beispiele bereitstellen. Das Arve-Produkthandbuch liegt separat unter [docs/arve-handbuch](docs/arve-handbuch/).
 
-## Die Vision
+## Studio ausprobieren
 
-> Arve bietet Designern, UXlern, Business Analysten die Möglichkeit mal in fremden Teichen zu fischen. Es geht nicht darum einen Fachbereich zu automatisieren, sondern viel mehr darum die Wissens- und Bediengrenzen von Werkzeugen zwischen Team-Mitgliedern abzubauen.
-> - Ein Designer soll eine Implementierung selbst probieren können, ohne Code schreiben zu müssen.
-> - Ein Entwickler soll viel Klicks ein gestalterisches Werkzeug bedienen können, um seine Vorschläge sichtbar zu machen.
-> - Ein Business-Analyst testet vor Formulierung der finalen Anforderungen seinen gesamten Prozess in einem Prototyp.
-
-Agentisches Arbeiten kann uns Zeit sparen, die wir nutzbringend für ***Kommunikation, Abstimmung und Brainstorming*** nutzen können.
-
-## Der Aufbau
-
-Die Inhalte selbst werden in einem CMS (Payload CMS) gepflegt. 
-**[UI Contracts](https://github.com/benjamindamm/ui-contracts) sind eine optionale Erweiterung**, um präzise Komponentenbeschreibungen zu verknüpfen. 
-Arve funktioniert auch ohne eigene Contracts.
-
-## Mit Docker starten
-
-Arve wird aus den Quellen gebaut. Voraussetzung sind Docker mit Compose und ein Checkout des Repositorys; Node.js auf dem Host ist nicht nötig. Der erste Build lädt die Abhängigkeiten und erstellt die produktive Anwendung. Nach jedem Release stehen zusätzlich geprüfte Images auf GHCR und Docker Hub bereit.
+Für die lokale Demo brauchst du Linux, Node.js ab 22.18 und npm. Alle folgenden Befehle laufen ab dem Projektstamm. Die Installation im Unterordner genügt. Der erste Start baut die Beispielbibliothek.
 
 ```sh
-mkdir -p bootstrap
-cp .env.docker.example .env.docker
-printf '\nPAYLOAD_SECRET=%s\nPOSTGRES_PASSWORD=%s\n' "$(openssl rand -hex 32)" "$(openssl rand -hex 24)" >> .env.docker
-docker compose --env-file .env.docker -f compose.production.yaml up -d --build --wait
-```
-
-Mit `ARVE_REFERENCE_SYSTEMS` lässt sich beim ersten Start wählen, ob keine, shadcn, Bootstrap oder beide Referenzsysteme angelegt werden. Datenbankname, Benutzer, Passwort, Host und Port lassen sich in `.env.docker` einstellen. Für eine bestehende Datenbank ist alternativ `DATABASE_URI` möglich. Beim ersten Start richtet Arve die gewählten Referenzsysteme in der neuen Datenbank ein. Ein bereits vorhandenes System wird erhalten. Datenbank und hochgeladene Dateien liegen in dauerhaften Volumes.
-
-| Einstieg | Adresse |
-| --- | --- |
-| Portal | [localhost:3010](http://127.0.0.1:3010/) |
-| shadcn-Referenz | [/systems/shadcn](http://127.0.0.1:3010/systems/shadcn) |
-| Redaktion | [/admin](http://127.0.0.1:3010/admin) |
-| MCP | `http://127.0.0.1:3010/mcp` |
-
-Beim ersten Besuch unter `/admin` ein Konto anlegen. Dieses Konto wird Administrator. Veröffentlichte Inhalte sind öffentlich lesbar; mehrere Systeme bilden keine getrennten privaten Mandanten.
-
-Die shadcn- und Bootstrap-Beispiele können ohne separate Beispiel-Container direkt vom Arve-Container ausgeliefert werden. Anleitung: [Statische Beispiel-Artefakte](docs/contracts/static-example-artifacts.md).
-
-[Docker-Deployment, externe Datenbank und Updates](docs/deployment/docker.md)
-
-[Eigene Seiten beim ersten Deployment aus JSON importieren](docs/deployment/initial-content-import.md)
-
-## Mit einem Agenten ausprobieren
-
-Ein MCP-fähiges Werkzeug über **Streamable HTTP** mit `http://127.0.0.1:3010/mcp` verbinden. Dann beispielsweise:
-
-> Finde im shadcn-Handbuch passende Regeln für ein Formular mit einer Zusammenfassung. Unterscheide allgemeine Vorgaben von Beispielentscheidungen und nenne die Quellen.
-
-Portal und MCP lesen denselben veröffentlichten Stand. Umfangreiche Inhalte werden in Abschnitten nachgeladen. Das separate [`arve-mcp`](packages/arve-mcp/README.md)-Paket kann diesen Endpunkt als stdio-Brücke nutzen oder eine statische Website lesen. [MCP einrichten und gezielt lesen](docs/mcp/progressive-reading.md) · [Die MCP-Bridge nutzen](docs/mcp/bridge.md)
-
-## Ein eigenes Design-System aufbauen
-
-Die shadcn-Referenz zeigt eine mögliche Ausarbeitung. Eine Kopie bekommt eigene Seiten und beginnt als Entwurf. Regeln und Beispiele können anschliessend für das Zielsystem angepasst werden.
-
-- [Referenz kopieren oder als Paket weitergeben](docs/handbook/reference-template.md)
-- [Eigenes System als JSON exportieren](docs/deployment/system-export.md)
-- [Inhalte, Vorlagen, Rechte und Veröffentlichung](docs/operations.md)
-
-### Autoren-Skills
-
-Die [Autoren-Skills](.agents/skills/README.md) führen Agenten durch die inhaltliche Arbeit: vorhandene Quellen prüfen, fehlende Entscheidungen erfragen und verständliche Regeln mit Beispielen erarbeiten. Sie sind thematisch gegliedert, etwa nach Farbe, Typografie, Interaktion, Layouts und UX-Patterns.
-
-**Für Agenten im Repository:** Vor Handbucharbeit den passenden [Autoren-Skill](.agents/skills/README.md) wählen und dessen `SKILL.md` lesen. Die shadcn-Texte sind eine Referenz, keine ungeprüft zu übernehmenden Firmenvorgaben.
-
-## Weitere Betriebsformen und Erweiterungen
-
-| Aufgabe | Anleitung |
-| --- | --- |
-| Handbuch ohne Anwendungsserver veröffentlichen, etwa auf GitHub Pages | [Statische Website](docs/deployment/github-pages.md) |
-| shadcn-/Bootstrap-Beispiele ohne separate Container ausliefern | [Statische Beispiel-Artefakte](docs/contracts/static-example-artifacts.md) |
-| Agenten mit der statischen Veröffentlichung verbinden | [Eigenständiges MCP-Paket](packages/arve-mcp/README.md) |
-| Präzise Komponenten-Contracts, Assets und Bibliotheks-Skills ergänzen | [UI Contracts anbinden](docs/contracts/connector-usage.md) |
-| Versionen pflegen und Releases erstellen | [Versionen und Releases](docs/releases.md) |
-
-Eine statische Veröffentlichung benötigt zum Lesen weder Node.js noch eine Datenbank. Für die Redaktion bleibt die CMS-Anwendung zuständig; das separate MCP-Paket läuft beim Agenten.
-
-## Lokal entwickeln
-
-Arve verwendet **Next.js und React**, **Payload CMS** und **PostgreSQL**. Für die Entwicklung braucht ihr Node.js 22 ab 22.23.4 oder ab 24.22.1 und Docker.
-
-```sh
-cp .env.example .env
-printf '\nPAYLOAD_SECRET=%s\n' "$(openssl rand -hex 32)" >> .env
+cd storybook
 npm ci
-docker compose up -d --wait
-npm run dev
+npm ci --prefix studio/editor
+npm run studio
 ```
 
-Wichtige Prüfungen:
+Öffne [Arve Studio](http://127.0.0.1:6406/). Im Entwurf **Button und Touch-Bedienung** kannst du den Touch-Hinweis übernehmen, das ursprüngliche Bild behalten und beide betroffenen Seiten einzeln freigeben. [Schritt für Schritt zur ersten Prüfung](docs/arve-handbuch/studio.md)
+
+Die Demo meldet ein lokales Testkonto an. Sie arbeitet in einer eigenen Kopie unter `~/.local/share/arve-studio/demo`. Verwende dafür nur Beispieldaten. Für den Vergleich ohne Editor genügen `npm ci` und `npm run studio:core` im Ordner `storybook/`. Beide Varianten verwenden dieselben Demo-Daten und Ports.
+
+## Vom Handbuch in die Redaktion
+
+Starte zusätzlich in einem zweiten Terminal das Portal mit der Adresse von Studio.
 
 ```sh
-npm run typecheck
-npm run check:reference
-npm run check:mcp:unit
+cd storybook
+ARVE_STUDIO_ORIGIN=http://127.0.0.1:6406 npm run preview:arve
 ```
 
-[Entwicklung und Betrieb](docs/operations.md) · [Dokumentierte Agentenprobe](docs/handbook/independent-trial/README.md)
+Öffne [Button im Portal](http://127.0.0.1:6206/handbuch/arve/?path=/docs/shadcn_komponenten-button--handbuch). **Änderungen prüfen** führt zur passenden Seite in Studio. **Zum Handbuch** bringt dich zur Leseansicht zurück. [Das Produkthandbuch](http://127.0.0.1:6206/handbuch/arve/?path=/handbuch) erklärt die Bedienung.
 
-Planung für Mitwirkende: [Plugins, Inhaltsblöcke und Modulsystem (OpenSpec-Entwurf)](openspec/changes/add-design-system-modules/START-HERE.md). Agenten beginnen bei [AGENTS.md](AGENTS.md).
+Für das Portal allein genügt `npm run preview:arve` ohne Studio-Adresse. Für [Storybook ohne Arve-Oberfläche](http://127.0.0.1:6006/) starte `npm run dev` unter `storybook/`. Die [Übersicht der Betriebsarten](storybook/README.md) beschreibt Entwicklung, statische Builds und Composition.
+
+## Im eigenen Projekt arbeiten
+
+- **Dateien** ermöglichen den Einstieg ohne Git, Datenbank oder MCP. Studio hält Ausgangsstand, externe Arbeitskopie und Prüfergebnis getrennt. Ein verwaltetes Ziel kann zusammengehörige Dateien gemeinsam übernehmen.
+- **Git** ergänzt die gemeinsame Arbeit auf einem Branch, Verlauf und selektive Wiederherstellung. Studio bedient Git serverseitig. Bei konkurrierenden Änderungen entscheidet die Redaktion im Vergleich. Anbieterprüfung und Auslieferung sind getrennt konfigurierbar.
+- **Freigaben** beziehen sich auf die konkrete Seite und ihre Darstellung. Der YAML-Kopf verweist auf einen geschützten Nachweis. **Nur freigeben** sichert die Entscheidung. **Übernehmen** überträgt das geprüfte Ergebnis oder reicht es zur Integration ein. **Veröffentlicht** setzt eine bestätigte Auslieferung voraus.
+- **Agenten** lesen die [Formatregeln](storybook/studio/format.md), verwenden den passenden [Autoren-Skill](.agents/skills/README.md) und arbeiten in einer zugewiesenen Kopie oder einem Entwurfsbranch. Fachliche Freigaben liegen bei Menschen.
+
+Arve Studio ist in 0.8.0 ein technischer Pilot. Vor dem Kundeneinsatz sind Identitäten, Zugriffe, Sicherung und Auslieferung festzulegen. Die [Einrichtung](storybook/studio/README.md), die [Betriebsanleitung](storybook/studio/betrieb.md) und der [Prüfbericht](openspec/changes/add-arve-studio/verification.md) beschreiben die Voraussetzungen und offenen Praxistests.
+
+## Bestehende Installationen mit Payload
+
+Die bisherige Anwendung mit Payload CMS, PostgreSQL, Docker und MCP bleibt verfügbar. Bestehende Datenbanken und Freigaben werden durch die Studio-Demo nicht verändert. Die [öffentliche Referenz](https://benjamindamm.github.io/arve/) und der bisherige GitHub-Pages-Workflow verwenden weiterhin den statischen Export dieser Anwendung.
+
+[Payload lokal starten](docs/payload-einstieg.md) · [Docker und Updates](docs/deployment/docker.md) · [Redaktion und Rechte](docs/operations.md) · [MCP-Bridge](packages/arve-mcp/README.md) · [Statische Website](docs/deployment/github-pages.md)
+
+## Mitwirken
+
+[AGENTS.md](AGENTS.md) gibt den Einstieg ins Repository. Für Änderungen an Storybook und Studio gelten die [Storybook-Tests](storybook/README.md#tests) und die [Studio-Prüfungen](storybook/studio/README.md#den-piloten-prüfen). Für Versionswechsel siehe [Releases](docs/releases.md). Architekturentscheidungen und offene Aufgaben stehen in [OpenSpec](openspec/README.md).

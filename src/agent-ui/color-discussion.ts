@@ -34,7 +34,7 @@ export const exampleDiscussion: ColorDiscussion = {
     {id:'separate',title:'Rollen farblich trennen',primary:'#21618C',error:'#B42318',explanation:'Die Handlung wird blau, der Fehler bleibt rot. Ob Blau hier verfügbar ist, muss das Team klären.'},
   ],
 }
-export function decisionText(review:ColorReview,selection:ColorChoice){
+export function decisionText(review:ColorReview,selection:ColorChoice,boundary?:string){
   const note=selection.note.trim()
   if(note.length>600)throw Error('Die Anmerkung ist zu lang.')
   const variant=review.discussion.variants.find(v=>v.id===selection.choice)
@@ -50,7 +50,7 @@ export function decisionText(review:ColorReview,selection:ColorChoice){
     variant?`Gewählte Arbeitsrichtung: ${variant.title}. Primäre Handlung ${variant.primary}, Fehler ${variant.error}. ${variant.explanation}`:
       selection.choice==='open'?'Entscheidung bleibt offen. Keine Variante ist bestätigt.':'Änderung gewünscht. Keine gezeigte Variante ist bestätigt.',
     note?`Anmerkung: ${note}`:'',
-    'Nur für diesen Gesprächsstand. Keine CMS-Speicherung oder Veröffentlichung. Als lokale Entscheidung bzw. offene Frage behandeln; keine allgemeine Farbregel ableiten.',
+    boundary??'Nur für diesen Gesprächsstand. Keine CMS-Speicherung oder Veröffentlichung. Als lokale Entscheidung bzw. offene Frage behandeln; keine allgemeine Farbregel ableiten.',
     'Bitte fasse die Arbeitsrichtung und verbleibende Klärung kurz zusammen.',
   ].filter(Boolean).join('\n')
 }

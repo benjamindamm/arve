@@ -1,0 +1,29 @@
+---
+title: Arve und Storybook betreiben
+summary: Starte das Portal lokal oder nutze dieselben Systemseiten direkt in Storybook.
+pageScope: global
+pageType: guide
+order: 50
+keywords: Composition Git Monorepo Installation Build
+---
+
+## Redaktion ausprobieren
+
+Wechsle in den Ordner `storybook/` und installiere die Abhängigkeiten mit `npm ci`. Starte mit `npm run studio:core` die lokale Demo und öffne die im Terminal angezeigte Adresse. Die Demo öffnet eine eigene Kopie mit Beispieländerungen. Zum Ausprobieren des optionalen Editors installiere zusätzlich `npm ci --prefix studio/editor` und starte nach dem Beenden der ersten Variante `npm run studio`.
+
+[Änderungen in Arve Studio prüfen](studio.md)
+
+## Die passende Ansicht starten
+
+Wechsle im Repository in den Ordner `storybook/`. Installiere die Abhängigkeiten mit `npm ci`.
+
+- Für Arve starte `npm run dev:arve` und öffne `http://127.0.0.1:6006/arve/index.html`.
+- Für Storybook allein starte `npm run dev` und öffne `http://127.0.0.1:6006/`.
+
+Beende den laufenden Prozess, bevor du zwischen den beiden Startbefehlen wechselst. Beide nutzen dieselben Ports.
+
+## Was bleibt beim Wechsel erhalten?
+
+Die Systemseiten, Stories und ihre Kennungen bleiben im Repository. Storybook Composition verbindet die konfigurierten Bibliotheken. Jede Bibliothek liefert ihren eigenen Index.
+
+Das Arve-Handbuch gehört zum Portal. Seine Markdown-Dateien bleiben im Repository, wenn du allein Storybook auslieferst. Für Links, die auch ohne das Portal funktionieren sollen, öffne die Systemseite über **Storybook** und kopiere dort die Adresse.

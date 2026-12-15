@@ -1,0 +1,14 @@
+import { references, starts } from '../references.mjs'
+const mode = process.env.ARVE_STORYBOOK_MODE ?? (process.env.NODE_ENV === 'production' ? 'preview' : 'dev')
+
+export default {
+  framework: '@storybook/react-vite',
+  addons: ['@storybook/addon-docs'],
+  stories: ['../Start.mdx'],
+  refs: references(mode),
+  viteFinal(config) {
+    config.define = { ...config.define, __HANDBOOKS__: JSON.stringify(starts(mode)) }
+    config.css = { ...config.css, postcss: { plugins: [] } }
+    return config
+  },
+}

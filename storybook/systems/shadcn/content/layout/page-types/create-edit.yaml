@@ -1,0 +1,54 @@
+field-errors:
+  type: workflowStudy
+  title: Wo beginnt die Korrektur?
+  summary: Wenn die Prüfung mehrere Fehler findet, setze den Fokus auf die Fehlerübersicht vor dem Formular.
+    Verlinke die Hinweise in Feldreihenfolge und behalte alle Eingaben bei.
+  steps:
+    - key: email
+      title: E-Mail
+      description: Ergänze die Adresse nach dem @.
+      next: alex@
+      tone: attention
+    - key: message
+      title: Nachricht
+      description: Schreibe eine Nachricht.
+      tone: attention
+  caption: Der erste Link führt zur E-Mail-Adresse. Wiederhole den Hinweis direkt am Feld und verknüpfe ihn mit
+    der Eingabe, damit er beim Fokussieren vorgelesen werden kann.
+  source: Fokusprobe mit schreibgeschützten Feldern · W3C WAI, User Notification
+exit-states:
+  type: workflowStudy
+  title: Wann ist eine Warnung beim Verlassen nötig?
+  summary: Warne nur, wenn beim Verlassen Eingaben verloren gehen. Vergleiche dafür die aktuelle Eingabe mit dem
+    letzten bestätigten Stand.
+  steps:
+    - key: unchanged
+      title: Unverändert
+      description: Der bisherige Stand bleibt bestehen. Speichern ist in dieser Probe gesperrt, auch nach dem
+        Zurückändern.
+      next: Direkt zurück. Keine Warnung, keine Bestätigung.
+      tone: normal
+    - key: local
+      title: Lokal geändert
+      description: Der neue Text steht nur im Formular.
+      next: Vor dem Verwerfen fragen. «Weiter bearbeiten» erhält die Eingabe.
+      tone: attention
+    - key: saved
+      title: Automatisch gesichert
+      description: Der aktuelle Text ist als Entwurf bestätigt.
+      next: Ohne Warnung zurückkehren. Zeige, wo sich der Entwurf öffnen lässt.
+      tone: success
+  caption: «Wird gespeichert» ist noch keine Bestätigung. Halte die Eingabe verfügbar, bis das Ergebnis
+    feststeht. Ein gesicherter Entwurf ist noch nicht gesendet.
+  source: Verlustschutz nach Cloudscape · Automatisches Sichern als Beispiel für einen möglichen Produktablauf
+sample-layouts-revision:
+  type: extensionExample
+  packageId: dev.arve.shadcn-examples
+  packageVersion: 3.0.11
+  entryId: layouts
+  propsSchemaVersion: 1
+  props:
+    part: revision
+  alternativeTitle: Die eigene Eingabe mit Sams Stand vergleichen
+  alternativeText: Der ursprüngliche Titel lautet «Tor öffnen». Sam ergänzt 9 Uhr. Eine abweichende Eingabe
+    erscheint neben dem Teamstand und wird erst nach einer Entscheidung gespeichert.

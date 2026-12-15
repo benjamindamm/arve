@@ -1,0 +1,33 @@
+navigation-frame:
+  type: layoutSpecimen
+  title: Wie viel Breite bleibt für den Inhalt?
+  description: Die Ziele bleiben in derselben Reihenfolge. Die Navigation braucht seitlich 14 rem, der Abstand
+    1,5 rem und der Inhalt mindestens 27 rem.
+  arrangement: main-sidebar
+  containerMaxRem: 58
+  gapRem: 1.5
+  showNarrow: true
+  regions:
+    - role: navigation
+      label: Bereiche
+      content: |-
+        Projekte
+        Rechnungen
+        Kontakte
+    - role: main
+      label: Projekte
+      content: Garten · Markt · Ufer
+  behavior: Unter 42,5 rem rücken die Ziele vor den Inhalt. Bei vielen Zielen kann ein Menü den Kopf verkürzen.
+    Der aktuelle Bereich bleibt sichtbar.
+  source: Schematische Anordnung · lokale Entwurfswerte
+sample-layouts-frame:
+  type: extensionExample
+  packageId: dev.arve.shadcn-examples
+  packageVersion: 3.0.11
+  entryId: layouts
+  propsSchemaVersion: 1
+  props:
+    part: frame
+  alternativeTitle: Sichtbare Ziele und kompaktes Menü
+  alternativeText: Beide Navigationen enthalten Projekte, Rechnungen und Kontakte. Die Sprünge führen zum
+    gewählten Bereich. Escape schliesst das schmale Menü, die Ortsangabe bleibt sichtbar.

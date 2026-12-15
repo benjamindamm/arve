@@ -1,0 +1,42 @@
+name: Arve Studio and Storybook
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  handbook:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    defaults:
+      run:
+        working-directory: storybook
+    env:
+      STORYBOOK_DISABLE_TELEMETRY: '1'
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '24'
+          cache: npm
+          cache-dependency-path: |
+            storybook/package-lock.json
+            storybook/studio/editor/package-lock.json
+      - run: npm ci
+      - run: npm test
+      - name: Build standalone Storybook and verify the reference
+        run: npm run build && npm run test:build
+      - run: npx playwright install --with-deps chromium --only-shell
+      - name: Check Composition and the portal
+        run: npm run build:integration && npm run test:browser && npm run test:arve
+      - name: Test the review workflow without the optional editor
+        run: npm run test:studio:core
+      - run: npm ci --prefix studio/editor
+      - name: Check the file and Git adapters, editor, visibility and accessibility
+        run: npm run test:studio:all
+      - name: Check Docs and interactive stories
+        run: npm run test:pages && npm run test:scenarios && npm run test:interactions

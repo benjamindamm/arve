@@ -27,7 +27,7 @@ Keine mobile Interaktions-, Screenreader- oder Zoomprüfung wurde durchgeführt.
 ### FIND-02 · Rückkehr, Neuladen und Direktaufruf unterscheiden
 
 - **Typ / Rang:** E · P0 · Pilotblocker.
-- **Aktueller Beleg:** [Detailroute](../../../src/app/(docs)/systems/shadcn/beispiele/rechnungen/[id]/page.tsx) erhält `q`/`status` im expliziten Rücklink; live bestätigt. [Liste](../../../src/docs/invoices/list.tsx) schreibt Änderungen nicht während der Eingabe in die aktuelle URL. Der Detailtext verlangt Kontexterhalt nur „wenn das Produkt dies unterstützt“.
+- **Aktueller Beleg:** [Detailroute](../../../src/app/%28docs%29/systems/%5Bsystem%5D/beispiele/rechnungen/%5Bid%5D/page.tsx) erhält `q`/`status` im expliziten Rücklink; live bestätigt. [Liste](../../../src/docs/invoices/list.tsx) schreibt Änderungen nicht während der Eingabe in die aktuelle URL. Der Detailtext verlangt Kontexterhalt nur „wenn das Produkt dies unterstützt“.
 - **Erforderliches Ergebnis:** Benennen, welche Kriterien bei expliziter Rückkehr, Browser-Zurück, Reload und direkt geöffnetem Detail erhalten bleiben; Rückkehrposition und Fokusziel sowie verständlichen Ersatz bei entfallenem Ergebnis entscheiden. Keine pauschale Forderung nach sitzungsübergreifender Speicherung.
 - **Hängt ab von:** FIND-01; Layout/Navigation; Inklusion; Plattformzustand.
 - **Abnahmeszenario:** Filter setzen, ein späteres Ergebnis öffnen und über beide Rückwege zurückkehren; danach Liste neu laden und Detail direkt öffnen. Jeder Pfad zeigt den dokumentierten Zustand, ein erklärtes Rückziel und nachvollziehbaren Fokus.
@@ -75,7 +75,7 @@ Keine mobile Interaktions-, Screenreader- oder Zoomprüfung wurde durchgeführt.
 ### FIND-08 · Fehlendes oder unzugängliches Detail in den Rückweg einbinden
 
 - **Typ / Rang:** E · P1 · Pilotblocker bei veränderlichen oder berechtigten Daten; sonst begründet später.
-- **Aktueller Beleg:** [Detailseite](http://127.0.0.1:3010/systems/shadcn/detailseite) verlangt bereits die Unterscheidung Laden / fehlend / kein Zugriff und überlässt sensible Metadaten der Produktberechtigung. [Detailroute](../../../src/app/(docs)/systems/shadcn/beispiele/rechnungen/[id]/page.tsx) ruft bei unbekannter ID `notFound()` auf; eine produktbezogene Berechtigungs- und Rückkehrentscheidung ist dort nicht vorhanden.
+- **Aktueller Beleg:** [Detailseite](http://127.0.0.1:3010/systems/shadcn/detailseite) verlangt bereits die Unterscheidung Laden / fehlend / kein Zugriff und überlässt sensible Metadaten der Produktberechtigung. [Detailroute](../../../src/app/%28docs%29/systems/%5Bsystem%5D/beispiele/rechnungen/%5Bid%5D/page.tsx) ruft bei unbekannter ID `notFound()` auf; eine produktbezogene Berechtigungs- und Rückkehrentscheidung ist dort nicht vorhanden.
 - **Erforderliches Ergebnis:** Für reale Pilotdaten klären, ob Objekte zwischen Ergebnis und Öffnen verschwinden oder Rechte wechseln können; zulässige Identitätsanzeige und erreichbaren Rückweg entscheiden. Falls ausgeschlossen, den Grund und Reviewauslöser nennen.
 - **Hängt ab von:** Produktberechtigung/Plattform, Content, FIND-02/04; Detail-Layout.
 - **Abnahmeszenario:** Ein zuvor gefundenes Objekt fehlt beim Öffnen oder darf nicht angezeigt werden. Die Person versteht den Zustand, erhält keine unzulässigen Metadaten und erreicht eine sinnvolle Liste mit dem vereinbarten Kontext.

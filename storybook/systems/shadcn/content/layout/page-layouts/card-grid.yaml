@@ -1,0 +1,63 @@
+cards-table:
+  type: workflowStudy
+  title: Welches Projekt ist zuerst fällig?
+  summary: Nutze Karten, wenn die Person einzelne Vorhaben erkundet. Für einen Vergleich der Fristen ist die
+    Tabelle schneller zu lesen.
+  steps:
+    - key: row-0
+      title: Projekt
+      description: Ort
+      next: Frist
+      tone: normal
+    - key: row-1
+      title: Garten
+      description: Nord
+      next: 18. Mai
+      tone: normal
+    - key: row-2
+      title: Markt
+      description: Mitte
+      next: 12. Mai
+      tone: normal
+    - key: row-3
+      title: Ufer
+      description: Süd
+      next: 24. Mai
+      tone: normal
+  caption: Der Markt ist mit dem 12. Mai zuerst fällig. Bei genügend Platz stehen die drei Termine in einer
+    Spalte, bei wenig Platz direkt beim jeweiligen Projekt.
+  source: Gestaltungsbeispiel · Beispieldaten
+grid-priorities:
+  type: layoutSpecimen
+  title: Wann darf ein Projekt mehr Platz einnehmen?
+  description: Für den Vergleich zählen alle fünf Projekte gleich. Beim Wochenstart steht der Markt als nächster
+    Termin im Mittelpunkt. Er erhält im zweiten Raster mehr Breite, wo Platz für zwei Spalten ist.
+  arrangement: grid
+  containerMaxRem: 60
+  gapRem: 1
+  showNarrow: false
+  columns: 3
+  regions:
+    - role: card
+      label: Markt
+      content: Mitte · 12. Mai · nächster Termin
+      actionLabel: Anmeldung prüfen
+    - role: card
+      label: Garten
+      content: Nord · 18. Mai
+      actionLabel: Plan öffnen
+    - role: card
+      label: Ufer
+      content: Süd · 24. Mai
+      actionLabel: Ort ansehen
+    - role: card
+      label: Neuer Weg zum Spielplatz am Waldrand
+      content: West · 27. Mai
+      actionLabel: Rückmeldungen lesen
+    - role: card
+      label: Brunnen
+      content: Ost · 28. Mai
+      actionLabel: Plan öffnen
+  behavior: Auf breiter Fläche bleibt im ersten Raster der letzte Platz frei. Die unterste Zeile jeder Karte
+    benennt die vorgesehene Aktion. Die Skizzen lösen sie nicht aus.
+  source: Schematische Anordnung · lokale Entwurfswerte
