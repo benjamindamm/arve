@@ -1,0 +1,1 @@
+self.__SSG_MANIFEST=new Set(["\u002Fhandbuch\u002F[section]","\u002Fhandbuch\u002Fdateien\u002F[skill]\u002F[...file]","\u002Fhandbuch\u002Fwissen\u002F[section]","\u002Fsystems\u002F[system]","\u002Fsystems\u002F[system]\u002F[...section]","\u002Fsystems\u002F[system]\u002Fcomponents\u002F[component]"]);self.__SSG_MANIFEST_CB&&self.__SSG_MANIFEST_CB()

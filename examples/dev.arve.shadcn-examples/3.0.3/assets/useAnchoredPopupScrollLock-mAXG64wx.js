@@ -1,0 +1,1 @@
+import{r as a}from"./index-0he_1qTv.js";import{aq as e,Y as h,e3 as p}from"./ui-B8Nt1nRZ.js";const S=20;function L(c,t,o,l){const[f,s]=a.useState(!1);e(()=>{if(!c||!t||o==null){s(!1);return}const u=h(o).documentElement.clientWidth,r=o.offsetWidth;s(u>0&&r>0&&r>=u-S)},[c,t,o]),p(c&&(!t||f),l)}export{L as u};
