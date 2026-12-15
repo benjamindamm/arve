@@ -61,7 +61,7 @@ test('published snapshot recovers audited tasks, preserves scope and exposes act
     assert.ok(result.unmatchedTerms.length > 0)
   }
   const tree = flattenDocumentation((await documentationTree('shadcn'))!.tree)
-  assert.deepEqual(tree.find(entry => entry.slug === 'beispiele-detail' && entry.kind === 'layout-example')?.retrieval, { tool: 'get_documentation_page', arguments: { system: 'shadcn', section: 'beispiele-detail' } })
+  assert.deepEqual(tree.find(entry => entry.slug === 'beispiele-detail' && entry.kind === 'section')?.retrieval, { tool: 'get_documentation_page', arguments: { system: 'shadcn', section: 'beispiele-detail' } })
   assert.deepEqual(tree.find(entry => entry.slug === 'main-sidebar')?.retrieval, { tool: 'get_documentation_page', arguments: { system: 'shadcn', section: 'main-sidebar' } })
 })
 
@@ -123,7 +123,7 @@ test('task labels lead to bounded general guidance and related original sections
     assert.match(main.entry.guidance?.scope ?? '', /layout measurements elsewhere.*not general requirements/)
   }
   const hit = (await find('Gesamtbetrag')).results.find(hit => hit.entry.pattern?.id === 'UX-021')!
-  assert.equal(hit.entry.relatedGuidance?.length, 2)
+  assert.deepEqual(hit.entry.relatedGuidance?.map(item => item.read.arguments.section).sort(), ['formulare-validierung', 'main-sidebar', 'review-decision'])
   for (const related of hit.entry.relatedGuidance!) {
     const args = related.read.arguments
     const source = (await getDocumentationPage(args.system, args.section))!
