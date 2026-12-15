@@ -97,6 +97,11 @@ const params = [
 ]
 for(const [relative,values]of params) {
   const file=path.join(stage,'src/app/(docs)',relative)
+  // Next requires a concrete URL for each dynamic route in a static export.
+  if (!values.length) {
+    await rm(file)
+    continue
+  }
   await writeFile(file,(await readFile(file,'utf8'))+`\nexport const dynamicParams = false\nexport function generateStaticParams() { return ${JSON.stringify(values)} }\n`)
 }
 await writeFile(path.join(stage,'public/.nojekyll'),'')
