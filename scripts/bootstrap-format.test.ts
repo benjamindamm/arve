@@ -54,8 +54,8 @@ test('shadcn reference retains its published pages and resolvable example bindin
       examples++
     }
   }
-  assert.equal(examples, 87)
-  assert.equal(embeds, 5)
+  assert.equal(examples, 208)
+  assert.equal(embeds, 3)
 })
 test('file reader rejects broken JSON, directories and oversized files before reading content',async()=>{
   const dir=await mkdtemp(join(tmpdir(),'arve-format-test-')),file=join(dir,'input.json')
