@@ -62,8 +62,21 @@ async function worker() {
       )
       for (const width of [960, 320]) {
         await page.setViewportSize({ width, height: 900 })
-        await page.evaluate(() => document.fonts.ready)
-        await page.waitForTimeout(120)
+        await page.evaluate(async () => {
+          await document.fonts.ready
+          await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)))
+        })
+        // ResizeObserver updates the chart after its iframe has already changed width.
+        // Verify that the SVG has resized before testing for persistent overflow.
+        await page.waitForFunction(() => {
+          for (const frame of document.querySelectorAll('.sample-frame iframe')) {
+            for (const box of frame.contentDocument.querySelectorAll('.recharts-responsive-container')) {
+              const svg = box.querySelector('svg.recharts-surface')
+              if (box.clientWidth && (!svg || Math.abs(svg.clientWidth - box.clientWidth) > 1)) return false
+            }
+          }
+          return true
+        })
         const widths = await page.evaluate(() => {
           const doc = document.documentElement
           const errors = []

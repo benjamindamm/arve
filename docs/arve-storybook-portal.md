@@ -37,8 +37,16 @@ Der Schalter „Storybook“ öffnet die aktuelle Seite nativ. Wer das Portal ga
 - Chromium öffnete einschliesslich der [Studio-Anleitung](arve-handbuch/studio.md) alle 33 Markdown-Seiten bei 320 Pixel Breite ohne horizontalen Überlauf des Artikels und prüfte die Bedienung der sieben eingebetteten Übungen. Die schmale Ansicht ist eine Browsersimulation.
 - Der allgemeine Release-Befehl bricht bei leerer Freigabeliste ab. Für die öffentliche Demo prüft `npm run check:pages -- --with-legacy` die gemeinsame Ausgabe mit 169 Direktlinks, die Erhaltung der statischen Daten und das Verhalten im Browser.
 
+### Abgleich nach der Umstellung auf GitHub Pages
+
+Für die [Ausgabe vom 15. Dezember 2026](https://github.com/benjamindamm/arve/actions/runs/49634822137) blieben alle 447 bisherigen HTML-Pfade ausserhalb der entfernten Referenz erhalten. Beim Online-Abruf von 228 Handbuchadressen führten 169 ins Portal, neun über bisherige Weiterleitungen zu den Grundlagen und 50 zur bisherigen HTML-Ansicht. Die Beispielaktion „PDF vorbereiten“ zeigte im Browser den laufenden Vorgang und anschliessend die Bestätigung.
+
+Der Abgleich der MCP-Manifeste ergab 2.713 unveränderte Ressourcen und eine aktualisierte Systemliste. Der lokale MCP-Client lieferte vor und nach der Umstellung dieselben Antworten für den shadcn-Seitenbaum, Button, Farbe, die Suche nach „Formular Fehler“ und die beiden Skill-Verzeichnisse.
+
+Beim Verkleinern des Fensters erhalten Diagramme ihre neue Breite über einen `ResizeObserver`. Der [Seitentest](../storybook/tests/pages.mjs) wartet auf die neue SVG-Breite, bevor er die Dokumente und ihre eingebetteten Beispiele auf horizontalen Überlauf prüft.
+
 ## Offene Punkte
 
 Die zweite Bibliothek ist ein isolierter Testfall. Vor dem Einsatz bei einem Kunden sind dessen Referenzen, Add-ons, Einbettungsrechte und Suchbegriffe zu prüfen. Die lokale Vorschau enthält Entwicklungsadressen. Prüfungen auf echten Touch-Geräten, mit Screenreader und nach Storybook-Updates stehen aus.
 
-Die Pages-Ausgabe liefert auch die optionalen Indexdateien für Composition. Bei einem Direktlink in eine Referenz kann Storybook 11 für die unsichtbare lokale Vorschau einen fehlenden Eintrag melden. Die sichtbare Vorschau der Referenz und ihre Controls werden im Browser geprüft.
+Die Pages-Ausgabe liefert auch die optionalen Indexdateien für Composition. Bei einem Direktlink in eine Referenz kann Storybook 11 für die unsichtbare lokale Vorschau einen fehlenden Eintrag melden. Der Browsertest prüft die sichtbare Vorschau der Referenz und den Wechsel zwischen den Panels Controls und Actions. Die shadcn-Szenarien lassen sich direkt im Beispiel bedienen.
