@@ -14,7 +14,7 @@ test('canonical layout paths follow CMS ancestry and remain independent of title
  assert.equal(pagePath('shadcn',main,pages),'/systems/shadcn/layout/page-layouts/main-sidebar')
  assert.equal(pagePath('shadcn',{...main,title:'Renamed'} as typeof main,pages),pagePath('shadcn',main,pages))
  assert.equal(pagePath('shadcn',pages.find(p=>p.component==='button')!,pages),'/systems/shadcn/components/button')
- const flat=pages.find(p=>p.slug==='shadcn-farben')!;assert.equal(pagePath('shadcn',flat,pages),'/systems/shadcn/farben')
+ const colors=pages.find(p=>p.slug==='shadcn-farben')!;assert.equal(pagePath('shadcn',colors,pages),'/systems/shadcn/grundlagen/farben')
  const bad=pages.map(p=>p.id===main.id?{...p,parent:main.id}:p)
  assert.throws(()=>pagePath('shadcn',bad.find(p=>p.id===main.id)!,bad),/hierarchy/)
 })
@@ -44,7 +44,7 @@ test('data visualization keeps its hierarchy when copied to another system',asyn
  const pages=copy.pages.map((p:any)=>({...p,id:ids.get(p.slug),parent:p.parent?ids.get(p.parent):null}))
  const palette=pages.find((p:any)=>p.slug==='acme-datenvisualisierung-chart-paletten')!
  assert.equal(pagePath('acme',palette,pages),'/systems/acme/datenvisualisierung/chart-paletten')
- assert(JSON.stringify(palette.content).includes('/systems/acme/farben'))
+ assert(JSON.stringify(palette.content).includes('/systems/acme/grundlagen/farben'))
  assert(!JSON.stringify(palette.content).includes('/systems/shadcn/'))
 })
 test('historical recipe names remain discoverable after merging variants',async()=>{
