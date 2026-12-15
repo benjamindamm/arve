@@ -35,7 +35,11 @@ const pathUrl = (item) =>
   item.path.split('/').map(encodeURIComponent).join('/') +
   (item.section ? '&section=' + encodeURIComponent(item.section) : '')
 const embeddedUrl = (item) =>
-  __MANAGER__ + pathUrl(item) + '&nav=false' + (preference('arve.tools') === 'on' ? '&arveTools=1' : '')
+  __MANAGER__ +
+  pathUrl(item) +
+  '&nav=false&arveManager=' +
+  __MANAGER_REVISION__ +
+  (preference('arve.tools') === 'on' ? '&arveTools=1' : '')
 const icons = {
   Handbuch: BookOpen,
   Grundlagen: Shapes,
@@ -468,7 +472,7 @@ function Landing({ systems, items, unavailable, loading }) {
 function App({ systems, items, initial, unavailable }) {
   const frame = useRef()
   const [selected, select] = useState(initial)
-  const [tools, setTools] = useState(() => preference('arve.tools') === 'on')
+  const [tools, setTools] = useState(null)
   const [initialUrl] = useState(() => embeddedUrl(initial))
   const [visible, show] = useState(!mobile.matches && preference('arve.nav') !== 'closed')
   const [finding, find] = useFinder()
@@ -509,8 +513,6 @@ function App({ systems, items, initial, unavailable }) {
     else frame.current.src = embeddedUrl(item)
   }
   function toggleTools() {
-    preference('arve.tools', tools ? 'off' : 'on')
-    setTools(!tools)
     frame.current.contentWindow.postMessage({ type: 'arve/tools', visible: !tools }, location.origin)
   }
   useEffect(() => {
@@ -532,7 +534,14 @@ function App({ systems, items, initial, unavailable }) {
       }
       if (origin !== location.origin || source !== frame.current?.contentWindow) return
       if (data?.type === 'arve/search') find(true)
-      if (data?.type === 'arve/ready') setReady(true)
+      if (data?.type === 'arve/ready') {
+        setReady(true)
+        setTools(null)
+      }
+      if (data?.type === 'arve/toolbar' && typeof data.visible === 'boolean') {
+        setTools(data.visible)
+        preference('arve.tools', data.visible ? 'on' : 'off')
+      }
       if (['arve/ready', 'arve/path'].includes(data?.type)) {
         const item = items.find((i) => i.path === data.path)
         if (item) select(item)
@@ -607,8 +616,8 @@ function App({ systems, items, initial, unavailable }) {
               In Storybook öffnen
             </Menu.LinkItem>
           )}
-          {selected.viewMode === 'docs' && (
-            <Menu.Item disabled={!ready} onClick={toggleTools}>
+          {selected.viewMode === 'docs' && tools !== null && (
+            <Menu.Item onClick={toggleTools}>
               <PanelTop />
               {tools ? 'Werkzeugleiste ausblenden' : 'Werkzeugleiste zeigen'}
             </Menu.Item>

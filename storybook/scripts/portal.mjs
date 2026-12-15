@@ -4,6 +4,7 @@ import { resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { build } from 'vite'
 import { references } from '../host/references.mjs'
+import { managerRevision } from '../host/.arve/entry.mjs'
 import { branding } from './branding.mjs'
 import { readHandbook } from './content.mjs'
 import { readManual } from './manual.mjs'
@@ -58,6 +59,7 @@ export async function buildPortal(
     define: {
       __REFS__: JSON.stringify(refs),
       __MANAGER__: JSON.stringify(manager),
+      __MANAGER_REVISION__: JSON.stringify(managerRevision),
       __WITH_LEGACY__: JSON.stringify(withLegacy),
       __STUDIO__: JSON.stringify(studio),
       __SEARCH__: JSON.stringify(metadata),

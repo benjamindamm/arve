@@ -42,6 +42,7 @@ try {
   await more.click()
   await menu.getByRole('menuitem', { name: 'Werkzeugleiste zeigen' }).click()
   await toolbar.waitFor()
+  await page.waitForFunction(() => sessionStorage.getItem('arve.tools') === 'on')
   await page.reload()
   await handbook.locator('[data-page="shadcn-uebersicht"]').waitFor()
   await toolbar.waitFor()
@@ -51,6 +52,7 @@ try {
   await more.click()
   await menu.getByRole('menuitem', { name: 'Werkzeugleiste ausblenden' }).click()
   await toolbar.waitFor({ state: 'hidden' })
+  await page.waitForFunction(() => sessionStorage.getItem('arve.tools') === 'off')
   await page.goBack()
   await handbook.locator('[data-page="shadcn-uebersicht"]').waitFor()
   await toolbar.waitFor({ state: 'hidden' })
@@ -175,6 +177,12 @@ try {
   await handbook.locator('[data-page="shadcn-uebersicht"]').waitFor()
   assert.equal(await toolbar.isVisible(), false)
   assert.equal(await manager.getByRole('button', { name: 'Open navigation menu' }).count(), 0)
+  await more.tap()
+  await menu.getByRole('menuitem', { name: 'Werkzeugleiste zeigen' }).tap()
+  await toolbar.waitFor()
+  await more.tap()
+  await menu.getByRole('menuitem', { name: 'Werkzeugleiste ausblenden' }).tap()
+  await toolbar.waitFor({ state: 'hidden' })
   await home.tap()
   await page.getByRole('heading', { name: 'UX für Teams und Agenten' }).waitFor()
   assert.equal(await page.evaluate(() => document.documentElement.scrollWidth), 320)
@@ -189,6 +197,20 @@ try {
     .first()
     .tap()
   await handbook.locator('[data-page="shadcn-button"]').waitFor()
+  // A cached older manager still announces readiness but cannot control the toolbar.
+  await page.route(
+    (target) => target.pathname === '/handbuch/' && target.searchParams.has('arveManager'),
+    (route) =>
+      route.fulfill({
+        contentType: 'text/html',
+        body: `<script>parent.postMessage({type:'arve/ready'},location.origin)</script>Frühere Version`,
+      }),
+  )
+  await page.reload()
+  await manager.getByText('Frühere Version').waitFor()
+  await more.tap()
+  await native.waitFor()
+  assert.equal(await menu.getByRole('menuitem', { name: /Werkzeugleiste/ }).count(), 0)
   await page.route('http://127.0.0.1:6307/**', (route) => route.abort())
   await page.route('http://127.0.0.1:6308/**', (route) => route.abort())
   await page.goto(url + '#systeme')

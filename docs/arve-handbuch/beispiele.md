@@ -19,7 +19,7 @@ Soll eine Aktion während des Speicherns gesperrt sein? Öffne die Seite der Kom
 
 Unter **Controls** kannst du Eigenschaften ändern, die das Team für diese Story freigegeben hat. Ein leeres Panel bedeutet, dass die Story dort keine einstellbaren Werte anbietet. Manche Beispiele lassen sich direkt im Inhalt bedienen.
 
-In einer Story siehst du die Storybook-Werkzeuge direkt. Auf einer Dokumentationsseite kannst du sie über **⋯ → Werkzeugleiste zeigen** einblenden. Arve merkt sich die Wahl für diesen Tab.
+In einer Story sind die Storybook-Werkzeuge sichtbar. Auf einer Dokumentationsseite erscheint die Leiste über dem Inhalt, wenn du **⋯ → Werkzeugleiste zeigen** wählst. Im selben Menü kannst du sie wieder ausblenden. Arve merkt sich die Wahl für diesen Tab.
 
 **⋯ → In Storybook öffnen** zeigt die aktuelle Seite mit der vollständigen Storybook-Navigation. Welche Werkzeuge dort verfügbar sind, hängt von den installierten Add-ons ab.
 

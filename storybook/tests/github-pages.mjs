@@ -4,6 +4,7 @@ import { join, relative, resolve, sep } from 'node:path'
 import { chromium } from 'playwright'
 import { legacy, output, pagesURL, routes } from '../scripts/pages.mjs'
 import { json } from '../scripts/paths.mjs'
+import { managerRevision } from '../host/.arve/entry.mjs'
 
 const base = pagesURL()
 const withLegacy = process.argv.includes('--with-legacy')
@@ -15,6 +16,7 @@ const entries = routes()
 const stories = data(library + '/index.json').entries
 const host = bytes('storybook/index.html').toString()
 assert(host.includes(new URL(library, base).href))
+assert(host.includes(managerRevision), 'Die Arve-Erweiterung muss eine versionierte Adresse haben.')
 assert.doesNotMatch(host, /127\.0\.0\.1:|localhost:|Prüfbibliothek/)
 assert.deepEqual(Object.keys(data('storybook/index.json').entries), ['arve-start--docs'])
 assert.equal(Object.values(stories).filter((s) => s.type === 'story').length, 144)
@@ -119,6 +121,26 @@ try {
     await page.locator('#systeme').getByRole('link', { name: 'shadcn' }).click()
     await docs.locator('[data-page="shadcn-uebersicht"]').waitFor()
     assert.equal(await page.locator('header select').count(), 0)
+    const src = new URL(await manager.owner().getAttribute('src'), base)
+    assert.equal(src.searchParams.get('arveManager'), managerRevision)
+    const toolbar = manager.getByRole('region', { name: 'Toolbar' })
+    const preview = docs.owner()
+    const top = (await preview.boundingBox()).y
+    assert.equal(await toolbar.isVisible(), false)
+    await more.click()
+    await menu.getByRole('menuitem', { name: 'Werkzeugleiste zeigen' }).click()
+    const grid = toolbar.getByRole('switch', { name: 'Grid visibility' })
+    await grid.click()
+    await toolbar.getByRole('switch', { name: 'Grid visibility', checked: true }).waitFor()
+    await grid.click()
+    await toolbar.getByRole('switch', { name: 'Grid visibility', checked: false }).waitFor()
+    const height = (await toolbar.boundingBox()).height
+    assert(height > 0)
+    assert.equal((await preview.boundingBox()).y, top + height)
+    await more.click()
+    await menu.getByRole('menuitem', { name: 'Werkzeugleiste ausblenden' }).click()
+    await toolbar.waitFor({ state: 'hidden' })
+    assert.equal((await preview.boundingBox()).y, top)
     await brand.click()
     await more.click()
     await menu.getByRole('menuitem', { name: 'Suchen' }).click()
@@ -187,7 +209,7 @@ try {
       live ? 'Online' : 'Lokal',
       base.href,
       entries.length,
-      'Direktlinks, Suche, Sprungziel, Composition, Button-Aktion, Add-on-Panels und Studio-Anleitung bei 320 px OK',
+      'Direktlinks, Werkzeugleiste, Suche, Sprungziel, Composition, Button-Aktion, Add-on-Panels und Studio-Anleitung bei 320 px OK',
     )
   } finally {
     if (problems.size) console.error([...problems].slice(0, 12))

@@ -18,11 +18,20 @@ if (window !== parent && window.name === 'arve-manager') {
     }
     const send = (type) =>
       parent.postMessage({ type, path: new URLSearchParams(location.search).get('path') }, location.origin)
+    // Report the manager's applied Docs layout. A story has its own toolbar.
+    const reportToolbar = () =>
+      requestAnimationFrame(() => {
+        if (api.getUrlState().viewMode === 'docs') {
+          const visible = api.getShowToolbarWithCustomisations(false)
+          parent.postMessage({ type: 'arve/toolbar', visible }, location.origin)
+        }
+      })
     window.addEventListener('message', ({ source, origin, data }) => {
       if (source !== parent || origin !== location.origin) return
-      if (data?.type === 'arve/tools') {
+      if (data?.type === 'arve/tools' && typeof data.visible === 'boolean') {
         tools = data.visible ? '1' : null
         syncTools()
+        reportToolbar()
         return
       }
       if (data?.type !== 'arve/select') return
@@ -44,11 +53,13 @@ if (window !== parent && window.name === 'arve-manager') {
       requestAnimationFrame(() => {
         syncTools()
         send('arve/path')
+        reportToolbar()
       })
     window.addEventListener('popstate', sync)
     api.on('storyChanged', sync)
     api.on('storyRendered', sync)
     api.on('docsRendered', sync)
     send('arve/ready')
+    reportToolbar()
   })
 }
