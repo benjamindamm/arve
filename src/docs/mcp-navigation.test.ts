@@ -1,7 +1,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import {compactTree} from './mcp-navigation'
-import type {Entry} from './published-documentation'
+import type {Entry} from '../mcp/types'
 const page = (slug: string, children: Entry[] = []): Entry => ({slug,title:slug,path:'/systems/test/'+slug,kind:'section',summary:'Ein lesbarer Einstieg.',children,retrieval:{tool:'get_documentation_page',arguments:{system:'test',section:slug}}})
 
 test('branch pagination preserves every entry once and exposes exact expansions',()=>{

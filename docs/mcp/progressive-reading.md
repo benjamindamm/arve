@@ -1,6 +1,6 @@
 # MCP gezielt lesen
 
-Der lokale Endpunkt `http://127.0.0.1:3010/mcp` verwendet Streamable HTTP. Für statische Websites bietet das [separate MCP-Paket](../../packages/arve-mcp/README.md) dieselben Werkzeuge über lokalen stdio-Transport. Die Website-URL wird mit `--base-url` gewählt. Das Paket kann den Live-Endpunkt auch als stdio-Bridge nutzen (`--remote-url`). Alle Tools sind lesend. Die MCP-Projektion ändert weder veröffentlichte CMS-Inhalte noch Contractpakete oder Portalansichten. Die normalen Antworten sind begrenzte Einstiege; eine ausgelassene Regel gilt dadurch nicht als abwesend.
+Für die öffentliche Referenz liest das [MCP-Paket](../../packages/arve-mcp/README.md) den [archivierten Datenstand](static-export.md). Die aktuellen Markdown-Dateien im Kundenprojekt können Agenten direkt lesen.
 
 Client-unabhängige Bridge-Konfiguration, Startreihenfolge und Tool-Liste pro Session: [Die Arve-MCP-Bridge nutzen](bridge.md).
 
@@ -51,12 +51,8 @@ Die kompakte Skillliste prüft nur die Exporte auf der gewählten Ergebnisseite.
 
 Ein alter Client, der eingebettete `content`, `contract.files` oder sämtliche Artefakte beziehungsweise einen rekursiven `tree` erwartet, muss seine Annahmen ändern. Im normalen Ablauf zuerst kompakt lesen und die benötigten Nachweise nachladen. Nicht bei jedem Aufruf automatisch auf die Vollantwort zurückfallen: Das würde die neue Kontextgrenze umgehen.
 
-Für bewusste Vollständigkeits- und Byteparitätsprüfungen bleibt `view: 'full'` eine ausdrückliche Kompatibilitätsoption. Die vorhandenen Release- und Integritätsskripte fordern diese Ansicht gezielt an, damit ihre bestehenden Vergleiche weiterhin vollständige veröffentlichte Daten beziehungsweise Originaldateien prüfen. `view` gilt für `get_component_page`, `get_documentation_page`, `list_library_skills`, `get_library_skill` und `list_documentation_tree`. Nur die explizite Vollansicht des Baums liefert die bisherige rekursive `tree`-Form. Das ist keine Empfehlung für den Agentenstandard. Historische Prüfberichte und eingefrorene CMS-Texte beschreiben weiterhin den damaligen API-Stand.
-
-Die vorhandene Demo-Komponente verwendet den kompakten Komponenten-Einstieg und liest die benötigten Hinweise und das SCXML getrennt. Seitencontract und veröffentlichter Implementierungsbezug bleiben sichtbar, auch wenn ihre Revisionen auseinanderliegen.
+Für eine vollständige Ansicht einer bestimmten Ressource steht ausdrücklich `view: 'full'` zur Verfügung.
 
 ## Prüfungen
 
-`npm run check:mcp:unit` prüft Suche, IDs, Wortgrenzen, Zeichengrenzen, Integrität, Metadatenprojektion und Navigation ohne laufenden Server. Derselbe Aufruf läuft in der Pages-Pipeline.
-
-Bei laufendem MCP auf Port 3010 prüfen `node scripts/check-mcp-progressive.mjs` und `node scripts/check-mcp-navigation.mjs` die tatsächlichen Antworten, Grössen, Fortsetzungen, Rekonstruktion und Fehlerfälle. Die ausführlichen Ergebnisse werden unter `.runtime/mcp-compact/` beziehungsweise `.runtime/mcp-navigation/` abgelegt. Diese Prüfungen ändern keine CMS-Inhalte.
+`npm test` prüft die gemeinsame Logik, Navigation und MCP-Transporte. `npm run check:archive` vergleicht zusätzlich die [früher veröffentlichten Daten](../deployment/github-pages.md) mit den Antworten des gepackten MCP-Clients.

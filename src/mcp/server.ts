@@ -9,9 +9,8 @@ import {LibrarySkillError} from '../contracts/skill-error'
 import {compactTree} from '../docs/mcp-navigation'
 import {globalGuidance,guidanceBySlug,guidanceSections,guidancePath} from '../docs/global-guidance'
 import {ReadError,assertSnapshot,snapshotOf,textChunk,compactComponent,compactDocumentation,pageSections,componentDomain} from '../docs/mcp-model'
-import type {Entry} from '../docs/published-documentation'
-import type {liveProvider} from './live-provider'
-export type HandbookProvider=typeof liveProvider
+import type {Entry,HandbookProvider} from './types'
+export type {HandbookProvider} from './types'
 function success(result: Record<string, unknown>) {
   return { structuredContent: result, content: [{ type: 'text' as const, text: JSON.stringify(result) }] }
 }
@@ -24,7 +23,7 @@ export function createHandbookServer(provider:HandbookProvider,baseUrl:string){
   const {findContractPages,getLibrarySkill,listLibrarySkills,compactLibrarySkills,getComponentPage,listSystems,documentationTree,getDocumentationPage,searchDocumentationDetailed,componentFile,authoringSkills,colorReviewHtml}=provider
   const server=new McpServer({name:'arve',version:arveVersion},{instructions:'Arve is a read-only UX and design-system handbook. Start with list_design_systems, then use list_documentation_tree or search_documentation for the selected system. Read pages with get_documentation_page and components with get_component_page. Follow returned read/next calls and snapshot pins for details. Contract libraries and authoring skills are optional, separate sources. Only published content is available; compact responses are excerpts, not complete rules.'})
   registerColorReview(server,colorReviewHtml)
-  registerAuthoringSkillsFrom(server,authoringSkills as any)
+  registerAuthoringSkillsFrom(server,authoringSkills)
   const slug = z.string().regex(/^[a-z][a-z0-9-]{0,79}$/)
   const sectionPath = z.string().max(500).regex(/^[a-z][a-z0-9-]*(?:\/[a-z][a-z0-9-]*)*$/)
   const withUrl = <T extends { path: string }>(entry: T) => ({

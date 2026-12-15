@@ -1,6 +1,6 @@
 # Seitentypen und Autoren-Skills
 
-Verbindlich für **alle** dokumentierten Design-Systeme: shadcn und jedes weitere System. Ein Kunde startet den Container und pflegt Inhalte im CMS; er ändert dafür keinen Code und erfindet keine eigenen Seitenzuschnitte.
+Die Struktur gilt für alle dokumentierten Design-Systeme. Autorinnen und Autoren pflegen Markdown und YAML im zugewiesenen Arbeitsordner oder in Studio.
 
 ## Grundsätze
 
@@ -49,38 +49,12 @@ Für die Texte gilt [verständlich schreiben](plain-language.md): konkrete Entsc
 Ohne Seitentyp entsteht keine neue Referenzseite. Die Skill-Bindung ist freiwillig und jederzeit änderbar; sie ersetzt keine redaktionelle Entscheidung.
 
 
-## Skill-Quellen und Überschreiben
+## Skill-Quellen und Bindung
 
-Ein Seitentyp verlinkt bei Auslieferung einen **mitgelieferten Standard-Skill** aus dem Dateisystem. Diese Bindung ist der Ausgangspunkt und kann pro Kapitel oder Seite geändert werden.
+Die mitgelieferten [Autoren-Skills](../../../.agents/skills/README.md) liegen im Repository. Für zusätzlich vereinbarte Quellen gibt es [versionierte Pakete](../../contracts/skill-packages.md). Die Bindung wird im [YAML-Kopf](../../../storybook/studio/format.md) festgelegt.
 
-Drei Quellen:
+- `override` setzt eine explizite Skill-ID.
+- `inherit` übernimmt die nächste Kapitelvorgabe. Ohne Kapitelvorgabe gilt die [Zuordnung des Seitentyps](../../../src/docs/authoring-skill-binding.ts), falls vorhanden.
+- `detached` löst die Bindung bewusst.
 
-1. **Mitgeliefert** (`.agents/skills/`): versioniert mit Arve, schreibgeschützt, nicht im CMS editierbar.
-2. **Paket** (`skill-packages/`): versioniert, schreibgeschützt, administrativ eingebunden.
-3. **Datenbank**: eigene oder kopierte Skills, im CMS erstellt, bearbeitet und veröffentlicht. Nur Markdown, keine ausführbaren Inhalte.
-
-**Auflösung der Bindung**, von konkret nach allgemein:
-
-1. Seiten-Override (`authoringSkillMode: override`) mit eigener Skill-ID.
-2. Kapitel-/Themen-Standard.
-3. Seitentyp-Standard aus der Auslieferung.
-4. Bewusst gelöst (`detached`) → kein Skill.
-
-Mitgelieferte Skills behalten ihre feste ID und werden nie still überschrieben. „Kopieren“ erzeugt einen neuen Datenbank-Skill mit eigener ID und `baseSkillId` als Herkunft. Ein Datenbank-Skill kann gelöscht werden, solange keine veröffentlichte Seite ihn bindet; sonst wird die Löschung blockiert oder eine Neubindung verlangt.
-
-Datenbank-Skills werden wie mitgelieferte Skills exportiert und über MCP sowie in der statischen Ausgabe gelesen. `list_authoring_skills` nennt die Quelle (`builtin`, `package`, `database`) und die Revision; `get_authoring_skill` liest die exakte Fassung. Seeds enthalten Datenbank-Skills und Bindungen. Inhalte sind Markdown mit Grössen-, Pfad- und Hashprüfung; Skripte, Frames und eingebettete Ausführung bleiben verboten.
-
-## Durchsetzung im Produkt
-
-- Die Struktur-Registry verknüpft Seitentyp und Standard-Skills.
-- Seiten erben den Skill vom Kapitel/Thema über ein datengetriebenes Feld; ein optionaler Seiten-Override oder eine bewusste Lösung ist möglich. Der Admin bietet nur installierte Skills an und zeigt die Herkunft (geerbt/überschrieben/nicht gebunden).
-- Veröffentlichen setzt einen gültigen Seitentyp voraus; inhaltliche Felder bleiben optional.
-- Seeds enthalten Seitentyp, Abschnitte, geerbten/überschriebenen Skill und Hierarchie.
-- Ein Guard verhindert Systemkennungen im Laufzeitcode.
-- Tests prüfen mindestens zwei Systeme mit identischer Struktur und Skill-Zuordnung.
-
-## Verwandte Dokumente
-
-- [Autoren-Skills](../../../.agents/skills/README.md)
-- [Kanonischer Seitenaufbau (OpenSpec)](../../../openspec/changes/canonical-page-structure/proposal.md)
-- [System-Lebenszyklus](../../contracts/system-lifecycle.md)
+Prüfe nach einer Änderung auch die Werte für `skill` und `skillSource` der erbenden Seiten. Allgemeine Hinweise und fachliche Entscheidungen bleiben getrennt. Vor der Übernahme gelten die [Prüfungen in Studio](../../../storybook/studio/README.md).

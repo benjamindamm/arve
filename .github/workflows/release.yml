@@ -16,101 +16,31 @@ concurrency:
   group: arve-release
   cancel-in-progress: false
 jobs:
-  editorial:
-    uses: ./.github/workflows/editorial-upgrade.yml
-    with:
-      candidate: ${{ github.sha }}
+  product:
+    if: github.ref == 'refs/heads/main'
+    uses: ./.github/workflows/storybook.yml
   verify:
-    runs-on: ubuntu-latest
-    services:
-      postgres:
-        image: postgres:17
-        env:
-          POSTGRES_USER: arve
-          POSTGRES_PASSWORD: integration-only
-          POSTGRES_DB: arve_test
-        ports:
-          - 5432:5432
-        options: >-
-          --health-cmd "pg_isready -U arve -d arve_test"
-          --health-interval 5s
-          --health-timeout 5s
-          --health-retries 10
-    env:
-      DATABASE_URI: postgres://arve:integration-only@localhost:5432/arve_test
-      BOOTSTRAP_TEST_DATABASE_URI: postgres://arve:integration-only@localhost:5432/arve_test
-      PAYLOAD_SECRET: integration-only-not-a-production-secret-123456789
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
     steps:
       - name: Require main
         run: test "$GITHUB_REF" = refs/heads/main
       - uses: actions/checkout@v7
         with:
+          fetch-depth: 0
           persist-credentials: false
-      - uses: actions/setup-node@v7
-        with:
-          node-version: '24'
-          cache: npm
-      - run: npm ci
-      - run: npm run check:release
-      - name: Extract notes for exactly the requested release
+      - uses: ./.github/actions/public-site
+      - name: Verify release version and package the tested output
         env:
           RELEASE_VERSION: ${{ inputs.version }}
-        run: node scripts/release.mjs check --version "$RELEASE_VERSION" --notes .runtime/arve-release-notes.md
-      - name: Check types, publishing and database upgrades
         run: |
-          npm run typecheck
-          npm run check:admin-editor
-          npm run check:page-tree
-          npm run check:docker-config
-          node --test docker/security-policy.test.mjs
-          npm run check:publishing:db
-          npm run check:publishing:migration
-          npm run check:home-template:db
-          npm run check:connector:db
-          npm run check:external-links:db
-          npm run check:component-release
-      - name: Check modules, profiles, examples and portable exports
-        run: |
-          npm run check:modules
-          npm run check:module-configurations:db
-          npm run check:module-enforcement:db
-          npm run check:module-projection:db
-          npm run check:module-portability:db
-          npm run check:module-isolation:db
-          npm run check:contract-module:db
-          npm run check:contract-asset-sets:db
-          npm run check:contract-ownership:db
-          npm run check:profile-application:db
-          npm run check:profile-endpoints:db
-          npm run check:extension-origin-blocks:db
-          npm run check:extension-example:db
-          npm run check:external-embed:db
-          npm run check:admin-export:db
-          npm run check:review-regressions:db
-      - name: Check handbook and MCP
-        run: |
-          npm run check:home-template
-          npm run check:reference
-          npm run check:loading
-          npm run check:loading:db
-          npm run check:connector
-          npm run check:mcp:unit
-          npm run check:mcp:protocol
-          npm run check:handbook-paths
-          node --import tsx --test scripts/editorial.test.ts src/docs/contrast.test.ts
-          node --import tsx scripts/check-foundation-colors.ts
-          npm run build:mcp-apps
-          npm run check:agent-ui
-      - name: Build and check static handbook and installable MCP package
-        run: |
-          npm run build:static
-          npm run check:static
-          npm run check:mcp:static
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          node scripts/release.mjs check --version "$RELEASE_VERSION" --notes .runtime/arve-release-notes.md
           npm run pack:mcp
-          cp compose.production.yaml .runtime/compose.production.yaml
-          cp .env.docker.example .runtime/arve.env.example
+          tar -czf .runtime/arve-pages.tar.gz -C storybook/dist/pages .
           cd .runtime
-          sha256sum benjamindamm-arve-mcp-*.tgz compose.production.yaml arve.env.example > SHA256SUMS
+          printf '%s\n' "$GITHUB_SHA" > COMMIT
+          sha256sum benjamindamm-arve-mcp-*.tgz arve-pages.tar.gz COMMIT > SHA256SUMS
       - uses: actions/upload-artifact@v6
         with:
           name: arve-release
@@ -118,12 +48,12 @@ jobs:
             .runtime/arve-release-notes.md
             .runtime/benjamindamm-arve-mcp-*.tgz
             .runtime/SHA256SUMS
-            .runtime/compose.production.yaml
-            .runtime/arve.env.example
+            .runtime/COMMIT
+            .runtime/arve-pages.tar.gz
           if-no-files-found: error
           include-hidden-files: true
   publish:
-    needs: [verify, editorial]
+    needs: [verify, product]
     runs-on: ubuntu-latest
     permissions:
       contents: write
@@ -149,7 +79,7 @@ jobs:
             echo "Release already exists; refusing to overwrite it." >&2
             exit 1
           fi
-      - run: test "$RELEASE_COMMIT" = "${{ needs.editorial.outputs.commit }}"
+      - run: test "$RELEASE_COMMIT" = "$(cat release/COMMIT)"
       - name: Verify artifact checksums
         working-directory: release
         run: sha256sum --check SHA256SUMS
@@ -167,6 +97,6 @@ jobs:
         run: npm publish ./release/*.tgz --registry=https://npm.pkg.github.com --ignore-scripts
       - name: Create the shared Arve release at the verified commit
         run: |
-          gh release create "arve-v$RELEASE_VERSION" release/*.tgz release/SHA256SUMS release/compose.production.yaml release/arve.env.example \
+          gh release create "arve-v$RELEASE_VERSION" release/*.tgz release/SHA256SUMS release/arve-pages.tar.gz release/COMMIT \
             --target "$RELEASE_COMMIT" --title "Arve $RELEASE_VERSION" \
             --notes-file release/arve-release-notes.md --latest

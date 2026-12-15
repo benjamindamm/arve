@@ -13,15 +13,16 @@ import {
 import { tmpdir } from 'node:os'
 import { join, relative } from 'node:path'
 import { fileURLToPath } from 'node:url'
-import { root, repo, system, json } from './paths.mjs'
+import { root, system, json } from './paths.mjs'
 import { buildHost, buildPortal } from './portal.mjs'
 import { readHandbook } from './content.mjs'
 import { readManual } from './manual.mjs'
 import { prepare } from './prepare.mjs'
+import { archive, prepareArchive, verifyArchive } from './public-archive.mjs'
 
 // Dedicated target for the public reference. Customer releases use their own approved exports.
 export const output = join(root, 'dist/pages')
-export const legacy = join(repo, '.runtime/static-site/out')
+export const legacy = archive
 const source = join(system, 'content')
 export function pagesURL(value = process.env.ARVE_PAGES_URL) {
   const url = new URL(value || 'https://benjamindamm.github.io/arve/')
@@ -112,6 +113,7 @@ export function writeLinks(directory, entries) {
 }
 
 function addLegacy() {
+  verifyArchive(legacy)
   const snapshot = json(join(legacy, 'handbook-snapshot.json'))
   assert.deepEqual(
     snapshot.systems.map((seed) => seed.system.slug),
@@ -156,6 +158,7 @@ async function buildPages() {
       JSON.stringify([{ id: 'shadcn', title: 'shadcn', start, url: new URL(library, url).href }]),
     )
     const withLegacy = process.argv.includes('--with-legacy')
+    if (withLegacy) prepareArchive()
     await buildPortal('release', output, './storybook/', { withLegacy })
     buildHost('release', join(output, 'storybook'))
     prepare()

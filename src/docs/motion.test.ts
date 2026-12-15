@@ -7,8 +7,7 @@ import {
   type Timing,
   type Roles,
 } from './motion-data'
-import { arveRegistry } from '../modules/native'
-import { projectModuleContent } from '../modules/content-state'
+import { semanticText } from '../mcp/block-text'
 
 const linear = { startX: 0, startY: 0, endX: 1, endY: 1 }
 const ease = { startX: 0.2, startY: 0, endX: 0, endY: 1 }
@@ -86,16 +85,8 @@ test('Invalid and indistinguishable samples are rejected', () => {
     }),
   )
 })
-test('Semantic fallback preserves roles and timing even without the module', () => {
-  const [page] = projectModuleContent(
-    [{ content: [duration, curves, roles] }],
-    { configurationPublished: true, revision: null, modules: [] },
-  )
-  for (const [i, b] of page.content.entries()) {
-    assert.equal(arveRegistry.blockOwner(b.blockType), 'arve.motion-specimens')
-    assert.match(
-      (b as any).moduleAlternative,
-      [/300 ms/, /Abbremsen/, /Direkt anzeigen/][i],
-    )
+test('Published text preserves roles and timing', () => {
+  for (const [i, block] of [duration, curves, roles].entries()) {
+    assert.match(semanticText(block) ?? '', [/300 ms/, /Abbremsen/, /Direkt anzeigen/][i])
   }
 })

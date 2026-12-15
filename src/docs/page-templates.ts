@@ -1,9 +1,6 @@
 import {pageStructures, structureFor, universalSection} from './page-structure'
 
-/**
- * Field shape for the Payload template group. The canonical definitions live in
- * page-structure.ts; this module keeps the existing collection/render API stable.
- */
+/** Preserve the field names of published templates in static MCP responses. */
 export const pageTemplates = pageStructures.map(({key, label, sections}) => ({
   key,
   label,

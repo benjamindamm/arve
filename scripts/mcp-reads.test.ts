@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict'
-import { textChunk, digest, snapshotOf, assertSnapshot, compactDocumentation, pageSections, componentFile } from '../src/docs/mcp-reads'
+import { textChunk, digest, snapshotOf, assertSnapshot, compactDocumentation, pageSections, componentFile } from '../src/docs/mcp-model'
 
 const text='Grüezi 👩🏽‍💻\n𠜎 — Vergleich: 50 vollständige Projekte; kein Zahlenvergleich.'
 let reconstructed='', offset: number | null=0

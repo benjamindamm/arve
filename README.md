@@ -69,11 +69,13 @@ Mit einer [gemeinsamen Konfigurationsdatei](storybook/README.md#firmenlogo-und-s
 
 Arve Studio ist in 0.8.0 ein technischer Pilot. Vor dem Kundeneinsatz sind Identitäten, Zugriffe, Sicherung und Auslieferung festzulegen. Die [Einrichtung](storybook/studio/README.md), die [Betriebsanleitung](storybook/studio/betrieb.md) und der [Prüfbericht](openspec/changes/add-arve-studio/verification.md) beschreiben die Voraussetzungen und offenen Praxistests.
 
-## Bestehende Installationen mit Payload
+## Installation und Betrieb
 
-Die bisherige Anwendung mit Payload CMS, PostgreSQL, Docker und MCP bleibt verfügbar. Die Studio-Demo verändert bestehende Datenbanken und Freigaben nicht. GitHub Pages öffnet das Storybook-Portal. Für bisherige Direktlinks und die [statischen MCP-Daten](packages/arve-mcp/README.md) baut die Website zusätzlich den veröffentlichten shadcn-Snapshot.
+Für Portal, Storybook und Studio genügt die Installation unter `storybook/`. Du brauchst weder Docker noch eine Datenbank. Die zusätzlichen Werkzeuge im Projektstamm prüfen gemeinsame Komponenten, Contract-Importe, Versionen und die Kompatibilität der öffentlichen Website.
 
-[Payload lokal starten](docs/payload-einstieg.md) · [Docker und Updates](docs/deployment/docker.md) · [Redaktion und Rechte](docs/operations.md) · [MCP-Bridge](packages/arve-mcp/README.md) · [Statische Website](docs/deployment/github-pages.md)
+Die frühere Installation mit Payload, PostgreSQL und Docker liegt im [Git-Archiv](docs/payload-einstieg.md). Die [öffentliche Website](docs/deployment/github-pages.md) erhält die bisherigen Links und Downloads. Das [optionale MCP-Paket](packages/arve-mcp/README.md) liest den eingefrorenen öffentlichen Bestand. Neue Markdown-Änderungen sind im Repository und nach dem Build in Storybook verfügbar.
+
+[Studio betreiben](docs/operations.md) · [Statische Website](docs/deployment/github-pages.md) · [Frühere Installation nachlesen](docs/payload-einstieg.md)
 
 ## Mitwirken
 

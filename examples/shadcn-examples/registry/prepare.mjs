@@ -72,7 +72,7 @@ if (!process.argv.includes('--originals')) {
       'comparisons/navigation-layers',
       'comparisons/data-content',
     ]
-      .map((name) => get(repo + '/src/docs/' + name + '.css'))
+      .map((name) => get(repo + '/examples/shadcn-handbook/styles/' + name + '.css'))
       .join('\n')
       .replace(/^@import.*$/gm, ''),
   )

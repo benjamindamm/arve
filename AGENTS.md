@@ -2,11 +2,11 @@
 
 Bearbeite den konkreten Nutzerauftrag. Plane, implementiere und veröffentliche nicht gleichzeitig ohne entsprechenden Auftrag. Aktuelle Nutzeranweisungen gehen diesen Hinweisen vor.
 
-## Zwei Betriebsarten
+## Aktuelles Produkt
 
-Für das dateibasierte Arve unter `storybook/` gelten [Storybook](storybook/README.md), [Studio](storybook/studio/README.md) und der [Quellvertrag](storybook/studio/format.md). Die Systemquellen liegen in Markdown und YAML. Produktanleitungen liegen unter [docs/arve-handbuch](docs/arve-handbuch/). Für diese Arbeiten sind weder Payload noch seine Start- und Seed-Skripte erforderlich. Private Arbeitsstände und Nachweise gehören ausserhalb des öffentlichen Builds.
+Arve basiert auf [Storybook](storybook/README.md). [Studio](storybook/studio/README.md) arbeitet optional mit Dateien oder Git. Für Systemquellen gelten der [Quellvertrag](storybook/studio/format.md) und die versionierten Markdown- und YAML-Dateien. Produktanleitungen liegen unter [docs/arve-handbuch](docs/arve-handbuch/). Private Arbeitsstände und Nachweise gehören ausserhalb des öffentlichen Builds.
 
-Die folgenden Regeln zu CMS, Datenbank, Seeds und MCP betreffen die [bestehende Payload-Anwendung](docs/payload-einstieg.md). Die Trennung von Systemdaten und Produktcode, der Schutz von Entwürfen und der Ausschluss von Kundendaten aus Git gelten für beide Betriebsarten.
+Die alte Payload-Anwendung, Datenbank, Seeds und Docker-Anleitungen sind [archiviert](docs/payload-einstieg.md). Die bisherigen öffentlich lesbaren Daten stammen aus einem getrennten, unveränderlichen Archiv. Keine alten Start- und Seed-Skripte auf das aktuelle Projekt anwenden.
 
 ## Gezielt einsteigen
 
@@ -17,18 +17,15 @@ Die folgenden Regeln zu CMS, Datenbank, Seeds und MCP betreffen die [bestehende 
 | Handbuchinhalte erstellen oder überarbeiten | [Seitentypen und Autoren-Skills](docs/handbook/authoring/page-types-and-skills.md), [verständlich schreiben](docs/handbook/authoring/plain-language.md), dann den passenden `SKILL.md` |
 | Seitenstruktur, Skills, globale Leitfäden | [Kanonischer Seitenaufbau](docs/contracts/canonical-page-structure.md) |
 | Betrieb, Rechte, Veröffentlichungen | [Betrieb](docs/operations.md) |
-| Export und Erstimport | [Systemexport](docs/deployment/system-export.md), [Erstimport](docs/deployment/initial-content-import.md) |
+| Freigegebenen Stand exportieren und sichern | [Studio-Betrieb](storybook/studio/betrieb.md) |
 | UI Contracts anbinden | [Connector](docs/contracts/connector-usage.md) |
-| Seitendarstellungen prüfen | [Seitendarstellungen](docs/contracts/page-presentations.md) |
-| Suchmetadaten pflegen | [Suchmetadaten](docs/contracts/search-metadata.md) |
+| Beispiele und Stories anbinden | [Beispieldaten](storybook/studio/format.md#bilder-und-beispiele) |
 | Autoren-Skills paketieren | [Skill-Pakete](docs/contracts/skill-packages.md) |
-| Design-Systeme löschen und wiederherstellen | [System-Lebenszyklus](docs/contracts/system-lifecycle.md) |
 | Mehrere Systeme und Composition prüfen | [Storybook-Prüfungen](storybook/README.md#tests) |
 | Website auf GitHub Pages ausliefern | [Statischer Build](docs/deployment/github-pages.md) |
 | MCP ändern | [Gezieltes Lesen](docs/mcp/progressive-reading.md), danach betroffene Provider und Tests |
 | MCP-Bridge für Live-Clients | [Bridge](docs/mcp/bridge.md) |
-| Beispiel-Container statisch ausliefern | [Statische Beispiel-Artefakte](docs/contracts/static-example-artifacts.md) |
-| Container und Releases | [Docker](docs/deployment/docker.md), [Releases](docs/releases.md) |
+| Versionen und Releases | [Releases](docs/releases.md) |
 
 Die Modul-OpenSpec ist ein **Entwurf für zukünftige Funktionen**. Ihre Dokumente sind keine Implementierung. Keine der dort vorgeschlagenen Dateien, Umgebungsvariablen oder APIs als vorhanden voraussetzen: zuerst im Code nachsehen. Ein Auftrag zur Dokumentation autorisiert keine Anwendungscode- oder Datenbankänderung.
 
@@ -36,31 +33,30 @@ Die Modul-OpenSpec ist ein **Entwurf für zukünftige Funktionen**. Ihre Dokumen
 
 - Vor Änderungen Status und betroffene Dateien prüfen; fremde Änderungen erhalten. Kein pauschales Zurücksetzen, Säubern oder Überschreiben.
 - Fachliche Kapitel, Seitentypen, Strukturprofile, Plugins und konkrete Inhaltsblöcke auseinanderhalten. Begriffe und Zustände stehen im OpenSpec-Einstieg.
-- Veröffentlichte Daten sind die gemeinsame Grundlage für Portal und MCP. Entwürfe dürfen nicht über öffentliche Endpunkte oder statische Exporte erscheinen.
+- Nur freigegebene Daten ausliefern. Entwürfe dürfen nicht über öffentliche Endpunkte oder statische Exporte erscheinen. Der statische MCP-Stand ist ein eigenständiges Archiv.
 - UI Contracts ist optional. Keine lokalen Pfade in das benachbarte Repository voraussetzen; importierte, versionierte Pakete verwenden.
-- Bestehende Blocktypen, Feldpfade, IDs, URLs, Freigaben und Bestände erhalten. Änderungen am Payload-Schema benötigen einen bewussten Migrationsweg; kein Schema-Push auf bestehende Datenbanken.
-- Admin-Ausblendung ersetzt keine serverseitige Rechte- und Datenprüfung. Systembezogene Konfiguration ist keine private Mandantentrennung.
-- Keine Firmendaten, Secrets, `.env`-Dateien oder lokale Testsysteme wie Werkraum einchecken. Testdaten und Datenbankversuche isolieren; nicht die laufende Redaktion als Testdatenbank benutzen.
+- Bestehende Blocktypen, Feldpfade, IDs, URLs, Freigaben und Bestände erhalten. Formatänderungen benötigen einen bewussten Migrationsweg. Alte Datenbanken unangetastet lassen.
+- Ausgeblendete Bedienelemente ersetzen keine serverseitige Rechte- und Datenprüfung. Systembezogene Konfiguration ist keine private Mandantentrennung.
+- Keine Firmendaten, Secrets, `.env`-Dateien oder lokale Testsysteme wie Werkraum einchecken. Testdaten und Sicherungen isolieren. Keine laufende Redaktion für Versuche benutzen.
 - Quellen, Annahmen und eigene Vorschläge unterscheiden. shadcn ist eine Referenz; dessen Texte nicht als Vorgaben anderer Systeme kopieren.
 - Historische Berichte, Contract-Archive und alle Handbuchseiten nicht vorsorglich einlesen. Nur relevante Dateien und für konkrete Belegfragen den betreffenden Nachweis öffnen.
-- Nur tatsächlich ausgeführte Prüfungen berichten. Für Code passende Prüfungen aus `package.json` wählen; Datenbankprüfungen brauchen eine ausdrücklich isolierte Datenbank. `npm run dev` kann durch `predev` die Referenzeinrichtung auslösen: vor einem Start die Umgebung prüfen.
+- Nur tatsächlich ausgeführte Prüfungen berichten. Für Code passende Prüfungen aus dem jeweiligen `package.json` wählen. Den Produktbuild aus `storybook/` unabhängig von den Prüfwerkzeugen im Projektstamm testen.
 - Commit, Push, Release und Veröffentlichung nur auf Nutzerauftrag. Abschluss nennt Ergebnis, tatsächliche Prüfungen und verbleibende Grenzen.
 
 ## Harte Bedingung: Design-Systeme sind Daten
 
-Arve muss jedes dokumentierte Design-System gleich behandeln. Ein Kunde startet den Container und pflegt Inhalte im CMS; dafür ändert er keinen Code.
+Arve muss jedes dokumentierte Design-System gleich behandeln. Kunden pflegen Inhalte in Markdown und YAML. Ein neues System benötigt keine Änderungen am Arve-Code.
 
-- Laufzeitcode unter `src/` enthält keine design-system-spezifischen Verzweigungen, Pfade, Felddefinitionen, Renderer oder Inhalte. Verboten sind insbesondere `system === 'shadcn'`, feste `/systems/shadcn/...`-Pfade und slugbasierte Auswahlhilfen.
+- Gemeinsamer Laufzeitcode unter `src/` und in den Arve-Renderern enthält keine design-system-spezifischen Verzweigungen, Pfade, Felddefinitionen, Renderer oder Inhalte. Verboten sind insbesondere `system === 'shadcn'`, feste `/systems/shadcn/...`-Pfade und slugbasierte Auswahlhilfen.
 - Neue Design-Systeme funktionieren ohne Codeänderung: allgemeine Seitentypen, allgemeine Felder und generische Renderer.
-- Inhalte, Kategorien, Darstellungsbindungen, Versionen, Modulkonfigurationen und Beispiele liegen in der Datenbank und in exportierbaren Seeds.
+- Inhalte, Kategorien, Darstellungsbindungen, Versionen und Beispiele liegen in den Systemquellen und den zugehörigen Bibliotheken.
 - Kanonische Felder dürfen leer bleiben, wenn ein System das Konzept nicht kennt. Ein allgemeines Freitextfeld deckt Besonderheiten ab; es gibt keine systemspezifischen Pflichtfelder.
 - Auch die Seitenhierarchie ist für alle Systeme gleich: ein Systemstart, darunter dieselben Kapitelrollen, darunter die Seiten. Kapitel dürfen leer bleiben; systemspezifische Elternstrukturen sind unzulässig.
 - Jede Seite folgt einem festen Seitentyp. Die Skill-Bindung ist datengetrieben und frei gestaltbar: geerbt, überschrieben oder bewusst gelöst. Ohne Seitentyp entsteht keine neue Referenzseite; keine freihändigen Systemtexte und keine neuen Annahmen pro System.
-- Allgemeine Arve-Leitfäden ausserhalb der Design-Systeme sind globale Seiten (`pageScope: global`): eine eigene Arve-Handbuch-Wurzel, dieselben Seitentypen, Felder und Skill-Bindungen, aber kein Design-System, keine Systemversion und keine Systemmodule. Systemseiten bleiben systemgebunden; die Scope-Entscheidung ist ein Datenfeld, keine Systemkennung im Code.
-- Arve-eigene Texte (Produktoberfläche, Admin-Hilfen, Fehlermeldungen, `/handbuch`, Autoren-Skills und globale Arve-Leitfäden) liegen im Code/Dateisystem, versioniert mit Arve, nicht in der Datenbank oder im Systemseed. Die Datenbank enthält nur kundeneditierbare Design-System-Inhalte und deren Seeds.
-- Die Systemnavigation bindet globale Leitfäden nur als kuratierte, datengetriebene Verweise (`system.guidance`) in einem sekundären Bereich ein; keine Kopie, keine zweite URL. MCP, Suche und Statik kennzeichnen `scope: global`.
+- Allgemeine Leitfäden liegen unter `docs/arve-handbuch/wissen/` und gehören keinem Design-System an. Systemseiten bleiben systemgebunden. Die Systemnavigation verlinkt globale Leitfäden über `guidance` in `navigation.yaml` ohne Kopie oder zweite URL. Die archivierten MCP-Daten behalten ihre Scope-Kennzeichnung.
+- Arve-eigene Texte, Produktanleitung und Autoren-Skills sind mit Arve versioniert und bleiben getrennt von Kundeninhalten.
 - Arves eigene Produktoberfläche (Admin, Portalrahmen, Suche, Dialoge) ist eine neutrale Produktschicht und darf shadcn/ui als interne UI-Bibliothek nutzen. Sie darf nicht von dokumentierten Design-Systemen abhängen; umgekehrt darf Dokumentationsinhalt die Produkt-UI nicht stylen. Die Systemunabhängigkeitsregel betrifft dokumentierte Systeme, nicht Arves UI-Abhängigkeiten.
-- Ausnahmen nur in Migrations- und Seed-Skripten sowie Tests, nie im Laufzeitcode.
+- Die mitgelieferte Referenz, Migrationsskripte und Tests dürfen konkrete Systeme benennen. Keine Systemausnahmen im gemeinsamen Laufzeitcode.
 - Änderungen an Seitentypen, Templates oder Renderern mit mindestens zwei Systemen prüfen; ein drittes System darf keine Codeänderung erfordern.
 
 ## Übergabe

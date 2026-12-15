@@ -1,24 +1,19 @@
 node_modules/
-.next/
 .env*
-!.env.example
-!.env.docker.example
-.next-server.log
-next-env.d.ts
 *.tsbuildinfo
-media/
 .DS_Store
-
-# Local backup receipts
 .runtime/
 
-# Generated self-contained MCP App
+# Local remnants of previous installations must stay private.
+.next/
+.next-server.log
+next-env.d.ts
+media/
 public/mcp-apps/
-
-# Built standalone MCP package
-packages/arve-mcp/dist/
-packages/arve-mcp/*.tgz
 bootstrap/*.json
 
-# Reference example build output
+# Generated standalone packages and example output
+packages/arve-mcp/dist/
+packages/arve-mcp/*.tgz
 examples/shadcn-examples/dist/
+examples/loading-patterns/dist/

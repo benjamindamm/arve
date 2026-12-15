@@ -13,6 +13,6 @@ for (const file of readdirSync(assets).filter((s) => s.endsWith('.js'))) {
 }
 execFileSync(
   process.execPath,
-  ['--test', 'studio/tests/service.test.mjs', 'studio/tests/http.test.mjs'],
+  ['--test', 'studio/tests/service.test.mjs', 'studio/tests/http.test.mjs', 'studio/tests/production.mjs'],
   options,
 )

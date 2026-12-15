@@ -16,7 +16,7 @@ test('preparation moves only pending notes and updates both root versions',()=>{
  assert.match(checkRelease(after,'0.1.1',{publishing:true}).notes,/Feldkorrektur/)
  assert.doesNotMatch(checkRelease(after,'0.1.1').notes,/Erste Basis/)
 })
-test('keep the optional Storybook package and its own lockfile aligned with Arve',()=>{
+test('keep the Storybook package and its own lockfile aligned with Arve',()=>{
  const fixture=state()
  fixture.storybook={manifest:{version:'0.1.0'},lock:structuredClone(fixture.lock)}
  const next=prepareRelease(fixture,'0.2.0')
@@ -47,6 +47,9 @@ test('CLI validates before writing; failed preparation preserves all files',asyn
  try{
   await mkdir(join(root,'packages/arve-mcp'),{recursive:true})
   const s=state(),original={'packages/arve-mcp/package.json':JSON.stringify(s.mcp),'package.json':JSON.stringify(s.manifest),'package-lock.json':JSON.stringify(s.lock),'CHANGELOG.md':s.changelog}
+  await mkdir(join(root,'storybook'))
+  original['storybook/package.json']=JSON.stringify(s.manifest)
+  original['storybook/package-lock.json']=JSON.stringify(s.lock)
   for(const [file,value]of Object.entries(original))await writeFile(join(root,file),value)
   await assert.rejects(releaseCommand(['prepare','bad'],root))
   for(const [file,value]of Object.entries(original))assert.equal(await readFile(join(root,file),'utf8'),value)

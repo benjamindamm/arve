@@ -1,0 +1,35 @@
+name: Verify Arve and assemble the public site
+description: Check the public archive, run MCP parity tests and build the read-only Storybook site.
+inputs:
+  url:
+    description: Public project root including the trailing slash
+    required: false
+    default: 'https://benjamindamm.github.io/arve/'
+runs:
+  using: composite
+  steps:
+    - uses: actions/setup-node@v7
+      with:
+        node-version: '24'
+        cache: npm
+        cache-dependency-path: |
+          package-lock.json
+          storybook/package-lock.json
+    - name: Check shared models, contract imports, versions and MCP transports
+      shell: bash
+      run: npm ci && npm test
+    - name: Verify the pinned public paths, downloads and installed MCP package
+      shell: bash
+      run: npm run check:archive
+    - name: Build Storybook and exercise the assembled public site
+      shell: bash
+      working-directory: storybook
+      env:
+        ARVE_PAGES_URL: ${{ inputs.url }}
+        STORYBOOK_DISABLE_TELEMETRY: '1'
+      run: |
+        npm ci
+        npm test
+        npm run build:pages -- --with-legacy
+        npx playwright install --with-deps chromium --only-shell
+        npm run check:pages -- --with-legacy

@@ -1,11 +1,9 @@
 import {publicUrl} from './public-url'
-import {arveRegistry} from '../modules/native'
+import { semanticText } from '../mcp/block-text'
 /** MCP-only projections. Portal data and the full compatibility view remain unchanged. */
 import { createHash } from 'node:crypto'
 import path from 'node:path'
-import type { getComponentPage } from './component-pages'
-
-type Component = NonNullable<Awaited<ReturnType<typeof getComponentPage>>>
+import type { Component } from '../mcp/types'
 export const digest = (value: string | Buffer) => createHash('sha256').update(value).digest('hex')
 const snapshotIgnored = new Set(['contractAssetSet', 'contractAssetSetId', 'libraryContractReference'])
 export const snapshotOf = (value: unknown) => digest(JSON.stringify(value && typeof value === 'object' && !Array.isArray(value)
@@ -28,7 +26,7 @@ function plain(value: unknown): string {
   if (Array.isArray(value)) return value.map(plain).filter(Boolean).join('\n')
   if (!value || typeof value !== 'object') return ''
   const node = value as Record<string, unknown>
-  if(typeof node.blockType==='string'){const semantic=arveRegistry.semanticText(node as unknown as {blockType:string}&Record<string,unknown>);if(semantic)return semantic}
+  if(typeof node.blockType==='string'){const semantic=semanticText(node);if(semantic)return semantic}
   // Lexical structural fields carry no editorial wording. Keep all human strings from other blocks, including scope/limits/source.
   return Object.entries(node).filter(([key]) => !['id','type','version','format','indent','direction','mode','detail','blockType'].includes(key))
     .map(([key, child]) => { const text = plain(child); return text ? (['children','root','body','text'].includes(key) ? text : `${key}: ${text}`) : '' }).filter(Boolean).join('\n')

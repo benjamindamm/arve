@@ -32,13 +32,7 @@ Regeln:
 
 ## Lesen und Herkunft
 
-- `list_authoring_skills` liefert ID, Titel, Beschreibung, Quelle (`builtin` oder `package`) und bei Paketen Namespace/Version sowie Datei-Hashes. `get_authoring_skill` liest die exakte Datei schrittweise.
-- Im Portal unter **Handbuch → Autoren-Skills** wird bei Paket-Skills `Paket <namespace>@<version>` angezeigt.
-- Strukturprofile können Skill-IDs empfehlen; die Profilaufnahme prüft, dass jeder empfohlene Skill installiert ist. Das Standardprofil empfiehlt die Referenz-Checkliste.
-
-## Statischer Export
-
-Der statische Export übernimmt die aufgenommenen Dateien mit Version und Hash. Nach dem Export sind die Texte ohne das ursprüngliche `skill-packages`-Verzeichnis lesbar; der statische MCP-Server liest die exportierten Inhalte.
+Die [Paketprüfung](../../src/docs/skill-packages.ts) verarbeitet versionierte Pakete unter `skill-packages/` und optional in `ARVE_SKILL_PACKAGES` angegebene Verzeichnisse. Prüfe Herkunft, Versionsnummer und Prüfsummen vor einer Verwendung. Der [statische MCP-Stand](../deployment/github-pages.md) führt die früher veröffentlichten Dateien mit ihren damaligen Prüfsummen. Neue lokale Pakete werden dadurch nicht veröffentlicht.
 
 ## Grenzen
 

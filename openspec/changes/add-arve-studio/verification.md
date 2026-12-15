@@ -68,7 +68,7 @@ npm run test:interactions
 
 Der geprüfte Dateibaum wurde mit `git checkout-index` in ein leeres Verzeichnis exportiert. Dort liefen die Storybook-Installation, die Builds, die Kernprüfung ohne installiertes Editorpaket sowie die Prüfungen mit Editor ohne Abhängigkeiten der Payload-Anwendung. Der Portaltest baut seinen eigenen Host, damit er ohne einen früheren Testlauf funktioniert. Der [Workflow](../../../.github/workflows/storybook.yml) prüft den neuen Arbeitsablauf für Beiträge und für den Hauptbranch.
 
-Im Projektstamm bestanden TypeScript, Versionsprüfung, Systemunabhängigkeit, Produktgrenzen, Redaktions- und MCP-Unit-Tests. Die ältere Payload-Kompatibilitätsprüfung auf GitHub braucht zusätzlich eine [abgenommene Referenz](../../../docs/deployment/editorial-updates.md). Beim Review war die Repository-Variable `ARVE_EDITORIAL_REFERENCE` nicht eingerichtet. Die lokale Pilotprüfung ersetzt diesen Nachweis nicht.
+Im Projektstamm bestanden TypeScript, Versionsprüfung, Systemunabhängigkeit, Produktgrenzen, Redaktions- und MCP-Unit-Tests. Die ältere Payload-Kompatibilitätsprüfung auf GitHub braucht zusätzlich eine [abgenommene Referenz](https://github.com/benjamindamm/arve/blob/e16fbec55cd8d8931f87214262089435cf2b4cf0/docs/deployment/editorial-updates.md). Beim Review war die Repository-Variable `ARVE_EDITORIAL_REFERENCE` nicht eingerichtet. Die lokale Pilotprüfung ersetzt diesen Nachweis nicht.
 
 ## Ausstehende Abnahme
 

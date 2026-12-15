@@ -1,8 +1,7 @@
 import type { CSSProperties } from 'react'
-import type { Page } from '../payload-types'
+import type { WorkflowBlock as Study } from './workflow-data'
 import { BreakableTitle } from './breakable-title'
 
-type Study = Extract<NonNullable<Page['content']>[number], { blockType: 'workflowStudy' }>
 type Row = Study['steps'][number]
 const swatch = (value?: string | null) => (/^#[\da-f]{6}$/i.test(value ?? '') ? value! : undefined)
 const number = (text: string) => (!text.trim() ? NaN : Number(text.replace(',', '.')))

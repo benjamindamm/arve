@@ -2,7 +2,7 @@ import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { createElement } from 'react'
 import { renderToStaticMarkup } from 'react-dom/server'
-import { arveRegistry } from '../modules/native'
+import { semanticText } from '../mcp/block-text'
 import { SpacingComparison } from './spacing-comparison'
 import {
   spacingIssue,
@@ -45,16 +45,12 @@ const inset: Inset = {
 test('Native spacing projections keep custom measurements and samples', () => {
   for (const data of [rel, inset]) {
     assert.equal(spacingIssue(data), undefined)
-    assert.equal(
-      arveRegistry.blockOwner(data.blockType),
-      'arve.spacing-comparisons',
-    )
-    assert.match(arveRegistry.semanticText(data) ?? '', /Weit/)
+    assert.match(semanticText(data) ?? '', /Weit/)
     const html = renderToStaticMarkup(createElement(SpacingComparison, data))
     assert.doesNotMatch(html, /iframe/)
     assert.match(html, /20 px pro rem/)
   }
-  assert.match(arveRegistry.semanticText(rel) ?? '', /Langer Text/)
+  assert.match(semanticText(rel) ?? '', /Langer Text/)
   assert.equal(measure(0.25, 20), '5 px')
 })
 test('Invalid spacing rows and indistinguishable variants are rejected', () => {
@@ -113,7 +109,7 @@ test('Width comparison shares one form and spacing rule across both widths', () 
     assert.equal(html.match(/class="sc-example"/g)?.length, 2)
     assert.equal(html.match(/Langer Text/g)?.length, 2)
     assert.ok(html.includes(measure(mode.topicRem, referencePx)))
-    assert.match(arveRegistry.semanticText(data) ?? '', /Freiraum/)
+    assert.match(semanticText(data) ?? '', /Freiraum/)
     assert.ok(spacingIssue({ ...data, modes: rel.modes }))
     assert.ok(spacingIssue({ ...data, revision: '1.0.0' }))
     assert.ok(spacingIssue({ ...data, modes: [] }))

@@ -8,17 +8,16 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+          persist-credentials: false
       - uses: actions/setup-node@v7
         with:
           node-version: '24'
           cache: npm
       - run: npm ci
-      - run: npm run check:release
-      - run: npm run typecheck
-      - run: npm run check:mcp:unit
-      - run: npm run build:static
-      - run: npm run check:static
-      - run: npm run check:mcp:static
+      - run: npm test
+      - run: npm run check:archive
       - name: Pack checked executable
         run: npm run pack:mcp
       - uses: actions/upload-artifact@v6

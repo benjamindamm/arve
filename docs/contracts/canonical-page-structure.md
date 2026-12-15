@@ -17,31 +17,27 @@ Zeige alle zu vergleichenden Ansichten direkt nebeneinander oder bei wenig Platz
 
 ## Hierarchie und URLs
 
-Genau eine Startseite je System (`structureRole: home`), darunter Kapitel, optional Unterkapitel nur unter dem Layout-Kapitel, darunter Inhaltsseiten. Die Einordnung kommt aus `structureRole`, `chapterRole` und `parent`, nicht aus Slugs oder Systemkennungen. `pathMode` steuert die URL; bestehende URLs bleiben stabil.
+Jedes System hat genau eine Startseite mit `role: home`. Darunter liegen fünf Kapitel mit `role: chapter` und den Rollen `foundation`, `layout`, `pattern`, `guide` und `component`. Das Layoutkapitel darf Unterkapitel enthalten. `parent` verweist auf die ID der übergeordneten Seite. Ein Kapitel kann leer bleiben.
+
+Bei Verschiebungen bleibt die ID stabil. Die bisherige Adresse wird in `navigation.yaml` unter `aliases` der neuen Adresse zugeordnet. Der [Quellvertrag](../../storybook/studio/format.md) enthält ein vollständiges Beispiel. Die Reihenfolge der Abschnitte ist in der [Strukturdefinition](../../src/docs/page-structure.ts) festgelegt.
 
 ## Autoren-Skills
 
-Die Bindung ist optional: Seiten-Override → Kapitel-Standard → Seitentyp-Standard → bewusst gelöst (`authoringSkillMode: inherit|override|detached`). Die Matrix steht in [page-types-and-skills.md](../handbook/authoring/page-types-and-skills.md). Datenbank-Skills sind versioniert, veröffentlichbar und über MCP/Statik lesbar; Built-in-IDs bleiben unveränderlich.
+Die [Bindung](../../src/docs/authoring-skill-binding.ts) lässt sich auf der Seite setzen, erben oder bewusst lösen. Bei Vererbung zählt zunächst das Kapitel und dann die Vorgabe des Seitentyps. Die [Matrix](../handbook/authoring/page-types-and-skills.md) ordnet Aufgaben und Skills zu.
 
 ## Globale Leitfäden
 
-Allgemeine Arve-Leitfäden liegen als Code-Registry (`pageScope: global`) unter `/handbuch/wissen`, mit derselben Abschnittsfolge, aber ohne Design-System, Systemversion oder Systemmodule. Systemseiten verweisen kuratiert über `system.guidance`; keine Kopie, keine zweite URL.
+Die [allgemeinen Leitfäden](../arve-handbuch/wissen/) gehören zum Arve-Handbuch und liegen ausserhalb der Systemquellen. Ein System kann sie über `guidance` in `navigation.yaml` verlinken. Inhalt und Zieladresse bleiben zentral.
 
-## Darstellung, Fuss und Katalog
+## Grundlagenübersicht und Themenseiten
 
-Gebundene Darstellungen (`presentation.key` + exakte Version) dürfen das Aussehen bestimmen, müssen aber dieselbe Struktur verwenden und leere Abschnitte auslassen. Der feste Fuss „Quelle und Stand“ zeigt System-/Bibliotheksversionen; der Header nur den redaktionellen Stand. Der Komponentenkatalog kommt aus CMS-Kategorien und optionalen Seitenfeldern; ohne Kategorie erscheint eine Komponente unter „Weitere Komponenten“.
-
-### Grundlagenübersicht und Themenseiten
-
-| Was wird angelegt? | Seitentyp und Einordnung | Darstellung im CMS |
+| Seite | Einordnung | Beispiel |
 | --- | --- | --- |
-| Kapitel „Grundlagen“ | `overview`, Strukturrolle `chapter`, Kapitelrolle `foundation` | Für das Kartenraster „Grundlagenübersicht“ wählen. Die Darstellungs-ID ist `arve.foundations-overview`, die Version `1.0.0`. |
-| Themenseite wie Farben oder Typografie | `foundation`, Strukturrolle `page`, direkt unter „Grundlagen“ | Standarddarstellung mit den kanonischen Abschnitten. Beispiele und Proben dem passenden Abschnitt zuordnen. |
+| Grundlagenübersicht | `type: overview`, `role: chapter`, `chapterRole: foundation` | [Kapitelseite](../../storybook/systems/shadcn/content/grundlagen/index.md) |
+| Farben, Typografie oder andere Themen | `type: foundation`, `role: page`, direkt unter dem Kapitel | [Farbseite](../../storybook/systems/shadcn/content/grundlagen/farben.md) |
 
-Für das Raster unter **Inhalt** je Thema eine **Darstellungskarte** anlegen. Der gewählte Vorschautyp bestimmt das Piktogramm. Als Ziel dient die URL-Kennung der Themenseite im selben System. Die Reihenfolge der Blöcke bestimmt die Reihenfolge der Karten. Im öffentlichen Handbuch erscheinen Karten, sobald die Übersicht und ihre jeweilige Zielseite veröffentlicht sind. [Seitendarstellungen](page-presentations.md)
+Die Übersicht kann Karten als deklarative Blöcke einbinden. Eine Karte führt zu einer Themenseite desselben Systems. Die Beispieldaten liegen in der gleichnamigen YAML-Datei. Prüfe vor einer Übernahme, ob Darstellung und Inhalt für das Zielsystem belegt sind.
 
-## Seeds und Prüfungen
+## Prüfung
 
-Der Referenz-Seed nutzt Format 3 (Systeme, Kategorien, Autoren-Skills, Hierarchie, Darstellungen, `_status`); Format 1/2 bleiben lesbar. Export/Import ist idempotent und überschreibt keine bestehenden Inhalte. Entwürfe erscheinen nicht in Portal, Statik oder MCP.
-
-Prüfungen: `check:canonical-structure`, `check:page-hierarchy`, `check:system-independence` (enforce), `check:static`, `check:mcp:static`, `check:bootstrap`, `check:seed:db`.
+Im Ordner `storybook/` validiert `node studio/admin.mjs validate /pfad/zur/arbeitskopie` die Quelle. Für Beispielbindungen zusätzlich die freigegebene Bibliotheksbeschreibung angeben. Die Prüfung ersetzt keine redaktionelle Freigabe. Siehe [Studio-Betrieb](../../storybook/studio/betrieb.md).

@@ -10,13 +10,4 @@ Das getrennte Paket dev.arve.shadcn-contact verwendet Collapsible, Button und Ch
 
 ## Lokal prüfen
 
-Im Arve-Arbeitsverzeichnis mit den installierten Beispielabhängigkeiten ausführen. Die Compose-Erweiterung bedient die bestehenden Vergleichsproben und beide Pakete auf Port 3022. Die Manifeste müssen der CMS-Instanz über ihr Paketverzeichnis vorliegen.
-
-```sh
-npm --prefix examples/shadcn-examples run build:comparisons
-npm --prefix examples/shadcn-examples run build:motion
-docker compose -f compose.examples.yaml -f compose.shadcn-registry.yaml up -d --build shadcn-examples
-node examples/motion-lab/check.cjs
-```
-
-Der Test benötigt Playwright, Chromium und die lokale Portal-Origin auf Port 3010. CHROMIUM_PATH kann ein vorhandenes Chromium angeben. Ohne Argument werden abweichende Beispieldaten verwendet. Optional akzeptiert der Test den absoluten Pfad zu einer lokalen Seiten-JSON mit den vier Blöcken. Er prüft die Grössenmeldung bei 290 und 532 Pixeln, die Tastaturbedienung der Rollen, Wiedergabe, Pause, Fortsetzen, Neustart, Reduktion und die Kontaktdetails. In BrowserNeo wurden die vier Einbettungen im Entwurf und der Zeitvergleich neben der veröffentlichten Fassung geprüft. Eine redaktionelle Abnahme sowie Tests mit assistiver Technik stehen aus.
+Die versionierte Ausgabe liegt unter `site-1.0.0`. Der aktuelle [Storybook-Build](../../storybook/README.md#tests) prüft die Zuordnungen und Beispiele. Der frühere isolierte Test gegen den damaligen CMS-Host ist im [Archiv](../../docs/payload-einstieg.md) dokumentiert.

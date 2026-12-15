@@ -1,6 +1,5 @@
-import type { Page } from '../payload-types'
+import type { WorkflowBlock as Study } from './workflow-data'
 
-type Study = Extract<NonNullable<Page['content']>[number], { blockType: 'workflowStudy' }>
 type Step = Study['steps'][number]
 const lines = (value?: string | null) =>
   (value ?? '')

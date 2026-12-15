@@ -1,6 +1,6 @@
 /** Compact MCP discovery: select registered metadata before verifying selected packages. */
 import { registeredSkillPackages, LibrarySkillError, listLibrarySkills, type LibrarySkillPackage } from './library-skills'
-import { shadcnReferenceRevision } from './current-reference'
+import references from './references.json'
 
 export async function compactLibrarySkills(library: string, revision: string | undefined, offset = 0, limit = 1, registry: readonly LibrarySkillPackage[] = registeredSkillPackages()) {
   const registered = registry.filter(binding => binding.library === library)
@@ -20,7 +20,7 @@ export async function compactLibrarySkills(library: string, revision: string | u
     const { componentPages, ...item } = result.exports[0]
     const indexSkill = item.skills.find(skill => skill.resources.some(resource => resource.resourcePath === 'library/library.json'))!
     const indexResource = indexSkill.resources.find(resource => resource.resourcePath === 'library/library.json')!
-    return { ...item, currentReference: library === 'shadcn' && item.revision === shadcnReferenceRevision,
+    return { ...item, currentReference: (references as Record<string, string>)[library] === item.revision,
       componentPages: { count: componentPages.length,
         pageLookup:{tool:'find_contract_pages',arguments:{library,revision:item.revision}},
         index: { tool: 'get_library_skill', arguments: { library, revision: item.revision, skill: indexSkill.id, resourcePath: indexResource.resourcePath, sha256: indexResource.sha256 } },

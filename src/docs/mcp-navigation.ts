@@ -1,5 +1,5 @@
 import {publicUrl} from './public-url'
-import type { Entry } from './published-documentation'
+import type { Entry } from '../mcp/types'
 import { ReadError, snapshotOf } from './mcp-model'
 
 /** Branch reads keep navigation separate from page contents. The snapshot covers the entire hierarchy. */

@@ -1,4 +1,4 @@
-import type { Entry } from './published-documentation'
+import type { Entry } from '../mcp/types'
 
 export type SearchDocument = {
   entry: Entry

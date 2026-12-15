@@ -1,89 +1,33 @@
-# Arve mit Payload CMS
+# Archiv der bisherigen Arve-Installation
 
-Diese Anleitung beschreibt die bestehende Anwendung mit PostgreSQL, Docker und MCP. Für das dateibasierte Handbuch mit Storybook und Studio folge dem [aktuellen Einstieg](../README.md).
+Seit dem 15. Dezember 2026 ist [Storybook mit optionalem Arve Studio](../README.md) der aktive Installationsweg. Die vorherige Anwendung bleibt für Bestandsinstallationen und Rückfragen in Git erhalten.
 
-## Mit Docker starten
-
-Arve wird aus den Quellen gebaut. Voraussetzung sind Docker mit Compose und ein Checkout des Repositorys; Node.js auf dem Host ist nicht nötig. Der erste Build lädt die Abhängigkeiten und erstellt die produktive Anwendung. Nach jedem Release stehen zusätzlich geprüfte Images auf GHCR und Docker Hub bereit.
-
-```sh
-mkdir -p bootstrap
-cp .env.docker.example .env.docker
-printf '\nPAYLOAD_SECRET=%s\nPOSTGRES_PASSWORD=%s\n' "$(openssl rand -hex 32)" "$(openssl rand -hex 24)" >> .env.docker
-docker compose --env-file .env.docker -f compose.production.yaml up -d --build --wait
-```
-
-Mit `ARVE_REFERENCE_SYSTEMS` lässt sich beim ersten Start wählen, ob Arve die shadcn-Referenz einrichtet. Wähle dazu `shadcn` oder für eine leere Installation `none`. Datenbankname, Benutzer, Passwort, Host und Port lassen sich in `.env.docker` einstellen. Für eine bestehende Datenbank ist alternativ `DATABASE_URI` möglich. Beim ersten Start richtet Arve die gewählten Referenzsysteme in der neuen Datenbank ein. Ein bereits vorhandenes System wird erhalten. Datenbank und hochgeladene Dateien liegen in dauerhaften Volumes.
-
-| Einstieg | Adresse |
+| Bestand | Geprüfter Stand |
 | --- | --- |
-| Portal | [localhost:3010](http://127.0.0.1:3010/) |
-| shadcn-Referenz | [/systems/shadcn](http://127.0.0.1:3010/systems/shadcn) |
-| Redaktion | [/admin](http://127.0.0.1:3010/admin) |
-| MCP | `http://127.0.0.1:3010/mcp` |
+| [Anwendung, Betriebshandbuch, Docker, Next.js, Payload, Datenbankmigrationen und frühere Prüfungen](https://github.com/benjamindamm/arve/tree/archive/payload-2026-12-15) | [e16fbec](https://github.com/benjamindamm/arve/commit/e16fbec55cd8d8931f87214262089435cf2b4cf0) |
+| [Statische Kompatibilitätsdateien](https://github.com/benjamindamm/arve/tree/archive/pages-2026-12-15) | [a29932a](https://github.com/benjamindamm/arve/commit/a29932ad2ff1a46ddceaf916c54c640bc9e98930) aus [GitHub Pages](https://github.com/benjamindamm/arve/actions/runs/49652811982) |
 
-Beim ersten Besuch unter `/admin` ein Konto anlegen. Dieses Konto wird Administrator. Veröffentlichte Inhalte sind öffentlich lesbar; mehrere Systeme bilden keine getrennten privaten Mandanten.
+## Einen früheren Stand nachlesen
 
-Die shadcn-Beispiele können ohne separate Beispiel-Container direkt vom Arve-Container ausgeliefert werden. Anleitung: [Statische Beispiel-Artefakte](contracts/static-example-artifacts.md).
-
-[Docker-Deployment, externe Datenbank und Updates](deployment/docker.md)
-
-[Eigene Seiten beim ersten Deployment aus JSON importieren](deployment/initial-content-import.md)
-
-## Mit einem Agenten ausprobieren
-
-Ein MCP-fähiges Werkzeug über **Streamable HTTP** mit `http://127.0.0.1:3010/mcp` verbinden. Diese Aufgabe eignet sich als erster Test.
-
-> Finde im shadcn-Handbuch passende Regeln für ein Formular mit einer Zusammenfassung. Unterscheide allgemeine Vorgaben von Beispielentscheidungen und nenne die Quellen.
-
-Portal und MCP lesen denselben veröffentlichten Stand. Umfangreiche Inhalte werden in Abschnitten nachgeladen. Das separate [`arve-mcp`](../packages/arve-mcp/README.md)-Paket kann diesen Endpunkt als stdio-Brücke nutzen oder eine statische Website lesen. [MCP einrichten und gezielt lesen](mcp/progressive-reading.md) · [Die MCP-Bridge nutzen](mcp/bridge.md)
-
-## Ein eigenes Design-System aufbauen
-
-Die shadcn-Referenz zeigt eine mögliche Ausarbeitung. Eine Kopie bekommt eigene Seiten und beginnt als Entwurf. Regeln und Beispiele können anschliessend für das Zielsystem angepasst werden.
-
-- [Referenz kopieren oder als Paket weitergeben](handbook/reference-template.md)
-- [Eigenes System als JSON exportieren](deployment/system-export.md)
-- [Inhalte, Vorlagen, Rechte und Veröffentlichung](operations.md)
-
-### Autoren-Skills
-
-Die [Autoren-Skills](../.agents/skills/README.md) führen Agenten durch die inhaltliche Arbeit: vorhandene Quellen prüfen, fehlende Entscheidungen erfragen und verständliche Regeln mit Beispielen erarbeiten. Sie sind thematisch gegliedert, etwa nach Farbe, Typografie, Interaktion, Layouts und UX-Patterns.
-
-**Für Agenten im Repository:** Vor Handbucharbeit den passenden [Autoren-Skill](../.agents/skills/README.md) wählen und dessen `SKILL.md` lesen. Die shadcn-Texte sind eine Referenz, keine ungeprüft zu übernehmenden Firmenvorgaben.
-
-## Weitere Betriebsformen und Erweiterungen
-
-| Aufgabe | Anleitung |
-| --- | --- |
-| Handbuch ohne Anwendungsserver veröffentlichen, etwa auf GitHub Pages | [Statische Website](deployment/github-pages.md) |
-| shadcn-Beispiele ohne separate Container ausliefern | [Statische Beispiel-Artefakte](contracts/static-example-artifacts.md) |
-| Agenten mit der statischen Veröffentlichung verbinden | [Eigenständiges MCP-Paket](../packages/arve-mcp/README.md) |
-| Präzise Komponenten-Contracts, Assets und Bibliotheks-Skills ergänzen | [UI Contracts anbinden](contracts/connector-usage.md) |
-| Versionen pflegen und Releases erstellen | [Versionen und Releases](releases.md) |
-
-Eine statische Veröffentlichung benötigt zum Lesen weder Node.js noch eine Datenbank. Für die Redaktion bleibt die CMS-Anwendung zuständig; das separate MCP-Paket läuft beim Agenten.
-
-## Lokal entwickeln
-
-Arve verwendet **Next.js und React**, **Payload CMS** und **PostgreSQL**. Für die Entwicklung braucht ihr Node.js 22 ab 22.23.4 oder ab 24.22.1 und Docker.
+Die Archive bleiben unverändert. Für eine getrennte Arbeitskopie eignet sich ein eigener Ordner ausserhalb des aktiven Projekts.
 
 ```sh
-cp .env.example .env
-printf '\nPAYLOAD_SECRET=%s\n' "$(openssl rand -hex 32)" >> .env
-npm ci
-docker compose up -d --wait
-npm run dev
+git clone --branch archive/payload-2026-12-15 --single-branch https://github.com/benjamindamm/arve.git arve-payload-archiv
+git -C arve-payload-archiv rev-parse HEAD
 ```
 
-Prüfe anschliessend die Installation.
+Vergleiche den vollständigen Commit mit `e16fbec55cd8d8931f87214262089435cf2b4cf0`. Dort stehen der [frühere Einstieg](https://github.com/benjamindamm/arve/blob/e16fbec55cd8d8931f87214262089435cf2b4cf0/docs/payload-einstieg.md) und die [Betriebsanleitung](https://github.com/benjamindamm/arve/blob/e16fbec55cd8d8931f87214262089435cf2b4cf0/docs/deployment/docker.md). Für eine Wiederherstellung werden zusätzlich die eigenen gesicherten Daten, Medien, Konfigurationen und Zugänge benötigt. Verwende dafür eine isolierte Umgebung. Verbinde das Archiv nie direkt mit einer laufenden Redaktion.
 
-```sh
-npm run typecheck
-npm run check:reference
-npm run check:mcp:unit
-```
+## Was beim Wechsel erhalten bleibt
 
-[Entwicklung und Betrieb](operations.md) · [Dokumentierte Agentenprobe](handbook/independent-trial/README.md)
+- Die öffentliche shadcn-Referenz hat [Markdown- und YAML-Quellen](../storybook/systems/shadcn/content/). Die ursprüngliche öffentliche Eingabe bleibt für den [Migrationsvergleich](../storybook/README.md#migration-und-nachweise) verfügbar.
+- Die [öffentliche Website](deployment/github-pages.md) erhält die früheren Adressen, Downloads und den veröffentlichten MCP-Datenstand. Das Archiv enthält ausschliesslich bereits veröffentlichte Dateien. Neue Studio-Änderungen erscheinen dort nicht automatisch.
+- Individuelle Datenbanken, Konten, private Entwürfe, Freigaben, Diskussionen und Medien sind kein Teil der Git-Archive. Für den Umstieg eines bestehenden Kunden braucht es ein eigenes Inventar und die fachliche Abnahme. Bis dahin bleibt genau eine Redaktion schreibend.
 
-Die Planung für Mitwirkende steht unter [Plugins, Inhaltsblöcke und Modulsystem (OpenSpec-Entwurf)](../openspec/changes/add-design-system-modules/START-HERE.md). Agenten beginnen bei [AGENTS.md](../AGENTS.md).
+## Prüfung und Grenzen
+
+Der Wechsel wurde mit einem frischen Checkout, installierten Lockfiles und einem separaten Dateiprojekt geprüft. Der Dienst wurde über die reguläre Startdatei mit einer eigenen Konfiguration gestartet. Nach einer Sicherung und Wiederherstellung blieb eine externe Änderung privat. Die frühere Sitzung verlor den Zugriff und der freigegebene Export blieb bytegleich. Der [Test](../storybook/studio/tests/production.mjs) läuft ohne externe Programme im Suchpfad.
+
+Beim lokalen Vergleich mit dem GitHub-Artefakt fehlte keine der 7’607 Dateien. Alle 5’398 Kompatibilitätsdateien einschliesslich der 141 MCP-Dateien waren bytegleich. Nur drei generierte Storybook-Metadaten unterschieden sich. 116 Docs, 211 eingebettete Beispiele, 144 Startansichten und die vorhandenen Bedienabläufe für 96 Stories wurden im Browser geprüft. Der Vergleich des installierten MCP-Pakets umfasste 898 Abfragen.
+
+Die [Prüfungen für die Website](deployment/github-pages.md) sichern die bisherigen Adressen und MCP-Antworten ab. Das ist eine Prüfung der öffentlichen Referenz. Für einen Kundenbetrieb stehen die eigenen Zugänge, Sicherungen, Freigaberegeln und ein Probelauf mit dem Redaktionsteam noch aus.

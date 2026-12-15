@@ -68,16 +68,8 @@ export async function releaseCommand(args,root=process.cwd()){
  const [command,...rest]=args
  assert(['check','prepare'].includes(command),'Use check [--version X.Y.Z] [--notes FILE] or prepare X.Y.Z')
  const state={mcp:JSON.parse(await readFile(resolve(root,'packages/arve-mcp/package.json'),'utf8')),manifest:JSON.parse(await readFile(resolve(root,'package.json'),'utf8')),lock:JSON.parse(await readFile(resolve(root,'package-lock.json'),'utf8')),changelog:await readFile(resolve(root,'CHANGELOG.md'),'utf8')}
- // Source distributions of the Payload container omit the Storybook workspace.
- const readOptional=async file=>readFile(resolve(root,'storybook',file),'utf8').catch(error=>{
-  if(error.code!=='ENOENT')throw error
-  return null
- })
- const [manifest,lock]=await Promise.all(['package.json','package-lock.json'].map(readOptional))
- if(manifest!==null||lock!==null){
-  assert(manifest&&lock,'Incomplete Storybook package')
-  state.storybook={manifest:JSON.parse(manifest),lock:JSON.parse(lock)}
- }
+ const readStorybook=async file=>JSON.parse(await readFile(resolve(root,'storybook',file),'utf8'))
+ state.storybook={manifest:await readStorybook('package.json'),lock:await readStorybook('package-lock.json')}
  if(command==='prepare'){
   assert.equal(rest.length,1,'prepare requires exactly one version')
   const next=prepareRelease(state,rest[0])

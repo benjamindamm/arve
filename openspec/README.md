@@ -1,6 +1,10 @@
 # Arve OpenSpec
 
-Zuerst [Modularisierung: Befunde und Reihenfolge](modularity-roadmap.md) lesen, dann den beauftragten Entwurf wählen.
+Für den aktiven Produktweg gelten die [Storybook-Migration](changes/migrate-shadcn-to-storybook/proposal.md) und [Arve Studio](changes/add-arve-studio/proposal.md). Der [Archivbericht](../docs/payload-einstieg.md) beschreibt den Wechsel und die Kompatibilitätsgrenzen.
+
+Die früheren Entwürfe zu Payload, Seeds, Containern und der damaligen Redaktion beziehen sich auf den archivierten Quellstand. Ihre Pfade und Befehle gelten dort. Die [Modularisierung](modularity-roadmap.md) bleibt ein Entwurf.
+
+## Übersicht der Entwürfe
 
 | Entwurf | Einstieg |
 | --- | --- |

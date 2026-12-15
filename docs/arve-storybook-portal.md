@@ -10,7 +10,7 @@ Arve ergänzt den Storybook-Host um die Handbuchnavigation, eine gemeinsame Such
 
 | Inhalt | Quelle | Darstellung |
 |---|---|---|
-| Arve-Startseite | [Portal](../storybook/portal/Home.jsx) und [ursprüngliches Stylesheet](../src/app/(docs)/platform.css) | Arbeitswege und Systemverzeichnis ohne eingebetteten Manager |
+| Arve-Startseite | [Portal](../storybook/portal/Home.jsx) und [ursprüngliches Stylesheet](../storybook/portal/platform.css) | Arbeitswege und Systemverzeichnis ohne eingebetteten Manager |
 | Produktanleitungen | Markdown unter `docs/arve-handbuch/` mit `pageScope: global` | Arve rendert den Text selbst. Die Suche kennt Titel, Beschreibungen, Stichwörter und Text. |
 | Regeln eines Design-Systems | Das Handbuch im jeweiligen Projekt | Docs im zugehörigen Storybook |
 | Interaktive Komponenten | Stories im jeweiligen Projekt | Native Storybook-Ansicht mit den verfügbaren Werkzeugen |

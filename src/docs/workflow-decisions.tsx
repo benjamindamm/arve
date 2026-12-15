@@ -1,7 +1,6 @@
 import {useId} from 'react'
-import type {Page} from '../payload-types'
+import type { WorkflowBlock as Study } from './workflow-data'
 
-type Study = Extract<NonNullable<Page['content']>[number], {blockType:'workflowStudy'}>
 
 export function WorkflowDecision({blockName,title,summary,steps,caption,source}:Study) {
   const id=useId()

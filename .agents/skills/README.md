@@ -36,15 +36,15 @@ Beispielauftrag:
 
 > Lies `.agents/skills/arve-data-visualization-handbook/SKILL.md`. Erarbeite für unser Design-System die Chart-Farbregeln aus unserer Grundpalette. Kläre zuerst die semantischen Archetypen und Konflikte mit bestehenden Farbrollen. Frage nach fehlenden Entscheidungen, bevor du sie als Vorgaben formulierst.
 
-Die Autoren-Skills liegen im Repository und können direkt gelesen werden. Über MCP sind sie mit `list_authoring_skills` auffindbar und mit `get_authoring_skill` schrittweise lesbar. MCP stellt die veröffentlichten Handbuchinhalte sowie separat die mit den UI-Contracts importierten Bibliotheks-Skills bereit.
+Die aktuellen Autoren-Skills liegen im Repository. Der [statische MCP-Stand](../../docs/deployment/github-pages.md) enthält die zum Zeitpunkt seiner Veröffentlichung freigegebenen Fassungen. Mit `list_authoring_skills` und `get_authoring_skill` lassen sie sich schrittweise lesen.
 
 ## Seitentypen und Autoren-Skills
 
 Welcher Seitentyp welchen Skill verwendet und welche Abschnitte verbindlich sind, steht in [Seitentypen und Autoren-Skills](../../docs/handbook/authoring/page-types-and-skills.md). Die Zuordnung gilt für alle Design-Systeme gleich. Ohne Seitentyp und Skill entstehen keine neuen Referenzseiten; fehlende Konzepte bleiben leer, statt mit eigenen Annahmen gefüllt zu werden.
 
-## Strukturprofile und Bausteine
+## Seitenstruktur
 
-Strukturprofile sind versionierte, deklarative Empfehlungen: Kapitel-Schlüssel, Seitentypen, Autorenfragen und optionale Modul-Empfehlungen. Sie enthalten keine inhaltlichen Antworten. Im Admin zeigt die Systemansicht unter „Strukturprofil“ die Vorschau (bestehende, neue und konfliktäre Kapitel sowie deaktivierte Module) und die verfügbaren Bausteine. Erst die bestätigte Anwendung legt fehlende Kapitel als leere Entwürfe mit den Fragen an; bestehende Titel, URLs, Freigaben und Fachtexte bleiben unverändert. Die Ausarbeitung bleibt Autorenarbeit.
+Der [Quellvertrag](../../storybook/studio/format.md) beschreibt die Bindung von Skills im YAML-Kopf, die Kapitelstruktur und die Prüfung einer Arbeitskopie.
 
 ## Skill-Pakete
 
