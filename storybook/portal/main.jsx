@@ -449,7 +449,7 @@ function App({ systems, items, initial, unavailable }) {
     if (item.path === selected.path && documentFrame.current?.item.path === item.path && item.section)
       return jump()
     if (ready) post(frame.current, item)
-    else frame.current.src = '../' + pathUrl(item)
+    else frame.current.src = __MANAGER__ + pathUrl(item)
   }
   useEffect(() => {
     function receive({ origin, source, data }) {
@@ -580,7 +580,7 @@ function App({ systems, items, initial, unavailable }) {
             aria-label="In Storybook öffnen"
             target="_blank"
             rel="noopener"
-            href={'../' + pathUrl(selected)}
+            href={__MANAGER__ + pathUrl(selected)}
             title="In Storybook öffnen"
           >
             Storybook <ArrowUpRight />
@@ -618,7 +618,7 @@ function App({ systems, items, initial, unavailable }) {
             name="arve-manager"
             title="Storybook"
             allowFullScreen
-            src={'../' + pathUrl(initial)}
+            src={__MANAGER__ + pathUrl(initial)}
           />
         )}
       </main>
@@ -649,7 +649,7 @@ root.render(
     <p>
       Diese Seite ist nicht erreichbar. <a href={pathUrl(manual[0])}>Arve-Handbuch</a>{' '}
       <a href="./index.html">Zur Übersicht</a>
-      <a href="../">Storybook öffnen</a>
+      <a href={__MANAGER__}>Storybook öffnen</a>
     </p>
   ),
 )

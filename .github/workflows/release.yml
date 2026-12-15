@@ -91,10 +91,8 @@ jobs:
         run: |
           npm run check:home-template
           npm run check:reference
-          npm run check:bootstrap:editorial
           npm run check:loading
           npm run check:loading:db
-          npm run check:bootstrap:editorial:db
           npm run check:connector
           npm run check:mcp:unit
           npm run check:mcp:protocol
@@ -107,7 +105,6 @@ jobs:
         run: |
           npm run build:static
           npm run check:static
-          npm run check:bootstrap:editorial:static
           npm run check:mcp:static
           npm run pack:mcp
           cp compose.production.yaml .runtime/compose.production.yaml

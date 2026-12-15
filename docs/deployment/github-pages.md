@@ -1,57 +1,67 @@
-# Handbuch auf GitHub Pages veröffentlichen
+# Arve auf GitHub Pages
 
-Die Pages-Ausgabe rendert den veröffentlichten Datenbankinhalt aus `scripts/content/handbook-snapshot.json` als HTML, CSS und JavaScript. GitHub benötigt dafür weder Payload-Konfiguration noch einen Datenbankzugang. Die normale Anwendung mit Payload, PostgreSQL und MCP bleibt separat nutzbar.
+Die [öffentliche Website](https://benjamindamm.github.io/arve/) öffnet das Arve-Portal auf Basis von Storybook. Du kannst die shadcn-Dokumentation und das Arve-Handbuch durchsuchen, zu einzelnen Abschnitten springen und die Beispiele in Storybook ausprobieren. **Storybook** öffnet die aktuelle Systemseite in der nativen Oberfläche.
 
-## Inhalte aktualisieren
+GitHub Pages liefert ausschliesslich Dateien aus. Die [Studio-Anleitung](../arve-handbuch/studio.md) ist öffentlich. Zum Bearbeiten, Vergleichen und Freigeben braucht das Team eine eigene [Studio-Installation](../../storybook/studio/README.md). Der öffentliche Build enthält keinen Studio-Dienst, keine Redaktion und keinen schreibenden API-Zugang.
 
-1. Inhalte in Payload bearbeiten und veröffentlichen.
-2. Den freigegebenen shadcn-Stand lokal aus der Datenbank erfassen:
+## Welche Quellen veröffentlicht werden
+
+| Teil der Website | Quelle | Einstieg relativ zur Website |
+| --- | --- | --- |
+| Portal und Produkthandbuch | [Markdown-Anleitungen](../arve-handbuch/) | `./` und `?path=/handbuch` |
+| Nativer Storybook-Host mit Composition | [Host](../../storybook/host/) | `storybook/` |
+| shadcn mit 116 Docs und 144 Stories | [Markdown und YAML](../../storybook/systems/shadcn/content/) und Beispielpakete | `bibliotheken/shadcn/` |
+| Bisherige HTML-Seiten, Downloads und statisches MCP | [Veröffentlichter Snapshot](../../scripts/content/handbook-snapshot.json) mit 119 shadcn-Seiten einschliesslich drei Weiterleitungen | `klassisch.html`, `systems/shadcn/` und `arve-data/current.json` |
+
+Das Portal liest die Markdown-Dateien. Der statische [MCP-Client](../../packages/arve-mcp/README.md) verwendet weiterhin den veröffentlichten Snapshot. Eine Markdown-Änderung aktualisiert die MCP-Daten **nicht automatisch**. Wer beide Ausgaben ändern möchte, prüft auch den Snapshot und seine Ressourcen. Der Pages-Build liest keine laufende Datenbank und exportiert keine lokalen Arbeitskopien. Ein kundeneigener Export gehört ausserhalb dieses öffentlichen Repositorys.
+
+## Portal allein bauen
+
+Ab dem Projektstamm mit Node.js ab 22.18 und npm ausführen.
 
 ```sh
-node --env-file=.env --import tsx scripts/bootstrap-handbook-export.ts
+cd storybook
+npm ci
+npm run build:pages
+npx playwright install chromium --only-shell
+npm run check:pages
 ```
 
-3. Export lokal bauen und prüfen:
+In `storybook/dist/pages/` liegen Portal, Host, Bibliothek und Direktlinks. Der Browser-Test bildet die öffentliche HTTPS-Adresse mit lokalen Dateien nach. Auf einem System mit installiertem Chromium kann `CHROMIUM_PATH` auf dessen ausführbare Datei verweisen. Für die laufende lokale Vorschau eignet sich [`npm run preview:arve`](../../storybook/README.md#arve-portal-und-eigenes-handbuch).
+
+Standardziel ist `https://benjamindamm.github.io/arve/`. Für eine andere öffentliche Basisadresse vor Build und Prüfung `ARVE_PAGES_URL` setzen. Die absolute Adresse der Bibliothek ist Teil der Composition-Konfiguration. Bei einem Umzug neu bauen.
+
+## Vollständige Ausgabe mit bisherigen Links und MCP
+
+Für den vollständigen Build werden zusätzlich die Root-Abhängigkeiten und Docker für die [statischen Beispielpakete](../contracts/static-example-artifacts.md) benötigt. Im Projektstamm beginnen.
 
 ```sh
+export ARVE_PUBLIC_ORIGINS=https://benjamindamm.github.io
+export ARVE_BASE_PATH=/arve
+export ARVE_PAGES_URL="${ARVE_PUBLIC_ORIGINS}${ARVE_BASE_PATH}/"
+npm ci
 npm run build:static
 npm run check:static
-npm run preview:static
+npm run check:mcp:static
+cd storybook
+npm ci
+npm test
+npm run build:pages -- --with-legacy
+npx playwright install chromium --only-shell
+npm run check:pages -- --with-legacy
 ```
 
-Die Vorschau läuft unter `http://127.0.0.1:3020/arve/`. Sie liefert ausschliesslich Dateien aus dem erzeugten Export. Eine Datenbankverbindung wird beim statischen Build ausdrücklich geleert. Der Build verändert keine CMS-Daten und aktualisiert den Snapshot nicht automatisch.
+Der erste Build legt den bisherigen Export unter `.runtime/static-site/out/` ab. Der [Pages-Build](../../storybook/scripts/pages.mjs) fügt ihn der Website in `storybook/dist/pages/` hinzu. Überlappende Dateien führen zum Abbruch. Für die öffentliche Referenz sind nur shadcn und das Produkthandbuch vorgesehen. Der Build lehnt Studio-Arbeitsstände auch mit einem eingetragenen Freigabeverweis ab. Private Freigabenachweise liegen ausserhalb des öffentlichen Builds.
 
-Für Beispiel-Pakete mit `static.image` muss Docker verfügbar sein. `build:static` baut die Images, extrahiert den Web-Root und legt ihn unter `out/examples/<paket-id>/<version>/` ab. GitHub Actions bringt Docker mit; lokal ist kein laufender Container nötig. Details: [Statische Beispiel-Container ausliefern](../contracts/static-example-artifacts.md).
+### Bestehende Adressen
 
-4. Den geprüften Snapshot samt Codeänderungen committen und nach `main` pushen. `.github/workflows/pages.yml` baut, prüft und veröffentlicht ihn. Der Workflow kann unter Actions auch manuell gestartet werden.
+- Ein [Direktlink zu Button](https://benjamindamm.github.io/arve/systems/shadcn/components/button/#keyboard) öffnet die passende Dokumentation und fokussiert den Abschnitt „Tastatur“. Die 136 Systempfade einschliesslich Aliasen und 33 Handbuchpfade erhalten ein Ziel im Portal.
+- Bei bisherigen HTML-Seiten mit Filtern oder unbekannten Sprungzielen bleibt die vorhandene Darstellung erreichbar. Für Leser ohne JavaScript bleibt deren HTML erhalten. Frühere Startseitenanker wie [`#mcp`](https://benjamindamm.github.io/arve/#mcp) führen zur [bisherigen Startseite](https://benjamindamm.github.io/arve/klassisch.html).
+- Vorhandene Contract-Dateien, Medien und Fachseiten ohne Entsprechung im Portal behalten ihre Adressen. Die entfernte Bootstrap-Referenz entfällt auch im MCP-Bestand.
+- Das [MCP-Manifest](https://benjamindamm.github.io/arve/arve-data/current.json) verweist auf die aktuelle Ausgabe. Nach einem Wechsel den Agenten neu verbinden, falls er noch Dateien aus einer früheren Ausgabe anfordert. Die Website stellt keinen `/mcp`-Server bereit.
 
-Im Repository muss unter Settings → Pages → Source **GitHub Actions** gewählt sein. Die vorgesehene Adresse ist `https://benjamindamm.github.io/arve/`. Der Workflow übernimmt den tatsächlichen Basispfad aus der Pages-Konfiguration. Für eine lokale Ausgabe ohne Unterverzeichnis jeweils `ARVE_BASE_PATH=''` vor den drei npm-Befehlen setzen.
+## Veröffentlichen und prüfen
 
-## Enthaltene Funktionen
+Unter **Settings → Pages → Source** muss **GitHub Actions** ausgewählt sein. Ein Push auf `main` startet den [Workflow](../../.github/workflows/pages.yml). Er lässt sich unter Actions auch für `main` manuell starten. Der Workflow übernimmt Origin und Basispfad aus den Pages-Einstellungen und veröffentlicht nur die geprüfte Gesamtausgabe.
 
-- Alle 116 veröffentlichten Handbuchseiten, darunter 69 Komponenten.
-- Kapitelnavigation, Komponentensuche, Patternsuche und Filter.
-- React-basierte Portalinteraktionen und die vier Angular-/Spartan-Beispiele im Browser.
-- Bedienbare shadcn- und Bootstrap-Beispiele als statische Artefakte aus den Paket-Images, same-origin unter `/examples/…` ausgeliefert.
-- Vollständige gebundene Contractdateien mit Hashprüfung, Syntaxhervorhebung und Downloads; statische Quellenbilder.
-- SVG-/FIG-Designvorlagen sowie Rechnungsbeispiele mit Filterrückkehr und vorab erzeugten PDFs.
-
-Payload-Admin, REST-API und der serverseitige MCP-Endpunkt werden nicht veröffentlicht. Die allgemeine Beschreibung der Agentenarbeit bleibt sichtbar; die Startseite verlinkt den lokalen MCP-Zugang für diese statische Ausgabe. Inhalte ändern sich erst nach erneutem Export und Deployment.
-
-## Umsetzung und Prüfgrenzen
-
-Die gemeinsame Darstellung bleibt in `src/app/(docs)` und `src/docs`. Eine kleine Datenzugriffsschicht liest entweder Payload oder den Snapshot. Der statische Build erzeugt eine isolierte Anwendung unter `.runtime/static-site` mit genau den vorab bekannten Routen; Backendrouten und die alte Dokumentationsroute werden dort weggelassen. Die normale Next.js-/Payload-Konfiguration wird nicht auf statischen Betrieb umgestellt.
-
-Der Assetexport schreibt nur die gebundenen, SHA-256-geprüften Contractartefakte sowie registrierte Designressourcen und veröffentlichte Medien. Gemeinsame Dateien werden einmal je Exportrevision abgelegt. Keine `.env`, Benutzerkonten oder Datenbankdateien gehören zur Veröffentlichung. `handbook-snapshot.json` und `publication.json` dokumentieren den veröffentlichten Inhalt und die Ressourcenhashes.
-
-`check:static` prüft alle veröffentlichten Seiten, interne HTML-Verweise einschliesslich Scripts, Stylesheets und Inline-Bildressourcen sowie sämtliche exportierten Ressourcenhashes. Das ersetzt keine vollständige manuelle Einzelprüfung aller Seiten oder eine Barrierefreiheitsprüfung. Die Browserprüfung umfasst Arbeitsweg-Tabs, Komponenten- und Patternsuche, Angular-Button, geladenes SCXML und den Rechnungsablauf mit Filterrückkehr.
-
-Am 21. November 2026 erfolgreich ausgeführt: statischer Build ohne Datenbankzugang; 116 Handbuchseiten mit 69 Komponenten; 198 HTML-Dateien einschliesslich HTML-Contractartefakten; 54.951 interne Dateiverweise; SHA-256 aller 1.664 exportierten Ressourcen. Die normale Payload-Anwendung bestand ebenfalls den Produktionsbuild und die Komponenten-Releaseprüfung. Alle 69 Komponenten wurden weiterhin über den lokalen MCP-Endpunkt geprüft. Browserprüfung in BrowserOS neo bei breiter und schmaler Ansicht; insbesondere Suche, Live-Button, SCXML, Filterrückkehr und der Hinweis zum fehlenden MCP-Endpunkt funktionieren in der statischen Ausgabe. Diese Nachweise beziehen sich auf den lokalen Export vor der Veröffentlichung.
-
-## MCP über den statischen Export
-
-Der Build erzeugt auch `arve-data/current.json` und eine unveränderliche, über SHA256 adressierte Release-Struktur. Das lokale [Arve-MCP-Paket](../../packages/arve-mcp/README.md) liest diese Daten über die konfigurierbare Website-URL. Die statische Website selbst bietet weiterhin keinen `/mcp`-Endpunkt.
-
-HTML und JSON verwenden denselben gespeicherten veröffentlichten Handbuchstand. Datenbankänderungen zuerst mit dem bestehenden Referenzexport übernehmen; ein Push veröffentlicht keine ungespeicherten Datenbankänderungen. Für einen neuen Stand den Agenten neu verbinden. Ein Deployment darf alte Releases entfernen: Bereits verbundene Agenten melden dann für noch nicht geladene Dateien einen Fehler und müssen neu verbinden.
-
-`npm run check:mcp:static` prüft das installierte Paket gegen die veröffentlichte Leseschicht. Der Pages-Workflow führt diesen Vergleich vor der Veröffentlichung aus.
+`check:static` prüft Verweise und Ressourcenhashes. `check:mcp:static` vergleicht den MCP-Client mit dem veröffentlichten Bestand. [`check:pages`](../../storybook/tests/github-pages.mjs) prüft die Direktlinkziele und die unveränderte Übernahme der bisherigen Dateien. Chromium prüft unter anderem Suche, Abschnittssprung, native Oberfläche, Controls und die Studio-Anleitung bei 320 Pixel Breite. Für den Online-Test nach dem Deployment im Ordner `storybook/` mit demselben Build `npm run check:pages -- --with-legacy --live` ausführen.

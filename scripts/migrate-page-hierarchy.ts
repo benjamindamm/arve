@@ -12,13 +12,7 @@ const shadcn = {
   chapters: {'shadcn-grundlagen': 'foundation', 'shadcn-komponenten': 'component', 'shadcn-patterns': 'pattern', 'shadcn-layout': 'layout', 'shadcn-datenvisualisierung': 'guide'},
   subchapters: {'shadcn-page-layouts': 'layout'},
 }
-const bootstrap = {
-  slug: 'bootstrap',
-  home: 'bootstrap-uebersicht',
-  chapters: {'bootstrap-grundlagen': 'foundation', 'bootstrap-komponenten': 'component', 'bootstrap-patterns': 'pattern', 'bootstrap-layouts': 'layout'},
-  subchapters: {},
-}
-const systems = [shadcn, bootstrap]
+const systems = [shadcn]
 const typeChapter: Record<string, string | undefined> = {foundation: 'foundation', component: 'component', pattern: 'pattern', layout: 'layout', guide: 'guide'}
 
 const snapshot=JSON.parse(await readFile('scripts/content/handbook-snapshot.json','utf8'))

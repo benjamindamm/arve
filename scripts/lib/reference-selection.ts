@@ -1,11 +1,10 @@
-export const referenceSystemChoices = ['none', 'shadcn', 'bootstrap', 'both'] as const
+export const referenceSystemChoices = ['none', 'shadcn'] as const
 export type ReferenceSystemChoice = typeof referenceSystemChoices[number]
 
 /**
- * Runtime selection for the first start: `none`, `both`, or a comma-separated
- * list of system slugs present in the snapshot. Without the variable the
- * historic `ARVE_BOOTSTRAP_REFERENCE` switch stays authoritative, so upgrades
- * do not silently add a second system.
+ * Select one or more slugs from the supplied snapshot. "both" remains an
+ * alias for all available systems in existing installations. Without an
+ * explicit selection the original setup switch still applies.
  */
 export function resolveReferenceSystems(raw: string | undefined, legacy: string | undefined, available: string[]): string[] {
   const value = raw?.trim() ?? ''

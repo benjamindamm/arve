@@ -16,7 +16,7 @@ services:
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-reference_local_password}
       PAYLOAD_SECRET: ${PAYLOAD_SECRET:-reference-local-secret-change-me-123456}
       ARVE_BOOTSTRAP_REFERENCE: '1'
-      ARVE_REFERENCE_SYSTEMS: ${ARVE_REFERENCE_SYSTEMS:-both}
+      ARVE_REFERENCE_SYSTEMS: ${ARVE_REFERENCE_SYSTEMS:-shadcn}
       ARVE_EXTENSION_PACKAGES: /extension-packages
     ports:
       - '127.0.0.1:3010:3010'
@@ -36,14 +36,6 @@ services:
     ports:
       - '127.0.0.1:3022:80'
       - '127.0.0.1:3031:8080'
-  bootstrap-examples:
-    build: ./examples/bootstrap-examples
-    init: true
-    environment:
-      ARVE_EXAMPLE_VERSION: 1.0.0
-      ARVE_EXAMPLE_FRAME_ANCESTOR: ${ARVE_REFERENCE_ORIGIN:-http://127.0.0.1:3010}
-    ports:
-      - '127.0.0.1:3023:80'
   loading-examples:
     build: ./examples/loading-patterns
     init: true

@@ -18,7 +18,11 @@ Die Produktanleitungen sind weder eine Composition-Referenz noch ein Eintrag im 
 
 Die optionale [Studio-Anbindung](../storybook/studio/README.md) übergibt System, Seite und vorhandenen Abschnitt. Das Portal zeigt auf Wunsch berechtigter Personen den Status des Originals. Ein Entwurf bleibt in Studio. Die öffentliche Suche verwendet nur die beim Build angegebenen Systemordner und das Arve-Handbuch.
 
-Der [Portal-Build](../storybook/scripts/portal.mjs) prüft die Markdown-Dateien, bevor er sie einbettet. Nur öffentliche Texte gehören in diesen Ordner. Das Handbuch umfasst 32 Markdown-Seiten. Die [Migrationsübersicht](arve-handbuch-migration.md) ordnet die bisherigen 30 Seiten ihrem neuen Ziel zu und beschreibt die ausgelassenen Funktionen.
+Der [Portal-Build](../storybook/scripts/portal.mjs) prüft die Markdown-Dateien, bevor er sie einbettet. Nur öffentliche Texte gehören in diesen Ordner. Das Handbuch umfasst 33 Markdown-Seiten. Die [Migrationsübersicht](arve-handbuch-migration.md) ordnet die bisherigen 30 Seiten ihrem neuen Ziel zu und beschreibt die ausgelassenen Funktionen.
+
+## Öffentliche Demo
+
+Der [GitHub-Pages-Build](deployment/github-pages.md) setzt das Portal direkt unter [`/arve/`](https://benjamindamm.github.io/arve/) ein. Der Host und die shadcn-Bibliothek haben eigene Unterverzeichnisse. Studio bleibt separat. Der Build lehnt private Konfigurationen und redaktionelle Seitenköpfe ab. Bestehende Adressen führen nach Möglichkeit zur entsprechenden Docs-Seite oder Anleitung. Der bisherige HTML-Export deckt weitere Adressen, Filter, Downloads und Daten für den statischen MCP-Client ab. Eine Änderung im Markdown aktualisiert diesen Snapshot nicht automatisch.
 
 ## Integration und Rückweg
 
@@ -28,13 +32,13 @@ Der Schalter „Storybook“ öffnet die aktuelle Seite nativ. Wer das Portal ga
 
 ## Prüfungen
 
-- Neun Tests mit `npm test` bestanden, darunter ungültige Markdown-Metadaten, fehlende Links und getrennte Umgebungen.
+- Die Tests unter `npm test` prüfen unter anderem ungültige Markdown-Metadaten, fehlende Links, getrennte Umgebungen, private Arbeitsstände und die bisherigen Direktlinks.
 - Portal und Test-Host statisch gebaut. Chromium prüfte die Navigation, interne Links, Suche, Browser-Verlauf, Wechsel zum nativen Manager, Controls-Panel, Actions und dieselbe Story-ID in zwei Referenzen. Der Test öffnete das Produkthandbuch auch mit beiden Bibliotheken offline und kehrte von einer Anleitung zur vorherigen Story zurück.
 - Chromium öffnete einschliesslich der [Studio-Anleitung](arve-handbuch/studio.md) alle 33 Markdown-Seiten bei 320 Pixel Breite ohne horizontalen Überlauf des Artikels und prüfte die Bedienung der sieben eingebetteten Übungen. Die schmale Ansicht ist eine Browsersimulation.
-- Der Release-Befehl brach bei leerer Freigabeliste wie vorgesehen ab. Es wurde nichts veröffentlicht.
+- Der allgemeine Release-Befehl bricht bei leerer Freigabeliste ab. Für die öffentliche Demo prüft `npm run check:pages -- --with-legacy` die gemeinsame Ausgabe mit 169 Direktlinks, die Erhaltung der statischen Daten und das Verhalten im Browser.
 
 ## Offene Punkte
 
-Die zweite Bibliothek ist ein isolierter Testfall. Vor dem Einsatz bei einem Kunden sind dessen Referenzen, Add-ons, Einbettungsrechte und Suchbegriffe zu prüfen. Die statische lokale Ausgabe enthält lokale Adressen. Ein Produktionsziel ist noch nicht freigegeben. Prüfungen auf echten Touch-Geräten, mit Screenreader und nach Storybook-Updates stehen aus.
+Die zweite Bibliothek ist ein isolierter Testfall. Vor dem Einsatz bei einem Kunden sind dessen Referenzen, Add-ons, Einbettungsrechte und Suchbegriffe zu prüfen. Die lokale Vorschau enthält Entwicklungsadressen. Prüfungen auf echten Touch-Geräten, mit Screenreader und nach Storybook-Updates stehen aus.
 
-Beim direkten Einstieg in eine komponierte Seite protokollierte auch der native Host Anfragen für nicht vorhandene optionale Indexdateien und einen Fehler für die lokale Vorschau. Die sichtbare Referenz zeigte die erwartete Seite.
+Die Pages-Ausgabe liefert auch die optionalen Indexdateien für Composition. Bei einem Direktlink in eine Referenz kann Storybook 11 für die unsichtbare lokale Vorschau einen fehlenden Eintrag melden. Die sichtbare Vorschau der Referenz und ihre Controls werden im Browser geprüft.

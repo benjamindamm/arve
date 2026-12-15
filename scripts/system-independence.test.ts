@@ -2,7 +2,7 @@ import assert from 'node:assert/strict'
 import {test} from 'node:test'
 import {findSystemSpecials} from './lib/system-independence'
 
-const vocabulary = {systems: new Set(['shadcn', 'bootstrap']), sections: new Set(['button', 'components'])}
+const vocabulary = {systems: new Set(['shadcn', 'pilot']), sections: new Set(['button', 'components'])}
 
 test('design-system branches remain violations', () => {
   const found = findSystemSpecials('src/docs/example.tsx', 'if (system === "shadcn") return null', vocabulary)

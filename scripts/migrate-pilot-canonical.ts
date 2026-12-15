@@ -5,7 +5,6 @@ import config from '../src/payload.config'
 
 const mappings: Record<string, Record<string, string>> = {
   'shadcn-button': {usage: 'usage', example: 'example', anatomy: 'anatomy', variants: 'variants', states: 'states', labels: 'labels', keyboard: 'keyboard', semantics: 'semantics', sources: 'sources'},
-  'bootstrap-button': {usage: 'usage', example: 'example', variants: 'variants', states: 'states', labels: 'labels'},
 }
 
 function textOf(node: any): string {

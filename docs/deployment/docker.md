@@ -18,7 +18,7 @@ Portal: `http://127.0.0.1:3010/`. Redaktion: `/admin`. MCP über Streamable HTTP
 
 Die Compose-Datei startet einen eigenen PostgreSQL-Dienst ohne veröffentlichten Datenbankport. Sie ist unabhängig von `compose.yaml`, das weiterhin die Datenbank für die lokale Entwicklung bereitstellt.
 
-Beim ersten Start wird eine **leere** Datenbank eingerichtet. `ARVE_REFERENCE_SYSTEMS` bestimmt, welche Referenzsysteme angelegt werden: `none`, `shadcn`, `bootstrap` oder `both`. Ohne Wert bleibt das bisherige Verhalten (shadcn) erhalten. Vorhandene Systeme bleiben unverändert; fehlende ausgewählte Systeme werden ergänzt, absichtlich gelöschte bleiben gelöscht. Bestehende Datenbankschemata werden beim Start nicht automatisch migriert. Bei Fehlern bricht der Start ab; die Anwendung startet erst nach erfolgreicher Einrichtung.
+Beim ersten Start richtet Arve eine **leere** Datenbank ein. Mit `ARVE_REFERENCE_SYSTEMS=shadcn` erhältst du die mitgelieferte Referenz. Mit `none` startest du ohne Referenz. Das frühere `both` wählt weiterhin den gesamten mitgelieferten Bestand, aktuell nur shadcn. Ersetze vor einem Upgrade eine explizite Auswahl der entfernten Bootstrap-Referenz durch `none` oder `shadcn`. Vorhandene Systeme und redaktionelle Daten bleiben erhalten. Bewusst gelöschte Systeme bleiben gelöscht. Bei einer bestehenden Datenbank müssen nötige Schemamigrationen vor dem Start abgeschlossen sein.
 
 Das erste unter `/admin` angelegte Konto wird Administrator. Für einen öffentlichen Betrieb zuerst den Administrator einrichten und Arve über einen HTTPS-Reverse-Proxy bereitstellen. Standardmässig ist der veröffentlichte Port nur auf dem Docker-Host erreichbar.
 
@@ -51,8 +51,8 @@ Die Werte stehen in `.env.docker`. Diese Datei gehört nicht ins Repository oder
 | `DATABASE_URI` | Vollständige Verbindungsadresse; hat Vorrang vor Einzelwerten | Optional |
 | `ARVE_PORT` | Veröffentlichter Port der Compose-Anwendung | `3010` |
 | `ARVE_BIND_ADDRESS` | Veröffentlichte Host-Adresse | `127.0.0.1` |
-| `ARVE_REFERENCE_SYSTEMS` | Referenzsysteme beim Erststart: `none`, `shadcn`, `bootstrap`, `both` oder kommagetrennte Kennungen | `both` im Beispiel; ohne Wert gilt die historische Umschaltung |
-| `ARVE_BOOTSTRAP_REFERENCE` | Historische Umschaltung, nur wenn `ARVE_REFERENCE_SYSTEMS` leer ist: `0` deaktiviert die Referenz | `1` |
+| `ARVE_REFERENCE_SYSTEMS` | `shadcn` für die Referenz oder `none` für eine leere Installation | `shadcn` im Beispiel |
+| `ARVE_BOOTSTRAP_REFERENCE` | Bei leerem `ARVE_REFERENCE_SYSTEMS` deaktiviert `0` die Referenz | `1` |
 | `ARVE_EXTENSION_PACKAGES` | Doppelpunktgetrennte, read-only gemountete Verzeichnisse für externe Beispielpakete | leer |
 | `ARVE_EXAMPLE_PUBLIC_BASE` | Absolute HTTPS-Basis vorab gebauter Beispiele auf einer getrennten Origin; lokal z. B. `http://127.0.0.1:3024/examples` | leer |
 | `ARVE_STATIC_EXAMPLES_DIRECTORY` | Host-Verzeichnis mit `.runtime/examples`; wird im getrennten Static-Host gemountet | `./.runtime/examples` |
@@ -109,7 +109,7 @@ services:
 
 `ARVE_EXTENSION_PACKAGES` kann mehrere, doppelpunktgetrennte Verzeichnisse nennen. Jedes Verzeichnis enthält `<paket-id>/<version>/manifest.json`. Das Manifestformat und die Header-Regeln für die Beispiel-Origin stehen in [Externe Beispiele](../contracts/external-examples.md). Fehlt ein gepinntes Paket, bleibt die gespeicherte Textalternative sichtbar; es gibt keinen Latest-Fallback.
 
-Die älteren Einzelpakete `dev.arve.shadcn-examples@1.0.0` (69 shadcn-Beispiele, Port 3022) und `dev.arve.bootstrap-examples@1.0.0` (30 Bootstrap-Beispiele, Port 3023) laufen als separate Container. Der Release-Workflow veröffentlicht sie zusätzlich als `ghcr.io/benjamindamm/arve-shadcn-examples` und `-bootstrap-examples` (sowie auf Docker Hub). Lokal bauen:
+Das Beispielpaket `dev.arve.shadcn-examples@1.0.0` enthält 69 Beispiele. Der Release-Workflow veröffentlicht es auch als `ghcr.io/benjamindamm/arve-shadcn-examples` und auf Docker Hub. Lokal startest du es mit Compose.
 
 ```sh
 docker compose -f compose.examples.yaml up --build
@@ -124,7 +124,7 @@ URL-Embeds brauchen **keinen** Paket-Mount. Die erlaubten Origins werden im CMS 
 ## Statische Beispiele im CMS-Betrieb
 
 Die Beispiel-Container sind für den laufenden CMS-Betrieb **nicht zwingend**. Die
-shadcn- und Bootstrap-Artefakte können vorab gebaut und vom Arve-Container selbst
+shadcn-Artefakte können vorab gebaut und vom Arve-Container selbst
 ausgeliefert werden:
 
 ```sh

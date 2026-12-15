@@ -6,7 +6,7 @@ import {pageStructures} from '../src/docs/page-structure'
 const page = (overrides: Record<string, unknown> = {}) => ({slug: 'shadcn-button', title: 'Button', pageType: 'component', system: 'shadcn', ...overrides})
 const system = {name: 'shadcn', slug: 'shadcn', home: 'shadcn-button'}
 const formatOne = {format: 1, system, pages: [page()], implementations: [], media: [], contractRevision: 'a'.repeat(64), sourceCommit: 'b'.repeat(40), capturedAt: '2026-01-01T00:00:00.000Z'}
-const formatTwo = {format: 2, systems: [{system: {name: 'Bootstrap', slug: 'bootstrap', home: 'bootstrap-button'}, pages: [page({slug: 'bootstrap-button', system: 'bootstrap'})], implementations: []}], media: [], moduleConfiguration: {published: false, revision: null, modules: []}, sourceCommit: 'b'.repeat(40), capturedAt: '2026-01-01T00:00:00.000Z'}
+const formatTwo = {format: 2, systems: [{system: {name: 'Pilot', slug: 'pilot', home: 'pilot-button'}, pages: [page({slug: 'pilot-button', system: 'pilot'})], implementations: []}], media: [], moduleConfiguration: {published: false, revision: null, modules: []}, sourceCommit: 'b'.repeat(40), capturedAt: '2026-01-01T00:00:00.000Z'}
 
 test('format 1 becomes format 3 with canonical empty values', () => {
   const normalized = normalizeSnapshot(formatOne)
@@ -32,8 +32,8 @@ test('format 1 becomes format 3 with canonical empty values', () => {
 test('format 2 becomes format 3 and keeps every system and its module state', () => {
   const normalized = normalizeSnapshot(formatTwo)
   assert.equal(normalized.format, 3)
-  assert.deepEqual(normalized.systems.map((seed: any) => seed.system.slug), ['bootstrap'])
-  assert.equal(normalized.systems[0].pages[0].system, 'bootstrap')
+  assert.deepEqual(normalized.systems.map((seed: any) => seed.system.slug), ['pilot'])
+  assert.equal(normalized.systems[0].pages[0].system, 'pilot')
   assert.deepEqual(normalized.systems[0].system.guidance, [])
 })
 

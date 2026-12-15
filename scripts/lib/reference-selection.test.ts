@@ -2,13 +2,13 @@ import {test} from 'node:test'
 import assert from 'node:assert/strict'
 import {resolveReferenceSystems} from './reference-selection'
 
-const available = ['bootstrap', 'shadcn']
+const available = ['pilot', 'shadcn']
 
 test('explicit selection covers none, both and a comma list', () => {
   assert.deepEqual(resolveReferenceSystems('none', '1', available), [])
-  assert.deepEqual(resolveReferenceSystems('both', '0', available), ['bootstrap', 'shadcn'])
-  assert.deepEqual(resolveReferenceSystems('bootstrap', undefined, available), ['bootstrap'])
-  assert.deepEqual(resolveReferenceSystems('shadcn, bootstrap, shadcn', undefined, available), ['shadcn', 'bootstrap'])
+  assert.deepEqual(resolveReferenceSystems('both', '0', available), ['pilot', 'shadcn'])
+  assert.deepEqual(resolveReferenceSystems('pilot', undefined, available), ['pilot'])
+  assert.deepEqual(resolveReferenceSystems('shadcn, pilot, shadcn', undefined, available), ['shadcn', 'pilot'])
 })
 
 test('unknown systems fail before any database access', () => {

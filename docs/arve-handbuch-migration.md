@@ -35,4 +35,4 @@ Die fachlichen Texte, Tabellen, Aufgaben und Links stehen in Markdown. Sieben Ü
 
 ## Nachweis und Grenzen
 
-Der Build prüft Seitenköpfe, eindeutige Pfade, Hierarchie, Übungskennungen und interne Markdown-Verweise. Der [Browsertest](../storybook/tests/manual-browser.mjs) öffnet jede Seite bei 320 Pixel Breite und prüft je eine Interaktion in den sieben Übungen sowie Kapitelwechsel und Abschnittslinks. Echte Touch-Geräte, Screenreader und eine Veröffentlichung gehören nicht zu dieser Abnahme.
+Der Build prüft Seitenköpfe, eindeutige Pfade, Hierarchie, Übungskennungen und interne Markdown-Verweise. Der [Browsertest](../storybook/tests/manual-browser.mjs) öffnet jede Seite bei 320 Pixel Breite und prüft je eine Interaktion in den sieben Übungen sowie Kapitelwechsel und Abschnittslinks. Prüfungen auf echten Touch-Geräten und mit Screenreader stehen aus. Die [Veröffentlichung auf GitHub Pages](deployment/github-pages.md) hat eine eigene Prüfung.

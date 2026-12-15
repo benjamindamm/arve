@@ -5,14 +5,20 @@ pageScope: global
 pageType: guide
 authoringSkillMode: detached
 order: 34
-keywords: Redaktion Entwurf Vergleich Nebeneinander zusammenführen Freigabe Status Rahmen Bild Klären Übergeben
+keywords: Redaktion Entwurf Vergleich Nebeneinander zusammenführen Freigabe Status Rahmen Bild Klären Übergeben Git Konflikt Markdown Editor
 ---
+
+## Wie kommt ein Entwurf ins Studio?
+
+Ein Teammitglied hat eine Markdown-Datei im eigenen Editor überarbeitet. Auch ein Agent kann eine Änderung vorbereiten. In Arve Studio siehst du den Vorschlag als Handbuchseite mit Text, Bildern und Beispielen. Du kannst einzelne Änderungen auswählen, Rückfragen zuordnen und das Ergebnis vor der Freigabe ausprobieren.
+
+Für die Prüfung genügt ein Browser mit Zugang zum Studio deines Teams. Im Dateibetrieb vergleicht Studio getrennte Arbeitskopien. Ist Git angebunden, lädt Studio den gemeinsamen Stand und überträgt gespeicherte Teamänderungen. Über **Aktualisieren** holst du neuere Beiträge in den Vergleich. Die Beteiligten können zeitversetzt arbeiten.
 
 ## Text übernehmen und Bild behalten
 
 Im Vorschlag zur Seite „Button“ ist der Hinweis zu Touchscreens klarer. Das neue Bild zeigt jedoch eine ganze Gruppe von Buttons. So stellst du beides unabhängig voneinander zusammen.
 
-1. Wähle im Arve-Portal **Änderungen prüfen**. Falls dein Team Studio separat betreibt, öffne dort den Entwurf. Prüfe zuerst System und Seitentitel.
+1. Öffne den Entwurf in Studio. Im verbundenen Arve-Portal führt dich **Änderungen prüfen** direkt zur Seite. Auf GitHub Pages fehlt dieser Zugang. Prüfe zuerst System und Seitentitel.
 2. Vergleiche **Nebeneinander** das Original mit dem Entwurf. Mit den Pfeilen unter der Vorschau springst du von Änderung zu Änderung. Auf einem kleinen Bildschirm kannst du auch zwischen **Original** und **Entwurf** umschalten.
 3. Wähle beim Hinweis **Vorschlag wählen**. Unabhängige Änderungen sind bereits vorausgewählt. Kontrolliere deshalb auch die weiteren Stellen unter **Änderungen**.
 4. Öffne **Bilder**. Vergleiche das Motiv und prüfe, auf welchen Seiten es erscheint. Gehe zur Bildänderung und wähle **Original behalten**.

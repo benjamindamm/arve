@@ -14,7 +14,6 @@ Die folgenden Regeln zu CMS, Datenbank, Seeds und MCP betreffen die [bestehende 
 | --- | --- |
 | Projekt verstehen oder starten | [README](README.md), danach nur die verlinkte Anleitung zur Aufgabe |
 | Module, Plugins, Inhaltsblöcke und Erweiterbarkeit | [OpenSpec-Übersicht](openspec/README.md), dann den beauftragten Entwurf |
-| Bootstrap-Referenz überarbeiten oder übernehmen | [Bootstrap-Referenz pflegen](docs/handbook/authoring/bootstrap-reference.md); aktive Quelle `scripts/content/bootstrap-editorial.ts`, nicht die historischen Erstfassungen |
 | Handbuchinhalte erstellen oder überarbeiten | [Seitentypen und Autoren-Skills](docs/handbook/authoring/page-types-and-skills.md), [verständlich schreiben](docs/handbook/authoring/plain-language.md), dann den passenden `SKILL.md` |
 | Seitenstruktur, Skills, globale Leitfäden | [Kanonischer Seitenaufbau](docs/contracts/canonical-page-structure.md) |
 | Betrieb, Rechte, Veröffentlichungen | [Betrieb](docs/operations.md) |
@@ -24,7 +23,8 @@ Die folgenden Regeln zu CMS, Datenbank, Seeds und MCP betreffen die [bestehende 
 | Suchmetadaten pflegen | [Suchmetadaten](docs/contracts/search-metadata.md) |
 | Autoren-Skills paketieren | [Skill-Pakete](docs/contracts/skill-packages.md) |
 | Design-Systeme löschen und wiederherstellen | [System-Lebenszyklus](docs/contracts/system-lifecycle.md) |
-| Architektur mit einem zweiten System prüfen | [Proof Bootstrap](docs/proof/bootstrap-second-system.md) |
+| Mehrere Systeme und Composition prüfen | [Storybook-Prüfungen](storybook/README.md#tests) |
+| Website auf GitHub Pages ausliefern | [Statischer Build](docs/deployment/github-pages.md) |
 | MCP ändern | [Gezieltes Lesen](docs/mcp/progressive-reading.md), danach betroffene Provider und Tests |
 | MCP-Bridge für Live-Clients | [Bridge](docs/mcp/bridge.md) |
 | Beispiel-Container statisch ausliefern | [Statische Beispiel-Artefakte](docs/contracts/static-example-artifacts.md) |

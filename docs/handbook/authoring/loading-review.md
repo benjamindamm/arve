@@ -2,7 +2,7 @@
 
 ## Bestand und Lücke
 
-Inhaltlicher Abgleich vom 10.12.2026 anhand des Referenz-Seeds `scripts/content/handbook-snapshot.json`, der aktiven Bootstrap-Quelle `scripts/content/bootstrap-editorial.ts` und der jeweiligen Beispielquellen. Keine neue visuelle oder interaktive Prüfung sämtlicher Ladezustände; keine Aussage über den aktuellen Inhalt einer separat laufenden Redaktionsdatenbank.
+Die Übersicht konzentriert sich auf den shadcn-Bestand und seine Beispiele.
 
 | System / Seite | Bereits vorhanden | Noch nicht zusammenhängend erklärt |
 | --- | --- | --- |
@@ -10,11 +10,8 @@ Inhaltlicher Abgleich vom 10.12.2026 anhand des Referenz-Seeds `scripts/content/
 | shadcn · `components/skeleton` | Form nach erwartetem Inhalt; Porträt/Text, Platzreserve, Ende bei Inhalt oder Fehler, Bewegung und Status. | Direkter Vergleich mit dem tatsächlichen Endinhalt, unterschiedliche Medien-/Textmengen und Verhalten bei Aktualisierung. Das eingebundene Beispiel zeigt einen Kontaktplatzhalter, keinen vollständigen Abruf. |
 | shadcn · `components/spinner` | Unbestimmte Verarbeitung, Einordnung im Button, eigener Status, keine automatische Sperre oder Backendsteuerung. | Auswählbare Rezepte für Aktion, Card, Passage und globalen Kontext samt zulässigen Handlungen. |
 | shadcn · `components/progress` | Verlässliche Bezugsgrösse, messbarer/unbekannter Anteil und Unterschied zwischen Übertragung und Abschluss. | Gemeinsame Wahlhilfe gegenüber Skeleton und Spinner für dieselbe Nutzeraufgabe. |
-| Bootstrap · `components/placeholders` | Bekannte Inhaltsform, dekorative Platzhalter, Status, lokaler Wechsel zwischen Laden/Inhalt/Fehler. | Tragfähige Regeln für Medienformat, unbekannte Inhaltsmenge, unabhängige Nachbarbereiche und Nachladen. |
-| Bootstrap · `components/spinners` und `components/progress` | Unbekannter versus bekannter Umfang; lokale Aktionsprobe, Status und Bewegungsreduktion; keine erfundenen Prozentwerte. | Ladebereich, Sperrumfang und Layoutstabilität als zusammenhängende Entscheidung. |
-| Bootstrap · `feedback` | Laufende Verarbeitung von Erfolg, Fehler und unklarem Ausgang unterschieden; Ergebnisse nicht vorwegnehmen. | Ein eigenes Ladepattern mit Erstaufruf, Aktualisierung und schrittweisem Nachladen. |
 
-Die Grundlagen zu Animation, die Card- und Button-Seiten ergänzen einzelne Aussagen. Es gibt bisher in keinem der beiden Referenzsysteme eine durchgängige Anleitung zu allen folgenden Entscheidungen:
+Die Grundlagen zu Animation sowie die Card- und Button-Seiten ergänzen einzelne Aussagen. Das Pattern bündelt die folgenden Entscheidungen.
 
 - Welche Ansicht oder Teilfläche lädt, und wo gehört der Status hin?
 - Welche Inhaltsform und welche Ausdehnung sind bekannt, bevor Daten vorliegen?
@@ -25,7 +22,7 @@ Die Grundlagen zu Animation, die Card- und Button-Seiten ergänzen einzelne Auss
 
 ## Einordnung und Seitenstruktur
 
-In beiden Referenz-Seeds angelegt: **UX-Patterns → Laden und Fortschritt**, Seitentyp `pattern`, Seiten-Override `arve-loading-handbook`. Die URLs sind `/systems/shadcn/patterns/laden-und-fortschritt` und `/systems/bootstrap/patterns/laden-und-fortschritt`. Bestehende Seiten und URLs bleiben erhalten. Die laufende Redaktionsdatenbank wird dadurch nicht automatisch geändert.
+Die Seite **UX-Patterns → Laden und Fortschritt** unter `/systems/shadcn/patterns/laden-und-fortschritt` verwendet den Seitentyp `pattern` und den Autoren-Skill `arve-loading-handbook`.
 
 Die neue Seite führt die Wahl von Bereich, Anzeige und Interaktionsgrenze. Der vorhandene Zustands-/Feedbacküberblick führt weiterhin die Bedeutung von leer, fehlgeschlagen und unbestätigt. Spinner, Skeleton/Placeholder und Progress führen ihre Komponentenvarianten. Animation führt das Bewegungsrezept. Verweise verbinden die Themen; gemeinsame Regeln nicht mehrfach pflegen.
 
@@ -49,7 +46,7 @@ Abgleich mit Primärquellen: [Carbon · Loading-Pattern](https://www.carbondesig
 
 ## Seiten und Beispiele pflegen
 
-Die redaktionelle Quelle beider neuen Seiten ist `scripts/content/loading-pages.ts`. Sie führt kanonische Felder, Skill-Bindung, Quellen und Textalternative. Die Bootstrap-Quelle bindet ihre Seite zusätzlich in den regulären redaktionellen Neuaufbau ein.
+Die [aktuelle Seite](../../../storybook/systems/shadcn/content/patterns/laden-und-fortschritt.md) und die zugehörige YAML-Datei gehören zur Storybook-Referenz. Für den bestehenden CMS-Betrieb übernimmt `scripts/content/loading-pages.ts` die veröffentlichte Seite aus dem mitgelieferten Snapshot.
 
 ```sh
 npm run reference:add-loading
@@ -57,7 +54,7 @@ npm run reference:add-loading -- --apply
 npm run check:loading
 ```
 
-Ohne `--apply` wird nur geprüft. Anwenden aktualisiert ausschliesslich diese beiden Seiten im Referenz-Seed, keine Datenbank. Eine Erstinstallation importiert sie mit dem üblichen vollständigen Seed. Für eine bestehende Datenbank:
+Die Vorschau prüft den Seed. Für eine bestehende Datenbank lässt sich die Referenzseite als Entwurf übernehmen.
 
 ```sh
 # Explizite Ziel-DATABASE_URI und PAYLOAD_SECRET setzen.
@@ -65,10 +62,10 @@ node --import tsx scripts/add-loading-pages.ts --database
 node --import tsx scripts/add-loading-pages.ts --database --apply
 ```
 
-Die Datenbankübernahme erstellt oder aktualisiert genau zwei **Entwürfe** in einer Transaktion. Beide vorhandenen Systeme und Pattern-Kapitel müssen existieren. Sie veröffentlicht nichts und verändert keine Kapitel oder anderen Seiten. Ein wiederholter Aufruf behält die IDs; öffentliche Fassungen bestehender Seiten werden nicht überschrieben. Inhaltlich prüft danach der normale Redaktionsablauf.
+Der Befehl mit `--apply` schreibt genau einen Entwurf. Das System und das Pattern-Kapitel müssen vorhanden sein. Andere Seiten und Freigaben bleiben unverändert.
 
-Das optionale Beispielpaket `dev.arve.loading-patterns@1.0.0` hat einen eigenen Buildkontext unter `examples/loading-patterns`. Die shadcn-Ausgabe verwendet kopierte React-Bausteine der bestehenden Referenz; Bootstrap lädt Bootstrap 5.3.9. Der gemeinsame Ablauf ist eine lokale Handbuchempfehlung. Die separate Paketversion lässt ältere Beispielpakete unverändert. Ohne verfügbare Einbettung bleibt eine vollständige Textalternative bestehen.
+Zusätzlich gibt es das eigenständige Beispielpaket `dev.arve.loading-patterns@1.0.0` im Ordner `examples/loading-patterns`. Es verwendet React-Bausteine der shadcn-Referenz.
 
 Die Probe zeigt acht wählbare Kontexte und einen ergänzenden Mengenfortschritt. Abschluss und Fehler werden von aussen gesteuert; es gibt keinen echten Dienst. Ein Backdrop sperrt die gesamte dargestellte Beispielansicht, nicht das Portal. Unbestätigte Speicherung wird in den Seitentexten getrennt erklärt und nicht als sicherer Fehler simuliert.
 
-Prüfungen dieser Anwendung: reproduzierbare Seitenaufnahme, Struktur und Paketauflösung, Docker-Build inklusive TypeScript/Vite, isolierte Entwurfserstellung und wiederholte Übernahme. Browser-Gegenproben im eingebetteten Portal bei 390 CSS-px zeigen stabile Bereichshöhen bei Card, Button und Nachladen in beiden Systemen. Die unabhängige Checkbox bleibt bedienbar; die globale Variante setzt den Hintergrund inert. Fehler, erneuter Versuch und fünf lokale Fortschrittsschritte sind bedienbar. Das sind begrenzte Nachweise, keine allgemeine Screenreader- oder Plattformfreigabe.
+Prüfe mit `npm run check:loading` die Struktur und Paketauflösung. Für `npm run check:loading:db` ist eine isolierte Testdatenbank erforderlich. Prüfe im Browser die Platzreserve bei Card, Button und Nachladen, die unabhängige Checkbox und die Sperre des Hintergrunds beim Wechsel des Arbeitsbereichs. Probiere auch Fehler, einen erneuten Versuch und die fünf Fortschrittsschritte aus.

@@ -5,10 +5,8 @@ import {Spinner} from './components/ui/spinner'
 import {Skeleton} from './components/ui/skeleton'
 import {useArveExtension} from './protocol'
 import './style.css'
+import './shadcn.css'
 
-const theme=new URLSearchParams(location.search).get('entry')
-if(theme==='bootstrap')await import('bootstrap/dist/css/bootstrap.min.css')
-else await import('./shadcn.css')
 type Phase='idle'|'busy'|'ready'|'error'
 const cases={
  card:{name:'Kontaktkarte laden',why:'Der Platzhalter zeigt schon Porträt und Textzeilen. Der geladene Kontakt braucht denselben Platz.',allowed:'Notiz bearbeiten.',locked:'Der Kontakt lässt sich erst nach dem Laden öffnen.',loading:'Kontakt wird geladen.',done:'Kontakt geladen.'},
@@ -22,10 +20,10 @@ const cases={
 } as const
 type Case=keyof typeof cases
 function Action({secondary=false,children,className='',...props}:ButtonHTMLAttributes<HTMLButtonElement>&{secondary?:boolean}){
- return theme==='bootstrap'?<button type="button" className={'btn '+(secondary?'btn-outline-secondary':'btn-primary')+' '+className} {...props}>{children}</button>:<Button type="button" className={className} variant={secondary?'outline':'default'} {...props}>{children}</Button>
+ return <Button type="button" className={className} variant={secondary?'outline':'default'} {...props}>{children}</Button>
 }
-function Busy(){return theme==='bootstrap'?<span className="spinner-border spinner-border-sm" aria-hidden="true"/>:<Spinner aria-hidden="true" role="presentation" aria-label={undefined}/>}
-function Ghost({className=''}:{className?:string}){return theme==='bootstrap'?<span aria-hidden="true" className={'placeholder '+className}/>:<Skeleton aria-hidden="true" className={className}/>}
+function Busy(){return <Spinner aria-hidden="true" role="presentation" aria-label={undefined}/>}
+function Ghost({className=''}:{className?:string}){return <Skeleton aria-hidden="true" className={className}/>}
 function App(){
  useArveExtension()
  const [kind,setKind]=useState<Case>('card'),[phase,setPhase]=useState<Phase>('idle'),[note,setNote]=useState(false),[actionMessage,setActionMessage]=useState(''),[progress,setProgress]=useState(0)
@@ -33,7 +31,7 @@ function App(){
  const show=(next:Phase)=>{setPhase(next);setActionMessage('');setProgress(0)}
  const status=problem?(kind==='button'?'Speichern fehlgeschlagen. Deine Notiz bleibt erhalten.':'Laden fehlgeschlagen. Versuche es erneut.'):busy?item.loading:ready?item.done:'Bereit.'
  const scope=<p className="lab-scope"><strong>Weiter möglich:</strong> {item.allowed}<br/><strong>Während des Ladens:</strong> {item.locked}</p>
- return <section className={'loading-lab theme-'+theme}>
+ return <section className="loading-lab">
   <header className="lab-controls"><label htmlFor="load-case">Welcher Bereich lädt?</label><select id="load-case" value={kind} onChange={e=>{setKind(e.target.value as Case);show('idle')}}>{Object.entries(cases).map(([value,c])=><option key={value} value={value}>{c.name}</option>)}</select>
    <div className="lab-actions"><Action disabled={busy} onClick={()=>show('busy')}>{problem?'Erneut versuchen':'Laden starten'}</Action><Action secondary disabled={!busy} onClick={()=>show('ready')}>Inhalt zeigen</Action><Action secondary disabled={!busy} onClick={()=>show('error')}>Fehler zeigen</Action><Action secondary onClick={()=>show('idle')}>Zurücksetzen</Action></div>
    <small>Beispiel ohne Datenverbindung. Du bestimmst, wann das Laden endet.</small>

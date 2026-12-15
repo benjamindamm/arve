@@ -1,7 +1,7 @@
 # Herkunft der Markdown-Dateien
 
 Einmalige Übernahme aus dem veröffentlichten shadcn-Bestand.
-SHA-256 des Snapshots `ac0e74689c33f8043fa49d027c511605241dde0a346014ca77264f9a39625668`.
+SHA-256 des Snapshots `02a262e54df178c82f5bbe41ea9a3c86773dca58563aa732c021409df126aabf`.
 Weiterleitungen für shadcn-card-grid-3-columns, shadcn-page-type-create, shadcn-wide-single-card stehen in navigation.yaml.
 
 Die letzte Spalte nennt nicht angezeigte Alttexte, deren Abschnitte aus Template-Feldern stammen,

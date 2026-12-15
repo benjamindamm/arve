@@ -17,7 +17,9 @@ import path from 'node:path'
 
 const root = process.cwd()
 const packagesRoot = path.join(root, 'extension-packages')
-const outputRoot = path.join(root, '.runtime/examples')
+// The static site has a fresh staging directory. Keep its artifacts separate
+// from older versions and local packages served by the running example host.
+const outputRoot = path.join(root, process.env.ARVE_STATIC_EXPORT === '1' ? '.runtime/static-site/examples' : '.runtime/examples')
 const basePath = (process.env.ARVE_BASE_PATH ?? '/arve').replace(/\/+$/, '')
 if (!/^(?:\/[a-zA-Z0-9_-]+)*$/.test(basePath)) throw Error('Invalid ARVE_BASE_PATH')
 

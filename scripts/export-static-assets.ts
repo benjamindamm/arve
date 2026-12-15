@@ -47,7 +47,7 @@ for(const invoice of invoices) {
   await emit(`examples/invoices/${invoice.id}.pdf`,new Uint8Array(await response.arrayBuffer()))
 }
 // Static example artifacts are opaque file trees built by the packages themselves.
-const examplesRoot=path.resolve('.runtime/examples')
+const examplesRoot=path.resolve(process.env.ARVE_STATIC_EXPORT === '1' ? '.runtime/static-site/examples' : '.runtime/examples')
 async function emitExamples(directory:string) {
   for(const entry of await readdir(directory,{withFileTypes:true})) {
     const filename=path.join(directory,entry.name)

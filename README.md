@@ -2,22 +2,33 @@
 
 # Arve
 
-**Das Design-System-Handbuch für Design, Entwicklung und KI-Agenten.**
+**Das Design-System-Handbuch auf Basis von Storybook.**
 
-Arve verbindet Gestaltungsregeln, echte Komponentenbeispiele und die redaktionelle Freigabe. Fachtexte liegen als Markdown im Projekt. Designerinnen und Designer können Änderungen im Browser vergleichen, kombinieren und freigeben. Entwickler und Agenten bearbeiten dieselben Quellen mit ihren eigenen Werkzeugen.
+Arve verbindet die Regeln eines Design-Systems mit den Komponenten, die dein Team tatsächlich verwendet. Du findest eine Gestaltungsfrage im Handbuch, probierst die passende Story aus und prüfst Änderungen in Arve Studio. Texte liegen als Markdown im Projekt. Das Team und seine KI-Agenten arbeiten an denselben Dateien.
 
-[Handbuch](docs/arve-handbuch/index.md) · [Studio ausprobieren](#studio-ausprobieren) · [Betrieb](storybook/studio/README.md) · [Changelog](CHANGELOG.md) · [Releases](https://github.com/benjamindamm/arve/releases)
+[Live-Demo](https://benjamindamm.github.io/arve/) · [Arve-Handbuch](https://benjamindamm.github.io/arve/?path=/handbuch) · [Studio ausprobieren](#studio-ausprobieren) · [Betrieb](storybook/studio/README.md) · [Changelog](CHANGELOG.md) · [Releases](https://github.com/benjamindamm/arve/releases)
 
-## Was zusammengehört
+[![Arve zeigt die shadcn-Grundlagen mit Kapitelnavigation und sechs visuellen Einstiegskarten.](docs/screenshots/arve-portal.png)](https://benjamindamm.github.io/arve/?path=/docs/shadcn_grundlagen-%C3%BCbersicht--handbuch)
 
-| Aufgabe | Einstieg |
-| --- | --- |
-| Regeln finden und Beispiele ausprobieren | Das [Arve-Portal](docs/arve-storybook-portal.md) bietet Navigation, Abschnittssuche und den direkten Wechsel zu Storybook. |
-| Komponenten und Eigenschaften untersuchen | [Storybook](storybook/README.md) stellt Docs, Stories und die nativen Werkzeuge bereit. Composition verbindet mehrere eigenständige Bibliotheken. |
-| Einen Vorschlag prüfen | [Arve Studio](docs/arve-handbuch/studio.md) zeigt Original, Entwurf und Ergebnis. Text, Bilder und Beispiele lassen sich getrennt beurteilen. |
-| Dokumentation erstellen | [Seitentypen und Autoren-Skills](.agents/skills/README.md) geben Struktur und fachliche Fragen vor. [Markdown und YAML](storybook/studio/format.md) bleiben direkt lesbar. |
+## Was Arve zu Storybook beiträgt
 
-Das mitgelieferte [shadcn-Handbuch](storybook/systems/shadcn/content/index.md) umfasst fünf Kapitel, 116 Dokumentationsseiten und 144 Stories. Es dient als Referenz. Andere Systeme können eigene Inhalte und Beispiele bereitstellen. Das Arve-Produkthandbuch liegt separat unter [docs/arve-handbuch](docs/arve-handbuch/).
+[Storybook](storybook/README.md) liefert Docs, interaktive Stories und Werkzeuge wie Controls und Actions. Über **Composition** lassen sich mehrere eigenständige Storybooks in einem Portal dokumentieren. Mit **Storybook** öffnest du die aktuelle Seite in der nativen Oberfläche. Jedes System lässt sich auch ohne das Arve-Portal betreiben.
+
+Das [Arve-Portal](docs/arve-storybook-portal.md) ordnet die Seiten nach Aufgaben und durchsucht auch einzelne Abschnitte. Probiere in der [Live-Demo](https://benjamindamm.github.io/arve/) die Frage „Wie bestätige ich das Löschen?“ aus. Der erste Treffer führt direkt zum passenden Beispiel im Alert Dialog.
+
+![Die Suche findet den Abschnitt „Ein ganzes Projekt löschen“ und zeigt weitere Treffer mit Textauszügen.](docs/screenshots/arve-suche.png)
+
+Die [shadcn-Referenz](storybook/systems/shadcn/content/index.md) umfasst fünf Kapitel, 116 Dokumentationsseiten und 144 Stories. [Seitentypen und Autoren-Skills](.agents/skills/README.md) helfen beim Schreiben eigener Regeln. Die 33 [Produktanleitungen](docs/arve-handbuch/index.md) liegen separat in Markdown.
+
+## Was Arve Studio leistet
+
+[Arve Studio](docs/arve-handbuch/studio.md) ist die Redaktion im Browser. Ein Entwurf kann aus einem externen Editor oder von einem Agenten kommen. Vergleiche ihn mit dem Original, übernimm einzelne Änderungen und prüfe das Ergebnis am Beispiel. Wenn zwei Personen dieselbe Stelle ändern, zeigt Studio den gemeinsamen Ausgangspunkt. Rückfragen, Status und Freigaben gehören zur jeweiligen Seite.
+
+![Arve Studio vergleicht die Button-Regel im Original und im Entwurf. Markierte Absätze und die Auswahl im unteren Bereich helfen bei der Entscheidung.](docs/screenshots/arve-studio.png)
+
+Der optionale Editor ermöglicht Textkorrekturen und das Hinzufügen von Bildern. Studio arbeitet direkt mit Dateien oder über einen Git-Adapter. Die Redaktion kann im Browser entscheiden, welche Änderungen zusammengehören. Git-Befehle führt der Dienst im Hintergrund aus.
+
+Die [öffentliche Website](https://benjamindamm.github.io/arve/) ist eine **Leseansicht**. Suche, Stories und Controls funktionieren dort. Entwürfe bearbeiten und freigeben kannst du in einer eigenen Studio-Installation. [Statische Ausgabe bauen und prüfen](docs/deployment/github-pages.md)
 
 ## Studio ausprobieren
 
@@ -58,7 +69,7 @@ Arve Studio ist in 0.8.0 ein technischer Pilot. Vor dem Kundeneinsatz sind Ident
 
 ## Bestehende Installationen mit Payload
 
-Die bisherige Anwendung mit Payload CMS, PostgreSQL, Docker und MCP bleibt verfügbar. Bestehende Datenbanken und Freigaben werden durch die Studio-Demo nicht verändert. Die [öffentliche Referenz](https://benjamindamm.github.io/arve/) und der bisherige GitHub-Pages-Workflow verwenden weiterhin den statischen Export dieser Anwendung.
+Die bisherige Anwendung mit Payload CMS, PostgreSQL, Docker und MCP bleibt verfügbar. Die Studio-Demo verändert bestehende Datenbanken und Freigaben nicht. GitHub Pages öffnet das Storybook-Portal. Für bisherige Direktlinks und die [statischen MCP-Daten](packages/arve-mcp/README.md) baut die Website zusätzlich den veröffentlichten shadcn-Snapshot.
 
 [Payload lokal starten](docs/payload-einstieg.md) · [Docker und Updates](docs/deployment/docker.md) · [Redaktion und Rechte](docs/operations.md) · [MCP-Bridge](packages/arve-mcp/README.md) · [Statische Website](docs/deployment/github-pages.md)
 

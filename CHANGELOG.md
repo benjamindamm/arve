@@ -4,6 +4,13 @@
 
 ## [Unreleased]
 
+### Geändert
+- GitHub Pages öffnet das Arve-Portal mit Abschnittssuche, Storybook Composition und interaktiven Beispielen. Bestehende shadcn-Links, Downloads und statische MCP-Daten bleiben erreichbar. Die Redaktion läuft separat in Arve Studio.
+- Die README zeigt Portal, Suche und den visuellen Vergleich in Studio.
+
+### Entfernt
+- Die Bootstrap-Referenz entfällt in den Quellen, Beispielpaketen, Referenzimporten und öffentlichen Ausgaben. Bestehende Datenbanken bleiben unangetastet. Für die Erstinstallation stehen `shadcn` und `none` zur Wahl.
+
 ## [0.8.0] - 2026-12-15
 
 ### Hinzugefügt
@@ -45,7 +52,7 @@
 
 ### Hinweise zum Betrieb
 - Vor dem Update einer bestehenden Datenbank die additive Dateisatz-Migration prüfen und anwenden: `npm run db:contract-asset-sets`, danach `npm run db:contract-asset-sets -- --apply`. Im Runtime-Image die Skripte direkt mit Node ausführen; siehe [Datenbank-Upgrades](docs/deployment/database-upgrades.md). Dateien, Seiten und Freigaben werden durch die Migration nicht umgeschrieben.
-- Die Referenz-Seeds aktualisieren keine bereits gepflegten Handbuchseiten automatisch. Neue Ladeseiten und überarbeitete Bootstrap-Inhalte werden in bestehenden Installationen bewusst als Entwürfe übernommen; siehe [Ladepattern](docs/handbook/authoring/loading-review.md) und [Bootstrap-Referenz](docs/handbook/authoring/bootstrap-reference.md).
+- Die Referenz-Seeds aktualisieren keine bereits gepflegten Handbuchseiten automatisch. Neue Ladeseiten und überarbeitete Bootstrap-Inhalte werden in bestehenden Installationen bewusst als Entwürfe übernommen; siehe [Ladepattern](docs/handbook/authoring/loading-review.md) und [Bootstrap-Referenz](https://github.com/benjamindamm/arve/blob/f29884c56da39d8343e4f6804bb189428eeb987b/docs/handbook/authoring/bootstrap-reference.md).
 
 ## [0.6.2] - 2026-12-10
 

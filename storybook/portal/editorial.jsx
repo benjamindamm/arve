@@ -18,7 +18,7 @@ export function useEditorial(system) {
   const [rows, set] = useState(null)
   useEffect(() => {
     set(null)
-    if (!active || !system) return
+    if (!__STUDIO__ || !active || !system) return
     let ended = false
     let counter = 0
     async function refresh() {

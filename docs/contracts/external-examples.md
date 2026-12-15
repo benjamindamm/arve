@@ -29,7 +29,7 @@ Das Manifest enthält:
 - höchstens 100 Einträge mit stabiler ID, Titel, `propsSchemaVersion`, begrenztem Props-Schema und HTTPS-`renderUrl`,
 - optional `static` mit genau einer Quelle: `image` (Build-Kontext mit Dockerfile) oder `directory` (fertiger Web-Root), plus `root` im Container (Standard `/usr/share/nginx/html`).
 
-`image`/`directory` sind relative Pfade innerhalb des Repositories; `root` ist ein absoluter Container-Pfad. Der Paket-Build erhält `ARVE_EXAMPLE_BASE` (z. B. `/arve/examples/<id>/<version>/`) und muss seine Assets relativ dazu ausliefern. Das ist die einzige frameworkübergreifende Vorgabe; Arve kennt weder Vite noch Bootstrap.
+`image`/`directory` sind relative Pfade innerhalb des Repositories; `root` ist ein absoluter Container-Pfad. Der Paket-Build erhält `ARVE_EXAMPLE_BASE` (z. B. `/arve/examples/<id>/<version>/`) und muss seine Assets relativ dazu ausliefern. Das Paket bestimmt, mit welchem Framework es gebaut wird.
 
 Die Aufnahme ist schreibgeschützt. Es gibt keine npm-Laufzeitinstallation, keine CMS-Codeuploads und keine Ausführung von Serverbeiträgen.
 
@@ -69,7 +69,7 @@ docker compose -f compose.examples.yaml up --build
 
 Der Container dient unter `http://127.0.0.1:3022` (nur Referenz, nicht Teil des Arve-Produktionsdeployments). Das Manifest liegt unter `extension-packages/dev.arve.shadcn-examples/1.0.0/manifest.json` (69 Einträge, maximal 100 sind erlaubt) und wird beim Start der Anwendung read-only eingelesen. Für die statische Ausgabe deklariert es `static.image`; der Build extrahiert den nginx-Webroot und liefert ihn same-origin unter `/examples/dev.arve.shadcn-examples/1.0.0/` aus.
 
-Für das zweite Referenzsystem liefert `examples/bootstrap-examples` 30 Beispiele aus Bootstrap 5.3.9 auf `http://127.0.0.1:3023`. Das Manifest `dev.arve.bootstrap-examples@1.0.0` nutzt dasselbe Protokoll; die Assets werden offline gebündelt und nicht von einem CDN geladen. Alle Einträge teilen sich eine Render-Seite mit `?entry=<komponente>`; die exakte Version bleibt ein Pfadsegment. Auch Bootstrap deklariert `static.image` und wird ohne laufenden Container unter `/examples/dev.arve.bootstrap-examples/1.0.0/` ausgeliefert. Lokale HTTP-Origins sind ausschliesslich für Entwicklung erlaubt; im Zielumfeld gilt HTTPS, und der Betreiber ersetzt Manifest-URLs und `frame-ancestors` durch die eigene Beispiel-Origin.
+Für lokale Entwicklung sind HTTP-Adressen erlaubt. Verwende in der Zielumgebung HTTPS und passe die Manifest-URLs und `frame-ancestors` an die eigene Beispiel-Origin an.
 
 ## Beispiel-Origin absichern
 

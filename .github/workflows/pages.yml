@@ -13,7 +13,10 @@ concurrency:
 
 jobs:
   build:
-    runs-on: ubuntu-latest
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    env:
+      STORYBOOK_DISABLE_TELEMETRY: '1'
     permissions:
       contents: read
       pages: read
@@ -23,6 +26,9 @@ jobs:
         with:
           node-version: '24'
           cache: npm
+          cache-dependency-path: |
+            package-lock.json
+            storybook/package-lock.json
       - run: npm ci
       - name: Check Arve version and changelog
         run: npm run check:release
@@ -56,7 +62,7 @@ jobs:
         run: npm run check:component-template
       - name: Check all component documentation
         run: npm run check:component-catalog
-      - name: Build published snapshot without a database
+      - name: Build the previous public URLs and MCP data without a database
         run: npm run build:static
         env:
           ARVE_PUBLIC_ORIGINS: ${{ steps.pages.outputs.origin }}
@@ -68,9 +74,19 @@ jobs:
         run: npm run check:mcp:static
         env:
           ARVE_BASE_PATH: ${{ steps.pages.outputs.base_path }}
+      - name: Build read-only Arve and verify the assembled Pages site
+        working-directory: storybook
+        env:
+          ARVE_PAGES_URL: ${{ steps.pages.outputs.origin }}${{ steps.pages.outputs.base_path }}/
+        run: |
+          npm ci
+          npm test
+          npm run build:pages -- --with-legacy
+          npx playwright install --with-deps chromium --only-shell
+          npm run check:pages -- --with-legacy
       - uses: actions/upload-pages-artifact@v5.0.0
         with:
-          path: .runtime/static-site/out
+          path: storybook/dist/pages
           include-hidden-files: true
   deploy:
     needs: build

@@ -40,14 +40,14 @@ Der Export verwendet die Datenbankkonfiguration des Containers. Er führt keinen
 
 ## Beim nächsten Deployment verwenden
 
-Die JSON-Datei in das Bootstrap-Verzeichnis der Zielinstallation kopieren. In deren `.env.docker` setzen:
+Die JSON-Datei in das Importverzeichnis der Zielinstallation kopieren. Die folgenden Werte gehören in deren `.env.docker`.
 
 ```dotenv
 ARVE_BOOTSTRAP_FILE=/bootstrap/system.json
-ARVE_BOOTSTRAP_REFERENCE=0
+ARVE_REFERENCE_SYSTEMS=none
 ```
 
-Dann die Zielinstallation mit einer **leeren Datenbank** starten. Bei Bedarf die shadcn-Referenz mit `ARVE_BOOTSTRAP_REFERENCE=1` zusätzlich einrichten; das eigene System muss dafür eine andere Kennung haben. Importierte Seiten beginnen als Entwurf und durchlaufen den normalen Veröffentlichungsprozess.
+Dann die Zielinstallation mit einer **leeren Datenbank** starten. Mit `ARVE_REFERENCE_SYSTEMS=shadcn` richtest du bei Bedarf die Referenz zusätzlich ein. Das eigene System muss dafür eine andere Kennung haben. Importierte Seiten beginnen als Entwurf und durchlaufen den normalen Veröffentlichungsprozess.
 
 Eine bereits importierte Datenbank wird durch eine neue JSON-Datei beim Neustart nicht aktualisiert oder überschrieben. Der Export ist eine Inhaltsvorlage für eine neue Installation, kein Datenbankbackup oder Updateverfahren.
 

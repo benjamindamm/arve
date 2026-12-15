@@ -13,7 +13,7 @@ printf '\nPAYLOAD_SECRET=%s\nPOSTGRES_PASSWORD=%s\n' "$(openssl rand -hex 32)" "
 docker compose --env-file .env.docker -f compose.production.yaml up -d --build --wait
 ```
 
-Mit `ARVE_REFERENCE_SYSTEMS` lässt sich beim ersten Start wählen, ob keine, shadcn, Bootstrap oder beide Referenzsysteme angelegt werden. Datenbankname, Benutzer, Passwort, Host und Port lassen sich in `.env.docker` einstellen. Für eine bestehende Datenbank ist alternativ `DATABASE_URI` möglich. Beim ersten Start richtet Arve die gewählten Referenzsysteme in der neuen Datenbank ein. Ein bereits vorhandenes System wird erhalten. Datenbank und hochgeladene Dateien liegen in dauerhaften Volumes.
+Mit `ARVE_REFERENCE_SYSTEMS` lässt sich beim ersten Start wählen, ob Arve die shadcn-Referenz einrichtet. Wähle dazu `shadcn` oder für eine leere Installation `none`. Datenbankname, Benutzer, Passwort, Host und Port lassen sich in `.env.docker` einstellen. Für eine bestehende Datenbank ist alternativ `DATABASE_URI` möglich. Beim ersten Start richtet Arve die gewählten Referenzsysteme in der neuen Datenbank ein. Ein bereits vorhandenes System wird erhalten. Datenbank und hochgeladene Dateien liegen in dauerhaften Volumes.
 
 | Einstieg | Adresse |
 | --- | --- |
@@ -24,7 +24,7 @@ Mit `ARVE_REFERENCE_SYSTEMS` lässt sich beim ersten Start wählen, ob keine, sh
 
 Beim ersten Besuch unter `/admin` ein Konto anlegen. Dieses Konto wird Administrator. Veröffentlichte Inhalte sind öffentlich lesbar; mehrere Systeme bilden keine getrennten privaten Mandanten.
 
-Die shadcn- und Bootstrap-Beispiele können ohne separate Beispiel-Container direkt vom Arve-Container ausgeliefert werden. Anleitung: [Statische Beispiel-Artefakte](contracts/static-example-artifacts.md).
+Die shadcn-Beispiele können ohne separate Beispiel-Container direkt vom Arve-Container ausgeliefert werden. Anleitung: [Statische Beispiel-Artefakte](contracts/static-example-artifacts.md).
 
 [Docker-Deployment, externe Datenbank und Updates](deployment/docker.md)
 
@@ -57,7 +57,7 @@ Die [Autoren-Skills](../.agents/skills/README.md) führen Agenten durch die inha
 | Aufgabe | Anleitung |
 | --- | --- |
 | Handbuch ohne Anwendungsserver veröffentlichen, etwa auf GitHub Pages | [Statische Website](deployment/github-pages.md) |
-| shadcn-/Bootstrap-Beispiele ohne separate Container ausliefern | [Statische Beispiel-Artefakte](contracts/static-example-artifacts.md) |
+| shadcn-Beispiele ohne separate Container ausliefern | [Statische Beispiel-Artefakte](contracts/static-example-artifacts.md) |
 | Agenten mit der statischen Veröffentlichung verbinden | [Eigenständiges MCP-Paket](../packages/arve-mcp/README.md) |
 | Präzise Komponenten-Contracts, Assets und Bibliotheks-Skills ergänzen | [UI Contracts anbinden](contracts/connector-usage.md) |
 | Versionen pflegen und Releases erstellen | [Versionen und Releases](releases.md) |

@@ -2,7 +2,7 @@ import {componentReleaseOf} from '../../src/docs/component-release'
 import {mapHomeTargets} from '../../src/docs/system-home-template'
 
 /** Only the public reference systems are allowlisted; the capture stays read-only. */
-export const referenceSystems = ['shadcn', 'bootstrap'] as const
+export const referenceSystems = ['shadcn'] as const
 
 const clean = (x: any): any => Array.isArray(x) ? x.map(clean) : x && typeof x === 'object' ? Object.fromEntries(Object.entries(x).filter(([k, v]) => !['id', 'createdAt', 'updatedAt'].includes(k) && v != null).map(([k, v]) => [k, clean(v)])) : x
 const pick = (x: any, keys: string[]) => clean(Object.fromEntries(keys.filter(k => x[k] != null).map(k => [k, x[k]])))

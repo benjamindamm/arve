@@ -28,6 +28,7 @@ Die lokale Installation verwendet [das eigene Lockfile](package-lock.json). Stor
 | Lokale Ausgabe bauen | `npm run build:arve` | `dist/portal` mit dem Einstieg `arve/index.html` und `dist/shadcn` |
 | Bauen und lokal ansehen | `npm run preview:arve` | [Portal](http://127.0.0.1:6206/handbuch/arve/) und [Arve-Handbuch](http://127.0.0.1:6206/handbuch/arve/?path=/handbuch) |
 | Vorhandene Ausgabe starten | `node scripts/portal.mjs serve` | Lokale Server auf 6206 und 6207 |
+| Öffentliche Leseansicht bauen und prüfen | `npm run build:pages` und `npm run check:pages` | `dist/pages/` mit Portal, Composition, Bibliothek und Direktlinks. Benötigt für den Test Playwright Chromium oder `CHROMIUM_PATH`. |
 | Composition mit zweiter Bibliothek testen | `npm run test:arve` | Temporäre Testserver auf 6306 bis 6308. Benötigt Playwright Chromium oder `CHROMIUM_PATH`. |
 
 Über **Arve-Handbuch** gelangst du zur Produktanleitung. Unter [docs/arve-handbuch](../docs/arve-handbuch/) liegt je Seite eine Markdown-Datei. Übernimm den YAML-Kopf einer Anleitung, verwende einen eindeutigen Titel und verlinke andere Kapitel mit ihrem Dateinamen. `index.md` bildet die Übersicht. Dateinamen bestimmen die Direktlinks. Änderungen am Markdown werden bei `dev:arve` neu gebaut. Lade das Portal danach neu. Fehler im Seitenkopf und ungültige Kapitelverweise stoppen den Build.
@@ -38,7 +39,9 @@ Die [Navigation](portal/index.js) liest Seiten und Stories aus dem jeweiligen `i
 
 Die [Manager-Erweiterung](host/.arve/manager.js) blendet im eingebetteten Host die Sidebar aus und synchronisiert die Auswahl. **Storybook** öffnet die aktuelle Systemseite mit nativer Navigation. Die regulären Befehle `npm run dev` und `npm run build` verwenden weiterhin `host/.storybook` ohne Arve-Erweiterung. Beide Entwicklungsvarianten belegen dieselben Ports.
 
-Für eine Veröffentlichung verwendet `npm run build:arve:release` ausschliesslich die freigegebenen [Referenzen](host/references.mjs). Solange die Liste leer ist, bricht der Befehl ab. Das lokale Portal enthält Entwicklungsadressen und ist nur für die Vorschau vorgesehen.
+Die [öffentliche Demo](https://benjamindamm.github.io/arve/) verwendet einen eigenen [GitHub-Pages-Build](../docs/deployment/github-pages.md). Er bindet das mitgelieferte shadcn-Storybook unter derselben Adresse ein. Mit `--with-legacy` kommen die bestehenden HTML-Seiten und die statischen MCP-Daten aus dem separat geprüften Export hinzu. Studio bleibt eine eigene Installation.
+
+Für eigene Veröffentlichungen verwendet `npm run build:arve:release` ausschliesslich die freigegebenen [Referenzen](host/references.mjs). Solange die Liste leer ist, bricht der Befehl ab. Das lokale Portal enthält Entwicklungsadressen und ist nur für die Vorschau vorgesehen.
 
 ## Redaktion mit Arve Studio
 

@@ -4,8 +4,14 @@ summary: Starte das Portal lokal oder nutze dieselben Systemseiten direkt in Sto
 pageScope: global
 pageType: guide
 order: 50
-keywords: Composition Git Monorepo Installation Build
+keywords: Composition Git Monorepo Installation Build GitHub Pages statisch Leseansicht
 ---
+
+## Auf GitHub Pages lesen
+
+Im [öffentlichen Arve](https://benjamindamm.github.io/arve/) kannst du nach Regeln suchen, Beispiele bedienen und die aktuelle Seite in Storybook öffnen. Wenn du dort einen Wert unter **Controls** änderst, siehst du die Wirkung in deiner Vorschau. Die Änderung bleibt lokal.
+
+Das Team pflegt die Systemseiten als Markdown und die Beispieleinstellungen als YAML. Für die Redaktion startet es [Arve Studio](studio.md) separat. Die öffentliche Website erhält den neuen Stand mit dem nächsten erfolgreichen Build und der anschliessenden Auslieferung. Private Entwürfe und Gespräche bleiben in Studio.
 
 ## Redaktion ausprobieren
 

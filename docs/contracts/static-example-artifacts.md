@@ -6,9 +6,9 @@ Der Weg ist für jedes Paket gleich. Das Paket besitzt die Build-Wahrheit in sei
 
 ## Warum so gebaut
 
-- **Das Dockerfile ist die einzige Build-Wahrheit.** Arve kennt weder Vite noch Bootstrap noch ein künftiges Framework. Das Paket baut seinen Web-Root; Arve extrahiert ihn nur.
+- **Das Dockerfile ist die einzige Build-Wahrheit.** Das Paket baut seinen Web-Root. Arve extrahiert ihn für die Auslieferung.
 - **Build once, serve everywhere.** Dieselben Bytes bedienen den CMS-Container, GitHub Pages und einen späteren CDN-Host. Es gibt keinen zweiten, host-spezifischen Build.
-- **Statisch ist der Default für reine Client-Beispiele.** shadcn und Bootstrap brauchen im Betrieb keinen Server. Ein laufender Container wäre nur eine zweite Zustellungsart für dieselben Dateien.
+- **Statisch ist der Default für reine Client-Beispiele.** Die shadcn-Beispiele brauchen im Betrieb keinen eigenen Server. Ein laufender Container wäre nur eine zweite Zustellungsart für dieselben Dateien.
 - **Der Container ist Build-Umgebung und Origin, kein Renderer.** Er startet nicht, wenn Arve das Artefakt extrahiert. Im Betrieb kann er durch einen Static-Host ersetzt werden.
 - **CMS und Beispiele trennen.** Im datenbankgestützten Betrieb laufen Beispiele auf einer anderen Origin als Arve. Nur die rein statische, öffentliche Veröffentlichung ohne CMS darf Beispiele unter `/examples/…` auf derselben Origin ausliefern.
 - **Versionen sind unveränderlich.** Jede Paketversion hat ihr eigenes Verzeichnis; ein Update erzeugt eine neue Version, keinen stillen „latest“-Wechsel.
@@ -75,10 +75,10 @@ COPY --from=build /app/dist /usr/share/nginx/html
 `ARVE_EXAMPLE_BASE` wird von Arve als `${BASE_PATH}/examples/<paket-id>/<version>/` übergeben. Das Paket muss seine Assets so bauen, dass sie unter diesem Präfix funktionieren:
 
 - Vite: `base: process.env.ARVE_EXAMPLE_BASE ?? '/1.0.0/'`
-- Reines HTML: relative Pfade wie `vendor/bootstrap.min.css`, `theme.css`, `app.js`
+- Reines HTML: relative Pfade wie `vendor/base.css`, `theme.css`, `app.js`
 - Next Export/Astro: relative Asset-URLs oder denselben Umgebungswert verwenden
 
-Pakete mit ausschliesslich relativen URLs (z. B. Bootstrap) können den Wert ignorieren. Das `ARG` bleibt trotzdem deklariert, damit der gemeinsame Build keine Warnung erzeugt.
+Pakete mit ausschliesslich relativen URLs können den Wert ignorieren. Das `ARG` bleibt trotzdem deklariert, damit der gemeinsame Build keine Warnung erzeugt.
 
 ### `.dockerignore`
 
@@ -126,7 +126,6 @@ Ergebnis:
 ```text
 .runtime/examples/
   dev.arve.shadcn-examples/1.0.0/
-  dev.arve.bootstrap-examples/1.0.0/
 ```
 
 ### Statischen Export bauen
@@ -135,7 +134,7 @@ Ergebnis:
 ARVE_BASE_PATH=/arve npm run build:static
 ```
 
-`build:static` ruft `build:examples` automatisch auf, kopiert die Artefakte nach `out/examples/<paket-id>/<version>/` und schreibt sie in die Assetliste von `publication.json`.
+`build:static` baut die Beispiele separat im frischen Verzeichnis `.runtime/static-site/examples/`, kopiert sie nach `out/examples/<paket-id>/<version>/` und schreibt sie in die Assetliste von `publication.json`. Dadurch bleiben ältere und lokal bereitgestellte Pakete aus `.runtime/examples/` sauber vom Export getrennt.
 
 ### Vorschau
 
@@ -147,7 +146,6 @@ Beispiel:
 
 ```text
 http://127.0.0.1:3020/arve/systems/shadcn/components/button/
-http://127.0.0.1:3020/arve/systems/bootstrap/components/button/
 ```
 
 ### Prüfen
@@ -205,7 +203,7 @@ Für ein reines HTML-Paket ohne Build genügt:
 
 ## 6. GitHub Pages und CI
 
-`ubuntu-latest` bringt Docker mit. Der Pages-Workflow ruft `npm run build:static` auf; darin läuft `build:examples`. Es ist kein lokaler Dienst und kein separater Deploy-Schritt nötig.
+Der Ubuntu-Runner bringt Docker mit. Der Pages-Workflow baut die Beispielpakete über `npm run build:static`. Er braucht dafür keinen laufenden Beispieldienst.
 
 - Der Basispfad kommt aus `ARVE_BASE_PATH` (Pages: `/arve`).
 - Der erste Lauf baut das Image vollständig; danach greifen Docker-Layer-Caches.
@@ -272,7 +270,6 @@ Die Beispiele liegen auf einer getrennten Origin. Lokal trennt Port 3024 sie vom
 4. Prüfen:
    ```sh
    curl -I https://examples.firma.example/examples/dev.arve.shadcn-examples/1.0.0/index.html?entry=button
-   curl -I https://examples.firma.example/examples/dev.arve.bootstrap-examples/1.0.0/index.html?entry=button
    ```
 5. Im Browser eine Komponentenseite öffnen und prüfen, ob das iframe lädt und die Höhe übernimmt.
 
@@ -330,6 +327,5 @@ server {
 - [`compose.static-examples.yaml`](../../compose.static-examples.yaml)
 - [`src/modules/static-example-url.ts`](../../src/modules/static-example-url.ts)
 - [`examples/shadcn-examples`](../../examples/shadcn-examples)
-- [`examples/bootstrap-examples`](../../examples/bootstrap-examples)
 
 Die Same-Origin-Ausnahme gilt ausschliesslich für den mit `NEXT_PUBLIC_ARVE_STATIC=1` gebauten, öffentlichen Export ohne Admin, Datenbank und Sitzung. Solche Artefakte dürfen später nicht unter einer CMS-Origin bereitgestellt werden.

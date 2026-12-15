@@ -5,7 +5,6 @@ import config from '../src/payload.config'
 
 const mappings: Record<string, Record<string, string>> = {
   shadcn: {usage: 'usage', example: 'example', anatomy: 'anatomy', variants: 'variants', states: 'states', labels: 'labels', keyboard: 'keyboard', semantics: 'semantics', sources: 'sources'},
-  bootstrap: {usage: 'usage', example: 'example', anatomy: 'anatomy', states: 'states', accessibility: 'semantics'},
 }
 
 function textOf(node: any): string {
@@ -33,7 +32,7 @@ try {
     assert(system, `System ${systemSlug} fehlt`)
     const pages = (await payload.find({collection: 'pages', where: {and: [{designSystem: {equals: system.id}}, {pageType: {equals: 'component'}}]}, pagination: false, depth: 0, draft: true, sort: 'slug'})).docs as any[]
     for (const page of pages) {
-      if (page.slug === 'shadcn-button' || page.slug === 'bootstrap-button') continue
+      if (page.slug === 'shadcn-button') continue
       const fields: Record<string, string> = {}
       for (const block of page.content ?? []) {
         if (!block.blockName) continue

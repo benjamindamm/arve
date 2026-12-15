@@ -1,6 +1,6 @@
 # Design-Systeme löschen und wiederherstellen
 
-Jedes Design-System ist gleichberechtigt: shadcn, Bootstrap, ein eigenes System. Es gibt keinen Referenzschutz und kein „letztes System“-Verbot. Der Kunde kann alle Systeme löschen und ein eigenes als einziges anlegen; die öffentliche Ausgabe ist dann leer, das Admin bleibt bedienbar.
+Für die Referenz und eigene Design-Systeme gelten dieselben Regeln. Auch das letzte System kann gelöscht werden. Bis das Team ein neues Handbuch veröffentlicht, bleibt die öffentliche Ausgabe leer. Die Redaktion kann weiterarbeiten.
 
 ## Löschen
 
@@ -28,7 +28,7 @@ Der Erststart ergänzt nur fehlende, nicht gelöschte Referenzsysteme. Ein gelö
 Wiederherstellen ist ein ausdrücklicher Befehl und nur für Referenzsysteme aus dem mitgelieferten Snapshot möglich:
 
 ```sh
-npm run reference:restore -- --system bootstrap
+npm run reference:restore -- --system shadcn
 ```
 
 Der Befehl entfernt die Löschmarke und legt das System aus dem Snapshot neu an. Eigene Inhalte, die vor dem Löschen im System lagen, sind nicht Teil des Snapshots und kommen nicht zurück; dafür ist ein Datenbank-Backup nötig.

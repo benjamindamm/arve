@@ -22,12 +22,12 @@ In `.env.docker`:
 ```dotenv
 ARVE_BOOTSTRAP_FILE=/bootstrap/system.json
 ARVE_BOOTSTRAP_DIRECTORY=./bootstrap
-ARVE_BOOTSTRAP_REFERENCE=0
+ARVE_REFERENCE_SYSTEMS=none
 ```
 
 Compose bindet das Verzeichnis schreibgeschützt unter `/bootstrap` ein. Der Benutzer `node` im Container muss die Datei lesen können. Dateien unter `bootstrap/*.json` werden weder in Git aufgenommen noch in das Image eingebaut. Bei Bedarf kann `ARVE_BOOTSTRAP_DIRECTORY` auf ein von der Pipeline bereitgestelltes Verzeichnis zeigen.
 
-`ARVE_REFERENCE_SYSTEMS=none` richtet nur das eigene System ein; `shadcn`, `bootstrap` oder `both` ergänzen die gewählten Referenzen. Die historische Variable `ARVE_BOOTSTRAP_REFERENCE=0` wirkt nur, solange `ARVE_REFERENCE_SYSTEMS` leer ist. Die Systemkennungen müssen verschieden sein. Wer eine eigene shadcn-Datei importiert, wählt `none` oder eine Liste ohne `shadcn`.
+`ARVE_REFERENCE_SYSTEMS=none` richtet nur das eigene System ein. Mit `shadcn` kommt das Referenzhandbuch hinzu. Die historische Variable `ARVE_BOOTSTRAP_REFERENCE=0` wirkt nur, solange `ARVE_REFERENCE_SYSTEMS` leer ist. Die Systemkennungen müssen verschieden sein. Wer eine eigene shadcn-Datei importiert, wählt `none`.
 
 ## In der Pipeline
 

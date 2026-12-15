@@ -1,6 +1,6 @@
 # Seitentypen und Autoren-Skills
 
-Verbindlich für **alle** dokumentierten Design-Systeme: shadcn, Bootstrap und jedes weitere System. Ein Kunde startet den Container und pflegt Inhalte im CMS; er ändert dafür keinen Code und erfindet keine eigenen Seitenzuschnitte.
+Verbindlich für **alle** dokumentierten Design-Systeme: shadcn und jedes weitere System. Ein Kunde startet den Container und pflegt Inhalte im CMS; er ändert dafür keinen Code und erfindet keine eigenen Seitenzuschnitte.
 
 ## Grundsätze
 
@@ -69,14 +69,6 @@ Drei Quellen:
 Mitgelieferte Skills behalten ihre feste ID und werden nie still überschrieben. „Kopieren“ erzeugt einen neuen Datenbank-Skill mit eigener ID und `baseSkillId` als Herkunft. Ein Datenbank-Skill kann gelöscht werden, solange keine veröffentlichte Seite ihn bindet; sonst wird die Löschung blockiert oder eine Neubindung verlangt.
 
 Datenbank-Skills werden wie mitgelieferte Skills exportiert und über MCP sowie in der statischen Ausgabe gelesen. `list_authoring_skills` nennt die Quelle (`builtin`, `package`, `database`) und die Revision; `get_authoring_skill` liest die exakte Fassung. Seeds enthalten Datenbank-Skills und Bindungen. Inhalte sind Markdown mit Grössen-, Pfad- und Hashprüfung; Skripte, Frames und eingebettete Ausführung bleiben verboten.
-
-## Stand Bootstrap
-
-Die Bootstrap-Referenz enthält 51 Seiten mit kanonischer Struktur und thematisch zugeordneten Autoren-Skills. Ihre gemeinsame redaktionelle Quelle ist `scripts/content/bootstrap-editorial.ts`; `reference:revise-bootstrap -- --apply` übernimmt sie in den Seed. Die Neuüberarbeitung ist als „Zur Prüfung“ gekennzeichnet und ersetzt keine allgemeine Produktfreigabe.
-
-Grundlagen verwenden allgemeine CMS-Proben und ergänzende versionierte Beispiele. Layouts zeigen beschriftete Schemata; Komponenten konkrete Bedienproben; Patterns lokale Simulationen ohne Backend. Quellen, Bootstrap-Standard und Handbuchempfehlungen werden getrennt benannt. Für eine bestehende Datenbank schreibt `scripts/apply-bootstrap-rework.ts --apply` ausschliesslich Entwürfe, keine Veröffentlichungen.
-
-Details, Pflegebefehle und begrenzte Nachweise: [Bootstrap-Referenz pflegen](bootstrap-reference.md).
 
 ## Durchsetzung im Produkt
 

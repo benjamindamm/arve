@@ -10,7 +10,7 @@ import { root } from './paths.mjs'
 import { serve } from './preview.mjs'
 import { searchPage } from '../portal/search.js'
 
-export async function buildPortal(mode, output = resolve(root, 'dist', mode, 'arve')) {
+export async function buildPortal(mode, output = resolve(root, 'dist', mode, 'arve'), manager = '../') {
   const refs = references(mode)
   const metadata = {}
   const studio = process.env.ARVE_STUDIO_ORIGIN || ''
@@ -50,6 +50,7 @@ export async function buildPortal(mode, output = resolve(root, 'dist', mode, 'ar
     css: { postcss: { plugins: [] } },
     define: {
       __REFS__: JSON.stringify(refs),
+      __MANAGER__: JSON.stringify(manager),
       __STUDIO__: JSON.stringify(studio),
       __SEARCH__: JSON.stringify(metadata),
       __MANUAL__: JSON.stringify(readManual()),
@@ -78,13 +79,17 @@ function preview(mode) {
   return servers
 }
 
-export async function buildPortalWithHost(mode) {
+export function buildHost(mode, output = resolve(root, 'dist', mode)) {
   references(mode)
   execFileSync(
     resolve(root, 'node_modules/.bin/storybook'),
-    ['build', '-c', '.arve', '-o', '../dist/' + mode, '--disable-telemetry'],
+    ['build', '-c', '.arve', '-o', output, '--disable-telemetry'],
     { cwd: resolve(root, 'host'), stdio: 'inherit', env: { ...process.env, ARVE_STORYBOOK_MODE: mode } },
   )
+}
+
+export async function buildPortalWithHost(mode) {
+  buildHost(mode)
   await buildPortal(mode)
 }
 

@@ -1,0 +1,163 @@
+import assert from 'node:assert/strict'
+import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs'
+import { join, relative, resolve, sep } from 'node:path'
+import { chromium } from 'playwright'
+import { legacy, output, pagesURL, routes } from '../scripts/pages.mjs'
+import { json } from '../scripts/paths.mjs'
+
+const base = pagesURL()
+const withLegacy = process.argv.includes('--with-legacy')
+const live = process.argv.includes('--live')
+const library = 'bibliotheken/shadcn'
+const bytes = (path) => readFileSync(join(output, path))
+const data = (path) => json(join(output, path))
+const entries = routes()
+const stories = data(library + '/index.json').entries
+const host = bytes('storybook/index.html').toString()
+assert(host.includes(new URL(library, base).href))
+assert.doesNotMatch(host, /127\.0\.0\.1:|localhost:|Prüfbibliothek/)
+assert.deepEqual(Object.keys(data('storybook/index.json').entries), ['arve-start--docs'])
+assert.equal(Object.values(stories).filter((s) => s.type === 'story').length, 144)
+assert.equal(Object.values(stories).filter((s) => s.type === 'docs').length, 116)
+for (const { from, path } of entries) {
+  assert(bytes(from + '/index.html').includes('?path=' + path), from)
+  if (path.startsWith('/docs/'))
+    assert.equal(stories[decodeURIComponent(path.slice('/docs/shadcn_'.length))]?.type, 'docs', from)
+}
+for (const entry of readdirSync(output, { recursive: true, withFileTypes: true })) {
+  const name = relative(output, join(entry.parentPath, entry.name))
+  assert(!entry.isSymbolicLink(), name)
+  assert.doesNotMatch(
+    name,
+    /(^|\/)(?:\.env(?:\..*)?|\.git|node_modules|\.runtime|\.generated|studio\.json|renderer\.json|accounts\.json|dev\.arve\.bootstrap-examples)(?:\/|$)|^(?:admin|api|mcp|redaktion|studio(?:-core)?|fixture|systems\/bootstrap)(?:\/|$)/,
+  )
+  if (/^assets\/.*\.js$/.test(name)) assert(!bytes(name).includes('/api/portal'), name)
+}
+if (withLegacy) {
+  const changed = new Set(entries.map((entry) => entry.from.slice(1) + '/index.html'))
+  // The snapshot, MCP manifests, contract downloads and unconverted routes must survive assembly byte-for-byte.
+  for (const entry of readdirSync(legacy, { recursive: true, withFileTypes: true })) {
+    if (!entry.isFile()) continue
+    const path = join(entry.parentPath, entry.name)
+    const name = relative(legacy, path)
+    const next = bytes(name === 'index.html' ? 'klassisch.html' : name)
+    if (changed.has(name)) {
+      assert.equal(
+        next.toString().replace(/<head><script>.*?<\/script>/, '<head>'),
+        readFileSync(path, 'utf8'),
+        name,
+      )
+    } else assert(next.equals(readFileSync(path)), name)
+  }
+  const snapshot = data('handbook-snapshot.json')
+  const pointer = data('arve-data/current.json')
+  const manifest = data('arve-data/' + pointer.manifest)
+  const systems = data('arve-data/releases/' + pointer.release + '/' + manifest.index.systems)
+  assert.deepEqual(
+    systems.map((s) => s.slug),
+    ['shadcn'],
+  )
+  assert.deepEqual(Object.keys(manifest.index.components), ['shadcn'])
+  assert.equal(Object.keys(manifest.index.components.shadcn).length, 69)
+  assert.deepEqual(
+    snapshot.systems.map((s) => s.system.slug),
+    ['shadcn'],
+  )
+  assert(snapshot.systems[0].pages.every((page) => page._status === 'published'))
+  console.log('Unveränderte Ressourcen und MCP-Daten aus dem geprüften Export', pointer.release)
+}
+
+const browser = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH })
+try {
+  const ctx = await browser.newContext({ viewport: { width: 1360, height: 800 }, serviceWorkers: 'block' })
+  const problems = new Set()
+  // Simulate Pages at the real HTTPS address. No production fetches for a local test.
+  await ctx.route('**/*', async (route) => {
+    const request = route.request()
+    const url = new URL(request.url())
+    if (!url.href.startsWith(base.href) || !['GET', 'HEAD'].includes(request.method())) {
+      problems.add(request.method() + ' ' + url.href)
+      return route.abort()
+    }
+    if (live) return route.continue()
+    let file = resolve(output, decodeURIComponent(url.pathname.slice(base.pathname.length)))
+    if (file !== output && !file.startsWith(output + sep)) return route.abort()
+    if (statSync(file, { throwIfNoEntry: false })?.isDirectory()) file = join(file, 'index.html')
+    if (!existsSync(file)) return route.fulfill({ status: 404, body: 'Not found' })
+    return route.fulfill(request.method() === 'HEAD' ? { status: 200 } : { path: file })
+  })
+  ctx.on('response', (r) => {
+    if (r.status() >= 400) problems.add(r.status() + ' ' + r.url())
+  })
+  ctx.on('weberror', (e) => problems.add(e.error().message))
+  ctx.on('request', (r) => {
+    if (/^(?:api|admin|redaktion|studio)\//.test(new URL(r.url()).pathname.slice(base.pathname.length)))
+      problems.add(r.url())
+  })
+  const page = await ctx.newPage()
+  ctx.setDefaultTimeout(live ? 30000 : 15000)
+  const manager = page.frameLocator('iframe[name="arve-manager"]')
+  const docs = manager.frameLocator('iframe[src*="refId=shadcn"]')
+  const open = async (path) => page.goto(new URL(path, base).href, { waitUntil: 'domcontentloaded' })
+  try {
+    await open('?redaktion=1')
+    await docs.locator('[data-page="shadcn-uebersicht"]').waitFor()
+    assert.equal(await page.locator('.studio-link').count(), 0)
+    assert.equal(new URL(page.url()).searchParams.has('redaktion'), false)
+    await page.getByRole('button', { name: 'Suchen' }).click()
+    const dialog = page.getByRole('dialog')
+    await dialog.getByRole('searchbox').fill('Wie bestätige ich das Löschen?')
+    const hit = dialog.locator('.hits a').first()
+    assert.match(await hit.innerText(), /Alert Dialog/)
+    const section = new URL(await hit.getAttribute('href'), base).searchParams.get('section')
+    assert(section)
+    await hit.click()
+    await docs.locator('[data-page=shadcn-alert-dialog] #' + section + ':focus').waitFor()
+    await open('systems/shadcn/components/button/#keyboard')
+    await docs.locator('[data-page=shadcn-button] #keyboard:focus').waitFor()
+    const [native] = await Promise.all([page.waitForEvent('popup'), page.locator('.native').click()])
+    await native.locator('input[type=search]').waitFor()
+    await native.frameLocator('iframe[src*="refId=shadcn"]').locator('[data-page=shadcn-button]').waitFor()
+    await native.close()
+    await docs
+      .getByRole('link', { name: /Story öffnen/ })
+      .first()
+      .click()
+    await docs.getByRole('button', { name: 'PDF vorbereiten' }).waitFor()
+    await manager.getByText('Controls', { exact: true }).first().waitFor()
+    await page.reload()
+    await docs.getByRole('button', { name: 'PDF vorbereiten' }).waitFor()
+    await page.setViewportSize({ width: 320, height: 780 })
+    await page.locator('.help').click()
+    const article = page.getByRole('article')
+    await article.getByText('Arve baut auf Storybook auf.', { exact: true }).waitFor()
+    await article.getByRole('link', { name: 'Änderungen in Arve Studio prüfen' }).click()
+    await article.getByRole('heading', { name: 'Wie kommt ein Entwurf ins Studio?' }).waitFor()
+    assert.equal(await page.locator('iframe').count(), 0)
+    assert(await article.evaluate((el) => el.scrollWidth <= el.clientWidth + 1))
+    await open('handbuch/studio/')
+    await article.getByRole('heading', { name: 'Änderungen in Arve Studio prüfen' }).waitFor()
+    if (withLegacy) {
+      await open('#mcp')
+      await page.locator('#mcp').waitFor()
+      await open('handbuch/statischer-mcp/')
+      await page.locator('h1').first().waitFor()
+      const pointer = await page.evaluate(
+        async (link) => (await fetch(link)).json(),
+        new URL('arve-data/current.json', base).href,
+      )
+      assert.deepEqual(pointer, data('arve-data/current.json'))
+    }
+    console.log(
+      live ? 'Online' : 'Lokal',
+      base.href,
+      entries.length,
+      'Direktlinks, Suche, Sprungziel, Composition, Story, Controls und Studio-Anleitung bei 320 px OK',
+    )
+  } finally {
+    if (problems.size) console.error([...problems].slice(0, 12))
+  }
+  assert.deepEqual([...problems], [])
+} finally {
+  await browser.close()
+}

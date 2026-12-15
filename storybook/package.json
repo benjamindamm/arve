@@ -10,6 +10,8 @@
     "preview:arve": "npm run build:arve && node scripts/portal.mjs serve",
     "build:arve": "npm run build:shadcn && node scripts/portal.mjs build",
     "build:arve:release": "node scripts/portal.mjs release",
+    "build:pages": "node scripts/pages.mjs",
+    "check:pages": "node tests/github-pages.mjs",
     "dev:arve": "ARVE_PORTAL=1 node scripts/dev.mjs",
     "dev:portal": "cd host && storybook dev -c .arve -p 6006 --disable-telemetry --exact-port",
     "dev": "node scripts/dev.mjs",

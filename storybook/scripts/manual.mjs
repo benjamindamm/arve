@@ -20,6 +20,19 @@ export function readManual(dir = manualDir) {
       const match = /^---\n([\s\S]*?)\n---\n([\s\S]+)$/.exec(source)
       if (!match || !/^([a-z0-9]+(-[a-z0-9]+)*\/)*[a-z0-9]+(-[a-z0-9]+)*\.md$/.test(file))
         throw Error('Ungültige Handbuchdatei ' + file)
+      const metadata = parse(match[1])
+      const fields = [
+        'title',
+        'summary',
+        'pageType',
+        'pageScope',
+        'order',
+        'keywords',
+        'parent',
+        'authoringSkillMode',
+      ]
+      if (!metadata || Object.keys(metadata).some((key) => !fields.includes(key)))
+        throw Error('Unbekannte oder private Metadaten in ' + file)
       const {
         title,
         summary,
@@ -29,7 +42,7 @@ export function readManual(dir = manualDir) {
         keywords = '',
         parent,
         authoringSkillMode = 'detached',
-      } = parse(match[1])
+      } = metadata
       const body = match[2].trim()
       if (
         pageScope !== 'global' ||

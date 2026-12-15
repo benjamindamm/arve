@@ -8,7 +8,7 @@ Nach der lokalen Einrichtung in der README genügt `npm run dev`. Der vorgeschal
 
 Auch `npm start` führt die Einrichtung aus. Direkte Aufrufe von `next dev` oder `next start` umgehen die npm-Schritte; in solchen Betriebsumgebungen `npm run reference:setup` als Einrichtungsschritt ausführen. Eine bestehende Datenbank braucht das aktuelle Payload-Schema; der Schritt ersetzt keine Produktionsmigration.
 
-Besteht bereits ein System mit dem Slug shadcn, werden dessen Inhalte nicht verändert – auch dann nicht, wenn es sich um einen älteren oder unvollständigen Stand handelt. Eine solche Installation braucht eine bewusst geplante Ergänzung; sie wird nicht heimlich zurückgesetzt. `ARVE_BOOTSTRAP_REFERENCE=0` deaktiviert die automatische Einrichtung. Benutzerkonten und bestehende andere Systeme werden nicht kopiert oder entfernt.
+Besteht bereits ein System mit dem Slug shadcn, bleiben seine Inhalte erhalten. Das gilt auch für ältere und unvollständige Stände. Ergänzungen müssen separat geplant werden. `ARVE_REFERENCE_SYSTEMS=none` deaktiviert die automatische Einrichtung. Benutzerkonten und bestehende andere Systeme bleiben erhalten.
 
 ## Referenz als eigenes System übernehmen
 
