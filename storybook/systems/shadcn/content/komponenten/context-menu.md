@@ -15,7 +15,7 @@ path: /systems/shadcn/components/context-menu
 catalogue:
   category: navigate
   description: Aktionen für ein bestimmtes Objekt per Kontextmenü und sichtbarem Aktionsknopf anbieten.
-  shape: menu
+  shape: pointer-menu
   keywords: Menü Rechtsklick Datei langes Drücken
 contract:
   component: context-menu

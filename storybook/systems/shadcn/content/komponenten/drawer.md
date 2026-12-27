@@ -15,7 +15,7 @@ path: /systems/shadcn/components/drawer
 catalogue:
   category: navigate
   description: Filter vom Rand aus bearbeiten und erst beim Übernehmen auf die Liste anwenden.
-  shape: dialog
+  shape: bottom-panel
   keywords: Ebene Fenster mobil öffnen Wischen Filter
 contract:
   component: drawer

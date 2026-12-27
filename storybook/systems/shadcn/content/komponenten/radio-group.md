@@ -15,7 +15,7 @@ path: /systems/shadcn/components/radio-group
 catalogue:
   category: choose
   description: Genau eine von wenigen sichtbaren Antworten auswählen.
-  shape: select
+  shape: radio-options
   keywords: Auswahl auswählen Einfachauswahl Radiobutton Einzelauswahl Zustellung Preis
 contract:
   component: radio-group

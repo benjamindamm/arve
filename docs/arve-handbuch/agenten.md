@@ -1,5 +1,6 @@
 ---
 title: Mit Agenten arbeiten
+icon: conversation
 summary: Gib dem Agenten eine überprüfbare Aufgabe und entscheide selbst über die vorgeschlagene Änderung.
 pageScope: global
 pageType: guide

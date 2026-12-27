@@ -444,10 +444,10 @@ export class Studio {
     const entry = this.activeOutputs.get(system.id + '/' + draft.target)
     return Boolean(
       entry?.active &&
-      entry.until > Date.now() &&
-      entry.commit === draft.targetRev &&
-      entry.library === system.library?.stamp &&
-      entry.renderer === system.renderer,
+        entry.until > Date.now() &&
+        entry.commit === draft.targetRev &&
+        entry.library === system.library?.stamp &&
+        entry.renderer === system.renderer,
     )
   }
   open(user, draft, page) {
@@ -862,11 +862,28 @@ export class Studio {
           id: p.id,
           title: p.title,
           type: p.type,
+          role: p.role,
+          chapterRole: p.chapterRole,
           summary: p.summary,
           chapter: p.storyTitle.split('/')[0],
           keywords: p.catalogue?.keywords,
           searchMetadata: p.searchMetadata,
-          sections: p.sections.filter((s) => s.text).map((s) => ({ name: s.name, text: s.text })),
+          sections: p.sections.flatMap(({ name, text, data }) => {
+            if (text) return [{ name, text }]
+            if (!['presentationCard', 'workflowStudy'].includes(data?.type)) return []
+            // Expose just the searchable labels of visual entries within this draft.
+            return [
+              {
+                name,
+                data: {
+                  type: data.type,
+                  title: data.title,
+                  summary: data.summary,
+                  steps: data.steps?.map((step) => ({ title: step.title })),
+                },
+              },
+            ]
+          }),
         }))
       await this.recover(draft, system)
       if (payload.refresh || action === 'poll') await this.refresh(draft, system)

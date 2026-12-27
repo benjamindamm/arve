@@ -8,6 +8,12 @@ import { configure } from './server/config.mjs'
 import { backup, cleanup, restore, transfer } from './server/maintenance.mjs'
 import { check, hash, FileAdapter, stableTree, exportTree, StudioError } from './server/files.mjs'
 import { createBook } from './server/book.mjs'
+import {
+  overviewRole,
+  overviewSourceIssue,
+  overviewTemplates,
+  templateId,
+} from '../scripts/overview-templates.mjs'
 import { catalog } from '../scripts/catalog.mjs'
 import { libraryBindings } from '../scripts/view-model.mjs'
 import { inside } from './server/config.mjs'
@@ -51,6 +57,12 @@ async function run() {
     const library = action === 'validate' && args[0] ? catalog(json(resolve(args[0]))) : undefined
     check(!library || library.ref === system, 'Falsche Systembibliothek.')
     const book = createBook(files, { id: system, library })
+    if (action === 'validate') {
+      for (const page of pages) {
+        const issue = overviewSourceIssue(page, book.byId)
+        check(!issue, page.file + ' · ' + issue)
+      }
+    }
     for (const p of pages)
       check(
         !p.editorial || ['draft', 'clarify', 'review', 'checked'].includes(p.editorial.status),
@@ -72,7 +84,15 @@ async function run() {
         ? 'Geprüft'
         : book.issues.size + ' Seiten mit offenen Abhängigkeiten. Bei Bedarf Bibliothek angeben.',
     }
-    if (action === 'validate') return result
+    if (action === 'validate')
+      return {
+        ...result,
+        overviews: pages.filter(overviewRole).map((page) => ({
+          file: page.file,
+          template: templateId(overviewTemplates[overviewRole(page)]),
+          explicit: Boolean(page.presentation),
+        })),
+      }
     if (action === 'migrate') {
       result.changes = legacy ? ['navigation.yaml'] : []
       if (!args[0]) return { ...result, dryRun: true }

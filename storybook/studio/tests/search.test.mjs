@@ -34,3 +34,19 @@ test('ten everyday searches, anchored results, system and chapter isolation', ()
   assert(best.section && best.snippet)
   assert.equal(findSections(items, 'Button', { system: 'unrelated' }).length, 0)
 })
+
+test('catalogue synonyms take the reader to the exact entry, not its introduction', () => {
+  const pages = readHandbook().pages.map((p) => searchPage(p, 'reference'))
+  for (const [query, expected] of [
+    ['Gesamtsumme', 'UX-021'],
+    ['UX-021', 'UX-021'],
+    ['Nulltreffer', 'search-empty'],
+  ]) {
+    const [hit] = findSections(pages, query)
+    assert.equal(hit.id, 'shadcn-patterns')
+    assert.equal(hit.section, expected)
+  }
+  const [layouts] = findSections(pages, 'Seitenanordnungen', { type: 'overview' })
+  assert.equal(layouts.title, 'Seitenanordnungen')
+  assert.equal(layouts.section, undefined)
+})

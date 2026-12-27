@@ -37,9 +37,12 @@ export default {
       },
     }
     return mergeConfig(config, {
-      optimizeDeps: { include: ['react-markdown'] },
+      // Avoid a full preview reload the first time a code listing or ZIP is opened in dev.
+      optimizeDeps: { include: ['react-markdown', 'prism-react-renderer', 'fflate'] },
       resolve: {
         alias: [
+          { find: '@/components/ui', replacement: resolve(sources, '.bound/ui') },
+          { find: '@tanstack/react-table', replacement: 'tanstack-v9' },
           { find: '@/registry/bases/base', replacement: resolve(sources, '.bound') },
           {
             find: '@/app/(create)/components/icon-placeholder',

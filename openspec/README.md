@@ -2,6 +2,8 @@
 
 Für den aktiven Produktweg gelten die [Storybook-Migration](changes/migrate-shadcn-to-storybook/proposal.md) und [Arve Studio](changes/add-arve-studio/proposal.md). Der [Archivbericht](../docs/payload-einstieg.md) beschreibt den Wechsel und die Kompatibilitätsgrenzen.
 
+Der [Entwurf für 0.9.0](changes/package-arve-cli/proposal.md) beschreibt das installierbare npm-Paket, die CLI und den Einrichtungsassistenten. [Getestete Storybook-Setups](changes/package-arve-cli/compatibility.md) · [Installationsablauf](changes/package-arve-cli/design.md) · [Umsetzung](changes/package-arve-cli/tasks.md) · [Abnahme](changes/package-arve-cli/acceptance.md)
+
 Die früheren Entwürfe zu Payload, Seeds, Containern und der damaligen Redaktion beziehen sich auf den archivierten Quellstand. Ihre Pfade und Befehle gelten dort. Die [Modularisierung](modularity-roadmap.md) bleibt ein Entwurf.
 
 ## Übersicht der Entwürfe

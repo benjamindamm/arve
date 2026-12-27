@@ -16,7 +16,7 @@ catalogue:
   category: navigate
   description: Eine lange Ergebnisliste in verlässlichen Schritten durchgehen und nach Änderungen am richtigen
     Ort bleiben.
-  shape: menu
+  shape: pages
   keywords: Navigation blättern Tabelle Datensätze Blättern Ergebnisse Seitenwechsel
 contract:
   component: pagination

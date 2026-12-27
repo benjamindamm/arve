@@ -14,18 +14,28 @@ import {
   FileText,
   Bookmark,
   BookOpen,
-  LayoutGrid,
-  Component,
-  ChartColumn,
-  Shapes,
+  ListFilter,
+  CircleX,
   CornerDownLeft,
   X,
 } from 'lucide-react'
 import { Brand, brand, HeaderMenu } from '../view/Header'
-import { loadSystem, search, quickLinks, manualEntries } from './index.js'
+import { HandbookIcon } from '../view/HandbookIcon'
+import {
+  catalogueGroups,
+  documentItem,
+  loadSystem,
+  manualEntries,
+  manualScope,
+  overviewItem,
+  quickLinks,
+  scope,
+  search,
+} from './index.js'
 import { Editorial, Marker, StudioLink, ReviewIndicator, useEditorial } from './editorial'
 import './style.css'
-import { Home } from './Home'
+import { Home, SearchButton } from './Home'
+import { ManualDirectory } from './ManualDirectory'
 
 const Exercise = React.lazy(() => import('./exercises.jsx'))
 const manual = manualEntries(__MANUAL__, brand.guide)
@@ -40,12 +50,13 @@ const embeddedUrl = (item) =>
   '&nav=false&arveManager=' +
   __MANAGER_REVISION__ +
   (preference('arve.tools') === 'on' ? '&arveTools=1' : '')
-const icons = {
-  Handbuch: BookOpen,
-  Grundlagen: Shapes,
-  Layouts: LayoutGrid,
-  Datenvisualisierung: ChartColumn,
-  Komponenten: Component,
+function ChapterIcon({ item }) {
+  const role = item?.content?.overview
+  return role ? (
+    <HandbookIcon className="chapter-icon" entry={{ chapterRole: role, charts: item.content.charts }} />
+  ) : (
+    <Layers className="chapter-icon" aria-hidden="true" />
+  )
 }
 const post = (frame, item) =>
   frame.contentWindow.postMessage(
@@ -71,20 +82,54 @@ function Entry({ item, selected, go, children }) {
   )
 }
 
+function QuickAccess({ links, selected, go }) {
+  const groups = catalogueGroups(links)
+  const link = ({ item, label, back, variant }) => (
+    <Entry key={item.path} item={item} selected={selected} go={go}>
+      {back && <ChevronRight className="back" />}
+      {!back && item.content?.overview && <ChapterIcon item={item} />}
+      {variant && <Bookmark />}
+      {label}
+    </Entry>
+  )
+  if (!groups.length) return links.map(link)
+  return (
+    <>
+      {links.filter((entry) => entry.back).map(link)}
+      {groups.map(({ key, title, count, entries }) => (
+        <details
+          key={key}
+          className="quick-group"
+          open={entries.some(({ item }) => item.path === selected.path)}
+        >
+          <summary>
+            <span>{title}</span>
+            <small>{count}</small>
+            <ChevronRight aria-hidden="true" />
+          </summary>
+          {entries.map(link)}
+        </details>
+      ))}
+    </>
+  )
+}
+
 function Branch({ node, depth = 0, selected, go }) {
   const active = selected.parts[depth] === node.name
-  const docs = node.entries.find((i) => !i.story)
+  const docs = node.entries.find((i) => !i.story) ?? overviewItem(node)
+  const children = [...node.children.values()].filter(
+    (child) => child.children.size || child.entries.length !== 1 || child.entries[0] !== docs,
+  )
   const rest = node.entries.filter((i) => i !== docs)
-  const expandable = rest.length > 0 || node.children.size > 0
+  const expandable = rest.length > 0 || children.length > 0
   const [open, setOpen] = useState(active)
   useEffect(() => {
     if (active) setOpen(true)
   }, [active, selected.path])
-  const Icon = depth === 0 ? icons[node.name] || Layers : null
   const name = (
     <>
-      {Icon && <Icon />}
-      {node.name}
+      {depth === 0 && <ChapterIcon item={docs} />}
+      {docs?.content?.overview ? docs.label : node.name}
     </>
   )
   const toggle = (
@@ -109,7 +154,7 @@ function Branch({ node, depth = 0, selected, go }) {
       </div>
       {open && expandable && (
         <ul>
-          {[...node.children.values()].map((child) => (
+          {children.map((child) => (
             <Branch
               key={child.name}
               node={child}
@@ -122,7 +167,7 @@ function Branch({ node, depth = 0, selected, go }) {
             <li key={item.id}>
               <Entry item={item} selected={selected} go={go}>
                 {item.story ? <Bookmark /> : <FileText />}
-                {item.story ? item.label : 'Dokumentation'}
+                {item.label}
               </Entry>
             </li>
           ))}
@@ -145,27 +190,42 @@ const types = {
 }
 function Finder({ system, items, go, selected, close }) {
   const dialog = useRef()
+  const field = useRef()
   const [query, setQuery] = useState('')
   const [cursor, setCursor] = useState(0)
   const [filters, filter] = useState({})
-  const active = Boolean(query.trim() || Object.values(filters).some(Boolean))
-  const hits = active ? search(items, query, filters) : []
-  const scopes = [...new Map(items.map((i) => [i.ref ?? 'manual', i.system]))]
+  const [showFilters, revealFilters] = useState(false)
+  const count = Object.values(filters).filter(Boolean).length
+  const active = Boolean(query.trim() || count)
+  const hits = React.useMemo(
+    () => (active ? search(items, query, filters) : []),
+    [active, items, query, filters],
+  )
+  const related = hits.findIndex((item) => item.partial)
+  const total =
+    related > 0
+      ? related + ' Treffer · ' + (hits.length - related) + ' weitere'
+      : hits.length + ' Treffer' + (related === 0 ? ' zu einzelnen Begriffen' : '')
+  const scopes = [...new Map(items.map((i) => [scope(i), i.system]))]
   const chapters = [
-    ...new Set(
-      items.filter((i) => !filters.system || (i.ref ?? 'manual') === filters.system).map((i) => i.parts[0]),
-    ),
+    ...new Set(items.filter((i) => !filters.system || scope(i) === filters.system).map((i) => i.parts[0])),
   ].sort()
   function change(key, value) {
     filter({ ...filters, [key]: value, ...(key === 'system' ? { chapter: '' } : {}) })
     setCursor(0)
+  }
+  function clear(filtersOnly) {
+    if (filtersOnly) filter({})
+    else setQuery('')
+    setCursor(0)
+    field.current.focus()
   }
   useEffect(() => {
     dialog.current.showModal()
   }, [])
   useEffect(() => {
     dialog.current.querySelector('[data-cursor=true]')?.scrollIntoView({ block: 'nearest' })
-  }, [cursor, query])
+  }, [cursor, query, filters])
   useEffect(() => setCursor(0), [items])
   return (
     <dialog
@@ -184,6 +244,7 @@ function Finder({ system, items, go, selected, close }) {
       <div className="field">
         <Search />
         <input
+          ref={field}
           type="search"
           autoFocus
           placeholder="Kapitel, Seiten und Stories finden …"
@@ -205,11 +266,26 @@ function Finder({ system, items, go, selected, close }) {
             }
           }}
         />
-        <button aria-label="Suche schliessen" onClick={() => dialog.current.close()}>
+        {query && (
+          <button className="clear-query" aria-label="Suchbegriff löschen" onClick={() => clear(false)}>
+            <CircleX />
+          </button>
+        )}
+        <button className="close-finder" aria-label="Suche schliessen" onClick={() => dialog.current.close()}>
           <X />
         </button>
       </div>
-      <div className="search-filters">
+      <div className="filter-tools">
+        <button
+          className="filters-toggle"
+          aria-controls="finder-filters"
+          aria-expanded={showFilters}
+          onClick={() => revealFilters(!showFilters)}
+        >
+          <ListFilter /> Filter{count > 0 ? ' (' + count + ')' : ''} <ChevronRight className="chevron" />
+        </button>
+      </div>
+      <div className="search-filters" id="finder-filters" data-expanded={showFilters}>
         <select
           aria-label="System filtern"
           value={filters.system ?? ''}
@@ -245,14 +321,23 @@ function Finder({ system, items, go, selected, close }) {
           ))}
         </select>
       </div>
-      <div role="status">
-        {active
-          ? hits.length + ' Treffer · Öffentliche Ausgabe'
-          : !selected
-            ? 'Design-Systeme und Anleitungen'
-            : system
-              ? 'Kapitel im Handbuch · ' + system.title
-              : brand.guide}
+      <div className="finder-meta">
+        <div role="status">
+          {active
+            ? total
+            : !selected
+              ? 'Design-Systeme und Anleitungen'
+              : system
+                ? 'Kapitel im Handbuch · ' + system.title
+                : brand.guide}
+          {hits[cursor] && (
+            <span className="header-sr">
+              {' '}
+              · {cursor + 1} · {hits[cursor].label} · {hits[cursor].system}
+            </span>
+          )}
+        </div>
+        {count > 0 && <button onClick={() => clear(true)}>Filter löschen</button>}
       </div>
       <div className="hits">
         {!active ? (
@@ -261,8 +346,8 @@ function Finder({ system, items, go, selected, close }) {
               {!selected ? (
                 scopes.map(([ref, name]) => (
                   <li key={ref}>
-                    <Entry item={items.find((i) => (i.ref ?? 'manual') === ref)} go={go}>
-                      {ref === 'manual' ? <BookOpen /> : <Layers />}
+                    <Entry item={items.find((i) => scope(i) === ref)} go={go}>
+                      {ref === manualScope ? <BookOpen /> : <Layers />}
                       {name}
                     </Entry>
                   </li>
@@ -279,12 +364,28 @@ function Finder({ system, items, go, selected, close }) {
         ) : (
           hits.map((item, i) => (
             <div data-cursor={i === cursor} key={item.path}>
+              {related > 0 && i === related && (
+                <p className="related-heading">Weitere Treffer zu einzelnen Begriffen</p>
+              )}
               <Entry item={item} selected={selected} go={go}>
-                {item.story ? <Bookmark /> : <FileText />}
+                {item.content?.overview ? (
+                  <ChapterIcon item={item} />
+                ) : item.story ? (
+                  <Bookmark />
+                ) : (
+                  <FileText />
+                )}
                 <span>
                   {item.label}
                   <small>
-                    {[item.system, ...item.parts.slice(0, item.story ? undefined : -1), item.heading]
+                    {[
+                      item.system,
+                      ...item.parts.slice(
+                        0,
+                        item.story || item.extraDoc ? undefined : item.content?.overview ? -2 : -1,
+                      ),
+                      item.heading,
+                    ]
                       .filter(Boolean)
                       .join(' / ')}
                   </small>
@@ -297,7 +398,13 @@ function Finder({ system, items, go, selected, close }) {
             </div>
           ))
         )}
-        {active && !hits.length && <p>Versuche einen anderen Begriff oder ein Stichwort wie „Speichern“.</p>}
+        {active && !hits.length && (
+          <p>
+            {count
+              ? 'Kein Treffer in dieser Auswahl. Lösche die Filter, um in allen Handbüchern zu suchen.'
+              : 'Kein Treffer. Versuche es mit einer Aufgabe, etwa „Speichern“, oder dem Namen einer Komponente.'}
+          </p>
+        )}
       </div>
     </dialog>
   )
@@ -381,9 +488,16 @@ function Manual({ page, previous }) {
     if (location.hash) document.getElementById(location.hash.slice(1))?.scrollIntoView()
   }, [page])
   const parent = manual.find((item) => item.file === page.parentFile)
+  const isOverview = page.pageType === 'overview'
+  const localPage = (href) => manual.find((m) => m.path === page.links[href])
 
   return (
-    <article className="manual" aria-labelledby="manual-title" tabIndex={0}>
+    <article
+      className="manual"
+      data-overview={isOverview ? 'manual' : undefined}
+      aria-labelledby="manual-title"
+      tabIndex={0}
+    >
       <div>
         {previous && (
           <a className="eyebrow" href={pathUrl(previous)}>
@@ -399,6 +513,15 @@ function Manual({ page, previous }) {
             pre: ManualCode,
             table: ManualTable,
             blockquote: ManualQuote,
+            ...(isOverview
+              ? {
+                  ul: ({ node, children }) => (
+                    <ManualDirectory node={node} resolve={localPage} pathUrl={pathUrl}>
+                      {children}
+                    </ManualDirectory>
+                  ),
+                }
+              : {}),
             h2: ({ children }) => (
               <h2 id={typeof children === 'string' ? children.toLowerCase().replaceAll(' ', '-') : undefined}>
                 {children}
@@ -406,7 +529,7 @@ function Manual({ page, previous }) {
             ),
             a: ({ href, children }) => {
               if (href?.startsWith('#')) return <a href={href}>{children}</a>
-              const local = manual.find((m) => m.path === page.links[href])
+              const local = localPage(href)
               const fragment = href?.includes('#') ? '#' + href.split('#')[1] : ''
               return <a href={local ? pathUrl(local) + fragment : href}>{children}</a>
             },
@@ -450,13 +573,13 @@ function useFinder() {
   return [finding, find]
 }
 
-function Landing({ systems, items, unavailable, loading }) {
+function Landing({ systems, items, notices, loading }) {
   const [finding, find] = useFinder()
   return (
     <>
       <Home
         systems={systems}
-        unavailable={unavailable}
+        notices={notices}
         loading={loading}
         pathUrl={pathUrl}
         finding={finding}
@@ -469,7 +592,7 @@ function Landing({ systems, items, unavailable, loading }) {
   )
 }
 
-function App({ systems, items, initial, unavailable }) {
+function App({ systems, items, initial, notices }) {
   const frame = useRef()
   const [selected, select] = useState(initial)
   const [tools, setTools] = useState(null)
@@ -483,16 +606,20 @@ function App({ systems, items, initial, unavailable }) {
   const startSection = new URLSearchParams(location.search).get('section')
   const [position, track] = useState({ path: initial.path, section: startSection })
   const pending = useRef(startSection ? { path: initial.path, section: startSection } : null)
-  const documentFrame = useRef()
-  function jump() {
-    const doc = documentFrame.current
-    if (!doc || pending.current?.path !== doc.item.path) return
+  // Storybook retains a preview frame per reference, including its loaded document.
+  const documentFrames = useRef(new Map())
+  const activeRef = useRef(initial.ref)
+  function jump(item) {
+    if (pending.current?.path !== item.path) return false
+    const doc = documentFrames.current.get(item.ref)
+    if (doc?.item.path !== item.path || doc.source.parent !== frame.current?.contentWindow) return false
     doc.source.postMessage(
       { type: 'arve/jump', section: pending.current.section, id: doc.item.id },
       doc.origin,
     )
     track(pending.current)
     pending.current = null
+    return true
   }
   const toggle = () => {
     if (!mobile.matches) preference('arve.nav', visible ? 'closed' : 'open')
@@ -506,9 +633,9 @@ function App({ systems, items, initial, unavailable }) {
       return
     }
     pending.current = item.section ? { path: item.path, section: item.section } : null
+    activeRef.current = item.ref
     track({ path: item.path, section: item.section })
-    if (item.path === selected.path && documentFrame.current?.item.path === item.path && item.section)
-      return jump()
+    if (item.path === selected.path && jump(item)) return
     if (ready) post(frame.current, item)
     else frame.current.src = embeddedUrl(item)
   }
@@ -519,15 +646,19 @@ function App({ systems, items, initial, unavailable }) {
     function receive({ origin, source, data }) {
       if (['arve/document', 'arve/position'].includes(data?.type)) {
         if (!source || source.parent !== frame.current?.contentWindow) return
-        const sys = systems.find(
-          (s) => new URL(s.url).origin === origin && s.items.some((i) => !i.story && i.id === data.id),
-        )
-        const item = sys?.items.find((i) => i.id === data.id && !i.story)
+        const item = documentItem(systems, origin, data, activeRef.current)
         if (!item) return
+        const { ref } = item
+        const doc = documentFrames.current.get(ref)
         if (data.type === 'arve/document') {
-          documentFrame.current = { origin, source, item }
-          jump()
-        } else if (documentFrame.current?.source === source && typeof data.section === 'string') {
+          documentFrames.current.set(ref, { origin, source, item })
+          jump(item)
+        } else if (
+          activeRef.current === ref &&
+          doc?.source === source &&
+          doc.item === item &&
+          typeof data.section === 'string'
+        ) {
           track({ path: item.path, section: data.section })
         }
         return
@@ -538,13 +669,24 @@ function App({ systems, items, initial, unavailable }) {
         setReady(true)
         setTools(null)
       }
+      if (data?.type === 'arve/unavailable') {
+        const item = items.find((i) => i.ref === data.ref && i.id === data.id)
+        if (item) {
+          setReady(false)
+          frame.current.src = embeddedUrl(item)
+        }
+      }
       if (data?.type === 'arve/toolbar' && typeof data.visible === 'boolean') {
         setTools(data.visible)
         preference('arve.tools', data.visible ? 'on' : 'off')
       }
       if (['arve/ready', 'arve/path'].includes(data?.type)) {
         const item = items.find((i) => i.path === data.path)
-        if (item) select(item)
+        if (item) {
+          activeRef.current = item.ref
+          select(item)
+          jump(item)
+        }
       }
     }
     function keys(e) {
@@ -563,6 +705,12 @@ function App({ systems, items, initial, unavailable }) {
     }
   }, [items])
   useEffect(() => {
+    const current = document.querySelector('#sidebar nav [aria-current]')
+    const group = current?.closest('details')
+    if (group) group.open = true
+    current?.scrollIntoView({ block: 'nearest' })
+  }, [selected, visible])
+  useEffect(() => {
     if (!reading) preference('arve.previous', selected.path)
     history.replaceState(
       null,
@@ -572,8 +720,7 @@ function App({ systems, items, initial, unavailable }) {
         (reading ? location.hash : ''),
     )
     document.title = [selected.label, system?.title, brand.name].filter(Boolean).join(' · ')
-    document.querySelector('nav [aria-current]')?.scrollIntoView({ block: 'nearest' })
-  }, [selected, visible, review.active, position])
+  }, [selected, review.active, position])
   const previousPath = reading ? preference('arve.previous') : null
   const previous = items.find((item) => item.ref && item.path === previousPath)
   return (
@@ -590,11 +737,7 @@ function App({ systems, items, initial, unavailable }) {
           <PanelLeft />
         </button>
         <Brand />
-        <button className="search" onClick={() => find(true)} aria-label="Suchen">
-          <Search />
-          <span>Suchen</span>
-          <kbd>{navigator.platform.includes('Mac') ? '⌘' : 'Ctrl'} K</kbd>
-        </button>
+        <SearchButton onClick={() => find(true)} />
         <HeaderMenu
           dialog={finding}
           onOpen={() => mobile.matches && show(false)}
@@ -614,6 +757,17 @@ function App({ systems, items, initial, unavailable }) {
             <Menu.LinkItem closeOnClick target="_blank" rel="noopener" href={__MANAGER__ + pathUrl(selected)}>
               <ArrowUpRight />
               In Storybook öffnen
+            </Menu.LinkItem>
+          )}
+          {system && (
+            <Menu.LinkItem
+              closeOnClick
+              target="_blank"
+              rel="noopener noreferrer"
+              href={system.url + '/?path=/' + selected.viewMode + '/' + encodeURIComponent(selected.id)}
+            >
+              <ArrowUpRight />
+              Original öffnen
             </Menu.LinkItem>
           )}
           {selected.viewMode === 'docs' && tools !== null && (
@@ -656,19 +810,15 @@ function App({ systems, items, initial, unavailable }) {
             Kapitel öffnen
             <Search />
           </button>
-          {unavailable.map((name) => (
-            <p key={name}>{name} ist nicht erreichbar.</p>
+          {notices.map(({ ref, problem }) => (
+            <p key={ref}>{problem}</p>
           ))}
           <nav aria-label="Schnellzugriff">
-            {(reading ? nearby(selected) : quickLinks(system, selected)).map(
-              ({ item, label, back, variant }) => (
-                <Entry key={item.path} item={item} selected={selected} go={go}>
-                  {back && <ChevronRight className="back" />}
-                  {variant && <Bookmark />}
-                  {label}
-                </Entry>
-              ),
-            )}
+            <QuickAccess
+              links={reading ? nearby(selected) : quickLinks(system, selected)}
+              selected={selected}
+              go={go}
+            />
           </nav>
         </aside>
         {reading ? (
@@ -685,30 +835,39 @@ function App({ systems, items, initial, unavailable }) {
 }
 const root = createRoot(document.getElementById('root'))
 const path = new URLSearchParams(location.search).get('path')
-const directPage = manual.find((page) => page.path === path)
-if (!path) {
-  root.render(<Landing systems={[]} items={manual} unavailable={[]} loading />)
-} else if (directPage) {
-  root.render(<App systems={[]} items={manual} initial={directPage} unavailable={[]} />)
-} else {
-  root.render(<p>Handbücher werden geladen …</p>)
-}
+const requestedRef = path?.match(/^\/(?:docs|story)\/([a-z][a-z0-9-]*)_/)?.[1]
 const refs = Object.entries(__REFS__)
-const results = await Promise.allSettled(refs.map(loadSystem))
-const systems = results.flatMap((r) => (r.status === 'fulfilled' ? [r.value] : []))
-const unavailable = refs.filter((_, i) => results[i].status === 'rejected').map(([, r]) => r.title)
-const items = [...systems.flatMap((s) => s.items), ...manual]
-const initial = items.find((i) => i.path === path)
-root.render(
-  !path ? (
-    <Landing {...{ systems, items, unavailable }} />
-  ) : initial ? (
-    <App {...{ systems, items, initial, unavailable }} />
-  ) : (
-    <p>
-      Diese Seite ist nicht erreichbar. <a href={pathUrl(manual[0])}>{brand.guide}</a>{' '}
-      <a href="./index.html">Zur Übersicht</a>
-      <a href={__MANAGER__}>Storybook öffnen</a>
-    </p>
-  ),
-)
+const results = new Map()
+
+// Resolve each library independently, keeping the configured order and the active manager.
+function render() {
+  const resolved = refs.map(([ref]) => results.get(ref)).filter(Boolean)
+  const systems = resolved.filter((result) => result.items)
+  const notices = resolved.filter((result) => result.problem)
+  const items = [...systems.flatMap((s) => s.items), ...manual]
+  const initial = items.find((i) => i.path === path)
+  const loading = results.size < refs.length
+  const target = results.get(requestedRef)
+  root.render(
+    !path ? (
+      <Landing {...{ systems, items, notices, loading }} />
+    ) : initial ? (
+      <App {...{ systems, items, initial, notices }} />
+    ) : loading && !target && refs.some(([id]) => id === requestedRef) ? (
+      <p>Handbücher werden geladen …</p>
+    ) : (
+      <p>
+        {target?.problem ?? 'Diese Seite ist nicht erreichbar.'}{' '}
+        <a href={pathUrl(manual[0])}>{brand.guide}</a> <a href="./index.html">Zur Übersicht</a>{' '}
+        <a href={__MANAGER__}>Storybook öffnen</a>
+      </p>
+    ),
+  )
+}
+render()
+for (const entry of refs) {
+  loadSystem(entry, __SEARCH__[entry[0]]).then((result) => {
+    results.set(result.ref, result)
+    render()
+  })
+}

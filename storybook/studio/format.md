@@ -55,6 +55,39 @@ aliases: {}
 
 Fehlt `version`, wird der bisherige Stand als Format 1 gelesen. `node studio/admin.mjs migrate /pfad/alt` zeigt den Plan. Ein zusätzliches Argument `/pfad/neu` erzeugt eine **neue Kopie** der Handbuchdateien mit expliziter Version. Vorhandene Seitendateien und Status bleiben bytegleich. Unbekannte Versionen stoppen den Vorgang. Fremde Projektdateien ausserhalb des Handbuchformats bleiben in der Quelle.
 
+## Übersichtsvorlagen
+
+Systemstart, Kapitel und Layout-Unterkapitel verwenden [sechs feste Vorlagen](../../docs/contracts/overview-templates.md). Studio setzt beim Anlegen `presentation.key` und `presentation.version`. `node studio/admin.mjs validate /pfad/arbeitskopie` listet unter `overviews` jede Datei, die wirksame Vorlage und mit `explicit` die Herkunft der Zuordnung. Bei `false` kommt die Vorlage aus der Rolle. Prüfe beim Übernehmen älterer Quellen auch die bisher sichtbare Seite. Fehlende Gruppen, Überschriften und Linkziele lassen sich nicht zuverlässig aus dem Titel ableiten.
+
+Erhalte die Marker und pflege die Texte darin. Für Aufgaben auf dem Systemstart dient zum Beispiel `<!-- text: home-page -->` mit einer Überschrift der Ebene drei und einer Linkliste. Für Entscheidungsfragen nutze `guide-links`. [Beispiele und Zuordnungen](../../docs/contracts/overview-templates.md#systemstart-ausfüllen) zeigen weitere Plätze, Skizzen, Kataloge und den Umgang mit leeren Kapiteln. Die [Agentenhinweise](server/starter.mjs) stehen bei neuen Systemen auch als Kommentare in `navigation.yaml`.
+
+## Grundlagenübersicht
+
+Beide Startprofile binden die [feste Vorlage](../../docs/contracts/page-presentations.md#grundlagenübersicht) am Grundlagenkapitel. Die folgende Ergänzung gehört in den YAML-Kopf der Seite mit `type: overview`, `role: chapter` und `chapterRole: foundation`.
+
+```yaml
+presentation:
+  key: arve.foundations-overview
+  version: 1.0.0
+```
+
+Nach Kopf und optionalem Einstieg zeigt die Vorlage immer acht Themen. Danach folgen Geltungsbereich, Aufgabe und Beispiel, Studien, weitere Kapitelziele und „Quelle und Stand“, soweit vorhanden. Leere Plätze brauchen keine Überschrift. Zusätzliche Unterseiten erscheinen als Textlinks.
+
+Um ein Thema anzupassen, den Marker `<!-- block: card-motion -->` im Markdown setzen und den gleichnamigen Eintrag in der zugehörigen YAML-Datei ergänzen. Dieses Beispiel stammt aus der [shadcn-Referenz](../systems/shadcn/content/grundlagen/index.yaml).
+
+```yaml
+card-motion:
+  type: presentationCard
+  preview: motion
+  title: Bewegung
+  summary: Dauer und Weg nach Bedeutung und Häufigkeit wählen. Ruhe bei reduzierter Bewegung prüfen.
+  pageSlug: shadcn-bewegung
+```
+
+`preview` wählt genau einen der [acht Plätze](../../docs/contracts/page-presentations.md#grundlagenübersicht). Jeder Platz darf einmal belegt werden. `title` und `summary` ersetzen die neutralen Texte. `pageSlug` ist die Seiten-ID des eigenen Systems. In diesem Beispiel öffnet die Karte „Animation“. Fehlt die Zielseite, `pageSlug` weglassen. Die Karte bleibt mit Vorschau und Text sichtbar und ist nicht bedienbar. Ohne eigenen Block gilt dasselbe.
+
+Bei bestehenden Systemen zuerst `node studio/admin.mjs validate /pfad/arbeitskopie` ausführen. Die Prüfung meldet auch ohne Bibliothek eine fehlende oder unpassende Bindung sowie unbekannte Ziele. Bei einer alten Quelle ohne Bindung zeigt die Leseansicht die acht Vorschauen, ohne die Quelle umzuschreiben. Die Bindung in einer Arbeitskopie ergänzen, die Ziele prüfen und Original, Entwurf und Ergebnis in Studio vergleichen. Die Übernahme bleibt an den regulären Prüfweg gebunden.
+
 ## Bilder und Beispiele
 
 Ein Bild aus einem Unterordner lässt sich als `![Taste Speichern](../assets/speichern.png "Quelle und Urheber")` verwenden. `![](...)` kennzeichnet ein rein dekoratives Bild. Für getrennte Entscheidungen Bilder jeweils in einen eigenen Absatz am Abschnittsende setzen. Ein gemeinsam genutzter Pfad betrifft alle Verwendungen. Zum gezielten Austauschen einen neuen Pfad verwenden. Die Zuordnung zu lösen entfernt keine anderen Verwendungen. Der Editor fragt nach Bildquelle, Beschreibung oder Dekoration und geklärten Nutzungsrechten. Externe Autoren prüfen diese Angaben selbst.
@@ -89,6 +122,8 @@ Die zulässigen Werte stammen aus einer vom Betreiber kontrollierten Beschreibun
 ```
 
 `ref` entspricht der System-ID. Die lokale Story-ID steht im Index. Ohne `controls` lässt sich die Story ohne zusätzliche Eigenschaften öffnen. Nur freigegebene einfache Werte sind auswählbar. Für spezielle Pakete, Einbettungen und UI Contracts kann `bindings` auf ein zusätzliches vertrauenswürdiges Manifest zeigen. Es wird aus der geprüften generierten Dokumentation gewonnen.
+
+Prüfe vor der Freigabe die sichtbare Variante im eingebetteten Beispiel. Eine Änderung über das Controls-Panel allein belegt noch keine Übernahme aus dem Link. Im Versuch mit Svelte 5.61.1 und Storybook 10.6.10 zeigte die Story bei `args=label:Test` den Standardtext. Mit `argTypes: { label: { type: 'string', control: 'text' } }` in der Story übernahm sie „Test“. Mit Storybook 11.0.6 genügte im selben Beispiel die Angabe des Controls.
 
 ```sh
 npm run build:shadcn

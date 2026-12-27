@@ -132,7 +132,9 @@ Beispiel für `/srv/arve/studio.json`. Die Pfade sind absolut. `home` liegt auss
 node studio/start.mjs /srv/arve/studio.json
 ```
 
-Mit `systems: []` und einer Projektverwaltung kann das erste System über die Oberfläche entstehen. Ein leeres System enthält den Systemstart und die fünf Kapitel. Das Startprofil ergänzt je eine Fachseite. Diese Systeme haben ein verwaltetes Original unter `home/projects/<system>`. `shared` beschreibt die tatsächlich gemeinsam erreichbare Ablage. Das Flag richtet keine Dateifreigabe ein. Für den Editor `npm ci --prefix studio/editor`, `npm run build:studio` und `"editor": true` verwenden.
+Mit `systems: []` und einer Projektverwaltung kann das erste System über **Weitere Optionen → Design-Systeme → System anlegen** entstehen. **Leere Kapitel** legt den Systemstart und fünf Kapitel an. **Mit Beispielseiten** ergänzt vier Layout-Unterkapitel und fünf Fachseiten. Beide Varianten verwenden die [sechs Übersichtsvorlagen](../../docs/contracts/overview-templates.md). Prüfe die vorgeschlagene Kennung vor dem Anlegen.
+
+Diese Systeme haben ein verwaltetes Original unter `home/projects/<system>`. `shared` beschreibt die tatsächlich gemeinsam erreichbare Ablage. Das Flag richtet keine Dateifreigabe ein. Für den Editor `npm ci --prefix studio/editor`, `npm run build:studio` und `"editor": true` verwenden.
 
 Der Dienst lauscht auf `127.0.0.1`. Bei externem Betrieb einen kontrollierten HTTPS-Proxy einsetzen, den konfigurierten Host beibehalten und Caching für Studio abschalten. Studio und das Portal brauchen für die Statusanzeige dieselbe Site und dürfen verschiedene Origins verwenden. Das Storybook für eingebettete Beispiele braucht **einen anderen Hostnamen** als Studio, passende Frame-Freigaben und CORS für den Index. Die Demo trennt `127.0.0.1` und `localhost`. Browser-Cookies gelten auch über Portgrenzen. Auf dem Studio-Host nur vertrauenswürdige Dienste betreiben.
 

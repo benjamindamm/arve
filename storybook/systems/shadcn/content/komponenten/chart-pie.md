@@ -15,7 +15,7 @@ path: /systems/shadcn/components/chart-pie
 catalogue:
   category: data
   description: Wenige Anteile eines bekannten Ganzen zeigen und zusammengefasste kleine Gruppen nachvollziehbar machen.
-  shape: chart
+  shape: sectors
   keywords: Diagramm Statistik Kreis Anteil Kreisdiagramm Ganzes Ringdiagramm Rundung Weitere
 contract:
   component: chart-pie

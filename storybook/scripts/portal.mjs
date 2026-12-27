@@ -3,7 +3,7 @@ import { existsSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { build } from 'vite'
-import { references } from '../host/references.mjs'
+import { portalReferences, references } from '../host/references.mjs'
 import { managerRevision } from '../host/.arve/entry.mjs'
 import { branding } from './branding.mjs'
 import { readHandbook } from './content.mjs'
@@ -18,8 +18,9 @@ export async function buildPortal(
   manager = '../',
   { withLegacy = false } = {},
 ) {
-  const refs = references(mode)
+  const refs = portalReferences(mode)
   const metadata = {}
+  const directories = []
   const studio = process.env.ARVE_STUDIO_ORIGIN || ''
   if (
     studio &&
@@ -30,14 +31,15 @@ export async function buildPortal(
       ))
   )
     throw Error('Ungültige Studio-Adresse')
-  // Local examples are never an implicit source for a release.
+  // A custom library can share an ID with the demo. Only explicit sources belong to it.
   const sources = JSON.parse(process.env.ARVE_PORTAL_CONTENT || '{}')
+  const demo = mode !== 'release' && !process.env.ARVE_REFERENCES_FILE
   for (const ref of Object.keys(refs)) {
-    const dir = sources[ref] ?? (mode === 'release' ? undefined : resolve(root, 'systems', ref, 'content'))
+    const dir = sources[ref] ?? (demo ? resolve(root, 'systems', ref, 'content') : undefined)
     if (!dir || (!sources[ref] && !existsSync(resolve(dir, 'navigation.yaml')))) continue
-    metadata[ref] = Object.fromEntries(
-      readHandbook(dir, { systemId: ref }).pages.map((page) => [page.docsId, searchPage(page, ref)]),
-    )
+    directories.push(dir)
+    const { pages, categories } = readHandbook(dir, { systemId: ref })
+    metadata[ref] = Object.fromEntries(pages.map((page) => [page.docsId, searchPage(page, ref, categories)]))
   }
   await build({
     root: resolve(root, 'portal'),
@@ -75,15 +77,15 @@ export async function buildPortal(
       },
     },
   })
+  return directories
 }
 
 function preview(mode) {
   const port = mode === 'portalTest' ? 6306 : 6206
   const origin = 'http://127.0.0.1:' + port
-  const servers = [
-    serve(mode, port, '/handbuch/', origin),
-    serve('shadcn', port + 1, '/bibliotheken/shadcn/', origin),
-  ]
+  const servers = [serve(mode, port, '/handbuch/', origin)]
+  if (!process.env.ARVE_REFERENCES_FILE)
+    servers.push(serve('shadcn', port + 1, '/bibliotheken/shadcn/', origin))
   if (mode === 'portalTest') servers.push(serve('fixture', port + 2, '/fixture/', origin))
   console.log('Arve', origin + '/handbuch/arve/')
   return servers
@@ -106,6 +108,8 @@ export async function buildPortalWithHost(mode) {
 async function run(action) {
   if (action === 'serve') return preview('portal')
   const mode = { build: 'portal', test: 'portalTest', release: 'release' }[action]
+  if (action === 'build' && !process.env.ARVE_REFERENCES_FILE)
+    execFileSync('npm', ['run', 'build:shadcn'], { cwd: root, stdio: 'inherit' })
   await buildPortalWithHost(mode)
   if (action === 'test') {
     const servers = preview(mode)

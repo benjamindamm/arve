@@ -15,7 +15,7 @@ path: /systems/shadcn/components/spinner
 catalogue:
   category: feedback
   description: Kurzes Warten anzeigen und bei Verzögerung, Fehler oder messbarem Fortschritt gezielt weiterführen.
-  shape: feedback
+  shape: loading-ring
   keywords: Laden warten beschäftigt Warten Fehler erneut
 contract:
   component: spinner

@@ -15,7 +15,7 @@ path: /systems/shadcn/components/date-picker
 catalogue:
   category: choose
   description: Ein Datum im Formular auswählen und nach dem Schliessen Aufgabe und Wert wiederfinden.
-  shape: calendar
+  shape: date-field
   keywords: Datum Termin Tag Zeitraum Auswahl Kalender Lieferdatum Datumswahl
 contract:
   component: date-picker

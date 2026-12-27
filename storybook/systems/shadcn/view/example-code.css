@@ -1,0 +1,83 @@
+.handbook .example-code {
+  border-top: 1px solid var(--border);
+  font-size: 14px;
+  color: var(--muted-foreground);
+}
+.handbook .example-actions,
+.handbook .example-files {
+  display: flex;
+  align-items: center;
+  gap: 0 4px;
+  flex-wrap: wrap;
+}
+.handbook .example-actions {
+  justify-content: space-between;
+  padding: 2px 6px;
+}
+.handbook .example-actions button {
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-weight: 600;
+  border: 0;
+  border-radius: 6px;
+  min-height: 44px;
+  padding: 0 10px;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  cursor: pointer;
+}
+.handbook .example-actions button:hover,
+.handbook .example-actions [aria-expanded='true'] {
+  color: var(--foreground);
+  background: var(--muted);
+}
+.handbook .example-actions button[aria-disabled='true'] {
+  cursor: progress;
+}
+.handbook .example-actions svg {
+  width: 16px;
+  height: 16px;
+}
+.handbook .example-code p {
+  max-width: none;
+  padding: 0 16px;
+  margin: 4px 0 12px;
+}
+.handbook .example-code [role='alert'] {
+  color: var(--destructive);
+}
+.handbook .example-listing {
+  margin: 0;
+  padding: 18px 16px;
+  color: #182330;
+  background: #f7f9fb;
+  text-align: left;
+  font:
+    13px/1.65 ui-monospace,
+    'SFMono-Regular',
+    Consolas,
+    'Liberation Mono',
+    monospace;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  max-height: min(31rem, 65vh);
+  overflow: auto;
+  border-top: 1px solid var(--border);
+  border-radius: 0 0 8px 8px;
+  overscroll-behavior-inline: contain;
+}
+.handbook .example-listing:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: -2px;
+}
+.handbook .example-listing code {
+  font: inherit;
+}
+@media (max-width: 480px) {
+  .handbook .example-listing {
+    font-size: 12px;
+    padding: 14px 12px;
+  }
+}

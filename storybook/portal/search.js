@@ -1,30 +1,6 @@
-export const normal = (value) =>
-  String(value ?? '')
-    .toLowerCase()
-    .normalize('NFD')
-    .replace(/\p{M}/gu, '')
-    .replaceAll('ß', 'ss')
-    .replace(/[^\p{L}\d]+/gu, ' ')
-    .trim()
-const stop = new Set(
-  'wie ich was wer wo wann eine ein einen einer einem der die das dem den von welche welchen welcher brauche brauchen finde zeige zu und ist kann man soll muss ich mit auf im an fur zum am womit aus mir meine'.split(
-    ' ',
-  ),
-)
-const synonym = new Map([
-  ['schaltflache', 'button'],
-  ['knopf', 'button'],
-  ['schriftgrosse', 'typografie'],
-  ['schriftart', 'typografie'],
-  ['schriftgrossen', 'typografie'],
-  ['symbol', 'icon'],
-  ['losche', 'loschen'],
-  ['suche', 'suchen'],
-])
-function stem(word) {
-  const value = synonym.get(word) ?? word
-  return value.length >= 6 ? value.replace(/(?:ieren|iere|en|er|e|n|s)$/, '') : value
-}
+import { normal, searchTerms, sectionTerms } from '../scripts/search-terms.mjs'
+import { overviewRole, showsCharts } from '../scripts/overview-templates.mjs'
+export { normal }
 function clean(text = '') {
   return text
     .replace(/!?(?:\[([^\]]+)\])\([^)]*\)/g, '$1')
@@ -32,18 +8,38 @@ function clean(text = '') {
     .replace(/\s+/g, ' ')
     .trim()
 }
-export function searchPage(page, system) {
+
+function excerpt({ text, heading }, words) {
+  const body = text.startsWith(heading + ' ') ? text.slice(heading.length + 1) : text
+  if (body.length <= 145) return body
+  const value = normal(body)
+  const offsets = words.map((word) => value.indexOf(word)).filter((i) => i >= 0)
+  const start = offsets.length ? Math.max(0, Math.min(...offsets) - 45) : 0
+  const from = start ? body.lastIndexOf(' ', start) + 1 : 0
+  const limit = from + 145
+  const end = body.length > limit ? body.lastIndexOf(' ', limit) : body.length
+  const until = end > from ? end : limit
+  return (from ? '… ' : '') + body.slice(from, until).trim() + (until < body.length ? ' …' : '')
+}
+export function searchPage(page, system, categories = []) {
+  const group = page.catalogue && categories.find((c) => c.key === page.catalogue.category)
   return {
     id: page.id,
     title: page.title,
     system,
     type: page.type,
+    overview: overviewRole(page),
+    charts: showsCharts(page) || undefined,
+    group: group && { key: group.key, title: group.title, order: categories.indexOf(group) },
+    role: page.role,
+    order: page.order,
+    parent: page.parent,
     chapter: page.storyTitle?.split('/')[0] ?? page.chapter,
     summary: page.summary,
     keywords: [
       page.catalogue?.keywords ?? page.keywords,
       page.component,
-      JSON.stringify(page.searchMetadata ?? {}),
+      page.searchMetadata?.synonyms?.join(' '),
       page.task?.label,
     ]
       .filter(Boolean)
@@ -52,7 +48,11 @@ export function searchPage(page, system) {
       .filter((s) => s.text || s.data?.title || s.data?.alternativeTitle)
       .map((s) => ({
         name: s.name ?? s.anchor,
-        heading: s.text?.match(/^## (.+)$/m)?.[1] ?? s.data?.title ?? s.data?.alternativeTitle,
+        heading: s.text?.match(/^#{2,3} (.+)$/m)?.[1] ?? s.data?.title ?? s.data?.alternativeTitle,
+        terms: [
+          ...sectionTerms(page.searchMetadata, s.name),
+          ...(s.data?.type === 'workflowStudy' ? [s.name, ...s.data.steps.map((step) => step.title)] : []),
+        ],
         text: clean(
           s.text ??
             [s.data?.title, s.data?.summary, s.data?.description, s.data?.alternativeText]
@@ -64,19 +64,12 @@ export function searchPage(page, system) {
 }
 export function findSections(pages, query, { system = '', type = '', chapter = '' } = {}) {
   const q = normal(query)
-  const words = [
-    ...new Set(
-      q
-        .split(' ')
-        .filter((w) => w && !stop.has(w))
-        .map(stem),
-    ),
-  ]
+  const words = searchTerms(q)
   const hits = []
   for (const page of pages) {
     if (
       (system && page.system !== system) ||
-      (type && type !== page.type) ||
+      (type && type !== page.type && !(type === 'overview' && page.overview)) ||
       (chapter && chapter !== page.chapter)
     )
       continue
@@ -90,30 +83,31 @@ export function findSections(pages, query, { system = '', type = '', chapter = '
     for (const section of page.sections.length ? page.sections : [{ text: page.summary ?? '' }]) {
       const h = normal(section.heading)
       const content = normal(section.text)
-      const scores = words.map((w, i) => head[i] + (h.includes(w) ? 9 : content.includes(w) ? 3 : 0))
+      const aliases = (section.terms ?? []).map(normal)
+      const scores = words.map(
+        (w, i) =>
+          head[i] +
+          (aliases.some((t) => t.includes(w)) ? 15 : h.includes(w) ? 9 : content.includes(w) ? 3 : 0),
+      )
       const matches = scores.filter(Boolean).length
       if (q && !matches && !title.includes(q)) continue
       const rank =
-        (title === q ? 100 : title.startsWith(q) ? 22 : 0) + scores.reduce((n, v) => n + v, 0) + matches * 10
+        (title === q ? 100 : title.startsWith(q) ? 22 : 0) +
+        (q && aliases.includes(q) ? 30 : 0) +
+        (q && keywords.split(' ').includes(q) ? 10 : 0) +
+        scores.reduce((n, v) => n + v, 0) +
+        matches * 10
       if (best && best.rank >= rank) continue
-      const start = Math.max(
-        0,
-        Math.min(...words.map((w) => content.indexOf(w)).filter((x) => x >= 0), content.length) - 45,
-      )
-      const offset = words.some((w) => content.includes(w)) ? start : 0
-      const snippet =
-        (offset ? '… ' : '') +
-        section.text.slice(offset, offset + 145) +
-        (section.text.length > offset + 145 ? ' …' : '')
       best = {
         id: page.id,
         title: page.title,
         system: page.system,
         chapter: page.chapter,
         type: page.type,
-        section: section.name,
-        heading: section.heading,
-        snippet,
+        section: title === q ? undefined : section.name,
+        heading: title === q ? undefined : section.heading,
+        snippet: title === q ? page.summary : excerpt(section, words),
+        partial: matches < words.length,
         rank,
       }
     }

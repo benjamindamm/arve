@@ -15,7 +15,7 @@ path: /systems/shadcn/components/chart-radial
 catalogue:
   category: data
   description: Mehrere Werte auf derselben Kreisskala einordnen und einen leeren Ring von einer Messlücke unterscheiden.
-  shape: chart
+  shape: rings
   keywords: Diagramm Statistik Kreis Radialbalken Ringdiagramm Winkel Nullwert Maximum
 contract:
   component: chart-radial

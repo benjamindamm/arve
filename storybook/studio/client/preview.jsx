@@ -1,6 +1,9 @@
 import React, { useEffect, useState } from 'react'
 import { createRoot } from 'react-dom/client'
 import { Handbook } from '../../view/Page'
+import { revealSection, visibleSections } from '../../view/Links'
+import { homeSlots, overviewRole, overviewTemplates, templateId } from '../../scripts/overview-templates.mjs'
+import { foundationCards, isFoundationOverview } from '../../scripts/foundation-overview.mjs'
 import './preview.css'
 
 const nonce = location.hash.slice(1)
@@ -8,14 +11,80 @@ const send = (type, props = {}) =>
   parent.postMessage({ type: 'arve/' + type, nonce, ...props }, location.origin)
 let current
 let ignore = false
+function topicIssue({ data, nav }) {
+  if (!isFoundationOverview(data)) return
+  const topics = foundationCards(data.sections.filter((s) => s.data?.type === 'presentationCard'))
+  const cards = document.querySelectorAll('.handbook > .fo-grid > .fo-card')
+  if (cards.length !== topics.length) return `${cards.length} von ${topics.length} Themen sichtbar.`
+  for (const [i, { data: topic }] of topics.entries()) {
+    const card = cards[i]
+    const preview = card.querySelector('.fo-preview[aria-hidden="true"]')
+    if (!preview?.childElementCount || preview.dataset.topic !== topic.preview)
+      return `Prüfe die Vorschau für „${topic.title}“.`
+    if (
+      card.querySelector('h2')?.firstChild?.textContent !== topic.title ||
+      card.querySelector('p')?.textContent !== topic.summary
+    )
+      return `Prüfe Titel und Kurztext für „${topic.title}“.`
+    const target = nav.nav.find((item) => item.id === topic.pageSlug)?.docsId
+    const actual = card.href && new URL(card.href).searchParams.get('path')
+    if (target ? actual !== '/docs/' + target : card.matches('a, [tabindex]'))
+      return `Prüfe das Ziel für „${topic.title}“.`
+  }
+}
+function overviewIssue({ data, nav }) {
+  const role = overviewRole(data)
+  if (!role) return
+  const article = document.querySelector('.handbook')
+  if (article?.dataset.template !== templateId(overviewTemplates[role]))
+    return 'Die Vorlage für diese Seite fehlt.'
+  if (role === 'foundation') {
+    const issue = topicIssue({ data, nav })
+    if (issue) return issue
+  }
+  if (role === 'home') {
+    for (const { name } of data.sections) {
+      if (!homeSlots.includes(name)) continue
+      const slot = article.querySelector(`[data-section="${name}"]`)
+      if (!slot) return 'Einstieg fehlt · ' + name
+      if (
+        name !== 'home-tasks' &&
+        name !== 'home-references' &&
+        !slot.querySelector(`h3 svg[data-icon="${name.slice(5)}"][aria-hidden="true"] > *`)
+      )
+        return 'Prüfe das Icon für „' + (slot.querySelector('h3')?.textContent?.trim() || name) + '“.'
+    }
+  }
+  const items = nav.nav.filter((item) => item.parent === data.id)
+  // Filtered entries remain mounted. Check their targets, too.
+  const selectors = {
+    home: '.home-topics a[href]',
+    component: '.component-entries a[href]',
+    pattern: '.pattern-guides a[href]',
+  }
+  const links = new Map(
+    [...article.querySelectorAll(selectors[role] ?? 'a[href]')].map((el) => [
+      new URL(el.href).searchParams.get('path'),
+      el,
+    ]),
+  )
+  for (const item of items) {
+    const link = links.get('/docs/' + item.docsId)
+    if (!link) return `Prüfe das Ziel für „${item.title}“.`
+    if (role === 'home' && !link.querySelector('svg[data-icon][aria-hidden="true"] > *'))
+      return `Prüfe das Icon für „${item.title}“.`
+  }
+}
 const ready = () => {
+  const issue = overviewIssue(current)
   const missing =
+    Boolean(issue) ||
     Boolean(document.querySelector('.sample-frame[data-state=failed], [role=alert],.picture-error')) ||
     [...document.querySelectorAll('.arve-picture')].some((img) => img.complete && !img.naturalWidth)
   const pending =
     Boolean(document.querySelector('.sample-frame[data-state=loading]')) ||
     [...document.querySelectorAll('.arve-picture')].some((img) => !img.complete)
-  send('rendered', { stamp: current.stamp, missing, pending })
+  send('rendered', { stamp: current.stamp, missing, pending, issue })
 }
 function focusSection({ section, jump, kind }) {
   const old = document.querySelector('[data-changed]')
@@ -30,13 +99,15 @@ function focusSection({ section, jump, kind }) {
   if (!el) return
   if (kind) el.dataset.changed = kind
   if (jump) {
-    const details = el.closest('details') ?? el.querySelector(':scope > details')
-    if (details) details.open = true
+    revealSection(el)
     ignore = true
-    const next = el.getBoundingClientRect().top + window.scrollY
-    scrollTo(0, Math.max(0, next - Math.min(100, innerHeight * 0.14)))
     requestAnimationFrame(() => {
-      ignore = false
+      revealSection(el)
+      const next = el.getBoundingClientRect().top + window.scrollY
+      scrollTo(0, Math.max(0, next - Math.min(100, innerHeight * 0.14)))
+      requestAnimationFrame(() => {
+        ignore = false
+      })
     })
   }
 }
@@ -82,8 +153,7 @@ function Frame() {
     }
     const listen = () => {
       if (!current || ignore) return
-      const sections = [...document.querySelectorAll('.handbook > section[id]')]
-      const top = sections.findLast(
+      const top = visibleSections().findLast(
         (el) => el.getBoundingClientRect().top <= Math.min(110, innerHeight * 0.16),
       )
       send('position', {
@@ -112,7 +182,12 @@ function Frame() {
     focusSection(model)
     ready()
     const observer = new MutationObserver(ready)
-    observer.observe(document.body, { subtree: true, attributes: true, attributeFilter: ['data-state'] })
+    observer.observe(document.body, {
+      subtree: true,
+      childList: Boolean(overviewRole(model.data)),
+      attributes: true,
+      attributeFilter: ['data-state', 'data-topic', 'data-template', 'data-icon', 'href'],
+    })
     const fail = (e) => {
       if (e.target.tagName === 'IMG') {
         e.target.classList.add('picture-error')

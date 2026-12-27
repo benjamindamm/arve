@@ -15,7 +15,7 @@ path: /systems/shadcn/components/code-block
 catalogue:
   category: data
   description: Einen Ausschnitt vollständig lesen und ohne Hilfszeichen übernehmen.
-  shape: content
+  shape: code
   keywords: Code Programmierung kopieren Quelltext Zwischenablage Kopieren JSON
 contract:
   component: code-block

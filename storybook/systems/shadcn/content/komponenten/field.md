@@ -15,7 +15,7 @@ path: /systems/shadcn/components/field
 catalogue:
   category: write
   description: Beschriftung, Eingabe, Hilfe und Korrektur als zusammengehörige Frage anordnen.
-  shape: field
+  shape: labelled-field
   keywords: Formular Fehler Pflichtfeld Validierung Pflichtangabe freiwillig
 contract:
   component: field

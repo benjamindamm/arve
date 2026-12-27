@@ -43,7 +43,8 @@ export function references(mode, entries = configured(mode)) {
     ) {
       throw Error('Ungültige oder doppelte Referenz: ' + id)
     }
-    if (start && !/^[\p{L}0-9-]+--[\p{L}0-9-]+$/u.test(start)) throw Error('Ungültige Startseite: ' + id)
+    if (start != null && (typeof start !== 'string' || !/^[\p{L}0-9-]+--[\p{L}0-9-]+$/u.test(start)))
+      throw Error('Ungültige Startseite: ' + id)
     if (!URL.canParse(url)) throw Error('Ungültige Storybook-URL: ' + id)
     const target = new URL(url)
     const published = mode === 'release'
@@ -64,6 +65,15 @@ export function references(mode, entries = configured(mode)) {
       throw Error('Nicht zugelassenes Storybook-Ziel: ' + id)
     }
     refs[id] = { title, url: target.href.replace(/\/$/, '') }
+  }
+  return refs
+}
+
+// The portal needs the local Docs ID. Storybook itself only receives title and URL.
+export function portalReferences(mode, entries = configured(mode)) {
+  const refs = references(mode, entries)
+  for (const { id, start } of entries) {
+    if (start) refs[id].start = start
   }
   return refs
 }

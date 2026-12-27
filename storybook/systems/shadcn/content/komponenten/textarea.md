@@ -15,7 +15,7 @@ path: /systems/shadcn/components/textarea
 catalogue:
   category: write
   description: Mehrzeilige Texte erfassen und eine zu lange Antwort ohne Verlust korrigieren.
-  shape: field
+  shape: multiline-field
   keywords: Formular Nachricht Kommentar Beschreibung Mehrzeilig Zeichenzähler Kürzen
 contract:
   component: textarea

@@ -11,41 +11,68 @@ authoringSkillMode: inherit
 skill: null
 skillSource: none
 path: /systems/shadcn
+presentation:
+  key: arve.system-home
+  version: 1.0.0
 ---
 
 Plane eine Seite von der ersten Aufgabe bis zur Rückmeldung. Die Beispiele zeigen, welche Entscheidungen du für die Umsetzung in deiner Web-App festhalten solltest.
 
+<!-- text: home-tasks -->
+
 ## Womit möchtest du beginnen?
+
+<!-- text: home-page -->
 
 ### Eine Seite entwerfen
 
 Wähle zuerst die Aufgabe. Vergleiche dann, ob ein Inhaltsbereich genügt oder zwei Bereiche zusammen sichtbar bleiben sollen.
 
-[Seitenaufgaben](layout/page-types/index.md) · [Seitenanordnungen](layout/page-layouts/index.md)
+- [Seitenaufgaben](layout/page-types/index.md)
+- [Seitenanordnungen](layout/page-layouts/index.md)
+
+<!-- text: home-flow -->
 
 ### Einen Ablauf prüfen
 
 Verfolge eine Eingabe bis zum Speichern. Plane auch den Rückweg bei einem Fehler oder einem Abbruch.
 
-[Formulare und Validierung](patterns/formulare-validierung.md) · [Laden, leer und Fehler](patterns/laden-leer-fehler.md)
+- [Formulare und Validierung](patterns/formulare-validierung.md)
+- [Laden, leer und Fehler](patterns/laden-leer-fehler.md)
+
+<!-- text: home-components -->
 
 ### Ein Eingabefeld wählen
 
 Finde die passende Auswahl für wenige oder viele Optionen. Prüfe, was mit Tastatur und Touch möglich ist.
 
-[Komponenten](komponenten/index.md)
+- [Komponenten](komponenten/index.md)
+
+<!-- text: home-references -->
+
+## Gestaltung prüfen
+
+<!-- text: home-foundations -->
+
+### Gestaltungsgrundlagen
+
+- [Grundlagen](grundlagen/index.md)
+- [Datenvisualisierung](datenvisualisierung/index.md)
+
+<!-- text: home-collaboration -->
+
+### Qualität und Zusammenarbeit
+
+- [Interaktion](grundlagen/interaktion.md)
+- [Formulare und Validierung](patterns/formulare-validierung.md)
+
+<!-- text: home-example -->
 
 ### Ein Projekt finden und ändern
 
 Verfolge denselben Eintrag von der Suche über seine Details bis zur Korrektur im Formular.
 
-[Projektpilot](layout/beispiele/projektpilot.md)
-
-## Gestaltung prüfen
-
-[Grundlagen](grundlagen/index.md) · [Datenvisualisierung](datenvisualisierung/index.md)
-
-[Interaktion](grundlagen/interaktion.md) · [Formulare und Validierung](patterns/formulare-validierung.md)
+- [Projektpilot](layout/beispiele/projektpilot.md)
 
 <!-- text: start-work -->
 

@@ -49,7 +49,9 @@ body:has(.platform-page) {
 }
 .platform-page header .brand {
   display: inline-flex;
-  max-width: calc(100% - 56px);
+  min-width: 0;
+  max-width: calc(100% - 112px);
+  min-height: 44px;
   padding: 0;
   gap: 10px;
   font-size: 26px;
@@ -63,6 +65,26 @@ body:has(.platform-page) {
 }
 .platform-systems li {
   margin: 0;
+}
+.platform-page .platform-scope a {
+  color: var(--arve-green);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.platform-actions {
+  row-gap: 6px;
+}
+.platform-actions a {
+  max-width: 100%;
+}
+.platform-primary-link {
+  border-radius: 4px;
+}
+.platform-systems small {
+  margin-top: 6px;
+  color: var(--arve-muted);
+  font-size: 14px;
 }
 .platform-page .skip {
   position: fixed;

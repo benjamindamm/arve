@@ -15,7 +15,7 @@ path: /systems/shadcn/components/toast
 catalogue:
   category: feedback
   description: Kurz über eine abgeschlossene Aktion informieren und den Rückweg im Inhalt erhalten.
-  shape: feedback
+  shape: notice
   keywords: Fehler Erfolg gespeichert Benachrichtigung Rückmeldung Rückgängig
 contract:
   component: toast

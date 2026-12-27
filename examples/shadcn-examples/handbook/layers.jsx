@@ -372,9 +372,10 @@ function BriefHelp() {
 }
 
 function Profile({ short = false }) {
-  const [open, show] = useState(location.hash === '#profil')
+  const [open, show] = useState(false)
   useEffect(() => {
     const sync = () => show(location.hash === '#profil')
+    sync()
     window.addEventListener('hashchange', sync)
     return () => window.removeEventListener('hashchange', sync)
   }, [])

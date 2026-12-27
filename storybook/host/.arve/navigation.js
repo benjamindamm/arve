@@ -10,6 +10,44 @@ if (window !== parent && window.name === 'arve-manager') {
     },
   })
   addons.register('arve/navigation', (api) => {
+    // Storybook checks references serially. A slow neighbour must not leave the
+    // requested story without Controls or silently discard an early selection.
+    const checking = new Map()
+    async function resolveStory(ref, id) {
+      const refs = api.getRefs()
+      if (!Object.hasOwn(refs, ref)) return false
+      if (api.getData(id, ref)) return true
+      try {
+        if (!checking.has(ref))
+          checking.set(
+            ref,
+            api.checkRef(refs[ref]).finally(() => checking.delete(ref)),
+          )
+        await checking.get(ref)
+        return Boolean(api.getData(id, ref))
+      } catch {
+        return false
+      }
+    }
+    // A retained preview may still show another page when the manager changes
+    // references without changing the local ID. Only notify that stale preview.
+    const displayed = new Map()
+    let activeId
+    function syncPreview() {
+      const route = new URLSearchParams(location.search).get('path')?.match(/^\/(docs|story)\/([^_]+)_(.+)$/)
+      if (!route) return
+      const [, viewMode, ref, id] = route
+      const cached = displayed.get(ref)
+      const sameId = activeId === id
+      if (!activeId && ref !== Object.keys(api.getRefs())[0]) void resolveStory(ref, id)
+      activeId = id
+      displayed.set(ref, id)
+      if (sameId && cached && cached !== id)
+        api.emit('setCurrentStory', { storyId: id, viewMode, options: { target: ref } })
+    }
+    syncPreview()
+    let selection = 0
+
     // Back and forward can restore a previous URL. Visibility belongs to the tab.
     let tools = new URLSearchParams(location.search).get('arveTools')
     const syncTools = () => {
@@ -26,7 +64,14 @@ if (window !== parent && window.name === 'arve-manager') {
           parent.postMessage({ type: 'arve/toolbar', visible }, location.origin)
         }
       })
-    window.addEventListener('message', ({ source, origin, data }) => {
+    const sync = () =>
+      requestAnimationFrame(() => {
+        syncPreview()
+        syncTools()
+        send('arve/path')
+        reportToolbar()
+      })
+    window.addEventListener('message', async ({ source, origin, data }) => {
       if (source !== parent || origin !== location.origin) return
       if (data?.type === 'arve/tools' && typeof data.visible === 'boolean') {
         tools = data.visible ? '1' : null
@@ -36,7 +81,18 @@ if (window !== parent && window.name === 'arve-manager') {
       }
       if (data?.type !== 'arve/select') return
       const { id, ref, viewMode } = data
-      if (Object.hasOwn(api.getRefs(), ref)) api.selectStory(id, undefined, { ref, viewMode })
+      const request = ++selection
+      const found = await resolveStory(ref, id)
+      if (request !== selection) return
+      if (!found) {
+        parent.postMessage({ type: 'arve/unavailable', ref, id }, location.origin)
+        return
+      }
+      // selectStory carries URL arguments into a new preview, even across libraries.
+      if (api.getCurrentStoryData()?.refId !== ref) api.setQueryParams({ args: null })
+      api.selectStory(id, undefined, { ref, viewMode })
+      // Returning to a rendered Composition frame can change only the manager URL.
+      sync()
     })
     window.addEventListener(
       'keydown',
@@ -49,13 +105,10 @@ if (window !== parent && window.name === 'arve-manager') {
       },
       true,
     )
-    const sync = () =>
-      requestAnimationFrame(() => {
-        syncTools()
-        send('arve/path')
-        reportToolbar()
-      })
-    window.addEventListener('popstate', sync)
+    window.addEventListener('popstate', () => {
+      selection++
+      sync()
+    })
     api.on('storyChanged', sync)
     api.on('storyRendered', sync)
     api.on('docsRendered', sync)

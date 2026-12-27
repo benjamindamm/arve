@@ -15,7 +15,7 @@ path: /systems/shadcn/components/scroll-area
 catalogue:
   category: navigate
   description: Eine begrenzte Inhaltsfläche vollständig erreichen, auch wenn die Scrollleiste verschwindet.
-  shape: menu
+  shape: scroll-track
   keywords: scrollen blättern Überlauf Scrollen Zeitplan
 contract:
   component: scroll-area

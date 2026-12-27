@@ -1,28 +1,32 @@
+import { overviewTemplates, showsCharts, templateId } from './overview-templates.mjs'
+
 // Shared by the native Docs generator and the private preview. Never put review records in this model.
 export function navigation({ pages, categories, guidance }) {
   const nav = pages
-    .map(({ id, title, summary, parent, order, docsId, catalogue, component }) => ({
-      id,
-      title,
-      summary,
-      parent,
-      order,
-      docsId,
-      catalogue,
-      component,
-    }))
+    .map(
+      ({ id, title, summary, parent, order, docsId, catalogue, component, role, chapterRole, sections }) => ({
+        id,
+        title,
+        summary,
+        parent,
+        order,
+        docsId,
+        catalogue,
+        component,
+        ...(role === 'chapter' || role === 'subchapter' ? { role, chapterRole } : {}),
+        ...(showsCharts({ role, chapterRole, sections }) ? { charts: true } : {}),
+      }),
+    )
     .sort((a, b) => a.order - b.order || a.title.localeCompare(b.title, 'de'))
   return { nav, categories, guidance }
 }
 export const templates = [
-  'arve.color-page',
-  'arve.foundations-overview',
-  'arve.component-catalogue',
-  'arve.content-layout-form-layout',
-  'arve.content-layout-label-value',
-  'arve.content-layout-card-header',
-  'arve.pattern-catalog',
-].map((key) => key + '@1.0.0')
+  'arve.color-page@1.0.0',
+  ...Object.values(overviewTemplates).map(templateId),
+  'arve.content-layout-form-layout@1.0.0',
+  'arve.content-layout-label-value@1.0.0',
+  'arve.content-layout-card-header@1.0.0',
+]
 
 export function exampleKey(data) {
   if (data.type === 'externalEmbed') return 'embed:' + data.asset

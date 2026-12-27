@@ -29,6 +29,10 @@ Die [Bindung](../../src/docs/authoring-skill-binding.ts) lässt sich auf der Sei
 
 Die [allgemeinen Leitfäden](../arve-handbuch/wissen/) gehören zum Arve-Handbuch und liegen ausserhalb der Systemquellen. Ein System kann sie über `guidance` in `navigation.yaml` verlinken. Inhalt und Zieladresse bleiben zentral.
 
+## Systemstart und Kapitel
+
+Alle Systeme folgen den [versionierten Übersichtsvorlagen](overview-templates.md). Der Systemstart hat fünf Kapitelrollen, Layouts dürfen Unterkapitel haben. Die Rolle bestimmt die Darstellung auch dann, wenn der fachliche Seitentyp `layout` oder `pattern` lautet. Die Skill-Zuordnung ist unabhängig davon. Die [Abnahme](overview-templates.md#abnahme) umfasst Navigation, visuelle Auswahl, Suche und Rückweg.
+
 ## Grundlagenübersicht und Themenseiten
 
 | Seite | Einordnung | Beispiel |
@@ -36,7 +40,7 @@ Die [allgemeinen Leitfäden](../arve-handbuch/wissen/) gehören zum Arve-Handbuc
 | Grundlagenübersicht | `type: overview`, `role: chapter`, `chapterRole: foundation` | [Kapitelseite](../../storybook/systems/shadcn/content/grundlagen/index.md) |
 | Farben, Typografie oder andere Themen | `type: foundation`, `role: page`, direkt unter dem Kapitel | [Farbseite](../../storybook/systems/shadcn/content/grundlagen/farben.md) |
 
-Die Übersicht kann Karten als deklarative Blöcke einbinden. Eine Karte führt zu einer Themenseite desselben Systems. Die Beispieldaten liegen in der gleichnamigen YAML-Datei. Prüfe vor einer Übernahme, ob Darstellung und Inhalt für das Zielsystem belegt sind.
+Die [feste Grundlagenübersicht](page-presentations.md#grundlagenübersicht) zeigt acht Themen mit Vorschauen. Eine Karte verlinkt nur eine ausdrücklich zugeordnete Seite desselben Systems. Die [Blockdaten](../../storybook/studio/format.md#grundlagenübersicht) liegen in der gleichnamigen YAML-Datei. Prüfe vor einer Übernahme, ob Darstellung und Inhalt für das Zielsystem belegt sind.
 
 ## Prüfung
 

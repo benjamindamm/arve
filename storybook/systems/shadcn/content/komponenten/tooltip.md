@@ -15,7 +15,7 @@ path: /systems/shadcn/components/tooltip
 catalogue:
   category: navigate
   description: Eine bereits verständliche Aktion um einen kurzen Hinweis ergänzen.
-  shape: dialog
+  shape: hint
   keywords: Hilfe Hinweis Erklärung Hover Kurzinfo
 contract:
   component: tooltip

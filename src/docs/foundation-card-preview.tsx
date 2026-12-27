@@ -1,6 +1,6 @@
 export function FoundationCardPreview({ kind }: { kind: string }) {
   const mapped = kind === 'palette' ? 'colors' : kind
-  return <div className={`fo-preview fo-preview-${mapped}`} aria-hidden="true">
+  return <div className={`fo-preview fo-preview-${mapped}`} data-topic={kind} aria-hidden="true">
     {mapped === 'colors' && <><span>Aa</span><span>Aa</span><span>Aa</span></>}
     {mapped === 'typography' && <div><b>Eine klare Aufgabe</b><span>Erklärung im Lesetext</span><small>Hilfe zum Feld</small></div>}
     {mapped === 'spacing' && <><div><b>Name</b><i/><small>So erscheint dein Name.</small></div><div><b>E-Mail</b><i/><small>Für unsere Antwort.</small></div></>}

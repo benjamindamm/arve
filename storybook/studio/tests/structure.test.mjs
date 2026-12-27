@@ -8,6 +8,37 @@ import { merge } from '../server/merge.mjs'
 const book = (files) => createBook(files, { id: 'pilot' })
 const edit = (files, name, a, b) => files.set(name, Buffer.from(files.get(name).toString().replace(a, b)))
 
+test('foundation cards, targets and template changes stay in the draft until reviewed', async (t) => {
+  const ctx = fixture(t)
+  const original = ctx.system.adapter.target()
+  let v = await ctx.run(author, 'create', { system: 'pilot', page: 'pilot-foundation', title: 'Grundlagen' })
+  const path = join(v.draft.folder, 'foundation/index.md')
+  const text = readFileSync(path, 'utf8') + '\n<!-- block: symbols -->\n'
+  const blocks = join(v.draft.folder, 'foundation/index.yaml')
+  const card = 'symbols:\n  type: presentationCard\n  preview: icons\n  title: Zeichen\n  pageSlug: '
+  writeFileSync(path, text)
+  writeFileSync(blocks, card + 'pilot-foundation-start\n')
+  v = await ctx.open(v)
+  const symbols = (side) => v.versions[side].page.sections.find((s) => s.name === 'symbols')?.data
+  assert.deepEqual(v.errors, [])
+  assert.equal(symbols('target'), undefined)
+  assert.equal(symbols('incoming').title, 'Zeichen')
+  assert.equal(symbols('result').pageSlug, 'pilot-foundation-start')
+  assert.ok(v.selected.required)
+  writeFileSync(blocks, card + 'unknown-id\n')
+  v = await ctx.open(v)
+  assert.match(v.errors.join(), /foundation\/index.md.*unknown-id/)
+  assert.deepEqual(v.versions.target.issues, [])
+  writeFileSync(blocks, card + 'pilot-foundation-start\n')
+  writeFileSync(path, text.replace('version: 1.0.0', 'version: 2.0.0'))
+  v = await ctx.open(v)
+  assert.match(v.errors.join(), /foundation\/index.md.*arve\.foundations-overview/)
+  assert.equal(v.versions.target.page.presentation.version, '1.0.0')
+  assert.equal(v.versions.incoming.page.presentation.version, '2.0.0')
+  assert.equal(ctx.system.adapter.target().stamp, original.stamp)
+  assert.deepEqual(ctx.system.adapter.target().files, original.files)
+})
+
 test('move, copy and rename preserve the original identity, require redirects and retain comments only on the original', async (t) => {
   const ctx = fixture(t)
   let v = await ctx.run(author, 'create', { system: 'pilot', page, title: 'Struktur', assign: 'reviewer' })

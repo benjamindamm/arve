@@ -1,0 +1,87 @@
+.manual[data-overview] {
+  container: manual / inline-size;
+}
+.manual[data-overview] > div {
+  max-width: 58rem;
+}
+.manual[data-overview] :is(p, ol) {
+  max-width: 68ch;
+}
+.manual[data-overview] h1 {
+  margin: 8px 0 12px;
+}
+.manual[data-overview] .lead {
+  line-height: 1.55;
+}
+.manual[data-overview] h2 a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  gap: 0.7em;
+}
+.manual[data-overview] h2 a::after {
+  content: '→';
+  font-size: 0.8em;
+}
+.manual ul.manual-directory {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 clamp(20px, 4cqi, 36px);
+  padding: 0;
+  list-style: none;
+  margin: 12px 0 24px;
+}
+.manual .manual-directory li {
+  margin: 0;
+}
+.manual .manual-directory a {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  padding: 15px 0;
+  border-top: 1px solid var(--line);
+  min-height: 48px;
+  height: 100%;
+  line-height: 1.5;
+  text-decoration: none;
+  border-radius: 0;
+  color: inherit;
+}
+.manual .manual-directory strong {
+  font-weight: 620;
+}
+.manual .manual-directory a:hover {
+  background: #f3f8f5;
+  color: var(--accent);
+}
+.manual .manual-directory a:is(:focus-visible, :hover) strong {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.manual .manual-directory a:focus-visible {
+  outline-offset: 3px;
+}
+.manual .manual-directory small {
+  color: #53605d;
+  line-height: 1.5;
+  font-size: 15px;
+  margin-top: 5px;
+}
+.manual .manual-directory svg {
+  color: var(--accent);
+  align-self: flex-start;
+  margin: 4px 0 0 auto;
+}
+.manual .manual-directory .topic-symbol {
+  width: 21px;
+  height: 21px;
+  margin: 2px 0 0;
+}
+@container manual (max-width: 41rem) {
+  .manual ul.manual-directory {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .manual .manual-directory a {
+    padding-block: 13px;
+  }
+}

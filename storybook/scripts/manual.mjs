@@ -23,6 +23,7 @@ export function readManual(dir = manualDir) {
       const metadata = parse(match[1])
       const fields = [
         'title',
+        'icon',
         'summary',
         'pageType',
         'pageScope',
@@ -35,6 +36,7 @@ export function readManual(dir = manualDir) {
         throw Error('Unbekannte oder private Metadaten in ' + file)
       const {
         title,
+        icon,
         summary,
         pageType,
         pageScope,
@@ -46,6 +48,8 @@ export function readManual(dir = manualDir) {
       const body = match[2].trim()
       if (
         pageScope !== 'global' ||
+        (icon !== undefined &&
+          !['search', 'example', 'review', 'system', 'conversation', 'design'].includes(icon)) ||
         authoringSkillMode !== 'detached' ||
         !['overview', 'guide'].includes(pageType) ||
         (posix.basename(file) === 'index.md' && pageType !== 'overview') ||
@@ -68,6 +72,7 @@ export function readManual(dir = manualDir) {
       return {
         file,
         title,
+        icon,
         summary,
         pageScope,
         pageType,

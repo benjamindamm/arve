@@ -15,7 +15,7 @@ path: /systems/shadcn/components/toggle-group
 catalogue:
   category: choose
   description: Werkzeuge ein- und ausschalten, ohne ihren gedrückten Zustand mit dem Tastaturfokus zu verwechseln.
-  shape: select
+  shape: pressed-buttons
   keywords: Auswahl auswählen Werkzeug Formatierung Toggle Schalter Gruppierung
 contract:
   component: toggle-group

@@ -1,5 +1,21 @@
-import { useId, useLayoutEffect, useRef } from 'react'
+import { useCallback, useId, useLayoutEffect, useRef, useSyncExternalStore } from 'react'
 export { B, Feedback, Check } from '../registry/ui'
+
+export function useMediaQuery(query) {
+  const subscribe = useCallback(
+    (notify) => {
+      const media = window.matchMedia(query)
+      media.addEventListener('change', notify)
+      return () => media.removeEventListener('change', notify)
+    },
+    [query],
+  )
+  return useSyncExternalStore(
+    subscribe,
+    () => window.matchMedia(query).matches,
+    () => false,
+  )
+}
 
 export function Samples({ children, wide = false }) {
   return <div className={wide ? 'samples wide' : 'samples'}>{children}</div>

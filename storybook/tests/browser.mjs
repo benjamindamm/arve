@@ -3,6 +3,7 @@ import { chromium } from 'playwright'
 import { serve } from '../scripts/preview.mjs'
 import { readHandbook } from '../scripts/content.mjs'
 import { testFailure, testReferences, testSearch, testLinks } from './paths.mjs'
+import { testOverviews } from './overviews.mjs'
 
 const host = 'http://127.0.0.1:6106/handbuch/'
 const shadcn = 'http://127.0.0.1:6107/bibliotheken/shadcn/'
@@ -130,7 +131,26 @@ async function testPilot() {
       await checkPage(frame, id)
       await page.setViewportSize({ width: 1280, height: 860 })
       if (id === 'grundlagen') {
-        await frame.getByRole('link', { name: /^Farbe / }).click()
+        const cards = frame.locator('.handbook > .fo-grid > a.fo-card')
+        assert.equal(await cards.count(), 8)
+        assert.equal(await cards.locator('.fo-preview[aria-hidden=true]').count(), 8)
+        assert.equal(await cards.locator('a, button, input, [tabindex]').count(), 0)
+        const titles = await cards
+          .locator('h2')
+          .evaluateAll((nodes) => nodes.map((n) => n.firstChild.textContent))
+        assert.deepEqual(titles, [
+          'Farbe',
+          'Typografie',
+          'Abstände',
+          'Form und Ebenen',
+          'Icons',
+          'Bewegung',
+          'Themes und Zustände',
+          'Interaktion',
+        ])
+        assert.match(await cards.nth(5).getAttribute('href'), /animation--handbuch$/)
+        assert.equal(await frame.locator('.directory a').count(), 1)
+        await frame.getByRole('link', { name: /^Farbe / }).press('Enter')
         await frame.locator('[data-page="shadcn-farben"]').waitFor()
       }
       if (id === 'button') {
@@ -159,6 +179,7 @@ try {
   assert.equal(await landing.locator('[data-ref-id=fixture]').count(), 0)
   await landing.close()
   for (const base of [shadcn, host]) {
+    await testOverviews({ ...context, base, pages })
     await testSearch({ ...context, base })
     await testLinks({ ...context, base })
     await testDialog(base, 1280, false)

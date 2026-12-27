@@ -844,6 +844,80 @@ dialog::backdrop {
 dialog.wide {
   width: min(720px, 96vw);
 }
+.system-form label > input:not([type='radio']) {
+  min-height: 44px;
+  font-size: 16px;
+}
+.system-id {
+  margin-top: -14px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  justify-content: space-between;
+  overflow-wrap: anywhere;
+  font-size: 13px;
+  color: var(--quiet);
+}
+.system-form button {
+  min-height: 44px;
+}
+.system-id button {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  color: var(--accent);
+}
+.system-form fieldset {
+  border: 0;
+  margin: 0;
+  padding: 0;
+  min-width: 0;
+}
+.system-form legend {
+  padding: 0;
+  margin-bottom: 10px;
+  font-size: 15px;
+  font-weight: 600;
+}
+.system-form fieldset label {
+  display: grid;
+  grid-template-columns: auto auto 1fr;
+  gap: 12px;
+  align-items: center;
+  padding: 14px 10px;
+  font-size: 14px;
+  font-weight: 600;
+  border-top: 1px solid var(--line);
+  cursor: pointer;
+}
+.system-form fieldset label:last-child {
+  border-bottom: 1px solid var(--line);
+}
+.system-form fieldset label:has(:checked) {
+  background: var(--soft);
+  color: var(--accent);
+}
+.system-form fieldset label:has(:focus-visible) {
+  outline: 2px solid var(--accent);
+  outline-offset: -2px;
+}
+.system-form input[type='radio'] {
+  accent-color: var(--accent);
+  width: 17px;
+  height: 17px;
+  margin: 0;
+}
+.system-form fieldset svg {
+  width: 23px;
+  height: 23px;
+}
+.system-form small,
+.system-form > p {
+  display: block;
+  margin-top: 4px;
+  font-weight: 400;
+  color: var(--quiet);
+  font-size: 13px;
+}
 .modal {
   padding: 21px 25px 24px;
 }

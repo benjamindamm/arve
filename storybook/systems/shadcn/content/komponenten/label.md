@@ -15,7 +15,7 @@ path: /systems/shadcn/components/label
 catalogue:
   category: write
   description: Eine sichtbare Bezeichnung direkt mit der passenden Eingabe verbinden.
-  shape: field
+  shape: label
   keywords: Formular Beschriftung Pflichtfeld anklickbar Feldname
 contract:
   component: label

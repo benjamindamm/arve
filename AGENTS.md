@@ -16,6 +16,7 @@ Die alte Payload-Anwendung, Datenbank, Seeds und Docker-Anleitungen sind [archiv
 | Module, Plugins, Inhaltsblöcke und Erweiterbarkeit | [OpenSpec-Übersicht](openspec/README.md), dann den beauftragten Entwurf |
 | Handbuchinhalte erstellen oder überarbeiten | [Seitentypen und Autoren-Skills](docs/handbook/authoring/page-types-and-skills.md), [verständlich schreiben](docs/handbook/authoring/plain-language.md), dann den passenden `SKILL.md` |
 | Seitenstruktur, Skills, globale Leitfäden | [Kanonischer Seitenaufbau](docs/contracts/canonical-page-structure.md) |
+| Ein System anlegen, Übersichten ändern oder migrieren | [Verbindliche Übersichtsvorlagen](docs/contracts/overview-templates.md) und [Wege durch Arve](docs/handbook/wege-durch-arve.md) |
 | Betrieb, Rechte, Veröffentlichungen | [Betrieb](docs/operations.md) |
 | Freigegebenen Stand exportieren und sichern | [Studio-Betrieb](storybook/studio/betrieb.md) |
 | UI Contracts anbinden | [Connector](docs/contracts/connector-usage.md) |
@@ -58,6 +59,14 @@ Arve muss jedes dokumentierte Design-System gleich behandeln. Kunden pflegen Inh
 - Arves eigene Produktoberfläche (Admin, Portalrahmen, Suche, Dialoge) ist eine neutrale Produktschicht und darf shadcn/ui als interne UI-Bibliothek nutzen. Sie darf nicht von dokumentierten Design-Systemen abhängen; umgekehrt darf Dokumentationsinhalt die Produkt-UI nicht stylen. Die Systemunabhängigkeitsregel betrifft dokumentierte Systeme, nicht Arves UI-Abhängigkeiten.
 - Die mitgelieferte Referenz, Migrationsskripte und Tests dürfen konkrete Systeme benennen. Keine Systemausnahmen im gemeinsamen Laufzeitcode.
 - Änderungen an Seitentypen, Templates oder Renderern mit mindestens zwei Systemen prüfen; ein drittes System darf keine Codeänderung erfordern.
+
+## Übersichten erhalten
+
+- Systemstart, fünf Kapitel und alle Layout-Unterkapitel verwenden die [versionierten Vorlagen](storybook/scripts/overview-templates.mjs). `role` und `chapterRole` bestimmen die Darstellung. Auch ein Kapitel mit `type: layout` oder `type: pattern` ist eine Übersicht. Bei neuen Systemen die vorhandenen Startprofile verwenden. Keine eigene Vorlage anhand von Titel, Slug oder Systemnamen wählen.
+- Bei Übernahmen die bisherige **sichtbare** Fassung vergleichen. Gruppen, Icons, Skizzen, Themenvorschauen, Katalogsuche, Detailziele und Rückwege erhalten. Ein allgemeines Raster aus Unterseiten ersetzt keine dieser Aufgaben. Der Quelltext enthält bei älteren Seiten mitunter nur einen Teil der Darstellung.
+- `presentation.key` und `presentation.version` sowie benannte Abschnitte erhalten. Eigene Aufgaben und Ziele pflegen. Niemals Inhalte aus der mitgelieferten Referenz in ein Kundensystem übertragen. `node studio/admin.mjs validate /pfad/zur/quelle` aus `storybook/` zeigt die wirksamen Bindungen und ältere, implizite Zuordnungen.
+- Vor der Übergabe bei Vorlagenänderungen die [Abnahme](docs/contracts/overview-templates.md#abnahme) ausführen. Referenz, leeres System und Startprofil mit eigenen Quellen [sichtbar vergleichen](docs/handbook/uebersichten-pruefen.md), einschliesslich mobiler Breite und Studio. Links zählen allein reicht nicht.
+- Einrichtungsassistenten verwenden den [gemeinsamen Generator](storybook/studio/server/book.mjs) mit `empty` als Vorgabe und `starter` auf Wunsch. Bei Paketänderungen beide Profile und die Hinweise in `navigation.yaml` im installierten Paket prüfen, auch ohne optionale Autoren-Skills.
 
 ## Übergabe
 

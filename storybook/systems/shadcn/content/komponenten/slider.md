@@ -15,7 +15,7 @@ path: /systems/shadcn/components/slider
 catalogue:
   category: choose
   description: Einen Wert auf einer Skala abschätzen und ohne Ziehen präzise einstellen.
-  shape: select
+  shape: range
   keywords: Auswahl auswählen Bereich Lautstärke Regler Schieberegler Stufen
 contract:
   component: slider

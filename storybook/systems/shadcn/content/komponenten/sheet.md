@@ -15,7 +15,7 @@ path: /systems/shadcn/components/sheet
 catalogue:
   category: navigate
   description: Details einer Unterlage am Rand bearbeiten und sicher in die Liste zurückkehren.
-  shape: dialog
+  shape: side-panel
   keywords: Ebene Fenster Seitenpanel Abbruch Fokus
 contract:
   component: sheet

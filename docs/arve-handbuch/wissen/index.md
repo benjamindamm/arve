@@ -1,5 +1,6 @@
 ---
 title: Leitfäden für die Gestaltung
+icon: design
 summary: Wähle eine Aufgabe oder öffne direkt den passenden Leitfaden.
 pageScope: global
 pageType: overview

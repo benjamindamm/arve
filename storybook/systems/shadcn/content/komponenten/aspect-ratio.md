@@ -15,7 +15,7 @@ path: /systems/shadcn/components/aspect-ratio
 catalogue:
   category: data
   description: Die Fläche für ein Medium vor dem Laden festlegen und den entscheidenden Ausschnitt erhalten.
-  shape: content
+  shape: frame
   keywords: Bild Video Medien Format Seitenverhältnis Bildausschnitt Beschnitt Vorschau
 contract:
   component: aspect-ratio

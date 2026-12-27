@@ -15,7 +15,7 @@ path: /systems/shadcn/components/button-group
 catalogue:
   category: write
   description: Zusammengehörige Befehle für dasselbe Objekt als Gruppe kenntlich machen.
-  shape: button
+  shape: joined-buttons
   keywords: Speichern Aktionen Werkzeugleiste Gruppe Toolbar
 contract:
   component: button-group

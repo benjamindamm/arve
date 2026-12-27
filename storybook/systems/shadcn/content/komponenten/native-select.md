@@ -15,7 +15,7 @@ path: /systems/shadcn/components/native-select
 catalogue:
   category: choose
   description: Eine kurze feste Liste mit der Auswahloberfläche des Geräts anbieten.
-  shape: select
+  shape: compact-select
   keywords: Land Länder Standort Auswahl auswählen Dropdown nativ Browser Systemdialog Region Mobilgerät Auswahlliste
 contract:
   component: native-select

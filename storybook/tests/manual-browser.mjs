@@ -12,15 +12,38 @@ export async function testManual(browser, url) {
     await article.locator('h1').waitFor()
   }
   const pages = readManual()
+  const directories = []
   for (const entry of pages) {
     await page.goto(url + '?path=' + entry.path)
     assert.equal(await article.locator('h1').textContent(), entry.title)
     if (entry.body.includes('arve-demo')) await article.locator('.gd-demo,.color-review').waitFor()
     assert.equal(await article.evaluate((el) => el.scrollWidth <= el.clientWidth + 1), true, entry.file)
     assert.equal(await page.locator('iframe').count(), 0)
+    if (entry.pageType === 'overview') {
+      const links = article.locator('.manual-directory a')
+      assert(await links.count(), entry.file)
+      assert(
+        await links.evaluateAll((rows) =>
+          rows.every(
+            (a) =>
+              a.getBoundingClientRect().height >= 44 &&
+              a.querySelector('strong') &&
+              new URL(a.href).searchParams.get('path')?.startsWith('/handbuch/'),
+          ),
+        ),
+        entry.file,
+      )
+      if (entry.file === 'index.md') {
+        const tasks = article.locator('.manual-directory').first()
+        assert.equal(await tasks.locator('a > svg.topic-symbol[aria-hidden=true]').count(), 6)
+        assert.equal(await tasks.locator('a small').count(), 6)
+      }
+      directories.push(entry.file)
+    }
     assert.doesNotMatch(await article.innerText(), /Payload|\bCMS\b|arve-demo/)
     assert.deepEqual(errors, [])
   }
+  assert.equal(directories.length, 6)
   await page.setViewportSize({ width: 1280, height: 840 })
   await open('wissen/felder-und-fehlermeldungen')
   await article.getByText('Fehler im Formular ausprobieren').click()

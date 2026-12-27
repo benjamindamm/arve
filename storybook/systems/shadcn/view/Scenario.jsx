@@ -27,7 +27,7 @@ export function Scenario({ demo: Demo, entry, part, css }) {
       />
       {ready && (
         <main id="live" className="stack" data-case={entry} data-part={part}>
-          <Demo name={entry} />
+          <Demo />
         </main>
       )}
       {ready && embedded && <Embedded />}

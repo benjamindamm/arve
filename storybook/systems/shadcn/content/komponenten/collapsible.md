@@ -15,7 +15,7 @@ path: /systems/shadcn/components/collapsible
 catalogue:
   category: navigate
   description: Eine ergänzende Information einblenden und die Hauptaussage jederzeit lesbar halten.
-  shape: menu
+  shape: disclosure
   keywords: aufklappen zuklappen Details ausblenden einblenden Druck
 contract:
   component: collapsible

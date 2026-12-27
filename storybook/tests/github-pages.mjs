@@ -2,6 +2,7 @@ import assert from 'node:assert/strict'
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs'
 import { join, relative, resolve, sep } from 'node:path'
 import { chromium } from 'playwright'
+import { strFromU8, unzipSync } from 'fflate'
 import { legacy, output, pagesURL, routes } from '../scripts/pages.mjs'
 import { json } from '../scripts/paths.mjs'
 import { managerRevision } from '../host/.arve/entry.mjs'
@@ -116,9 +117,20 @@ try {
     )
     assert.equal(new URL(page.url()).searchParams.has('redaktion'), false)
     assert.equal(await page.locator('iframe, header select').count(), 0)
-    await page.getByRole('link', { name: 'Design-Systeme öffnen' }).click()
+    const direct = page.getByRole('link', { name: 'shadcn öffnen', exact: true })
+    await direct.waitFor()
+    const directoryEntry = page
+      .locator('#systeme')
+      .getByRole('link', { name: /shadcn 116 Seiten · 144 Stories/ })
+    assert.equal(await direct.getAttribute('href'), await directoryEntry.getAttribute('href'))
+    await direct.click()
+    await docs.locator('[data-page="shadcn-uebersicht"] .home-tasks').waitFor()
+    await brand.click()
+    await direct.waitFor()
+    await more.click()
+    await menu.getByRole('menuitem', { name: 'Design-Systeme', exact: true }).click()
     await page.waitForURL(new URL('#systeme', base).href)
-    await page.locator('#systeme').getByRole('link', { name: 'shadcn' }).click()
+    await directoryEntry.click()
     await docs.locator('[data-page="shadcn-uebersicht"]').waitFor()
     assert.equal(await page.locator('header select').count(), 0)
     const src = new URL(await manager.owner().getAttribute('src'), base)
@@ -154,6 +166,17 @@ try {
     await docs.locator('[data-page=shadcn-alert-dialog] #' + section + ':focus').waitFor()
     await open('systems/shadcn/components/button/#keyboard')
     await docs.locator('[data-page=shadcn-button] #keyboard:focus').waitFor()
+    const example = docs.getByRole('group', { name: 'Quellcode für PDF vorbereiten' })
+    await example.getByRole('button', { name: 'Code anzeigen' }).click()
+    const [project] = await Promise.all([
+      page.waitForEvent('download'),
+      example.getByRole('button', { name: 'Projekt (ZIP)' }).click(),
+    ])
+    const files = unzipSync(readFileSync(await project.path()))
+    assert.equal(strFromU8(files['src/Example.jsx']), await example.locator('pre').textContent())
+    assert.match(strFromU8(files['src/style.css']), /@font-face/)
+    assert.equal(Object.keys(files).filter((file) => file.endsWith('.ttf')).length, 3)
+    await example.getByRole('button', { name: 'Code ausblenden' }).click()
     await more.click()
     await menu.waitFor()
     assert.equal(await menu.getByRole('menuitem', { name: 'Änderungen prüfen' }).count(), 0)
@@ -209,7 +232,7 @@ try {
       live ? 'Online' : 'Lokal',
       base.href,
       entries.length,
-      'Direktlinks, Werkzeugleiste, Suche, Sprungziel, Composition, Button-Aktion, Add-on-Panels und Studio-Anleitung bei 320 px OK',
+      'Direktlinks, Werkzeugleiste, Suche, Sprungziel, Composition, JSX, ZIP, Button-Aktion, Add-on-Panels und Studio-Anleitung bei 320 px OK',
     )
   } finally {
     if (problems.size) console.error([...problems].slice(0, 12))

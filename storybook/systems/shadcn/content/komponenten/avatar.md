@@ -15,7 +15,7 @@ path: /systems/shadcn/components/avatar
 catalogue:
   category: data
   description: Personen auch ohne Bild eindeutig unterscheiden und ihre Verfügbarkeit erklären.
-  shape: content
+  shape: portrait
   keywords: Person Profil Bild Absender Kürzel Initialen Status
 contract:
   component: avatar

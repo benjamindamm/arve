@@ -15,7 +15,7 @@ path: /systems/shadcn/components/chart-radar
 catalogue:
   category: data
   description: Ein Profil auf gleich skalierten Achsen lesen und eine ausstehende Beurteilung kenntlich machen.
-  shape: chart
+  shape: radar
   keywords: Diagramm Statistik Profil Netzdiagramm Spinnennetz Radar Kriterium
 contract:
   component: chart-radar

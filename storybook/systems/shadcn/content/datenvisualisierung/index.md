@@ -12,6 +12,9 @@ authoringSkillMode: inherit
 skill: null
 skillSource: none
 path: /systems/shadcn/datenvisualisierung
+presentation:
+  key: arve.guide-overview
+  version: 1.0.0
 ---
 
 <!-- text: data-viz-guide -->

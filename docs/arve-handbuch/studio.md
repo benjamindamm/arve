@@ -1,5 +1,6 @@
 ---
 title: Änderungen in Arve Studio prüfen
+icon: review
 summary: Übernimm einen besseren Hinweis zur Bedienung, behalte das bisherige Bild und gib die betroffenen Seiten einzeln frei.
 pageScope: global
 pageType: guide

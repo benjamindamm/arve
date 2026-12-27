@@ -28,6 +28,8 @@ Wechsle im Repository in den Ordner `storybook/`. Installiere die Abhängigkeite
 
 Beende den laufenden Prozess, bevor du zwischen den beiden Startbefehlen wechselst. Beide nutzen dieselben Ports.
 
+Für eigene Bibliotheken startet das Team seine Storybooks zuerst. Über `ARVE_REFERENCES_FILE` gibst du den absoluten Pfad zur Referenzliste an. Dann startet Arve nur den gemeinsamen Host. Die Bibliotheken laufen beim Beenden von Arve weiter.
+
 ## Eigenes Logo verwenden
 
 Das Team kann beim Bauen von Portal und Studio über `ARVE_BRAND_FILE` dieselbe Datei mit dem Firmennamen und dem Logo angeben. Ein kurzer Schriftzug für kleine Bildschirme und ein eigenes Browser-Icon sind optional. Die [Anleitung mit Beispieldatei](https://github.com/benjamindamm/arve/blob/main/storybook/README.md#firmenlogo-und-schriftzug-ersetzen) erklärt die Einrichtung.
@@ -36,4 +38,4 @@ Das Team kann beim Bauen von Portal und Studio über `ARVE_BRAND_FILE` dieselbe 
 
 Die Systemseiten, Stories und ihre Kennungen bleiben im Repository. Storybook Composition verbindet die konfigurierten Bibliotheken. Jede Bibliothek liefert ihren eigenen Index.
 
-Das Arve-Handbuch gehört zum Portal. Seine Markdown-Dateien bleiben im Repository, wenn du allein Storybook auslieferst. Für Links, die auch ohne das Portal funktionieren sollen, öffne die Systemseite über **⋯ → In Storybook öffnen** und kopiere dort die Adresse.
+Das Arve-Handbuch gehört zum Portal. Seine Markdown-Dateien bleiben im Repository, wenn du allein Storybook auslieferst. Für einen Link, der auch ohne den gemeinsamen Host funktioniert, wähle auf der Systemseite **⋯ → Original öffnen** und kopiere dort die Adresse.

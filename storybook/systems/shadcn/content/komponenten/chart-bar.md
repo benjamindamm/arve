@@ -15,7 +15,7 @@ path: /systems/shadcn/components/chart-bar
 catalogue:
   category: data
   description: Mengen von derselben Nullbasis aus vergleichen und lange Namen in einer Rangfolge lesbar halten.
-  shape: chart
+  shape: columns
   keywords: Diagramm Statistik Säule Vergleich Balkendiagramm Rangfolge Nullachse sortieren Kategorien
 contract:
   component: chart-bar

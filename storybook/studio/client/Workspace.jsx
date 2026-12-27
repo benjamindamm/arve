@@ -14,6 +14,7 @@ import {
   Search,
   Plus,
   Inbox,
+  BookOpen,
   Undo2,
   Columns2,
   List,
@@ -143,10 +144,13 @@ function Tree({ view, navigate, setModal, list, showNav, sys, openPanel, data, m
           {home && (
             <button
               className="draft-page"
+              data-page={home.id}
               data-current={selected.id === home.id}
+              aria-current={selected.id === home.id ? 'page' : undefined}
               onClick={() => navigate(home.id)}
             >
               <Status compact status={home.status} />
+              <BookOpen aria-hidden="true" />
               <span>{home.title}</span>
             </button>
           )}

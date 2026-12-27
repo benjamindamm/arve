@@ -15,7 +15,7 @@ path: /systems/shadcn/components/popover
 catalogue:
   category: navigate
   description: Kurze Hilfe oder eine kleine Eingabe direkt am Auslöser öffnen.
-  shape: dialog
+  shape: floating-panel
   keywords: Ebene Fenster Details Hilfe Zusatzinformation
 contract:
   component: popover

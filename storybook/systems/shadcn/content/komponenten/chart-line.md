@@ -15,7 +15,7 @@ path: /systems/shadcn/components/chart-line
 catalogue:
   category: data
   description: Zeitliche Veränderungen ablesen, Jahreswechsel markieren und fehlende Messungen offen lassen.
-  shape: chart
+  shape: line-plot
   keywords: Diagramm Statistik Zeit Verlauf Liniendiagramm Zeitachse Steigung Datenlücke Jahreswechsel
 contract:
   component: chart-line

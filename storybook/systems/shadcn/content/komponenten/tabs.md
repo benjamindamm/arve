@@ -15,7 +15,7 @@ path: /systems/shadcn/components/tabs
 catalogue:
   category: navigate
   description: Zusammengehörige Ansichten eines Berichts wechseln und Fokus von Auswahl unterscheiden.
-  shape: menu
+  shape: tabs
   keywords: Navigation Reiter Register Registerkarte Ansicht wechseln
 contract:
   component: tabs

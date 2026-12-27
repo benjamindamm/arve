@@ -71,7 +71,7 @@ export function Example({ data }) {
   const [state, setState] = useState('loading')
   const [attempt, retry] = useState(0)
   const title = data.alternativeTitle || data.title
-  const { url, verify } = useHandbook()
+  const { url, verify, renderExampleTools } = useHandbook()
   const host = (url || '.') + '/'
   const origin = new URL(host, location.href).origin
   const src = data.story
@@ -147,6 +147,7 @@ export function Example({ data }) {
           <button onClick={() => retry((n) => n + 1)}>Erneut laden</button>
         </div>
       )}
+      {data.story && renderExampleTools?.(data)}
     </figure>
   )
 }

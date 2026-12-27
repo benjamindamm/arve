@@ -15,7 +15,7 @@ path: /systems/shadcn/components/input-group
 catalogue:
   category: write
   description: Einheit oder lokale Aktion in den Rahmen einer einzelnen Eingabe integrieren.
-  shape: field
+  shape: adorned-input
   keywords: Formular Suche suchen Einheit Symbol Präfix Suffix Leeren
 contract:
   component: input-group

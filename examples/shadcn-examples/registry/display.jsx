@@ -510,20 +510,27 @@ function Details({ name }) {
     </Card>
   )
 }
+function DocumentBadges() {
+  return (
+    <>
+      <h2>Dokumente</h2>
+      <small>Aktueller Bearbeitungsstand</small>
+      <div className="between ruled">
+        <span>Budgetplan</span>
+        <span>
+          <Badge>In Prüfung</Badge>
+        </span>
+      </div>
+      <div className="between ruled">
+        <span>Sitzungsprotokoll</span>
+        <span>
+          <Badge variant="secondary">Freigegeben</Badge>
+        </span>
+      </div>
+    </>
+  )
+}
 function Docs({ name }) {
-  if (name === 'badge')
-    return (
-      <>
-        <h2>Dokumente</h2>
-        <small>Aktueller Bearbeitungsstand</small>
-        <Rows
-          items={[
-            ['Budgetplan', <Badge>In Prüfung</Badge>],
-            ['Sitzungsprotokoll', <Badge variant="secondary">Freigegeben</Badge>],
-          ]}
-        />
-      </>
-    )
   if (name === 'separator')
     return (
       <>
@@ -572,5 +579,5 @@ export const display = {
   trace: Details,
   'code-block': Docs,
   separator: Docs,
-  badge: Docs,
+  badge: DocumentBadges,
 }

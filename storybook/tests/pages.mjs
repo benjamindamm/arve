@@ -1,5 +1,8 @@
 import { chromium } from 'playwright'
 import assert from 'node:assert/strict'
+import { readFileSync } from 'node:fs'
+import { join } from 'node:path'
+import { generated } from '../scripts/paths.mjs'
 import { serve } from '../scripts/preview.mjs'
 import { readHandbook } from '../scripts/content.mjs'
 
@@ -10,7 +13,8 @@ const { pages } = readHandbook()
 const queue = pages.filter((p) => !process.env.CHECK_PAGE || p.id.includes(process.env.CHECK_PAGE))
 const failures = []
 let checked = 0,
-  examples = 0
+  examples = 0,
+  listings = 0
 function fail(...details) {
   console.error(...details)
   failures.push(details)
@@ -45,6 +49,22 @@ async function worker() {
       await frames.locator('iframe').evaluateAll((items) => items.forEach((el) => (el.loading = 'eager')))
       await article.locator('.sample-frame:not([data-state=ready])').first().waitFor({ state: 'detached' })
       examples += expected.length
+      const toggles = article.getByRole('button', { name: 'Code anzeigen', exact: true })
+      assert.equal(await toggles.count(), item.component ? expected.length : 0, id)
+      if (item.component) {
+        await toggles.evaluateAll((buttons) => buttons.forEach((button) => button.click()))
+        for (const [index, { data }] of expected.entries()) {
+          const listing = frames.nth(index).locator('.example-listing')
+          await listing.locator('code > span').first().waitFor({ state: 'attached' })
+          const file = data.entryId + '-' + data.props.part + '.jsx'
+          assert.equal(
+            await listing.textContent(),
+            readFileSync(join(generated, 'demos', file), 'utf8'),
+            file,
+          )
+          listings++
+        }
+      }
       const broken = await article.evaluate((root) =>
         [...root.querySelectorAll('a[href^="#"]')]
           .filter((a) => !document.getElementById(a.hash.slice(1)))
@@ -81,6 +101,9 @@ async function worker() {
           const doc = document.documentElement
           const errors = []
           if (doc.scrollWidth > doc.clientWidth + 1) errors.push(['Seite', doc.scrollWidth])
+          for (const listing of document.querySelectorAll('.example-listing')) {
+            if (listing.scrollWidth > listing.clientWidth + 1) errors.push(['Code', listing.scrollWidth])
+          }
           for (const el of document.querySelectorAll('.sample-frame iframe')) {
             const child = el.contentDocument.documentElement
             if (child.scrollWidth > child.clientWidth + 1)
@@ -107,7 +130,7 @@ async function worker() {
 }
 try {
   await Promise.all(Array.from({ length: 3 }, worker))
-  console.log(checked, 'Docs,', examples, 'Beispiele,', failures.length, 'Fehler')
+  console.log(checked, 'Docs,', examples, 'Beispiele,', listings, 'Quelltexte,', failures.length, 'Fehler')
   if (failures.length || !checked) process.exitCode = 1
 } finally {
   await browser.close()

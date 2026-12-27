@@ -15,7 +15,7 @@ path: /systems/shadcn/components/navigation-menu
 catalogue:
   category: navigate
   description: Seitenziele so gruppieren, dass der aktuelle Ort auch beim Öffnen eines anderen Bereichs erkennbar bleibt.
-  shape: menu
+  shape: navigation-bar
   keywords: Navigation Menü Seiten Hauptnavigation Seitenziele
 contract:
   component: navigation-menu

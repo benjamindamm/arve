@@ -12,6 +12,9 @@ authoringSkillMode: inherit
 skill: arve-page-layouts-handbook
 skillSource: chapter
 path: /systems/shadcn/layout/beispiele
+presentation:
+  key: arve.layout-overview
+  version: 1.0.0
 ---
 
 <!-- text: guide-links -->

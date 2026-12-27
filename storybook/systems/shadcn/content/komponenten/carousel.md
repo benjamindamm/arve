@@ -15,7 +15,7 @@ path: /systems/shadcn/components/carousel
 catalogue:
   category: data
   description: Gleichartige Vorschauen nacheinander durchsehen, ohne verdeckte Aktionen zu erreichen.
-  shape: content
+  shape: gallery
   keywords: Bild Bilder Galerie Medien Karussell Folie wischen Position
 contract:
   component: carousel

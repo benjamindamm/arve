@@ -15,7 +15,7 @@ path: /systems/shadcn/components/badge
 catalogue:
   category: data
   description: Einen Status oder eine Anzahl direkt dem richtigen Eintrag zuordnen.
-  shape: content
+  shape: badge
   keywords: Status Markierung Etikett Zähler Anzahl
 contract:
   component: badge

@@ -15,7 +15,7 @@ path: /systems/shadcn/components/alert-dialog
 catalogue:
   category: feedback
   description: Eine irreversible Aktion mit einer eindeutigen Rückfrage absichern.
-  shape: dialog
+  shape: confirmation
   keywords: Löschen Warnung Fehler bestätigen Abbrechen Dialog unwiderruflich löschen
 contract:
   component: alert-dialog

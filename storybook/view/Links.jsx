@@ -1,6 +1,36 @@
 import { useHandbook } from './Context'
 let pending
 
+export const visibleSections = () =>
+  [
+    ...document.querySelectorAll(
+      '.handbook > section[id], .handbook [data-section][id], .handbook > footer[id]',
+    ),
+  ].filter((el) => el.getClientRects().length)
+
+// Search and editorial deep links can point inside a filtered, nested group.
+// Reveal all ancestors and focus the actionable heading, not a hidden marker.
+export function revealSection(target) {
+  if (target.closest('[hidden]')) target.dispatchEvent(new CustomEvent('arve-reveal', { bubbles: true }))
+  let detail = target.closest('details') ?? target.querySelector(':scope > details')
+  while (detail) {
+    detail.open = true
+    detail = detail.parentElement?.closest('details')
+  }
+}
+
+export function focusSection(target) {
+  revealSection(target)
+  return requestAnimationFrame(() => {
+    if (!target.isConnected) return
+    revealSection(target)
+    const focus = target.closest('a,summary') ?? target.querySelector(':scope > summary') ?? target
+    if (!focus.matches('a,summary,button,input,select,[tabindex]')) focus.tabIndex = -1
+    target.scrollIntoView()
+    focus.focus({ preventScroll: true })
+  })
+}
+
 // The manager owns the URL. A composed preview can be cross-origin, so keep
 // the destination of a chapter link in this preview until the next render.
 export function sectionTarget(id) {
@@ -50,10 +80,7 @@ export function Link({ page, href, children }) {
             event.preventDefault()
             const outline = event.currentTarget.closest('details.jump-list')
             if (outline && window.matchMedia('(max-width: 600px)').matches) outline.open = false
-            if (target.tagName === 'DETAILS') target.open = true
-            target.scrollIntoView()
-            const focus = target.querySelector(':scope > summary') ?? target
-            focus.focus({ preventScroll: true })
+            focusSection(target)
           }
         }}
       >

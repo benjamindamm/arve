@@ -2,6 +2,8 @@ import React, { useEffect, useRef, useState } from 'react'
 import { PanelTop, ArrowUpRight, ImageOff } from 'lucide-react'
 import { Status, picture } from './shared'
 
+const previewFailure = 'Vorschau unvollständig. Bitte Verbindung und Beispiel prüfen.'
+
 export function Canvas({
   view,
   side,
@@ -20,7 +22,7 @@ export function Canvas({
   const frame = useRef()
   const [nonce] = useState(() => crypto.randomUUID())
   const [loaded, setLoaded] = useState(false)
-  const [failed, setFailed] = useState(false)
+  const [failure, setFailure] = useState(null)
   const name = {
     target: view.targetPublished ? 'Veröffentlicht' : 'Original',
     incoming: 'Entwurf',
@@ -67,7 +69,9 @@ export function Canvas({
       }
       if (data.type === 'arve/rendered') {
         setLoaded(true)
-        setFailed(data.missing)
+        const title = version.page.chapterRole === 'foundation' ? 'Grundlagenübersicht' : 'Übersicht'
+        const message = data.issue ? title + ' unvollständig. ' + data.issue : previewFailure
+        setFailure(data.missing ? message : null)
         onRender(side, !data.missing && !data.pending)
       }
       if (data.type === 'arve/navigate') {
@@ -109,7 +113,7 @@ export function Canvas({
   useEffect(() => {
     if (loaded || !version) return
     const timer = setTimeout(() => {
-      setFailed(true)
+      setFailure(previewFailure)
       onRender(side, false)
     }, 9000)
     return () => clearTimeout(timer)
@@ -136,9 +140,9 @@ export function Canvas({
           </a>
         )}
       </header>
-      {failed && (
+      {failure && (
         <p className="failure" role="alert">
-          Vorschau unvollständig. Bitte Verbindung und Beispiel prüfen.
+          {failure}
         </p>
       )}
       {version ? (

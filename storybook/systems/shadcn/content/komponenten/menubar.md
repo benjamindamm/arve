@@ -15,7 +15,7 @@ path: /systems/shadcn/components/menubar
 catalogue:
   category: navigate
   description: Häufige Befehle eines Arbeitsbereichs nach Aufgabe in einer Menüleiste ordnen.
-  shape: menu
+  shape: menu-bar
   keywords: Navigation Menü Aktion Datei Menüleiste Ansichtsoptionen
 contract:
   component: menubar

@@ -15,7 +15,7 @@ path: /systems/shadcn/components/progress
 catalogue:
   category: feedback
   description: Fortschritt mit einer belastbaren Gesamtmenge zeigen und bei unbekanntem Umfang offenlassen.
-  shape: feedback
+  shape: progress-track
   keywords: Laden Upload Datei Fortschritt warten Dauer Abbrechen
 contract:
   component: progress

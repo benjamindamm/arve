@@ -1,10 +1,12 @@
 # Arve-Portal und Produkthandbuch
 
-Stand 15. Dezember 2026 · [Start und Befehle](../storybook/README.md) · [Produktanleitung](arve-handbuch/index.md)
+[Start und Befehle](../storybook/README.md) · [Produktanleitung](arve-handbuch/index.md) · [Wege durch Arve](handbook/wege-durch-arve.md)
 
 ## Ziel und Stand
 
 Arve ergänzt den Storybook-Host um die Handbuchnavigation, eine gemeinsame Suche und Anleitungen zum Produkt. Der reguläre Storybook-Host und die Systembibliotheken funktionieren weiterhin ohne Portal. Das Portal liest Inhalte. Die Redaktion arbeitet in [Arve Studio](../storybook/studio/README.md) mit einer Dateiablage oder einem Git-Repository. Das [Studio-Konzept](arve-studio-anforderungen.md) beschreibt das Zielbild.
+
+Bei einem verfügbaren System führt die erste Aktion direkt ins Handbuch. Bei mehreren Systemen führt sie zum Verzeichnis. Die Suche ist bereits auf der Startseite verfügbar. Die Kapitelwahl zeigt die tatsächlichen Seitentitel. Auf kleinen Bildschirmen öffnet **Filter** die Auswahl für System, Kapitel und Seitentyp. Die [festen Übersichtsvorlagen](contracts/overview-templates.md) liegen in den Systemhandbüchern. Die Produktanleitungen verwenden eigene Verzeichnisse aus Markdown-Links.
 
 ## Wo Inhalte liegen
 
@@ -29,11 +31,17 @@ Der [GitHub-Pages-Build](deployment/github-pages.md) setzt das Portal direkt unt
 
 Für die Navigation verwendet das Portal die freigegebenen Referenzen der jeweiligen Umgebung und deren Indizes. Die Kombination aus Referenz, Ansicht und lokaler ID identifiziert die Seite. Die [Erweiterung](../storybook/host/.arve/navigation.js) kommuniziert nur mit dem einbettenden Fenster derselben Herkunft. Sie nutzt die Manager-API für die Story-Auswahl. Der öffentliche Host benötigt Lesezugriff auf die Bibliotheksindizes. Die Bibliotheken müssen das Einbetten ihrer Vorschau erlauben.
 
-Die Startseite übernimmt das bisherige Layout, die drei Arbeitswege und die Sprungziele `#workflows`, `#mcp` und `#systeme`. Das Verzeichnis öffnet den ersten Eintrag des jeweiligen Storybook-Index. Bei einem Ausfall bleibt die Startseite mit ihren Anleitungen erreichbar. Nur die vollständige öffentliche Ausgabe verlinkt das statische MCP-Paket und die bisherige Sitemap. Das Logo führt zurück zur Startseite.
+Die Startseite übernimmt das bisherige Layout, die drei Arbeitswege und die Sprungziele `#workflows`, `#mcp` und `#systeme`. Das Verzeichnis öffnet die bei `start` hinterlegte Docs-Seite oder den ersten Eintrag des jeweiligen Storybook-Index. Das Portal lädt jeden Index unabhängig und meldet Probleme beim betroffenen System. Die Startseite und die Anleitungen bleiben erreichbar. Nur die vollständige öffentliche Ausgabe verlinkt das statische MCP-Paket und die bisherige Sitemap. Das Logo führt zurück zur Startseite.
 
 Der Name des aktiven Systems steht über der Kapitelnavigation. Bei mehreren Systemen zeigt das Drei-Punkte-Menü den Wechsel mit einem Häkchen am aktiven Eintrag. Dort liegen auch das Produkthandbuch, **In Storybook öffnen** und bei verbundenem Studio **Änderungen prüfen**. Im Redaktionsmodus zeigt es auch den Status des Originals. Die [Markenkonfiguration](../storybook/README.md#firmenlogo-und-schriftzug-ersetzen) gilt für Portal und Studio gemeinsam.
 
-Der eingebettete Manager blendet die eigene Navigation aus. Auf Docs-Seiten schaltet das Drei-Punkte-Menü die Werkzeugleiste direkt über dem Inhalt ein und aus. Die Wahl gilt für den jeweiligen Tab. Bei Stories bleiben die nativen Werkzeuge sichtbar. **In Storybook öffnen** zeigt die aktuelle Seite nativ. Wer das Portal ganz weglässt, baut mit der normalen Storybook-Konfiguration. Das Produkthandbuch bleibt als Markdown im Repository. Temporäre Controls, Scrollpositionen und Theme-Einstellungen gehören nicht zum Direktlink. Der Rückweg aus dem Produkthandbuch verwendet die zuletzt geöffnete Systemseite des Tabs, sofern der Browser Sitzungsspeicher erlaubt.
+Der eingebettete Manager blendet die eigene Navigation aus. Auf Docs-Seiten schaltet das Drei-Punkte-Menü die Werkzeugleiste direkt über dem Inhalt ein und aus. Die Wahl gilt für den jeweiligen Tab. Bei Stories bleiben die nativen Werkzeuge sichtbar.
+
+**In Storybook öffnen** führt zum gemeinsamen Manager. **Original öffnen** zeigt dieselbe Seite mit der lokalen Kennung der Bibliothek. Das ist der richtige Zugang für bibliothekseigene Werkzeuge und Typangaben. Temporäre Controls, Scrollpositionen und Theme-Einstellungen gehören nicht zum Direktlink. Der Rückweg aus dem Produkthandbuch verwendet die zuletzt geöffnete Systemseite des Tabs, sofern der Browser Sitzungsspeicher erlaubt.
+
+Bei Composition behält Storybook bereits geladene Vorschauen. Beim Systemwechsel entfernt die Erweiterung die Story-Argumente der bisherigen Bibliothek aus den Parametern für die nächste Vorschau. Zeigt eine bereits geladene Vorschau noch eine andere Seite, obwohl die lokale ID beim Wechsel gleich bleibt, fordert die Erweiterung die passende Seite gezielt an.
+
+Für Abschnittssprünge merkt sich das Portal das letzte Dokument je Referenz und prüft Absenderfenster, Herkunft, Referenz und Seitenkennung. Zwei Handbücher auf derselben Domain können daher dieselben lokalen Kennungen verwenden. Die [Integrationsprüfung](../openspec/changes/package-arve-cli/compatibility.md) beschreibt die getesteten Fälle und Grenzen.
 
 ### Werkzeugleiste nach einem Update
 

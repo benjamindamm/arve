@@ -2,6 +2,8 @@
 
 Die Struktur gilt für alle dokumentierten Design-Systeme. Autorinnen und Autoren pflegen Markdown und YAML im zugewiesenen Arbeitsordner oder in Studio.
 
+Wenn du ein System anlegst oder migrierst, beginne mit den [sechs Übersichtsvorlagen](../../contracts/overview-templates.md). Auch ein Kapitel vom Typ `pattern` oder `layout` kann eine Übersicht sein. Die Rolle legt die Vorlage fest. Der fachliche Skill bleibt unabhängig davon. Erhalte beim Überarbeiten die Abschnittskennungen und prüfe den Weg von der Aufgabe zur passenden Unterseite und zurück.
+
 ## Grundsätze
 
 1. Jede Seite hat genau **einen Seitentyp**.

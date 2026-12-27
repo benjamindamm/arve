@@ -31,12 +31,12 @@ jobs:
       - name: Build standalone Storybook and verify the reference
         run: npm run build && npm run test:build
       - run: npx playwright install --with-deps chromium --only-shell
-      - name: Check Composition and the portal
+      - name: Check overview templates, Composition, navigation, search and accessibility
         run: npm run build:integration && npm run test:browser && npm run test:arve
       - name: Test the review workflow without the optional editor
         run: npm run test:studio:core
       - run: npm ci --prefix studio/editor
-      - name: Check the file and Git adapters, editor, visibility and accessibility
+      - name: Check both system profiles, file and Git adapters, editor, visibility and accessibility
         run: npm run test:studio:all
       - name: Check Docs and interactive stories
         run: npm run test:pages && npm run test:scenarios && npm run test:interactions

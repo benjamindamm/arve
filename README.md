@@ -8,17 +8,19 @@ Arve verbindet die Regeln eines Design-Systems mit den Komponenten, die dein Tea
 
 [Live-Demo](https://benjamindamm.github.io/arve/) · [Arve-Handbuch](https://benjamindamm.github.io/arve/?path=/handbuch) · [Studio ausprobieren](#studio-ausprobieren) · [Betrieb](storybook/studio/README.md) · [Changelog](CHANGELOG.md) · [Releases](https://github.com/benjamindamm/arve/releases)
 
-[![Arve zeigt die shadcn-Grundlagen mit Kapitelnavigation und sechs visuellen Einstiegskarten.](docs/screenshots/arve-portal.png)](https://benjamindamm.github.io/arve/?path=/docs/shadcn_grundlagen-%C3%BCbersicht--handbuch)
+[![Das shadcn-Handbuch mit drei Aufgaben, fünf Kapiteln und den Linkgruppen für Gestaltung und Zusammenarbeit.](docs/screenshots/arve-portal.png)](https://benjamindamm.github.io/arve/?path=/docs/shadcn_handbuch-start--handbuch)
 
 ## Was Arve zu Storybook beiträgt
 
 [Storybook](storybook/README.md) liefert Docs, interaktive Stories und Werkzeuge wie Controls und Actions. Über **Composition** lassen sich mehrere eigenständige Storybooks in einem Portal dokumentieren. Öffne das Menü mit den drei Punkten und wähle **In Storybook öffnen**, um die aktuelle Seite mit der nativen Navigation zu sehen. Jedes System lässt sich auch ohne das Arve-Portal betreiben.
 
-Das [Arve-Portal](docs/arve-storybook-portal.md) ordnet die Seiten nach Aufgaben und durchsucht auch einzelne Abschnitte. Öffne auf der [Startseite](https://benjamindamm.github.io/arve/) **⋯ → Suchen** und gib „Wie bestätige ich das Löschen?“ ein. Der erste Treffer führt direkt zum passenden Beispiel im Alert Dialog.
+Das [Arve-Portal](docs/arve-storybook-portal.md) ordnet die Seiten nach Aufgaben und durchsucht auch einzelne Abschnitte. Öffne auf der [Startseite](https://benjamindamm.github.io/arve/) die Lupe und gib „Wie bestätige ich das Löschen?“ ein. Der erste Treffer führt direkt zum passenden Beispiel im Alert Dialog.
 
 ![Die Suche findet den Abschnitt „Ein ganzes Projekt löschen“ und zeigt weitere Treffer mit Textauszügen.](docs/screenshots/arve-suche.png)
 
-Über [Design-Systeme öffnen](https://benjamindamm.github.io/arve/#systeme) kommst du zur [shadcn-Referenz](storybook/systems/shadcn/content/index.md). Sie umfasst fünf Kapitel, 116 Dokumentationsseiten und 144 Stories. [Seitentypen und Autoren-Skills](.agents/skills/README.md) helfen beim Schreiben eigener Regeln. Die 33 [Produktanleitungen](docs/arve-handbuch/index.md) liegen separat in Markdown.
+Über **shadcn öffnen** kommst du zur [Referenz](https://benjamindamm.github.io/arve/?path=/docs/shadcn_handbuch-start--handbuch) mit fünf Kapiteln, 116 Dokumentationsseiten und 144 Stories. Wähle eine Seitenaufgabe, vergleiche Anordnungen oder suche im [Komponentenkatalog](https://benjamindamm.github.io/arve/?path=/docs/shadcn_komponenten-%C3%BCbersicht--handbuch) nach „Schaltfläche“. Bei mehreren Systemen führt die Startseite zum [Verzeichnis](https://benjamindamm.github.io/arve/#systeme).
+
+Für ein [eigenes System](docs/arve-handbuch/eigenes-system.md) gibt es sechs feste [Übersichtsvorlagen](docs/contracts/overview-templates.md). In Studio kannst du mit leeren Kapiteln oder mit einem durchgehenden Beispiel beginnen. Aufgaben, Ziele und Kategorien liegen in Markdown und YAML. [Seitentypen und Autoren-Skills](.agents/skills/README.md) helfen beim Schreiben eigener Regeln. Die 33 [Produktanleitungen](docs/arve-handbuch/index.md) liegen separat in Markdown.
 
 ## Was Arve Studio leistet
 
@@ -57,6 +59,8 @@ ARVE_STUDIO_ORIGIN=http://127.0.0.1:6406 npm run preview:arve
 Öffne [Button im Portal](http://127.0.0.1:6206/handbuch/arve/?path=/docs/shadcn_komponenten-button--handbuch). Wähle oben rechts **⋯ → Änderungen prüfen** für die passende Seite in Studio. **Zum Handbuch** bringt dich zur Leseansicht zurück. [Das Produkthandbuch](http://127.0.0.1:6206/handbuch/arve/?path=/handbuch) erklärt die Bedienung.
 
 Für das Portal allein genügt `npm run preview:arve` ohne Studio-Adresse. Für [Storybook ohne Arve-Oberfläche](http://127.0.0.1:6006/) starte `npm run dev` unter `storybook/`. Die [Übersicht der Betriebsarten](storybook/README.md) beschreibt Entwicklung, statische Builds und Composition.
+
+Bei den shadcn-Komponenten zeigt **Code anzeigen** die React-Datei der jeweiligen Vorschau. Du kannst sie kopieren oder über **Projekt (ZIP)** mit den passenden Komponenten und Stilen herunterladen. [So verwendest du ein Beispiel im eigenen Projekt.](storybook/README.md#beispielcode-übernehmen)
 
 ## Im eigenen Projekt arbeiten
 

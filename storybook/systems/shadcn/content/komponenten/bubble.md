@@ -15,7 +15,7 @@ path: /systems/shadcn/components/bubble
 catalogue:
   category: talk
   description: Beiträge eines Gesprächs visuell gruppieren und Reaktionen der richtigen Aussage zuordnen.
-  shape: message
+  shape: bubbles
   keywords: Nachricht Chat Gespräch Reaktion Sprechblase
 contract:
   component: bubble

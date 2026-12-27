@@ -15,7 +15,7 @@ path: /systems/shadcn/components/trace
 catalogue:
   category: talk
   description: Erkennen, welcher Arbeitsschritt fehlgeschlagen ist und was eine Wiederholung tatsächlich ändert.
-  shape: message
+  shape: step-log
   keywords: Nachricht Chat Gespräch Verlauf Prozess Schritte Protokoll Parallelität
 contract:
   component: trace

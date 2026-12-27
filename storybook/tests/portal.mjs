@@ -1,5 +1,11 @@
 import { testManual } from './manual-browser.mjs'
+import { testOverviewAccessibility } from './overview-accessibility.mjs'
+import { testComposition } from './composition.mjs'
 import assert from 'node:assert/strict'
+import { readFileSync } from 'node:fs'
+import { join } from 'node:path'
+import { strFromU8, unzipSync } from 'fflate'
+import { generated } from '../scripts/paths.mjs'
 import { chromium } from 'playwright'
 
 const browser = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH })
@@ -38,6 +44,34 @@ try {
   await directory.getByRole('link', { name: 'shadcn' }).click()
   await handbook.locator('[data-page="shadcn-uebersicht"]').waitFor()
   await page.getByRole('complementary').getByRole('heading', { name: 'shadcn' }).waitFor()
+  assert.equal(await nav.locator('a .chapter-icon[aria-hidden=true]').count(), 5)
+  const chapterIcons = (links) => links.evaluateAll((nodes) => nodes.map((icon) => icon.dataset.icon))
+  assert.deepEqual(
+    await chapterIcons(nav.locator('a .chapter-icon')),
+    await chapterIcons(handbook.locator('.home-topics a .handbook-icon')),
+  )
+  await handbook.locator('#home-page a').last().press('Enter')
+  await handbook.locator('[data-page=shadcn-page-layouts] .sketch').first().waitFor()
+  await nav.getByRole('link', { name: 'Layouts', exact: true }).click()
+  await handbook.locator('[data-page=shadcn-layout] #guide-links').waitFor()
+  await nav.getByRole('link', { name: 'Handbuchübersicht' }).click()
+  await handbook.locator('[data-page="shadcn-uebersicht"]').waitFor()
+  await nav.getByRole('link', { name: 'Komponenten', exact: true }).press('Enter')
+  await handbook.locator('[data-page=shadcn-komponenten]').waitFor()
+  const grouped = nav.locator('details.quick-group')
+  assert.equal(await grouped.count(), 6)
+  assert.equal(await grouped.locator('a').count(), 69)
+  assert.deepEqual(
+    await grouped.locator('summary span').allTextContents(),
+    await handbook.locator('.catalogue-group > summary strong').allTextContents(),
+  )
+  await grouped.locator('summary').filter({ hasText: 'Eingaben' }).press('Space')
+  await nav.getByRole('link', { name: 'Button', exact: true }).press('Enter')
+  await handbook.locator('[data-page=shadcn-button]').waitFor()
+  await nav.locator('details[open]').getByRole('link', { name: 'PDF vorbereiten' }).waitFor()
+  await nav.getByRole('link', { name: 'Komponenten', exact: true }).click()
+  await nav.getByRole('link', { name: 'Handbuchübersicht' }).click()
+  await handbook.locator('[data-page="shadcn-uebersicht"]').waitFor()
   assert.equal(await page.locator('header select').count(), 0)
   assert.equal(await toolbar.isVisible(), false)
   await more.click()
@@ -65,6 +99,29 @@ try {
   await dialog.getByRole('button', { name: 'Komponenten auf- oder zuklappen' }).click()
   await dialog.getByText('Button', { exact: true }).click()
   await handbook.locator('[data-page="shadcn-button"]').waitFor()
+  const expected = readFileSync(join(generated, 'demos/button-task.jsx'), 'utf8')
+  const example = handbook.getByRole('group', { name: 'Quellcode für PDF vorbereiten' })
+  const toggle = example.getByRole('button', { name: 'Code anzeigen' })
+  await example.scrollIntoViewIfNeeded()
+  await handbook.locator('.sample-frame[data-state=ready]').filter({ hasText: 'PDF vorbereiten' }).waitFor()
+  await toggle.press('Enter')
+  await example.getByRole('region', { name: 'Code für PDF vorbereiten' }).waitFor()
+  await page.context().grantPermissions(['clipboard-read', 'clipboard-write'])
+  await example.getByRole('button', { name: 'Kopieren' }).tap()
+  await example.getByRole('button', { name: 'Kopiert' }).waitFor()
+  assert.equal(await page.evaluate(() => navigator.clipboard.readText()), expected)
+  const [download] = await Promise.all([
+    page.waitForEvent('download'),
+    example.getByRole('button', { name: 'Projekt (ZIP)' }).click(),
+  ])
+  assert.equal(download.suggestedFilename(), 'shadcn-button-task.zip')
+  const files = unzipSync(readFileSync(await download.path()))
+  assert.equal(strFromU8(files['src/Example.jsx']), expected)
+  assert.equal(Object.keys(files).filter((name) => name.endsWith('.ttf')).length, 3)
+  assert(files['src/components/ui/button.tsx'] && files['src/components/ui/spinner.tsx'])
+  assert(!files['src/components/ui/dialog.tsx'])
+  await example.getByRole('button', { name: 'Code ausblenden' }).press('Space')
+  await toggle.waitFor()
   await handbook
     .getByRole('link', { name: /Story öffnen/ })
     .first()
@@ -72,6 +129,10 @@ try {
   await handbook.getByRole('button', { name: 'PDF vorbereiten' }).waitFor()
   await page.waitForURL(/shadcn_komponenten-button--aufgabe/)
   await manager.getByText('Controls', { exact: true }).first().waitFor()
+  await manager.getByText('Code', { exact: true }).first().click()
+  const panel = manager.locator('[role="tabpanel"]:visible pre').first()
+  await panel.waitFor()
+  assert.equal((await panel.textContent()).trim(), expected.trim())
   await manager.getByText('Actions', { exact: true }).first().click()
   await toolbar.waitFor()
   await more.click()
@@ -118,6 +179,7 @@ try {
   await dialog.getByRole('searchbox').waitFor()
   await menu.waitFor({ state: 'hidden' })
   await dialog.getByRole('searchbox').fill('Wie bestätige ich das Löschen?')
+  await dialog.getByText('Weitere Treffer zu einzelnen Begriffen').waitFor()
   await dialog.getByLabel('System filtern').selectOption('shadcn')
   await dialog.getByLabel('Kapitel filtern').selectOption('Komponenten')
   await dialog.getByLabel('Seitentyp filtern').selectOption('component')
@@ -192,7 +254,40 @@ try {
   await dialog.getByRole('searchbox').press('Escape')
   await more.and(focused).waitFor()
   await page.keyboard.press('Control+k')
-  await dialog.getByRole('searchbox').fill('Speichern')
+  const query = dialog.getByRole('searchbox')
+  const filters = dialog.getByRole('button', { name: /^Filter$/ })
+  const systemFilter = dialog.getByLabel('System filtern')
+  assert.equal(await systemFilter.isVisible(), false)
+  await filters.tap()
+  await systemFilter.selectOption('shadcn')
+  await dialog.getByLabel('Seitentyp filtern').selectOption('overview')
+  await query.fill('Seitenanordnungen')
+  await dialog.locator('.hits a').first().filter({ hasText: 'Seitenanordnungen' }).waitFor()
+  assert(await dialog.evaluate((el) => el.scrollWidth <= el.clientWidth + 1))
+  await dialog.getByRole('button', { name: 'Filter löschen' }).tap()
+  assert.equal(await query.inputValue(), 'Seitenanordnungen')
+  assert.equal(await systemFilter.inputValue(), '')
+  await filters.tap()
+  await dialog.getByRole('button', { name: 'Suchbegriff löschen' }).tap()
+  await dialog.locator('input[type=search]:focus').waitFor()
+  await query.fill('Gesamtsumme')
+  const study = dialog.locator('.hits a').first()
+  assert.equal(new URL(await study.getAttribute('href'), url).searchParams.get('section'), 'UX-021')
+  await study.tap()
+  const summary = handbook.locator('#UX-021 > summary:focus')
+  await summary.waitFor()
+  await page.waitForURL(/section=UX-021/)
+  const localQuery = handbook.locator('.catalogue input')
+  await localQuery.fill('Nulltreffer')
+  assert.equal(await summary.isVisible(), false)
+  await page.getByRole('button', { name: 'Suchen' }).tap()
+  await query.fill('Gesamtsumme')
+  await query.press('Enter')
+  await summary.waitFor()
+  assert.equal(await localQuery.inputValue(), '')
+  assert.equal(await handbook.locator('#UX-021 .related-rule a:visible').count(), 3)
+  await page.getByRole('button', { name: 'Suchen' }).tap()
+  await query.fill('Speichern')
   await dialog
     .getByRole('link', { name: /^Button.*shadcn/ })
     .first()
@@ -222,7 +317,9 @@ try {
   await article.getByRole('heading', { name: 'Arve und Storybook betreiben' }).waitFor()
   assert.equal(await page.locator('iframe').count(), 0)
   assert.deepEqual(errors, [])
+  await testComposition(browser, url)
   await testManual(browser, url)
+  await testOverviewAccessibility(browser, url)
   console.log(
     'Kapitel, Schnellzugriff, Story-Link, Add-ons, Composition, Verlauf, Suche, Direktlink, native Ansicht und mobile Navigation und unabhängiges Markdown-Handbuch OK',
   )

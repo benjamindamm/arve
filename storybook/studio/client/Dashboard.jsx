@@ -9,6 +9,8 @@ import {
   MessageCircle,
   Inbox,
   ArrowLeft,
+  ListTree,
+  PanelsTopLeft,
 } from 'lucide-react'
 import { Dialog, Notice, Status, api, date, types } from './shared'
 import { findSections, searchPage, normal } from '../../portal/search'
@@ -226,10 +228,16 @@ export function NewDraft({ sys, system, act, busy, close, error }) {
 }
 export function SystemForm({ act, busy, close, error }) {
   const [name, set] = useState('')
-  const [key, id] = useState('')
+  const [custom, editId] = useState(null)
+  const slug = normal(name)
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-+|-+$/g, '')
+  const generated = (/^[a-z].+/.test(slug) ? slug : 'system-' + slug).slice(0, 48).replace(/-+$/, '')
+  const key = custom ?? generated
   return (
     <Dialog title="Design-System anlegen" close={close}>
       <form
+        className="system-form"
         onSubmit={async (e) => {
           e.preventDefault()
           if (
@@ -244,37 +252,56 @@ export function SystemForm({ act, busy, close, error }) {
       >
         <label>
           Name
-          <input
-            value={name}
-            required
-            autoFocus
-            maxLength={70}
-            onChange={(e) => {
-              set(e.target.value)
-              id(normal(e.target.value).replaceAll(' ', '-'))
-            }}
-          />
+          <input value={name} required autoFocus maxLength={70} onChange={(e) => set(e.target.value)} />
         </label>
-        <label>
-          Kennung
-          <input
-            value={key}
-            required
-            maxLength={48}
-            pattern="[a-z][a-z0-9\-]+"
-            onChange={(e) => id(e.target.value)}
-          />
-        </label>
-        <label>
-          Struktur
-          <select name="profile">
-            <option value="empty">Leere Kapitel</option>
-            <option value="starter">Einstieg mit einer Vorlage je Kapitel</option>
-          </select>
-        </label>
+        {custom === null ? (
+          <div className="system-id">
+            <span>{name.trim() ? 'Kennung · ' + key : 'Die Kennung entsteht aus dem Namen.'}</span>
+            <button type="button" onClick={() => editId(name.trim() ? key : '')}>
+              Ändern
+            </button>
+          </div>
+        ) : (
+          <label>
+            Kennung
+            <input
+              autoFocus
+              value={key}
+              required
+              maxLength={48}
+              pattern="[a-z][a-z0-9\-]+"
+              aria-describedby="key-hint"
+              onChange={(e) => editId(e.target.value)}
+            />
+            <small id="key-hint">
+              Mit einem Kleinbuchstaben beginnen. Danach Kleinbuchstaben, Zahlen oder Bindestriche.
+            </small>
+          </label>
+        )}
+        <fieldset>
+          <legend>Womit möchtest du starten?</legend>
+          <label>
+            <input type="radio" name="profile" value="empty" defaultChecked />
+            <ListTree aria-hidden="true" />
+            <span>
+              Leere Kapitel<small>Ein Systemstart und fünf Kapitel für deine eigenen Inhalte.</small>
+            </span>
+          </label>
+          <label>
+            <input type="radio" name="profile" value="starter" />
+            <PanelsTopLeft aria-hidden="true" />
+            <span>
+              Mit Beispielseiten
+              <small>
+                Zusätzlich drei Einstiege nach Aufgabe, vier Layout-Unterkapitel und fünf Fachseiten zum
+                Anpassen.
+              </small>
+            </span>
+          </label>
+        </fieldset>
         <p>
-          Das neue Handbuch erhält eine eigene Dateiablage. Grundlagen, Layouts, Patterns, Leitfäden und
-          Komponenten sind bereits angelegt.
+          Beide Varianten enthalten die festen Vorlagen für Systemstart, Grundlagen, Layouts, Patterns,
+          Leitfäden und Komponenten.
         </p>
         {error && <Notice bad>{error}</Notice>}
         <footer>

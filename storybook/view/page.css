@@ -1,20 +1,21 @@
 .handbook {
   --background: #fff;
-  --foreground: #191c20;
+  --foreground: #1c2522;
   --panel: #fff;
   --text: #191c20;
-  --border: #d9dfe4;
+  --border: #d8dfdc;
   --line: var(--border);
   --muted: #f5f7f9;
-  --muted-foreground: #535f6c;
+  --muted-foreground: #505d59;
   --destructive: #ab2626;
-  --ring: #086dae;
+  --ring: #137568;
   color: var(--foreground);
   font:
-    16px/1.65 'Nunito Sans',
+    16px/1.65 Inter,
     -apple-system,
     BlinkMacSystemFont,
     'Segoe UI',
+    system-ui,
     sans-serif;
   overflow-wrap: anywhere;
   min-width: 0;
@@ -54,12 +55,12 @@
   max-width: 76ch;
 }
 .handbook :where(a) {
-  color: #086da7;
+  color: #235949;
   text-decoration: underline;
   text-underline-offset: 0.17em;
 }
 .handbook a:hover {
-  color: #084a77;
+  color: #163c31;
 }
 .handbook :where(a, button, summary):focus-visible {
   outline: 2px solid var(--ring);
@@ -73,12 +74,33 @@
 .handbook nav a {
   text-decoration: none;
 }
+.handbook nav a:hover {
+  text-decoration: underline;
+}
+.handbook .handbook-trail {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 12px;
+  margin: -8px 0 4px;
+}
+.handbook-trail a {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 44px;
+  max-width: 100%;
+}
+.handbook-trail a span {
+  color: var(--muted-foreground);
+  font-weight: 400;
+  font-size: 17px;
+}
 .handbook .jumps {
   display: flex;
   flex-wrap: wrap;
-  gap: 0 18px;
+  gap: 0 20px;
   line-height: 1.5;
-  margin-top: 1.25rem;
+  margin: 0;
 }
 .handbook .jumps a {
   padding: 6px 0;
@@ -88,8 +110,9 @@
   text-underline-offset: 3px;
 }
 .handbook .jump-list {
-  border: 0;
-  padding: 0;
+  border-block: 1px solid var(--border);
+  padding: 8px 0;
+  margin-top: 24px;
 }
 .handbook .jump-list summary {
   display: none;
@@ -134,13 +157,19 @@
 }
 .handbook .sample-frame figcaption {
   display: flex;
-  align-items: baseline;
   flex-wrap: wrap;
   justify-content: space-between;
   gap: 4px 1rem;
-  padding: 10px 16px;
+  padding: 4px 16px;
+  min-height: 52px;
+  align-items: center;
   border-bottom: 1px solid var(--border);
   font-size: 14px;
+}
+.handbook .sample-frame figcaption a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
 }
 .handbook .sample-frame iframe {
   border: none;
@@ -154,7 +183,6 @@
 .handbook .sample-frame [role='status'] {
   padding: 16px;
 }
-.handbook .directory,
 .handbook .fo-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(17rem, 100%), 1fr));
@@ -162,28 +190,8 @@
   gap: 14px;
   margin: 1.5em 0 2em;
 }
-.handbook .directory a {
-  border: 1px solid var(--border);
-  border-radius: 8px;
-  color: inherit;
-  padding: 16px;
-  text-decoration: none;
-}
-.handbook .directory a:hover,
-.handbook .fo-card:hover {
+.handbook a.fo-card:hover {
   border-color: var(--muted-foreground);
-}
-.handbook .directory span {
-  display: block;
-  margin-top: 4px;
-  font-size: 14px;
-  color: var(--muted-foreground);
-}
-.handbook .catalogue-miniature {
-  display: block;
-  height: 52px;
-  margin-bottom: 14px;
-  color: #3b4856;
 }
 .handbook .references {
   margin-top: 2.5rem;
@@ -225,13 +233,6 @@
 .handbook .dv-page {
   margin: 1.5em 0;
 }
-.handbook .global-links ul {
-  columns: 16rem;
-}
-.handbook .global-links li {
-  break-inside: avoid;
-  margin-bottom: 0.45em;
-}
 @media (max-width: 600px) {
   .handbook .jump-list {
     border-block: 1px solid var(--border);
@@ -260,6 +261,13 @@
   }
   .handbook .sample-frame figcaption a {
     padding-block: 6px;
+  }
+}
+@media (any-pointer: coarse) {
+  .handbook .jumps a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
   }
 }
 .handbook .arve-picture {

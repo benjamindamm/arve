@@ -15,7 +15,7 @@ path: /systems/shadcn/components/chart-tooltip
 catalogue:
   category: data
   description: Am selben Zeitpunkt mehrere Reihen ablesen, ohne dass der Hinweis die einzige Quelle für die Werte ist.
-  shape: chart
+  shape: point-label
   keywords: Diagramm Statistik Details Tooltip Werthinweis Datenpunkt Berührung Legende
 contract:
   component: chart-tooltip

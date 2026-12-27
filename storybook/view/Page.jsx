@@ -1,40 +1,18 @@
 import { useEffect, useRef } from 'react'
-import Markdown from 'react-markdown'
-import { CatalogueMiniature } from '@arve/docs/component-catalogue-miniature'
+import { ContentSection } from './Section'
+import { Directory, GuideOverview, SystemHome } from './Overviews'
+import { ComponentCatalogue, PatternCatalogue } from './Catalogues'
+import { overviewRole, overviewTemplates, templateId } from '../scripts/overview-templates.mjs'
+import {
+  foundationBindingIssue,
+  foundationCards,
+  isFoundationOverview,
+} from '../scripts/foundation-overview.mjs'
 import { HandbookContext, useHandbook } from './Context'
-import { Link, sectionTarget, StoryLink } from './Links'
-import { Cards, Specimen, TextVisual } from './Specimens'
+import { focusSection, Link, sectionTarget, StoryLink } from './Links'
+import { Cards, Specimen } from './Specimens'
 import './page.css'
-
-function Directory({ parent, cards }) {
-  const { nav, categories } = useHandbook()
-  const children = nav.filter((p) => p.parent === parent.id && !cards.some((c) => c.data.pageSlug === p.id))
-  if (!children.length) return null
-  const catalogue = parent.chapterRole === 'component' && categories.length
-  return (
-    catalogue
-      ? [...categories, ...(children.some((c) => !c.catalogue) ? [{ title: 'Weitere Komponenten' }] : [])]
-      : [{ title: parent.role === 'home' ? 'Alle Kapitel' : 'In diesem Kapitel' }]
-  ).map((group) => {
-    const entries = children.filter((p) => !catalogue || p.catalogue?.category === group.key)
-    if (!entries.length) return null
-    return (
-      <section key={group.title}>
-        <h2>{group.title}</h2>
-        {group.hint && <p>{group.hint}</p>}
-        <div className="directory">
-          {entries.map((p) => (
-            <StoryLink key={p.id} id={p.docsId}>
-              {p.catalogue && <CatalogueMiniature shape={p.catalogue.shape} slug={p.component} />}
-              <strong>{p.title}</strong>
-              <span>{p.catalogue?.description ?? p.summary}</span>
-            </StoryLink>
-          ))}
-        </div>
-      </section>
-    )
-  })
-}
+import './overviews.css'
 
 function Jumps({ page, sections }) {
   const outline = useRef(null)
@@ -97,6 +75,22 @@ function NextSteps({ page }) {
         </li>
       </ul>
     </section>
+  )
+}
+
+function Ancestors({ parent }) {
+  const { pages } = useHandbook()
+  const trail = []
+  for (let page = parent; page; page = pages.get(page.parent)) trail.unshift(page)
+  return (
+    <nav className="handbook-trail" aria-label="Übergeordnete Seite">
+      {trail.map((item, i) => (
+        <StoryLink key={item.id} id={item.docsId}>
+          {i > 0 && <span aria-hidden="true">›</span>}
+          {item.title}
+        </StoryLink>
+      ))}
+    </nav>
   )
 }
 
@@ -186,147 +180,97 @@ function Evidence({ page }) {
   )
 }
 
-function Text({ page, section }) {
-  const { image } = useHandbook()
-  const { name = '', text } = section
-  const detail =
-    name.endsWith('-evidence') || (/^dv-(archetype|conflict|form)-/.test(name) && name !== 'dv-form-choice')
-  const heading = detail && text.match(/^## (.+)\n+/)
-  // The palette component already includes the codes as accessible text.
-  const body = name.startsWith('dv-palette-') ? text.replace(/^Grundpalette: .+$/gm, '') : text
-  const content = (
-    <>
-      <Markdown
-        components={{
-          img: ({ src, alt, title }) => {
-            const item = page.images?.find((i) => i.href === src)
-            return item ? (
-              <img
-                className="arve-picture"
-                src={image ? image(item.path) : './' + item.path}
-                alt={alt ?? ''}
-                title={title}
-              />
-            ) : null
-          },
-          a: ({ href, children }) => (
-            <Link page={page} href={href}>
-              {children}
-            </Link>
-          ),
-        }}
-      >
-        {heading ? body.slice(heading[0].length) : body}
-      </Markdown>
-      <TextVisual name={section.name} />
-    </>
-  )
-  return heading ? (
-    <details>
-      <summary>{heading[1]}</summary>
-      {content}
-    </details>
-  ) : (
-    content
-  )
-}
-
-function Observation({ section: { name, data, anchor } }) {
-  return (
-    <details id={name}>
-      <summary id={anchor}>
-        {name} · {data.title}
-      </summary>
-      <p>{data.summary}</p>
-      <ol>
-        {data.steps.map((s, i) => (
-          <li key={i}>
-            <strong>{s.title}</strong> {s.description} {s.next}
-          </li>
-        ))}
-      </ol>
-      <p>{data.caption.split(' · ')[1]}</p>
-      <small>{data.source}</small>
-    </details>
-  )
-}
-
-function Observations({ items }) {
-  const groups = Object.groupBy(items, (s) => s.data.caption.split(' · ')[0].replace(/^Kategorie: /, ''))
-  return (
-    <section>
-      <h2>Beobachtete Abläufe</h2>
-      <p>
-        Diese Beobachtungen sind Anregungen für wiederkehrende Aufgaben. Die fachliche Freigabe steht aus.
-      </p>
-      {Object.entries(groups).map(([title, entries]) => (
-        <section key={title}>
-          <h3>{title}</h3>
-          {entries.map((s) => (
-            <Observation key={s.name} section={s} />
-          ))}
-        </section>
-      ))}
-    </section>
-  )
-}
-
 export function Handbook({ data, model, ...options }) {
   const pages = new Map(model.nav.map((p) => [p.id, p]))
   return (
     <HandbookContext.Provider value={{ ...model, ...options, pages }}>
-      <Page data={data} />
+      <Page key={data.id} data={data} />
     </HandbookContext.Provider>
   )
 }
+function FoundationOverview({ page, main, cards }) {
+  const intro = main.filter((s) => !s.name || s.name === 'purpose')
+  const body = main.filter((s) => !intro.includes(s))
+  const order = ['scope', 'overview-task', 'overview-example']
+  const section = (s) => <ContentSection key={s.name ?? 'intro'} page={page} section={s} />
+  return (
+    <>
+      {intro.map(section)}
+      <Cards cards={foundationCards(cards)} previews />
+      {order
+        .map((name) => body.find((s) => s.name === name))
+        .filter(Boolean)
+        .map(section)}
+      {body.filter((s) => !order.includes(s.name)).map(section)}
+    </>
+  )
+}
+
 function Page({ data: page }) {
-  const { pages, guidance } = useHandbook()
+  const { pages, nav } = useHandbook()
   const parent = pages.get(page.parent)
+  const entries = nav.filter((p) => p.parent === page.id)
+  const kind = overviewRole(page)
   const cards = page.sections.filter((s) => s.data?.type === 'presentationCard')
   const studies = page.sections.filter((s) => s.data?.type === 'study')
-  const observations = page.sections.filter((s) => /^UX-\d+$/.test(s.name))
+  const observations = page.sections.filter((s) => kind === 'pattern' && s.data?.type === 'workflowStudy')
   const main = page.sections.filter(
     (s) => !cards.includes(s) && !studies.includes(s) && !observations.includes(s),
   )
-  const componentCatalogue = page.chapterRole === 'component'
+  const foundations =
+    isFoundationOverview(page) && (page.presentation == null || !foundationBindingIssue(page))
+  const props = { page, main, cards, entries }
+  function content() {
+    if (foundations) return <FoundationOverview {...props} />
+    if (kind === 'home') return <SystemHome {...props} />
+    if (kind === 'layout' || kind === 'guide') return <GuideOverview {...props} />
+    if (kind === 'component') return <ComponentCatalogue {...props} />
+    if (kind === 'pattern') return <PatternCatalogue {...props} observations={observations} />
+    return (
+      <>
+        {!main.length && cards.length > 0 && <Cards cards={cards} />}
+        {main.map((section, i) => (
+          <ContentSection key={section.name ?? i} page={page} section={section}>
+            {i === 0 && cards.length > 0 && <Cards cards={cards} />}
+          </ContentSection>
+        ))}
+      </>
+    )
+  }
   useEffect(() => {
     document.documentElement.lang = 'de'
     const anchor = sectionTarget(page.docsId)
     if (!anchor) return
     const target = document.getElementById(anchor)
     if (!target) return
-    const details = target.closest('details') ?? target.querySelector(':scope > details')
-    if (details) details.open = true
-    const tick = requestAnimationFrame(() => {
-      target.scrollIntoView()
-      target.focus({ preventScroll: true })
-    })
+    const tick = focusSection(target)
     return () => cancelAnimationFrame(tick)
   }, [page])
   return (
-    <article className="sb-unstyled article handbook" lang="de" data-page={page.id}>
-      {parent && (
-        <nav aria-label="Übergeordnete Seite">
-          <StoryLink id={parent.docsId}>{parent.title}</StoryLink>
-        </nav>
-      )}
+    <article
+      className="sb-unstyled article handbook"
+      lang="de"
+      data-page={page.id}
+      data-overview={kind}
+      data-template={kind && templateId(overviewTemplates[kind])}
+    >
+      {parent && <Ancestors parent={parent} />}
+      {kind === 'home' && <p className="home-eyebrow">Design-System · Handbuch</p>}
       <h1>{page.title}</h1>
-      {page.role !== 'home' && <p className="lead">{page.summary}</p>}
+      {kind !== 'home' &&
+        page.summary &&
+        !main.some((s) => s.name === 'catalog-intro' && s.text?.includes(page.summary)) && (
+          <p className="lead">{page.summary}</p>
+        )}
       {page.component && <Jumps page={page} sections={main} />}
-      {main.map((section, i) => {
-        const { name, anchor, data } = section
-        const content = data ? <Specimen section={section} /> : <Text page={page} section={section} />
-        return (
-          <section key={name ?? i} id={name} data-section={name ?? 'intro'} tabIndex={-1}>
-            {anchor && <span tabIndex={-1} id={anchor} />}
-            {content}
-            {i === 0 && cards.length > 0 && (
-              <Cards cards={cards} previews={page.chapterRole === 'foundation'} />
-            )}
-            {i === 0 && componentCatalogue && <Directory parent={page} cards={cards} />}
-          </section>
-        )
-      })}
+      {content()}
+      {page.role === 'chapter' &&
+        !foundations &&
+        !entries.length &&
+        !cards.length &&
+        !observations.length && (
+          <p className="chapter-empty">Zu diesem Kapitel gibt es noch keine Unterseiten.</p>
+        )}
       {studies.length > 0 && (
         <details>
           <summary>Ausführliche Studien</summary>
@@ -338,21 +282,8 @@ function Page({ data: page }) {
           ))}
         </details>
       )}
-      {observations.length > 0 && <Observations items={observations} />}
-      {!componentCatalogue && <Directory parent={page} cards={cards} />}
-      {page.role === 'home' && guidance?.length > 0 && (
-        <aside className="global-links">
-          <h2>Weitere Leitfäden im Arve-Handbuch</h2>
-          <ul>
-            {guidance.map((g) => (
-              <li key={g.id}>
-                <a href={g.url} target="_blank" rel="noopener noreferrer">
-                  {g.title}
-                </a>
-              </li>
-            ))}
-          </ul>
-        </aside>
+      {kind === 'foundation' && (
+        <Directory entries={entries.filter((p) => !cards.some((c) => c.data.pageSlug === p.id))} />
       )}
       {page.task && <NextSteps page={page} />}
       <Evidence page={page} />

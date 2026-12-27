@@ -4,7 +4,13 @@
 
 ## [Unreleased]
 
+### Hinzugefügt
+- Sechs gemeinsame Vorlagen für Systemstart, Kapitel und Layout-Unterkapitel. Eigene Systeme können mit leeren Kapiteln oder mit Beispielseiten beginnen. Die Quellen enthalten Hinweise für Redaktion und Agenten.
+- Die shadcn-Referenz zeigt 69 Komponentenvorschauen, vier Layoutskizzen und 28 durchsuchbare Abläufe. Bei den interaktiven Beispielen lassen sich JSX und passende Projektdateien kopieren oder herunterladen.
+
 ### Geändert
+- Portal und Handbücher führen von einer Aufgabe zum passenden Abschnitt. Die Suche unterstützt Filter auf kleinen Bildschirmen. Die Kataloge behalten auf dem Rückweg die Auswahl und den Fokus.
+- Der Schnellzugriff gruppiert Komponenten nach Aufgabe. Storybook Composition trennt die Auswahl und Story-Argumente gleichnamiger Einträge aus mehreren Bibliotheken.
 - GitHub Pages öffnet das Arve-Portal mit Abschnittssuche, Storybook Composition und interaktiven Beispielen. Bestehende shadcn-Links, Downloads und statische MCP-Daten bleiben erreichbar. Die Redaktion läuft separat in Arve Studio.
 - Die README zeigt Portal, Suche und den visuellen Vergleich in Studio.
 

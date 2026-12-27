@@ -1,6 +1,8 @@
 import { stringify } from 'yaml'
 import { isDeepStrictEqual } from 'node:util'
 import { parseHandbook, chapterRoles } from '../../scripts/content.mjs'
+import { overviewRole, overviewSourceIssue, overviewTemplates } from '../../scripts/overview-templates.mjs'
+import { chapterBody, layoutSections, navigationSource, starterHome, starterQuestions } from './starter.mjs'
 import { bindStory, navigation, exampleKey, contractKey, templates } from '../../scripts/view-model.mjs'
 import { validateSize, check, digest, hash, revision, safeKey, StudioError } from './files.mjs'
 import { resolvePageAuthoringSkill } from '../../../src/docs/authoring-skill-binding.ts'
@@ -11,11 +13,12 @@ export function scaffold(id, title, profile = 'empty') {
   safeKey(id)
   check(/^[a-z][a-z0-9-]{1,48}$/.test(id), 'Systemkennung muss mit einem Buchstaben beginnen.')
   check(['empty', 'starter'].includes(profile), 'Unbekanntes Profil.')
-  const files = new Map([['navigation.yaml', Buffer.from('version: 1\ncategories: []\naliases: {}\n')]])
+  const files = new Map([['navigation.yaml', Buffer.from(navigationSource)]])
   function page(file, metadata, body) {
     const binding = resolvePageAuthoringSkill({ ...metadata, pageType: metadata.type }, [])
     const head = {
       ...metadata,
+      presentation: overviewTemplates[overviewRole(metadata)],
       authoringSkillMode: 'inherit',
       skill: binding.skill,
       skillSource: binding.source,
@@ -25,7 +28,7 @@ export function scaffold(id, title, profile = 'empty') {
   page(
     'index.md',
     { id: id + '-home', title, type: 'overview', role: 'home', order: 0, path: '/systems/' + id },
-    'Wähle ein Kapitel.',
+    profile === 'starter' ? starterHome : 'Wähle ein Kapitel.',
   )
   chapterRoles.forEach((role, i) => {
     const key = id + '-' + role
@@ -38,17 +41,38 @@ export function scaffold(id, title, profile = 'empty') {
         role: 'chapter',
         parent: id + '-home',
         chapterRole: role,
+        ...(role === 'foundation' ? { summary: 'Acht Themen für die Gestaltung einer Oberfläche.' } : {}),
         order: (i + 1) * 10,
         path: '/systems/' + id + '/' + role,
       },
-      'Für dieses Kapitel liegen noch keine Beiträge vor.',
+      chapterBody(role, profile),
     )
     if (profile === 'starter') {
+      if (role === 'layout') {
+        layoutSections.forEach(([slug, label, question, body], index) => {
+          page(
+            role + '/' + slug + '/index.md',
+            {
+              id: key + '-' + slug,
+              title: label,
+              summary: question,
+              type: 'layout',
+              role: 'subchapter',
+              chapterRole: role,
+              parent: key,
+              order: (index + 2) * 10,
+              path: '/systems/' + id + '/' + role + '/' + slug,
+            },
+            body,
+          )
+        })
+      }
       page(
         role + '/start.md',
         {
           id: key + '-start',
           title: 'Erste Schritte',
+          summary: 'Beispiel für einen Hilfebereich mit aufklappbaren Antworten.',
           type: role,
           role: 'page',
           parent: key,
@@ -56,16 +80,19 @@ export function scaffold(id, title, profile = 'empty') {
           ...(role === 'component' ? { component: 'start' } : {}),
           path: '/systems/' + id + '/' + role + '/start',
         },
-        '<!-- section: notes -->\n\n## Offene Fragen\n\nWelche Aufgabe unterstützt diese Seite?',
+        '<!-- section: notes -->\n\n## Offene Fragen\n\nWelche Aufgabe unterstützt diese Seite? ' +
+          starterQuestions[role],
       )
     }
   })
   return files
 }
 
-function bind(page, library) {
+function bind(page, library, byId) {
   const issues = []
-  if (page.presentation && !templates.includes(page.presentation.key + '@' + page.presentation.version))
+  const issue = overviewSourceIssue(page, byId)
+  if (issue) issues.push(page.file + ' · ' + issue)
+  else if (page.presentation && !templates.includes(page.presentation.key + '@' + page.presentation.version))
     issues.push('Die gewählte Darstellung fehlt.')
   if (page.editorial && !['checked', 'draft', 'review', 'clarify'].includes(page.editorial.status))
     issues.push('Unbekannter Redaktionsstatus.')
@@ -114,17 +141,19 @@ export function createBook(files, system) {
     issues = new Map()
   const renderVersion = system.renderer ?? '1'
   for (const p of handbook.pages) {
-    const missing = bind(p, system.library)
+    const missing = bind(p, system.library, byId)
     if (missing.length) issues.set(p.id, missing)
     const { editorial, ...rendered } = p
     const dependencies = new Set(
       [
-        p.parent,
+        ...(p.searchMetadata?.patterns?.flatMap((s) => s.relations?.map((link) => link.target) ?? []) ?? []),
         p.task?.page,
         ...Object.values(p.links).map((l) => l.page),
         ...p.sections.map((s) => s.data?.pageSlug),
       ].filter(Boolean),
     )
+    // All titles and destinations in the breadcrumb are visible in the review.
+    for (let parent = p.parent; parent; parent = byId.get(parent).parent) dependencies.add(parent)
     const related = model.nav.filter((item) => dependencies.has(item.id) || item.parent === p.id)
     const examples =
       p.contract ||
@@ -165,13 +194,13 @@ export function pageProof(book, page, previous) {
 export function validApproval(record, system, page, fingerprint, key) {
   return Boolean(
     record &&
-    record.role === 'publisher' &&
-    record.user &&
-    record.id === key &&
-    record.project === system.project &&
-    record.system === system.id &&
-    record.page === page &&
-    record.fingerprint === fingerprint,
+      record.role === 'publisher' &&
+      record.user &&
+      record.id === key &&
+      record.project === system.project &&
+      record.system === system.id &&
+      record.page === page &&
+      record.fingerprint === fingerprint,
   )
 }
 export function stateOf(book, page, system, proofs) {

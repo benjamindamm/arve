@@ -1,6 +1,6 @@
 import * as U from '../.bound'
 import { useState, useEffect, useRef } from 'react'
-import { B, Feedback } from './common'
+import { B, Feedback, useMediaQuery } from './common'
 
 function Talk({ group = false }) {
   const [said, like] = useState(false)
@@ -164,6 +164,7 @@ const lines = [
   'Bitte prüfe den Anhang.',
 ]
 function Conversation() {
+  const reduced = useMediaQuery('(prefers-reduced-motion: reduce)')
   const view = useRef(null),
     last = useRef(null)
   const [count, set] = useState(0)
@@ -209,7 +210,7 @@ function Conversation() {
           </U.MessageScrollerViewport>
           <U.MessageScrollerButton
             onClick={() => last.current?.focus({ preventScroll: true })}
-            behavior={matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth'}
+            behavior={reduced ? 'instant' : 'smooth'}
             aria-label="Zum Ende"
           />
         </U.MessageScroller>
@@ -222,6 +223,7 @@ function Conversation() {
 }
 
 function Latest() {
+  const reduced = useMediaQuery('(prefers-reduced-motion: reduce)')
   const items = useRef([])
   function go(i) {
     const el = items.current[i]
@@ -272,7 +274,7 @@ function Latest() {
           </U.MessageScrollerViewport>
           <U.MessageScrollerButton
             onClick={() => items.current.at(-1)?.focus({ preventScroll: true })}
-            behavior={matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth'}
+            behavior={reduced ? 'instant' : 'smooth'}
             aria-label="Zum Ende"
           />
         </U.MessageScroller>

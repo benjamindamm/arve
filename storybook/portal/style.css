@@ -84,6 +84,7 @@ header {
   width: 14px;
 }
 .search {
+  display: inline-flex;
   margin-left: auto;
   min-height: 44px;
   color: var(--muted);
@@ -112,7 +113,7 @@ aside {
   flex: none;
   background: white;
   overflow: auto;
-  padding: 42px 22px 20px 28px;
+  padding: 36px 20px 20px 24px;
   scrollbar-width: thin;
 }
 .menu-label {
@@ -125,6 +126,7 @@ aside {
 }
 nav {
   color: #43504d;
+  overflow-wrap: anywhere;
 }
 ul {
   padding: 0;
@@ -185,17 +187,22 @@ dialog {
   padding: 0;
   color: inherit;
   max-width: 95vw;
-  width: 610px;
+  width: 660px;
   border-radius: 16px;
   box-shadow: 0 22px 80px #082e2c36;
   margin: 10dvh auto auto;
+}
+dialog[open] {
+  display: flex;
+  flex-direction: column;
+  max-height: 84dvh;
 }
 dialog::backdrop {
   background: #12292745;
   backdrop-filter: blur(3px);
 }
 .field {
-  padding: 12px 16px;
+  padding: 8px 10px 8px 20px;
   border-bottom: 1px solid var(--line);
 }
 .field input {
@@ -207,6 +214,21 @@ dialog::backdrop {
 .field input:focus-visible {
   outline: none;
 }
+.field:focus-within {
+  border-color: #699683;
+}
+.field button {
+  justify-content: center;
+  min-width: 44px;
+  min-height: 44px;
+}
+.clear-query {
+  color: var(--muted);
+  margin-right: -8px;
+}
+.close-finder {
+  color: var(--accent);
+}
 dialog [role='status'],
 small {
   display: block;
@@ -214,17 +236,60 @@ small {
   font-size: 12px;
   font-weight: 400;
 }
-dialog [role='status'] {
-  padding: 14px 20px 4px;
+.finder-meta {
+  padding-inline: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 44px;
+  gap: 8px;
+  overflow-wrap: anywhere;
+}
+.finder-meta button {
+  flex: none;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--accent);
+  min-height: 44px;
+  margin-right: -10px;
 }
 .hits {
   max-height: 56dvh;
   overflow: auto;
   padding: 8px;
+  overscroll-behavior: contain;
+  overflow-wrap: anywhere;
+  scrollbar-width: thin;
 }
 .hits a {
   gap: 14px;
   padding: 10px 12px;
+}
+.hits [data-cursor] a {
+  align-items: flex-start;
+  font-size: 15px;
+  font-weight: 600;
+}
+.hits [data-cursor] a > svg {
+  margin-top: 3px;
+  color: var(--accent);
+}
+.hits small {
+  margin-top: 3px;
+  font-size: 13px;
+}
+.hits [data-cursor] + [data-cursor] {
+  margin-top: 3px;
+}
+.hits .related-heading {
+  margin: 12px 10px 0;
+  padding: 14px 0 6px;
+  border-top: 1px solid var(--line);
+  font-size: 13px;
+  font-weight: 600;
+}
+.hits a:focus-visible {
+  outline-offset: -2px;
 }
 .hits span {
   flex: 1;
@@ -258,7 +323,14 @@ p {
     gap: 8px;
     padding-inline: clamp(10px, 3vw, 20px);
   }
-  .search span,
+  .search span {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    clip-path: inset(50%);
+    overflow: hidden;
+    white-space: nowrap;
+  }
   .search kbd {
     display: none;
   }
@@ -287,6 +359,7 @@ h2 {
   font-weight: 550;
 }
 .chapters {
+  min-height: 44px;
   width: 100%;
   border: 1px solid var(--line);
   justify-content: space-between;
@@ -297,11 +370,13 @@ h2 {
 }
 aside nav {
   overflow: auto;
-  max-height: calc(100dvh - 236px);
+  max-height: calc(100dvh - 228px);
   scrollbar-width: thin;
+  overscroll-behavior: contain;
 }
 aside nav a {
-  margin-bottom: 4px;
+  min-height: 44px;
+  margin-bottom: 2px;
 }
 .back {
   transform: rotate(180deg);
@@ -310,9 +385,63 @@ aside nav a:has(.back) {
   font-weight: 550;
   margin-bottom: 10px;
 }
-aside nav a:has(svg:not(.back)) {
+aside nav a:has(.chapter-icon) {
+  min-height: 46px;
+  gap: 12px;
+  color: #223d33;
+  font-weight: 550;
+}
+aside nav a .chapter-icon {
+  width: 18px;
+  height: 18px;
+  color: var(--accent);
+}
+aside nav a:has(.lucide-bookmark) {
   margin-left: 14px;
   font-size: 13px;
+}
+.quick-group {
+  border-top: 1px solid var(--line);
+}
+.quick-group summary {
+  cursor: pointer;
+  list-style: none;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 50px;
+  padding: 9px 4px 9px 10px;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--accent);
+}
+.quick-group summary::-webkit-details-marker {
+  display: none;
+}
+.quick-group summary:hover {
+  background: var(--wash);
+}
+.quick-group small {
+  margin-left: auto;
+  font-variant-numeric: tabular-nums;
+}
+.quick-group[open] summary svg {
+  transform: rotate(90deg);
+}
+.quick-group[open] {
+  padding-bottom: 12px;
+}
+.quick-group a {
+  padding-left: 20px;
+}
+@media (max-width: 800px), (any-pointer: coarse) {
+  .hits nav .row button,
+  .hits nav a {
+    min-height: 44px;
+  }
+  .hits nav .row button {
+    min-width: 44px;
+  }
 }
 .summary {
   margin-top: 4px;
@@ -469,6 +598,21 @@ aside nav a:has(svg:not(.back)) {
   gap: 8px;
   padding: 14px 18px 0;
 }
+.filter-tools {
+  order: 0;
+  display: flex;
+  gap: 8px;
+  padding-inline: 16px;
+  font-size: 13px;
+  color: var(--accent);
+}
+.filter-tools button {
+  min-height: 44px;
+  font-weight: 600;
+}
+.filters-toggle {
+  display: none;
+}
 .search-filters select {
   min-width: 0;
   flex: 1;
@@ -479,6 +623,8 @@ aside nav a:has(svg:not(.back)) {
   font-size: 13px;
   padding: 8px;
   cursor: pointer;
+  min-height: 44px;
+  color: var(--accent);
 }
 .hits span.dot {
   flex: none;
@@ -509,11 +655,57 @@ aside nav a:has(svg:not(.back)) {
   }
 }
 @media (max-width: 560px) {
-  .search-filters {
-    padding: 8px 8px 0;
+  dialog {
+    width: calc(100% - 20px);
+    margin-top: max(10px, env(safe-area-inset-top));
+    border-radius: 12px;
+  }
+  dialog[open] {
+    max-height: calc(100dvh - 36px);
+  }
+  .field {
     gap: 4px;
+    padding: 6px 6px 6px 14px;
+  }
+  .field input {
+    width: 0;
+  }
+  .filter-tools {
+    justify-content: space-between;
+    padding: 4px 8px 0;
+  }
+  .filters-toggle {
+    display: flex;
+  }
+  .search-filters[data-expanded='false'] {
+    display: none;
+  }
+  .search-filters {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    padding: 4px 16px 8px;
+    gap: 6px;
+    max-height: 30dvh;
+    overflow: auto;
+    flex-shrink: 0;
   }
   .search-filters select {
-    padding-inline: 4px;
+    width: 100%;
+    padding-inline: 10px;
+    font-size: 16px;
+  }
+  .finder-meta {
+    padding-inline: 18px;
+    min-height: 24px;
+  }
+  .finder-meta:has(button) {
+    min-height: 44px;
+  }
+  .hits {
+    max-height: none;
+  }
+  .hits [data-cursor] a {
+    gap: 10px;
+    padding: 12px 10px;
   }
 }

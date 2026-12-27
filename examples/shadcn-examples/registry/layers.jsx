@@ -67,14 +67,66 @@ import { useToastManager } from '../.bound/ui/toast'
 import { useState, useEffect } from 'react'
 import { Save } from 'lucide-react'
 import { B, Check, Feedback } from './ui'
+function RenameProjectPopover() {
+  const [title, setTitle] = useState('Wochenbericht')
+  const [draft, setDraft] = useState(title)
+  const [open, setOpen] = useState(false)
+  const valid = draft.trim().length > 0
+
+  function save(event) {
+    event.preventDefault()
+    if (!valid) return
+    setTitle(draft.trim())
+    setOpen(false)
+  }
+
+  return (
+    <div className="between">
+      <div>
+        <small>Projektübersicht</small>
+        <h2>{title}</h2>
+      </div>
+      <Popover
+        open={open}
+        onOpenChange={(next) => {
+          if (next) setDraft(title)
+          setOpen(next)
+        }}
+      >
+        <PopoverTrigger render={<Button variant="outline" />}>Projektname ändern</PopoverTrigger>
+        <PopoverContent>
+          <PopoverHeader>
+            <PopoverTitle>Projektname</PopoverTitle>
+          </PopoverHeader>
+          <form className="stack" onSubmit={save}>
+            <Label htmlFor="project">Name</Label>
+            <Input
+              id="project"
+              value={draft}
+              aria-invalid={!valid}
+              onChange={(event) => setDraft(event.target.value)}
+            />
+            {!valid && <FieldError>Gib einen Projektnamen ein.</FieldError>}
+            <div className="line justify-end">
+              <Button variant="outline" type="button" onClick={() => setOpen(false)}>
+                Schliessen
+              </Button>
+              <Button type="submit" disabled={!valid}>
+                Speichern
+              </Button>
+            </div>
+          </form>
+        </PopoverContent>
+      </Popover>
+    </div>
+  )
+}
+
 function Modal({ name }) {
   const alert = name === 'alert-dialog',
     drawer = name === 'drawer',
-    sheet = name === 'sheet',
-    pop = name === 'popover'
-  const [title, rename] = useState(
-      alert ? 'Sommerfest' : pop ? 'Wochenbericht' : sheet ? 'Gartenplanung' : 'Sommerausstellung',
-    ),
+    sheet = name === 'sheet'
+  const [title, rename] = useState(alert ? 'Sommerfest' : sheet ? 'Gartenplanung' : 'Sommerausstellung'),
     [draft, edit] = useState(title),
     [open, set] = useState(false),
     [filter, apply] = useState(null),
@@ -111,7 +163,7 @@ function Modal({ name }) {
         </Check>
       ) : (
         <>
-          <Label htmlFor="project">{pop ? 'Name' : 'Projektname'}</Label>
+          <Label htmlFor="project">Projektname</Label>
           <Input
             id="project"
             value={draft}
@@ -123,7 +175,7 @@ function Modal({ name }) {
       )}
       <div className="line justify-end">
         <B type="button" onClick={() => set(false)}>
-          {drawer || pop ? 'Schliessen' : 'Abbrechen'}
+          {drawer ? 'Schliessen' : 'Abbrechen'}
         </B>
         <Button type="submit" disabled={!draft.trim()}>
           {drawer ? (checked ? 12 : 28) + ' Aufträge anzeigen' : sheet ? 'Änderungen speichern' : 'Speichern'}
@@ -172,16 +224,6 @@ function Modal({ name }) {
             <div className="p-4">{form}</div>
           </DrawerContent>
         </Drawer>
-      ) : pop ? (
-        <Popover {...props}>
-          <PopoverTrigger render={<B />}>Projektname ändern</PopoverTrigger>
-          <PopoverContent>
-            <PopoverHeader>
-              <PopoverTitle>Projektname</PopoverTitle>
-            </PopoverHeader>
-            {form}
-          </PopoverContent>
-        </Popover>
       ) : sheet ? (
         <Sheet {...props}>
           <SheetTrigger render={<B />}>Projekt bearbeiten</SheetTrigger>
@@ -428,7 +470,7 @@ export const layers = {
   dialog: Modal,
   'alert-dialog': Modal,
   drawer: Modal,
-  popover: Modal,
+  popover: RenameProjectPopover,
   sheet: Modal,
   'hover-card': Hint,
   tooltip: Hint,

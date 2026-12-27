@@ -8,15 +8,14 @@ const sites = [
   ['kosten', 'Kostenbericht', 'CHF 8 200', Receipt],
 ]
 function useDestination() {
-  const index = () =>
-    Math.max(
-      0,
-      sites.findIndex(([id]) => location.hash === '#' + id),
-    )
-  const [current, choose] = useState(index)
+  const [current, choose] = useState(0)
   const title = useRef(null)
   useEffect(() => {
-    const onChange = () => choose(index())
+    const onChange = () => {
+      const index = sites.findIndex(([id]) => location.hash === '#' + id)
+      choose(Math.max(0, index))
+    }
+    onChange()
     window.addEventListener('hashchange', onChange)
     return () => window.removeEventListener('hashchange', onChange)
   }, [])

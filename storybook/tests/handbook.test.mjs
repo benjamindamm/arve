@@ -4,7 +4,8 @@ import { appendFileSync, mkdtempSync, readFileSync, rmSync } from 'node:fs'
 import { spawnSync } from 'node:child_process'
 import { join } from 'node:path'
 import { tmpdir } from 'node:os'
-import { parsePage, readHandbook } from '../scripts/content.mjs'
+import { frontmatter, parse, parsePage, readHandbook } from '../scripts/content.mjs'
+import { homeSlots } from '../scripts/overview-templates.mjs'
 import { convert } from '../scripts/convert.mjs'
 import { json, repo, root, system } from '../scripts/paths.mjs'
 import { references } from '../host/references.mjs'
@@ -73,6 +74,28 @@ test('public inventory, paths, chapter structure, metadata, skills and block cov
       assert.equal(p.sections.filter((s) => s.name === 'usage').length, 1)
       assert(original.report.find((x) => x.id === p.id).excluded.includes('usage'), p.id)
     }
+  }
+})
+
+test('migration retains all overview bindings and the slots of the former system home', () => {
+  const overviews = pages.filter((p) => p.role !== 'page')
+  assert.equal(overviews.length, 10)
+  for (const page of overviews) {
+    const source = original.outputs.get(page.file)
+    const head = parse(frontmatter.exec(source)[1])
+    assert.ok(head.presentation, page.file)
+    assert.deepEqual(head.presentation, page.presentation, page.file)
+    if (page.role !== 'home') continue
+    assert.deepEqual(
+      [...source.matchAll(/<!-- text: (home-[\w-]+) -->/g)].map((m) => m[1]),
+      homeSlots,
+    )
+    assert.match(source, /### Gestaltungsgrundlagen/)
+    assert.match(source, /### Qualität und Zusammenarbeit/)
+    assert.deepEqual(
+      page.sections.map((s) => s.name).filter((n) => n?.startsWith('home-')),
+      homeSlots,
+    )
   }
 })
 

@@ -1,7 +1,7 @@
 import { Fragment, useCallback, useEffect, useRef, useState } from 'react'
 import * as U from '../.bound'
 import { Pin, ChevronRight, ChevronLeft } from 'lucide-react'
-import { B, Feedback } from './common'
+import { B, Feedback, useMediaQuery } from './common'
 import { Workspace, Side } from './workspace'
 
 function Path({ short = false }) {
@@ -12,10 +12,10 @@ function Path({ short = false }) {
     'Bauprojekte',
     'Schulhaus Nord und Erweiterung der Sporthalle',
   ]
-  const here = () => (/^#ebene-[0-4]$/.test(location.hash) ? Number(location.hash.slice(-1)) : 4)
-  const [page, go] = useState(here)
+  const [page, go] = useState(4)
   useEffect(() => {
-    const sync = () => go(here())
+    const sync = () => go(/^#ebene-[0-4]$/.test(location.hash) ? Number(location.hash.slice(-1)) : 4)
+    sync()
     window.addEventListener('hashchange', sync)
     return () => window.removeEventListener('hashchange', sync)
   }, [])
@@ -104,7 +104,7 @@ function Reports({ start = 0 }) {
     api.on('select', changed)
     return () => api.off('select', changed)
   }, [api])
-  const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches
+  const reduced = useMediaQuery('(prefers-reduced-motion: reduce)')
   return (
     <U.Carousel
       ref={root}
@@ -195,9 +195,13 @@ function Palette({ dialog = false }) {
   }, [])
   // cmdk scrolls the first match into view on mount. In a late-loading frame
   // this also scrolls the handbook, even when the reader is in another section.
-  const [ready, reveal] = useState(dialog || window.parent === window)
+  const [ready, reveal] = useState(dialog)
   useEffect(() => {
     if (ready) return
+    if (window.parent === window) {
+      reveal(true)
+      return
+    }
     // The next task also runs in offscreen frames, where paint can be suspended.
     const timer = window.setTimeout(() => reveal(true), 0)
     return () => window.clearTimeout(timer)
@@ -354,13 +358,7 @@ function Pages({ start = 3, many = false }) {
   const h = useRef(null)
   const last = Math.ceil(count / 2),
     first = page * 2 - 1
-  const [small, compact] = useState(matchMedia('(max-width:370px)').matches)
-  useEffect(() => {
-    const media = matchMedia('(max-width:370px)')
-    const change = () => compact(media.matches)
-    media.addEventListener('change', change)
-    return () => media.removeEventListener('change', change)
-  }, [])
+  const small = useMediaQuery('(max-width: 370px)')
   const nums = Array.from(new Set(many && small ? [1, page, last] : [1, page - 1, page, page + 1, last]))
     .filter((n) => n > 0 && n <= last)
     .sort((a, b) => a - b)

@@ -15,7 +15,7 @@ path: /systems/shadcn/components/kbd
 catalogue:
   category: write
   description: Eine Tastenkombination oder Tastenfolge zeigen, die für die aktuelle Aufgabe funktioniert.
-  shape: button
+  shape: keys
   keywords: Tastatur Shortcut Tastenkürzel Taste Kürzel Tastenkombination Folge
 contract:
   component: kbd

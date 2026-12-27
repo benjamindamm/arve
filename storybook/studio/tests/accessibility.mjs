@@ -95,6 +95,13 @@ try {
   await click('Alle Entwürfe')
   await page.locator('.dashboard').waitFor()
   await inspect(page, 'Entwürfe mobil')
+  await click('Weitere Optionen')
+  await page.getByRole('menuitem', { name: 'Design-Systeme' }).click()
+  await click('System anlegen')
+  await page.getByRole('dialog', { name: 'Design-System anlegen' }).waitFor()
+  await page.getByLabel('Name', { exact: true }).fill('Fjord')
+  await page.getByRole('radio', { name: /Mit Beispielseiten/ }).check()
+  await inspect(page, 'System anlegen mobil')
   console.log(JSON.stringify({ checked, problems }, null, 2))
   assert.equal(problems.length, 0)
 } finally {

@@ -4,9 +4,13 @@ import { stringify } from 'yaml'
 import { pageStructures, universalSection } from '../../src/docs/page-structure.ts'
 import { resolvePageAuthoringSkill } from '../../src/docs/authoring-skill-binding.ts'
 import { json, repo } from './paths.mjs'
+import { overviewRole, overviewTemplates } from './overview-templates.mjs'
 
 const legacy = json(repo + '/src/docs/layout-legacy.json')
 const globals = json(repo + '/src/docs/global-guidance.json')
+// One-time import of the reference. New libraries choose their drawing in
+// catalogue.shape and do not need this conversion table.
+const drawings = json(repo + '/storybook/systems/shadcn/migration-shapes.json')
 const slug = (p) => p.slug.replace(/^shadcn-/, '')
 export const yaml = (value) => stringify(value, { lineWidth: 110, aliasDuplicateObjects: false })
 // A public page can still carry private fields in the CMS and nested arrays.
@@ -176,11 +180,17 @@ function specimen(block) {
 }
 
 function home(template, pages, links) {
-  const sections = [template.intro, '## ' + template.startTitle]
-  for (const key of ['page', 'flow', 'components', 'example', 'foundations', 'collaboration']) {
+  // The former home renderer supplied the two group names. Preserve the slots
+  // explicitly so translating or editing a heading never changes its layout.
+  const fallback = { foundations: 'Gestaltungsgrundlagen', collaboration: 'Qualität und Zusammenarbeit' }
+  const sections = [template.intro, '<!-- text: home-tasks -->', '## ' + template.startTitle]
+  for (const key of ['page', 'flow', 'components', 'foundations', 'collaboration', 'example']) {
     const task = template[key]
-    if (key === 'foundations') sections.push('## ' + template.referenceTitle)
-    if (task.title) sections.push('### ' + task.title)
+    if (key === 'foundations')
+      sections.push('<!-- text: home-references -->', '## ' + template.referenceTitle)
+    sections.push('<!-- text: home-' + key + ' -->')
+    const title = task.title || fallback[key]
+    if (title) sections.push('### ' + title)
     if (task.description) sections.push(task.description)
     sections.push(
       [task.primary, task.secondary]
@@ -188,9 +198,9 @@ function home(template, pages, links) {
         .map((id) => {
           const target = pages.find((p) => p.slug === id)
           assert(target, 'Fehlendes Ziel ' + id)
-          return '[' + target.title + '](' + links(target.path) + ')'
+          return '- [' + target.title + '](' + links(target.path) + ')'
         })
-        .join(' · '),
+        .join('\n'),
     )
   }
   return sections
@@ -222,8 +232,11 @@ function document(page, pages, aliases, implementations) {
     path: page.path,
   }
   if (page.presentation?.key) metadata.presentation = pick(page.presentation, ['key', 'version'])
-  if (page.catalogue?.category)
+  else if (overviewRole(metadata)) metadata.presentation = overviewTemplates[overviewRole(metadata)]
+  if (page.catalogue?.category) {
     metadata.catalogue = pick(page.catalogue, ['category', 'description', 'shape', 'keywords'])
+    if (Object.hasOwn(drawings, page.component)) metadata.catalogue.shape = drawings[page.component]
+  }
   if (page.contract?.revision) metadata.contract = pick(page.contract, ['component', 'revision', 'library'])
   if (page.externalLinks?.length)
     metadata.sources = page.externalLinks.map((l) => pick(l, ['label', 'url', 'type']))

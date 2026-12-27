@@ -38,7 +38,7 @@ import data from './${page.id}.json'
 
 ${binding}
 
-<Page data={data} />`,
+<Page data={data}${page.component && stories ? ' stories={Stories}' : ''} />`,
     )
   }
 }

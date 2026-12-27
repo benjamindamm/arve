@@ -87,6 +87,16 @@ function Workflows() {
   )
 }
 
+export function SearchButton({ onClick }) {
+  return (
+    <button className="search" onClick={onClick} aria-haspopup="dialog" aria-keyshortcuts="Control+k Meta+k">
+      <Search />
+      <span>Suchen</span>
+      <kbd>{navigator.platform.includes('Mac') ? '⌘' : 'Ctrl'} K</kbd>
+    </button>
+  )
+}
+
 function HomeHeader({ finding, onSearch }) {
   return (
     <>
@@ -96,6 +106,7 @@ function HomeHeader({ finding, onSearch }) {
       <header>
         <div className="shell">
           <Brand />
+          <SearchButton onClick={onSearch} />
           <HeaderMenu dialog={finding}>
             <Menu.Item onClick={onSearch}>
               <Search />
@@ -142,7 +153,8 @@ function HomeHeader({ finding, onSearch }) {
   )
 }
 
-export function Home({ systems, unavailable, loading, pathUrl, finding, onSearch }) {
+export function Home({ systems, notices, loading, pathUrl, finding, onSearch }) {
+  const direct = !loading && systems.length === 1 && !notices.length ? systems[0] : null
   useEffect(() => {
     const url = new URL(location.href)
     if (url.searchParams.has('redaktion')) {
@@ -160,22 +172,23 @@ export function Home({ systems, unavailable, loading, pathUrl, finding, onSearch
         <section className="platform-hero" aria-labelledby="arve-title">
           <div className="shell platform-intro">
             <div className="platform-intro-copy">
-              <p className="platform-eyebrow">Das Gerüst für mehrere Design-Systeme</p>
+              <p className="platform-eyebrow">Design-Systeme mit Storybook</p>
               <h1 id="arve-title">UX für Teams und Agenten</h1>
               <p className="platform-lead">
-                {brand.name} verbindet Design-Richtlinien und definierte Bedienregeln zu einer
-                Wissensdatenbank für UI, UX und Technik.
+                In {brand.name} findet ihr die passende Komponente, könnt sie direkt ausprobieren und seht,
+                welche Regeln in eurem Projekt gelten.
               </p>
               <p className="platform-scope">
-                Mit {brand.name} verwaltet ihr mehrere Design-Systeme parallel. Jedes hat ein eigenes Handbuch
-                mit eigenen Inhalten und Regeln.
+                Jedes Design-System hat sein eigenes Handbuch. Wie ihr es aufbaut und Änderungen in Studio
+                prüft, zeigt das <a href="?path=/handbuch">{brand.guide}</a>.
               </p>
               <div className="platform-actions">
-                <a className="platform-primary-link" href="#workflows">
-                  Arbeitswege entdecken <span aria-hidden="true">↓</span>
+                <a className="platform-primary-link" href={direct ? pathUrl(direct.items[0]) : '#systeme'}>
+                  {direct ? direct.title + ' öffnen' : 'Design-Systeme öffnen'}{' '}
+                  <span aria-hidden="true">{direct ? '→' : '↓'}</span>
                 </a>
-                <a className="platform-text-link" href="#systeme">
-                  Design-Systeme öffnen <span aria-hidden="true">↗</span>
+                <a className="platform-text-link" href="#workflows">
+                  Arbeitswege entdecken <span aria-hidden="true">↓</span>
                 </a>
                 {__STUDIO__ && (
                   <a className="platform-text-link" referrerPolicy="no-referrer" href={__STUDIO__}>
@@ -189,7 +202,7 @@ export function Home({ systems, unavailable, loading, pathUrl, finding, onSearch
               <div className="platform-map-sources">
                 <div>
                   <strong>Designwissen</strong>
-                  <span>Guidelines & Patterns</span>
+                  <span>Regeln und Beispiele</span>
                 </div>
                 <span className="platform-map-plus" aria-hidden="true">
                   +
@@ -333,15 +346,26 @@ export function Home({ systems, unavailable, loading, pathUrl, finding, onSearch
                 {systems.map(({ ref, title, items }) => (
                   <li key={ref}>
                     <a href={pathUrl(items[0])}>
-                      <strong>{title}</strong>
-                      <span aria-hidden="true">↗</span>
+                      <span>
+                        <strong>{title}</strong>
+                        <small>
+                          {[
+                            [items.filter((item) => !item.story).length, 'Seite', 'Seiten'],
+                            [items.filter((item) => item.story).length, 'Story', 'Stories'],
+                          ]
+                            .filter(([count]) => count)
+                            .map(([count, one, many]) => count + ' ' + (count === 1 ? one : many))
+                            .join(' · ')}
+                        </small>
+                      </span>
+                      <span aria-hidden="true">→</span>
                     </a>
                   </li>
                 ))}
               </ul>
             )}
-            {unavailable.map((name) => (
-              <p key={name}>{name} ist nicht erreichbar.</p>
+            {notices.map(({ ref, problem }) => (
+              <p key={ref}>{problem}</p>
             ))}
             {!loading && !systems.length && (
               <a className="platform-text-link" href="?path=/handbuch">

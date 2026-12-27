@@ -15,7 +15,7 @@ path: /systems/shadcn/components/marker
 catalogue:
   category: talk
   description: Eine Grenze im Gespräch markieren, die auch bei neuen Beiträgen an ihrem Platz bleibt.
-  shape: message
+  shape: reading-mark
   keywords: Nachricht Chat Gespräch Markierung Lesestand Grenze ungelesen Verlauf
 contract:
   component: marker

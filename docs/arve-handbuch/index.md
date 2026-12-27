@@ -1,11 +1,20 @@
 ---
 title: Arve-Handbuch
-summary: Finde eine Regel, probiere ein Beispiel aus und teile die passende Seite mit deinem Team.
+summary: Finde eine Regel, probiere ein Beispiel aus oder prüfe eine Änderung mit deinem Team.
 pageScope: global
 pageType: overview
 order: 0
 keywords: Storybook Composition Arve Studio Design-Systeme GitHub Pages
 ---
+
+## Womit möchtest du weitermachen?
+
+- [Im richtigen System suchen](navigation.md) – Eine Aufgabe, ein Kapitel oder eine Story finden.
+- [Beispiele in Storybook prüfen](beispiele.md) – Einen Zustand ausprobieren und den Code ansehen.
+- [Eine Gestaltung entscheiden](wissen/index.md) – Varianten vergleichen und selbst ausprobieren.
+- [Änderungen in Arve Studio prüfen](studio.md) – Zwei Fassungen vergleichen und ein Ergebnis freigeben.
+- [Ein eigenes System aufbauen](eigenes-system.md) – Von der ersten Aufgabe zur gemeinsamen Regel.
+- [Eine Regel mit einem Agenten überarbeiten](agenten.md) – Eine Änderung beauftragen und beurteilen.
 
 ## Wie arbeiten Arve, Storybook und Studio zusammen?
 
@@ -19,17 +28,13 @@ In [Arve Studio](studio.md) vergleichst du einen Vorschlag mit dem Original, ste
 
 Stell dir vor, dein Team gestaltet eine Aktion zum Speichern. Welche Beschriftung passt? Was sieht die Person, während sie wartet?
 
-1. Gehe über das Logo zur Startseite. Wähle **Design-Systeme öffnen** und das System deines Projekts.
+1. Gehe über das Logo zur Startseite. Öffne das System deines Projekts direkt oder über **Design-Systeme öffnen**.
 2. Öffne **Suchen** und gib „Speichern“ ein. Prüfe bei jedem Treffer, zu welchem System er gehört.
 3. Öffne die Komponentenseite. Lies zuerst, wann das Element geeignet ist.
 4. Öffne eine Story und probiere den Ablauf aus. Halte fest, welche Rückmeldung noch fehlt.
 
-## Womit möchtest du weitermachen?
+## Wie baust du das Handbuch weiter aus?
 
-- [Im richtigen System suchen](navigation.md)
-- [Beispiele in Storybook prüfen](beispiele.md)
-- [Änderungen in Arve Studio prüfen](studio.md)
-- [Eine Regel mit einem Agenten überarbeiten](agenten.md)
 - [Den passenden Autoren-Skill auswählen](autoren-skills.md)
 - [Farben mit einem Agenten klären](interaktion-mit-agenten.md)
 - [Eine Handbuchseite schreiben](seiten.md)

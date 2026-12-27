@@ -15,7 +15,7 @@ path: /systems/shadcn/components/combobox
 catalogue:
   category: choose
   description: Eine lange Liste bekannter Einträge durch Eingabe eingrenzen und einen Treffer übernehmen.
-  shape: select
+  shape: search-select
   keywords: Land Länder Standort Person Auswahl auswählen Suche suchen Filter lange Liste Abholort Suchfeld
     Vorschläge, Region
 contract:

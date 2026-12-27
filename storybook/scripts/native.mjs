@@ -3,6 +3,8 @@ import { copyFileSync, cpSync, mkdirSync } from 'node:fs'
 import { execFileSync } from 'node:child_process'
 import { join } from 'node:path'
 import { generated, repo } from './paths.mjs'
+import { prepareDemos } from '../systems/shadcn/demos.mjs'
+import { prepareProject } from '../systems/shadcn/project.mjs'
 
 export function prepareNative() {
   const src = join(repo, 'examples/shadcn-examples')
@@ -33,4 +35,6 @@ export function prepareNative() {
     cwd: dest,
     env: { ...process.env, ARVE_SOURCE: repo },
   })
+  const demos = prepareDemos(dest, generated)
+  prepareProject(dest, generated, demos)
 }

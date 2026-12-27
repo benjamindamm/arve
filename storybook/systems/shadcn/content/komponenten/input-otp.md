@@ -15,7 +15,7 @@ path: /systems/shadcn/components/input-otp
 catalogue:
   category: write
   description: Einen kurzen Bestätigungscode mit mehreren Zeichen als einen Wert eingeben.
-  shape: field
+  shape: digits
   keywords: Formular Passwort Anmeldung Code Bestätigung Einmalcode erneuern
 contract:
   component: input-otp

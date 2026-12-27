@@ -15,7 +15,7 @@ path: /systems/shadcn/components/data-table
 catalogue:
   category: data
   description: Datensätze filtern, sortieren und auswählen, ohne den Umfang einer Sammelaktion aus dem Blick zu verlieren.
-  shape: table
+  shape: selectable-table
   keywords: Zahlung Zahlungen Übersicht Tabelle Filter filtern Suche suchen Auswahl Export sortieren Sammelaktion
 contract:
   component: data-table

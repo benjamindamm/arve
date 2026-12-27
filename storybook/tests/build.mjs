@@ -5,6 +5,7 @@ import { dirname, join, relative, resolve } from 'node:path'
 import { generated, json, root, repo } from '../scripts/paths.mjs'
 import { readHandbook } from '../scripts/content.mjs'
 import { references } from '../host/references.mjs'
+import { checkProject, renderExamples } from './example-project.mjs'
 
 const { pages, targets, guidance } = readHandbook()
 const dir = join(root, 'dist/shadcn')
@@ -64,7 +65,7 @@ for (const page of pages) {
         assert(!stories.has(item.id), item.id)
         assert.equal(item.name, block.alternativeTitle)
         stories.add(item.id)
-        asset(block.stylesheet)
+        checkProject(block, asset(block.stylesheet))
       }
     }
     examples.push({
@@ -102,6 +103,7 @@ for (const page of pages) {
 
 assert.equal(docs.length, 116)
 assert.equal(stories.size, 144)
+await renderExamples(stories.size)
 assert.equal(Object.keys(index).length, docs.length + stories.size)
 assert.equal(embedded, 208)
 assert.equal(html, 3)
@@ -167,7 +169,7 @@ console.log(
   docs.length,
   'Docs ·',
   stories.size,
-  'Stories ·',
+  'Stories mit JSX und Projekten ·',
   routes,
   'Pfade ·',
   external.size,

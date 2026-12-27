@@ -15,7 +15,7 @@ path: /systems/shadcn/components/questionnaire
 catalogue:
   category: write
   description: Eine Folge zusammenhängender Fragen beantworten, prüfen und gezielt ändern.
-  shape: field
+  shape: questions
   keywords: Formular Umfrage Fragen Abhängigkeit überspringen
 contract:
   component: questionnaire

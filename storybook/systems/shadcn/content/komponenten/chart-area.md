@@ -15,7 +15,7 @@ path: /systems/shadcn/components/chart-area
 catalogue:
   category: data
   description: Einen Bestand über die Zeit zeigen und die Grösse jedes Messwerts gegenüber null sichtbar machen.
-  shape: chart
+  shape: area-plot
   keywords: Diagramm Statistik Zeit Entwicklung Flächendiagramm Zeitreihe Messabstand Prognose Datenlücke
 contract:
   component: chart-area

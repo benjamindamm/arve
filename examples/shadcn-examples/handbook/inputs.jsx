@@ -5,36 +5,36 @@ import { addressError } from './address'
 import { Save, Search, Download } from 'lucide-react'
 import { B, Feedback, Check, Sample, Samples } from './common'
 
-function Invoice() {
-  const [busy, set] = useState(false),
-    [done, finish] = useState(false)
+function InvoiceButton() {
+  const [status, setStatus] = useState('idle')
   const timer = useRef(null)
+  const busy = status === 'preparing'
+
   useEffect(() => () => clearTimeout(timer.current), [])
+
+  function preparePdf() {
+    if (busy) return
+    setStatus('preparing')
+    // Simuliert die Wartezeit, ohne eine Rechnung oder Kundendaten zu übertragen.
+    timer.current = setTimeout(() => setStatus('ready'), 1250)
+  }
+
   return (
     <>
       <h2>Rechnung · Oktober</h2>
       <div className="line">
-        <B
-          primary
-          aria-disabled={busy}
-          aria-busy={busy}
-          onClick={() => {
-            if (busy) return
-            finish(false)
-            set(true)
-            timer.current = setTimeout(() => {
-              set(false)
-              finish(true)
-            }, 1250)
-          }}
-        >
+        <U.Button aria-disabled={busy} aria-busy={busy} onClick={preparePdf}>
           {busy ? <U.Spinner /> : <Download />}
           {busy ? 'PDF wird erstellt' : 'PDF vorbereiten'}
-        </B>
-        <B disabled>Versenden</B>
+        </U.Button>
+        <U.Button variant="outline" disabled>
+          Versenden
+        </U.Button>
       </div>
       <small>Für den Versand fehlt die E-Mail-Adresse.</small>
-      <Feedback>{done ? 'Vorschau bereit. Es wurde keine Datei übertragen.' : ''}</Feedback>
+      <div role="status" className="feedback">
+        {status === 'ready' && 'Vorschau bereit. Es wurde keine Datei übertragen.'}
+      </div>
     </>
   )
 }
@@ -62,7 +62,8 @@ function Roles() {
       <div className="between ruled">
         <span>{removed ? 'Entwurf entfernt' : 'Entwurf · Jahresbericht'}</span>
         {removed ? (
-          <B
+          <U.Button
+            variant="outline"
             ref={next}
             onClick={() => {
               set(false)
@@ -70,11 +71,11 @@ function Roles() {
             }}
           >
             Beispiel zurücksetzen
-          </B>
+          </U.Button>
         ) : (
-          <B ref={first} onClick={() => ask(true)}>
+          <U.Button variant="outline" ref={first} onClick={() => ask(true)}>
             Löschen …
-          </B>
+          </U.Button>
         )}
       </div>
       <U.AlertDialog open={open} onOpenChange={ask}>
@@ -87,10 +88,10 @@ function Roles() {
             Die unveröffentlichten Änderungen am Jahresbericht gehen endgültig verloren.
           </U.AlertDialogDescription>
           <div className="line">
-            <B id="keep" onClick={() => ask(false)}>
+            <U.Button variant="outline" id="keep" onClick={() => ask(false)}>
               Abbrechen
-            </B>
-            <B
+            </U.Button>
+            <U.Button
               variant="destructive"
               onClick={() => {
                 set(true)
@@ -99,7 +100,7 @@ function Roles() {
               }}
             >
               Entwurf löschen
-            </B>
+            </U.Button>
           </div>
         </U.AlertDialogContent>
       </U.AlertDialog>
@@ -1244,7 +1245,7 @@ function Multi() {
   )
 }
 export const inputs = {
-  button: { task: Invoice, compare: Roles, states: Sizes },
+  button: { task: InvoiceButton, compare: Roles, states: Sizes },
   'button-group': { task: Cluster, compare: () => <Cluster vertical /> },
   input: { task: Validate, compare: InputCases, states: InputStates },
   checkbox: {

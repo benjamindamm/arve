@@ -15,7 +15,7 @@ path: /systems/shadcn/components/hover-card
 catalogue:
   category: navigate
   description: Ein verlinktes Ziel kurz vorstellen, ohne den Weg dorthin zu ändern.
-  shape: dialog
+  shape: link-preview
   keywords: Vorschau Profil Details Zusatzinformation Linkziel
 contract:
   component: hover-card

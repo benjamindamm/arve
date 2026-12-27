@@ -15,7 +15,7 @@ path: /systems/shadcn/components/accordion
 catalogue:
   category: navigate
   description: Mehrere Fragen überblicken und nur die gerade benötigten Antworten öffnen.
-  shape: menu
+  shape: expand-rows
   keywords: aufklappen zuklappen FAQ Details Fragen Antworten Baumansicht
 contract:
   component: accordion

@@ -15,7 +15,7 @@ path: /systems/shadcn/components/attachment
 catalogue:
   category: talk
   description: Eine Datei erkennen und genau den betroffenen Anhang öffnen, erneut übertragen oder entfernen.
-  shape: message
+  shape: file
   keywords: Datei Dokument Upload Anhang Nachricht Rechte Download
 contract:
   component: attachment

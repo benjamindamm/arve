@@ -15,7 +15,7 @@ path: /systems/shadcn/components/sidebar
 catalogue:
   category: navigate
   description: Arbeitsbereiche dauerhaft erreichbar halten und die aktuelle Seite bei schmalem Platz wiederfinden.
-  shape: menu
+  shape: side-nav
   keywords: Navigation Menü Seitenleiste mobile Arbeitsbereich
 contract:
   component: sidebar

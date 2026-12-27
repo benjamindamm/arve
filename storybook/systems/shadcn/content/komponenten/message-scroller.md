@@ -15,7 +15,7 @@ path: /systems/shadcn/components/message-scroller
 catalogue:
   category: talk
   description: Im Gespräch zurücklesen, neue Beiträge bemerken und den Lesefaden wiederfinden.
-  shape: message
+  shape: conversation-scroll
   keywords: Nachricht Chat Gespräch Verlauf scrollen springen nachladen
 contract:
   component: message-scroller

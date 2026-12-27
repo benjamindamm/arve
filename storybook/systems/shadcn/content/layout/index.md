@@ -13,6 +13,9 @@ authoringSkill: arve-page-layouts-handbook
 skill: arve-page-layouts-handbook
 skillSource: page-type
 path: /systems/shadcn/layout
+presentation:
+  key: arve.layout-overview
+  version: 1.0.0
 sources:
   - label: shadcn/ui · Blocks
     url: https://ui.shadcn.com/blocks

@@ -15,7 +15,7 @@ path: /systems/shadcn/components/switch
 catalogue:
   category: choose
   description: Eine Einstellung unmittelbar ein- oder ausschalten und den bestätigten Stand zeigen.
-  shape: check
+  shape: switch
   keywords: aktivieren deaktivieren Einstellung Schalter speichern
 contract:
   component: switch

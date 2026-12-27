@@ -7,6 +7,8 @@ import { toId } from 'storybook/internal/csf'
 import { sectionsFor } from '../../src/docs/page-structure.ts'
 import { resolvePageAuthoringSkill } from '../../src/docs/authoring-skill-binding.ts'
 import { system } from './paths.mjs'
+import { foundationCardIssue, isFoundationOverview } from './foundation-overview.mjs'
+import { overviewBindingIssue } from './overview-templates.mjs'
 
 // Cache parsed inputs, never the mutable page objects enriched by the generators.
 const cache = new Map()
@@ -112,7 +114,7 @@ export function parsePage(source, blocks, file) {
   let previous = -1
   const body = source.slice(header[0].length).trim()
   assert(
-    body && !/<!--\s*(block|section|text)\b/.test(body.replace(marker, '')),
+    (body || isFoundationOverview(page)) && !/<!--\s*(block|section|text)\b/.test(body.replace(marker, '')),
     file + ': fehlender Text oder ungültige Markierung',
   )
   const parts = body.split(marker)
@@ -241,6 +243,15 @@ export function parseHandbook(input, { systemId, privateView = false } = {}) {
       )
     if (p.role === 'page')
       assert(['chapter', 'subchapter'].includes(parent?.role), p.file + ': ungültige Elternseite')
+    if (!privateView) {
+      const issue = overviewBindingIssue(p)
+      if (issue && (p.presentation != null || !isFoundationOverview(p))) assert.fail(p.file + ' · ' + issue)
+      if (issue) console.warn(p.file + ' · ' + issue + ' Die Leseansicht verwendet die Standardvorlage.')
+    }
+    if (isFoundationOverview(p)) {
+      const issue = foundationCardIssue(p)
+      if (issue) assert.fail(p.file + ' · ' + issue)
+    }
     const trail = [p]
     while (trail[0].parent) {
       const parent = byId.get(trail[0].parent)
@@ -267,8 +278,21 @@ export function parseHandbook(input, { systemId, privateView = false } = {}) {
       assert(!p.task || (p.task.label && byId.has(p.task.page)), p.id + ': ungültige Weiterführung')
     }
     p.links = {}
+    if (p.role === 'chapter' && p.chapterRole === 'pattern') {
+      for (const pattern of p.searchMetadata?.patterns ?? []) {
+        for (const { target, section } of pattern.relations ?? []) {
+          const destination = byId.get(target)
+          assert(
+            destination &&
+              (!section || destination.sections.some((s) => [s.name, s.anchor].includes(section))),
+            p.file + ' · Unbekanntes Regelziel im Ablauf ' + pattern.patternId + ' · ' + target,
+          )
+        }
+      }
+    }
     for (const { text, data } of p.sections) {
-      if (data?.pageSlug) assert(byId.has(data.pageSlug), p.file + ': ungültige Karte ' + data.pageSlug)
+      if (data?.pageSlug && !(privateView && isFoundationOverview(p) && data.type === 'presentationCard'))
+        assert(byId.has(data.pageSlug), p.file + ': ungültige Karte ' + data.pageSlug)
       for (const [, href] of (text ?? '').matchAll(/(?<!!)\[[^\]\n]*\]\(([^)]+)\)/g)) {
         if (/^https?:\/\//.test(href) || href.startsWith('/handbook/icons/')) continue
         const [path, fragment] = href.split('#')

@@ -15,7 +15,7 @@ path: /systems/shadcn/components/breadcrumb
 catalogue:
   category: navigate
   description: Den Standort in einer Hierarchie zeigen und einen direkten Weg zur übergeordneten Ebene geben.
-  shape: menu
+  shape: trail
   keywords: Navigation Pfad zurück Brotkrumen Seitenpfad Hierarchie
 contract:
   component: breadcrumb

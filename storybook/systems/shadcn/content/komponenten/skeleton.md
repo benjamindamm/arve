@@ -15,7 +15,7 @@ path: /systems/shadcn/components/skeleton
 catalogue:
   category: feedback
   description: Beim Laden die Form des erwarteten Inhalts zeigen und fertige Zeilen nutzbar lassen.
-  shape: feedback
+  shape: placeholder
   keywords: Laden warten Platzhalter Ladebild Liste Nachladen
 contract:
   component: skeleton

@@ -44,6 +44,8 @@ Welcher Seitentyp welchen Skill verwendet und welche Abschnitte verbindlich sind
 
 ## Seitenstruktur
 
+Bei einem neuen System oder einer Migration zuerst die [Übersichtsvorlagen](../../docs/contracts/overview-templates.md) prüfen. Systemstart, Kapitel und Layout-Unterkapitel verwenden rollenabhängige Vorlagen. Fachliche Skills unterstützen die Inhalte. Bei der Übernahme auch die sichtbaren Aufgaben, Icons, Skizzen, Suche und Rückwege mit der bisherigen Fassung vergleichen.
+
 Der [Quellvertrag](../../storybook/studio/format.md) beschreibt die Bindung von Skills im YAML-Kopf, die Kapitelstruktur und die Prüfung einer Arbeitskopie.
 
 ## Skill-Pakete

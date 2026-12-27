@@ -15,7 +15,7 @@ path: /systems/shadcn/components/item
 catalogue:
   category: data
   description: Gleichartige Einträge anhand weniger Angaben erkennen und gezielt öffnen.
-  shape: content
+  shape: list-item
   keywords: Liste Übersicht Inhalt Listenzeile Dateieintrag Metadaten
 contract:
   component: item

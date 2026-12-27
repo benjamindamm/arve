@@ -1,7 +1,8 @@
 import { Button, Checkbox, Label } from '../.bound'
-export function B({ primary, ...props }) {
+function ActionButton({ primary, ...props }) {
   return <Button variant={primary ? 'default' : 'outline'} {...props} />
 }
+export { ActionButton as B }
 export function Check({ children, checked, set }) {
   return (
     <Label className="line">

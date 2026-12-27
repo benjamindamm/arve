@@ -15,7 +15,7 @@ path: /systems/shadcn/components/command
 catalogue:
   category: navigate
   description: Einen bekannten Befehl finden und erst nach bewusster Bestätigung ausführen.
-  shape: menu
+  shape: search-menu
   keywords: Suche suchen Navigation Befehl Palette Schnellzugriff
 contract:
   component: command

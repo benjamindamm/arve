@@ -15,7 +15,7 @@ path: /systems/shadcn/components/separator
 catalogue:
   category: data
   description: Benachbarte Bereiche trennen, wenn Abstand und Überschriften allein die Gliederung nicht deutlich machen.
-  shape: content
+  shape: divider
   keywords: Trennlinie Gruppierung Abstand Gliederung
 contract:
   component: separator

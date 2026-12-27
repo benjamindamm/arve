@@ -19,6 +19,7 @@ import '@arve/docs/foundations-overview.css'
 import { useHandbook } from './Context'
 import { StoryLink } from './Links'
 import { BoundStory, Example } from './Example'
+import { sketchParts } from '../scripts/overview-templates.mjs'
 
 const components = {
   colorPalette: ColorPalette,
@@ -38,18 +39,31 @@ export function Cards({ cards, previews }) {
   const { pages } = useHandbook()
   return (
     <div className="fo-grid">
-      {cards.map(({ data, name, anchor }) => (
-        <StoryLink key={name} id={pages.get(data.pageSlug)?.docsId} className="fo-card" elementId={name}>
-          {previews && <FoundationCardPreview kind={data.preview} />}
-          <div className="fo-card-copy" id={anchor}>
-            <h2>
-              {data.title}
-              <span aria-hidden="true">→</span>
-            </h2>
-            <p>{data.summary}</p>
+      {cards.map(({ data, name, anchor }) => {
+        const target = pages.get(data.pageSlug)?.docsId
+        const key = previews ? data.preview : name
+        const content = (
+          <>
+            {previews && <FoundationCardPreview kind={data.preview} />}
+            <div className="fo-card-copy" id={anchor}>
+              <h2>
+                {data.title}
+                {target && <span aria-hidden="true">→</span>}
+              </h2>
+              {data.summary && <p>{data.summary}</p>}
+            </div>
+          </>
+        )
+        return target ? (
+          <StoryLink key={key} id={target} className="fo-card" elementId={name}>
+            {content}
+          </StoryLink>
+        ) : (
+          <div key={key} id={name} className="fo-card">
+            {content}
           </div>
-        </StoryLink>
-      ))}
+        )
+      })}
     </div>
   )
 }
@@ -71,7 +85,8 @@ export function TextVisual({ name = '' }) {
   if (name.startsWith('guide-visual-')) return <LayoutVisual kind={name.slice(13)} />
   if (name.startsWith('guide-sketch-')) {
     const kind = name.slice(13)
-    const count = { single: 1, grid: 4, sections: 3, 'main-sidebar': 2 }[kind]
+    const count = sketchParts[kind]
+    if (!count) return null
     return (
       <div aria-hidden="true" className={'sketch ' + kind}>
         {Array.from({ length: count }, (_, i) => (

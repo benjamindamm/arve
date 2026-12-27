@@ -15,7 +15,7 @@ path: /systems/shadcn/components/empty
 catalogue:
   category: feedback
   description: Eine leere Fläche erklären und den nächsten sinnvollen Schritt zeigen.
-  shape: feedback
+  shape: empty-state
   keywords: leer Nulltreffer keine Ergebnisse Suche Fehler Leerzustand Einrichtung Zugriff Treffer
 contract:
   component: empty
