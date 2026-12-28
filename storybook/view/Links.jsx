@@ -19,7 +19,7 @@ export function revealSection(target) {
   }
 }
 
-export function focusSection(target) {
+export function focusSection(target, canFocus = () => true) {
   revealSection(target)
   let frame = requestAnimationFrame(() => {
     if (!target.isConnected) return
@@ -30,6 +30,7 @@ export function focusSection(target) {
     // A newly visible WebKit frame may still ignore focus on its first paint.
     // Never take focus back from another control or a newer navigation.
     function apply(remaining) {
+      if (!canFocus()) return
       focus.focus({ preventScroll: true })
       if (remaining && document.activeElement === document.body) {
         frame = requestAnimationFrame(() => {

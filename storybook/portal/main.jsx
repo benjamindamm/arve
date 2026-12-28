@@ -613,12 +613,25 @@ function App({ systems, items, initial, notices }) {
     if (pending.current?.path !== item.path) return false
     const doc = documentFrames.current.get(item.ref)
     if (doc?.item.path !== item.path || doc.source.parent !== frame.current?.contentWindow) return false
-    doc.source.postMessage(
-      { type: 'arve/jump', section: pending.current.section, id: doc.item.id },
-      doc.origin,
-    )
-    track(pending.current)
-    pending.current = null
+    // Let the search dialog close first. A menu or another control that the
+    // reader has since focused takes precedence over the pending deep link.
+    const request = pending.current
+    requestAnimationFrame(() => {
+      if (
+        pending.current !== request ||
+        activeRef.current !== item.ref ||
+        documentFrames.current.get(item.ref) !== doc
+      )
+        return
+      const focus = document.activeElement === document.body || document.activeElement === frame.current
+      if (focus) doc.source.focus()
+      doc.source.postMessage(
+        { type: 'arve/jump', section: request.section, id: doc.item.id, focus },
+        doc.origin,
+      )
+      track(request)
+      pending.current = null
+    })
     return true
   }
   const toggle = () => {
@@ -683,6 +696,10 @@ function App({ systems, items, initial, notices }) {
       if (['arve/ready', 'arve/path'].includes(data?.type)) {
         const item = items.find((i) => i.path === data.path)
         if (item) {
+          // The frame survives a switch from Docs to a story, its document
+          // does not. On return, wait for the new document before jumping.
+          const doc = documentFrames.current.get(item.ref)
+          if (doc && doc.item.path !== item.path) documentFrames.current.delete(item.ref)
           activeRef.current = item.ref
           select(item)
           jump(item)

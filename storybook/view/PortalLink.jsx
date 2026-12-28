@@ -35,7 +35,10 @@ export function PortalLink({ page }) {
       visibility = new IntersectionObserver((entries, observer) => {
         if (observer !== visibility || !entries.at(-1)?.isIntersecting) return
         cancelJump()
-        cancelFocus = focusSection(target)
+        // New portals focus this frame before sending the jump. Recheck on
+        // every paint so a late preview only scrolls after focus has moved.
+        const { focus } = e.data
+        cancelFocus = focusSection(target, () => focus === undefined || (focus && document.hasFocus()))
       })
       visibility.observe(document.documentElement)
     }

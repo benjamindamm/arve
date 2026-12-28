@@ -6,9 +6,9 @@
 
 | Merkmal | Geprüfter Stand |
 | --- | --- |
-| Basis | `01d84d2a64464e5f181d4dd9a622385a5ad3e6c2` und lokale Änderungen. Das Inventar meldet `modified: true`. |
-| Paket | `@arve/cli@0.9.0`, `arve-cli-0.9.0.tgz`, 5 847 293 Bytes, 247 Dateien |
-| SHA-256 des npm-Archivs | `8e7ba2bdbf7ad6ec70b753798b33ae775a848cc98984fe114582dc3d0b5348cd` |
+| Basis | `4802a9555185892b71dbfc41d238f8d50f0212a0` und lokale Änderungen am Abschnittsfokus. Das Inventar meldet `modified: true`. |
+| Paket | `@arve/cli@0.9.0`, `arve-cli-0.9.0.tgz`, 5 847 465 Bytes, 247 Dateien |
+| SHA-256 des npm-Archivs | `4473a4998be6281680ae2312fa34993ffdd390c00da8f7762538fa0201fd18d3` |
 | Umgebung | Linux arm64. Node 24.24.0 mit npm 11.21.3 für Paket, Anwendung, Storybooks und Browser. Zusätzlich Node 22.18.0 mit npm 10.9.3 für Einrichtung, Dienste und Studio. |
 | Browser | Playwright 1.58.2 mit Chromium 145.0.7632.0, Firefox 146.0.1 und WebKit 26.0 |
 | Herkunft | Eigener Code, Handbuch und Anleitungen unter [MIT](../../../LICENSE). Fremdhinweise im Archiv unter `dist/THIRD_PARTY_NOTICES.txt` und beim Icon-Bestand. |
@@ -94,6 +94,8 @@ Die folgenden Störfälle sind zusätzliche Chromium-Tests.
 - Storybook meldete bei einzelnen Direktaufrufen im inaktiven Frame eine fehlende Story. Der absichtlich beschädigte Index löste zusätzlich die native Diagnose `Composition: Missing stories.json version` aus. Diese Beobachtungen sind im Test separat ausgewiesen. Für die sichtbare Auswahl werden Adresse, Text und Interaktion geprüft.
 
 Beim Testen traten zwei zeitabhängige Probleme auf. WebKit ignorierte gelegentlich den Fokus im soeben eingeblendeten Dokument. Der Sprung wartet jetzt auf die sichtbare Vorschau und wiederholt die Übergabe nur kurz, solange kein anderes Element den Fokus hat. Sechs neue WebKit-Tabs mit jeweils mehreren Wechseln bestanden die Wiederholung. Ausserdem konnte bei einer Markdown-Änderung zwischen dem Abruf von HTML und Daten der bisherige Dateiname entfallen. Der Entwicklungsserver liefert die aktuellen Daten unter einer festen Adresse mit `no-store` und hält bereits geöffnete Dateien bis zum Übertragungsende fest. Der Test hält die Anfragen für Portal, Manager und Handbuch über einen Quellenwechsel hinweg zurück. Statische Dateien behalten ihre inhaltsabhängigen Namen.
+
+Beim [ersten Pages-Lauf](https://github.com/benjamindamm/arve/actions/runs/52341436342) verlor das Menü nach einem Neuladen den Fokus. Der Abschnitt aus der Suche konnte ihn nachträglich übernehmen. Jetzt wartet Arve beim Wechsel von einer Story zurück zur Dokumentation auf die neue Seite. Wenn jemand inzwischen das Menü bedient, scrollt die Vorschau zum gewünschten Abschnitt und lässt den Fokus im Menü. Der [Portaltest](../../../storybook/tests/portal.mjs) prüft den Suchsprung vor und nach dem Neuladen. Eine weitere Prüfung hält den Sprung bis zur ersten Pfeiltaste zurück und kontrolliert dann die zweite Pfeiltaste im Menü.
 
 ## Studio und Veröffentlichung eines Handbuchs
 

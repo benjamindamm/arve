@@ -151,14 +151,16 @@ try {
   await page.waitForURL(/shadcn_komponenten-button--aufgabe/)
   await page.getByRole('button', { name: 'Suchen' }).click()
   await dialog.getByRole('searchbox').fill('Speichern')
-  await dialog
-    .getByRole('link', { name: /^Button.*shadcn/ })
-    .first()
-    .click()
-  await handbook.locator('[data-page="shadcn-button"]').waitFor()
+  const buttonHit = dialog.getByRole('link', { name: /^Button.*shadcn/ }).first()
+  const destination = new URL(await buttonHit.getAttribute('href'), url)
+  const buttonSection = destination.searchParams.get('section')
+  assert(buttonSection)
+  await buttonHit.click()
+  const anchor = handbook.locator('[data-page="shadcn-button"] #' + buttonSection + ':focus')
+  await anchor.waitFor()
   await page.waitForURL(/shadcn_komponenten-button--handbuch/)
   await page.reload()
-  await handbook.locator('[data-page="shadcn-button"]').waitFor()
+  await anchor.waitFor()
   await more.focus()
   await page.keyboard.press('ArrowDown')
   await guide.and(focused).waitFor()
@@ -318,6 +320,7 @@ try {
   assert.equal(await page.locator('iframe').count(), 0)
   assert.deepEqual(errors, [])
   await testComposition(browser, url)
+  await testDelayedJump(browser, destination.href)
   await testManual(browser, url)
   await testOverviewAccessibility(browser, url)
   console.log(
@@ -325,4 +328,48 @@ try {
   )
 } finally {
   await browser.close()
+}
+
+// Deliver a real deep link only after the reader has moved into the menu.
+// The document must still scroll to the requested example without taking focus.
+async function testDelayedJump(browser, destination) {
+  const page = await browser.newPage()
+  page.setDefaultTimeout(9000)
+  try {
+    await page.addInitScript(() => {
+      function hold(event) {
+        if (event.source !== window.top || event.data?.type !== 'arve/jump') return
+        const target = document.getElementById(event.data.section)
+        if (!target) return
+        event.stopImmediatePropagation()
+        window.removeEventListener('message', hold, true)
+        target.dataset.waiting = JSON.stringify(event.data)
+      }
+      window.addEventListener('message', hold, true)
+    })
+    await page.goto(destination)
+    const preview = page
+      .frameLocator('iframe[name="arve-manager"]')
+      .frameLocator('iframe[src*="refId=shadcn"]')
+    const anchor = preview.locator('[data-waiting]')
+    await anchor.waitFor()
+    await page.getByRole('button', { name: 'Weitere Optionen' }).press('ArrowDown')
+    const guide = page.getByRole('menuitem', { name: 'Arve-Handbuch' }).and(page.locator(':focus'))
+    await guide.waitFor()
+    const jump = await anchor.evaluate((target) => {
+      window.addEventListener('scroll', () => (target.dataset.scrolled = ''), { once: true })
+      return JSON.parse(target.dataset.waiting)
+    })
+    await page.evaluate((message) => {
+      const host = document.querySelector('iframe[name="arve-manager"]')
+      const frame = host.contentDocument.querySelector('iframe[src*="refId=shadcn"]')
+      frame.contentWindow.postMessage(message, new URL(frame.src).origin)
+    }, jump)
+    await preview.locator('[data-waiting][data-scrolled]').waitFor()
+    assert(await guide.isVisible(), 'A delayed preview took focus from the menu')
+    await page.keyboard.press('ArrowDown')
+    await page.getByRole('menuitem', { name: 'In Storybook öffnen' }).and(page.locator(':focus')).waitFor()
+  } finally {
+    await page.close()
+  }
 }
