@@ -13,11 +13,13 @@ Die alte Payload-Anwendung, Datenbank, Seeds und Docker-Anleitungen sind [archiv
 | Aufgabe | Zuerst lesen |
 | --- | --- |
 | Projekt verstehen oder starten | [README](README.md), danach nur die verlinkte Anleitung zur Aufgabe |
+| CLI, Installationsassistent oder Nx anbinden | [Teaminstallation](docs/cli.md), [Paket prüfen](docs/releases.md), [Abnahmefälle](openspec/changes/package-arve-cli/acceptance.md) |
 | Module, Plugins, Inhaltsblöcke und Erweiterbarkeit | [OpenSpec-Übersicht](openspec/README.md), dann den beauftragten Entwurf |
 | Handbuchinhalte erstellen oder überarbeiten | [Seitentypen und Autoren-Skills](docs/handbook/authoring/page-types-and-skills.md), [verständlich schreiben](docs/handbook/authoring/plain-language.md), dann den passenden `SKILL.md` |
 | Seitenstruktur, Skills, globale Leitfäden | [Kanonischer Seitenaufbau](docs/contracts/canonical-page-structure.md) |
 | Ein System anlegen, Übersichten ändern oder migrieren | [Verbindliche Übersichtsvorlagen](docs/contracts/overview-templates.md) und [Wege durch Arve](docs/handbook/wege-durch-arve.md) |
 | Betrieb, Rechte, Veröffentlichungen | [Betrieb](docs/operations.md) |
+| Studio-Oberfläche und öffentliche Übung | [Vergleich und Freigabe](storybook/studio/README.md#vergleich-und-freigabe) und [gemeinsame Prüfung der Bedienelemente](storybook/studio/tests/controls.mjs) |
 | Freigegebenen Stand exportieren und sichern | [Studio-Betrieb](storybook/studio/betrieb.md) |
 | UI Contracts anbinden | [Connector](docs/contracts/connector-usage.md) |
 | Beispiele und Stories anbinden | [Beispieldaten](storybook/studio/format.md#bilder-und-beispiele) |

@@ -6,6 +6,8 @@ import { branding } from '../scripts/branding.mjs'
 import { digest, hash } from './server/files.mjs'
 
 const editor = !process.argv.includes('--no-editor')
+const portable = process.argv.includes('--portable')
+const output = portable ? join(repo, 'packages/arve-cli/dist') : join(root, 'dist')
 const base = join(root, 'studio/client')
 // Pin the actual preview sources and dependencies. Optional chunks and application
 // CSS must not invalidate a review when the text editor is turned off.
@@ -29,7 +31,7 @@ const renderer = {
 }
 await build({
   root: base,
-  plugins: [branding(), renderer],
+  plugins: [branding(portable), renderer],
   publicDir: false,
   css: { postcss: { plugins: [] } },
   resolve: {
@@ -39,7 +41,7 @@ await build({
   oxc: { jsx: { runtime: 'automatic' } },
   define: { __EDITOR__: JSON.stringify(editor) },
   build: {
-    outDir: join(root, 'dist', editor ? 'studio' : 'studio-core'),
+    outDir: join(output, editor ? 'studio' : 'studio-core'),
     emptyOutDir: true,
     rolldownOptions: {
       onLog(level, log, handler) {

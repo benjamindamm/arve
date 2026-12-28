@@ -55,7 +55,7 @@ test('public inventory, paths, chapter structure, metadata, skills and block cov
     },
   )
   const examples = blocks.filter((s) => s.type === 'extensionExample')
-  assert.equal(new Set(examples.map((s) => s.packageId + '/' + s.packageVersion)).size, 10)
+  assert.equal(new Set(examples.map((s) => s.packageId + '/' + s.packageVersion)).size, 11)
   const source = library(snapshot)
   for (const p of pages) {
     const before = source.pages.find((b) => b.slug === p.id)
@@ -65,11 +65,14 @@ test('public inventory, paths, chapter structure, metadata, skills and block cov
     assert.deepEqual(p.searchMetadata, before.searchMetadata)
     const samples = p.sections.map((s) => s.data).filter((b) => b?.type === 'extensionExample')
     const params = (b) => [b.packageId, b.packageVersion, b.entryId, b.propsSchemaVersion, b.props ?? {}]
-    assert.deepEqual(
-      samples.map(params),
-      before.content.filter((b) => b.blockType === 'extensionExample').map(params),
-      p.id,
-    )
+    const expected = before.content.filter((b) => b.blockType === 'extensionExample').map(params)
+    // The migration snapshot stays immutable. Only the two Toggle Group
+    // examples changed since import, keeping their entries, props and IDs.
+    if (p.id === 'shadcn-toggle-group') {
+      assert.deepEqual(expected.map(([, version]) => version), ['3.0.11', '3.0.11'])
+      for (const example of expected) example[1] = '3.0.15'
+    }
+    assert.deepEqual(samples.map(params), expected, p.id)
     if (p.type === 'component') {
       assert.equal(p.sections.filter((s) => s.name === 'usage').length, 1)
       assert(original.report.find((x) => x.id === p.id).excluded.includes('usage'), p.id)

@@ -6,6 +6,7 @@ import {
   Layers,
   Plus,
   Search,
+  SlidersHorizontal,
   MessageCircle,
   Inbox,
   ArrowLeft,
@@ -21,6 +22,8 @@ export function Dashboard({ data, system, sys, list, open, setModal, act }) {
   const [person, who] = useState('')
   const [all, expand] = useState(false)
   const [archive, archived] = useState(false)
+  const [filtersOpen, showFilters] = useState(false)
+  const filters = [status, person, all].filter(Boolean).length
   const entry = new URLSearchParams(location.search).get('page')
   const matches = data.drafts.filter(
     (d) => d.system === system && d.pages.includes(entry) && d.state === 'active',
@@ -73,26 +76,13 @@ export function Dashboard({ data, system, sys, list, open, setModal, act }) {
               placeholder="In Entwürfen suchen"
             />
           </label>
-          <select value={status} aria-label="Status" onChange={(e) => filter(e.target.value)}>
-            <option value="">Alle Status</option>
-            {[...new Set(scope.map((d) => d.status))].map((s) => (
-              <option key={s}>{s}</option>
-            ))}
-          </select>
-          <select value={person} aria-label="Person" onChange={(e) => who(e.target.value)}>
-            <option value="">Alle Beteiligten</option>
-            {[...new Set(scope.flatMap((d) => d.members))].map((id) => (
-              <option key={id} value={id}>
-                {id === data.user.id ? 'Meine Entwürfe' : (data.people?.find((p) => p.id === id)?.name ?? id)}
-              </option>
-            ))}
-          </select>
-          {data.systems.length > 1 && (
-            <button aria-pressed={all} onClick={() => expand(!all)}>
-              Alle Systeme
-            </button>
-          )}
-          <span className="grow" />
+          <button
+            aria-expanded={filtersOpen}
+            aria-controls="draft-filters"
+            onClick={() => showFilters(!filtersOpen)}
+          >
+            <SlidersHorizontal /> Filter{filters > 0 && <small>{filters}</small>}
+          </button>
           <button
             onClick={() => {
               archived(!archive)
@@ -102,6 +92,46 @@ export function Dashboard({ data, system, sys, list, open, setModal, act }) {
             {archive ? <ArrowLeft /> : <Inbox />}
             {archive ? 'Offen' : 'Archiv'}
           </button>
+        </div>
+        <div id="draft-filters" className="filters" hidden={!filtersOpen}>
+          <label>
+            Status
+            <select value={status} onChange={(e) => filter(e.target.value)}>
+              <option value="">Alle Status</option>
+              {[...new Set(scope.map((d) => d.status))].map((s) => (
+                <option key={s}>{s}</option>
+              ))}
+            </select>
+          </label>
+          <label>
+            Person
+            <select value={person} onChange={(e) => who(e.target.value)}>
+              <option value="">Alle Beteiligten</option>
+              {[...new Set(scope.flatMap((d) => d.members))].map((id) => (
+                <option key={id} value={id}>
+                  {id === data.user.id
+                    ? 'Meine Entwürfe'
+                    : (data.people?.find((p) => p.id === id)?.name ?? id)}
+                </option>
+              ))}
+            </select>
+          </label>
+          {data.systems.length > 1 && (
+            <button aria-pressed={all} onClick={() => expand(!all)}>
+              Alle Systeme
+            </button>
+          )}
+          {filters > 0 && (
+            <button
+              onClick={() => {
+                filter('')
+                who('')
+                expand(false)
+              }}
+            >
+              Zurücksetzen
+            </button>
+          )}
         </div>
         {entry && !all && !archive && (
           <Notice>
@@ -121,8 +151,8 @@ export function Dashboard({ data, system, sys, list, open, setModal, act }) {
               <span>
                 <strong>{d.title}</strong>
                 <small>
-                  {data.systems.find((s) => s.id === d.system)?.title} · {d.pages.length}{' '}
-                  {d.pages.length === 1 ? 'Seite' : 'Seiten'} ·{' '}
+                  {all && data.systems.find((s) => s.id === d.system)?.title + ' · '}
+                  {d.pages.length} {d.pages.length === 1 ? 'Seite' : 'Seiten'} ·{' '}
                   {d.assigned === data.user.id ? 'Mir zugewiesen' : d.origin}
                 </small>
               </span>

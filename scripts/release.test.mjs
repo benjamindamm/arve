@@ -4,11 +4,13 @@ import {readFile,mkdtemp,writeFile,rm,mkdir} from 'node:fs/promises'
 import {tmpdir} from 'node:os'
 import {join} from 'node:path'
 import {checkRelease,prepareRelease,parseChangelog,releaseCommand} from './release.mjs'
-const state=()=>({mcp:{version:'0.1.0'},manifest:{version:'0.1.0'},lock:{version:'0.1.0',packages:{'':{version:'0.1.0'},mcp:{version:'0.5.0'}}},changelog:'# Changelog\n\n## [Unreleased]\n\n### Behoben\n\n- Feldkorrektur.\n\n## [0.1.0] - 2026-11-30\n\nErste Basis.\n'})
+const state=()=>({cli:{name:'@arve/cli',version:'0.1.0'},mcp:{version:'0.1.0'},manifest:{version:'0.1.0'},lock:{version:'0.1.0',packages:{'':{version:'0.1.0'},mcp:{version:'0.5.0'}}},changelog:'# Changelog\n\n## [Unreleased]\n\n### Behoben\n\n- Feldkorrektur.\n\n## [0.1.0] - 2026-11-30\n\nErste Basis.\n'})
 test('preparation moves only pending notes and updates both root versions',()=>{
  const before=state(),after=prepareRelease(before,'0.1.1','2026-12-01')
  assert.equal(before.manifest.version,'0.1.0')
  assert.equal(after.lock.packages.mcp.version,'0.5.0')
+ assert.equal(after.cli.version,'0.1.1')
+ assert.throws(()=>checkRelease({...after,cli:state().cli}),/CLI package version/)
  assert.equal(after.mcp.version,'0.1.1')
  assert.equal(after.lock.packages[''].version,'0.1.1')
  assert.deepEqual(parseChangelog(after.changelog).map(e=>e.version),['Unreleased','0.1.1','0.1.0'])
@@ -46,14 +48,19 @@ test('CLI validates before writing; failed preparation preserves all files',asyn
  const root=await mkdtemp(join(tmpdir(),'arve-release-'))
  try{
   await mkdir(join(root,'packages/arve-mcp'),{recursive:true})
-  const s=state(),original={'packages/arve-mcp/package.json':JSON.stringify(s.mcp),'package.json':JSON.stringify(s.manifest),'package-lock.json':JSON.stringify(s.lock),'CHANGELOG.md':s.changelog}
+  await mkdir(join(root,'packages/arve-cli'))
+  const s=state(),original={'packages/arve-cli/package.json':JSON.stringify(s.cli),'packages/arve-mcp/package.json':JSON.stringify(s.mcp),'package.json':JSON.stringify(s.manifest),'package-lock.json':JSON.stringify(s.lock),'CHANGELOG.md':s.changelog}
   await mkdir(join(root,'storybook'))
+  await mkdir(join(root,'docs'))
+  for(const file of ['README.md','packages/arve-cli/README.md','docs/cli.md'])
+   original[file]='arve-cli-0.1.0.tgz and @arve/cli@0.1.0 with library 0.1.0'
   original['storybook/package.json']=JSON.stringify(s.manifest)
   original['storybook/package-lock.json']=JSON.stringify(s.lock)
   for(const [file,value]of Object.entries(original))await writeFile(join(root,file),value)
   await assert.rejects(releaseCommand(['prepare','bad'],root))
   for(const [file,value]of Object.entries(original))assert.equal(await readFile(join(root,file),'utf8'),value)
   await releaseCommand(['prepare','0.1.1'],root)
+  assert.equal(await readFile(join(root,'docs/cli.md'),'utf8'),'arve-cli-0.1.1.tgz and @arve/cli@0.1.1 with library 0.1.0')
   await releaseCommand(['check','--version','0.1.1','--notes','notes.md'],root)
   assert.match(await readFile(join(root,'notes.md'),'utf8'),/^# Arve 0.1.1/)
  }finally{await rm(root,{recursive:true,force:true})}

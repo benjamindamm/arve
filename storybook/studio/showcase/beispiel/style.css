@@ -1,0 +1,102 @@
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  min-height: 100dvh;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  place-items: center;
+  overflow-wrap: anywhere;
+  background: #f3f5f8;
+  color: #19233d;
+  font:
+    14px/1.45 system-ui,
+    sans-serif;
+  padding: 12px;
+}
+section {
+  background: white;
+  width: min(100%, 408px);
+  border: 1px solid #d9e0ea;
+  box-shadow: 0 4px 14px #2834540a;
+  border-radius: 12px;
+  padding: 18px 20px;
+}
+.file {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  color: #657087;
+  font-size: 12px;
+  font-weight: 550;
+}
+h1 {
+  font-size: 19px;
+  line-height: 1.2;
+  letter-spacing: -0.35px;
+  margin: 13px 0 6px;
+}
+p {
+  margin: 0;
+  color: #4c566e;
+  text-wrap: pretty;
+}
+footer {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  justify-content: flex-end;
+  margin-top: 20px;
+}
+button {
+  border: 1px solid #d3dbe8;
+  background: #fff;
+  cursor: pointer;
+  color: inherit;
+  border-radius: 7px;
+  font:
+    600 13px/1.2 system-ui,
+    sans-serif;
+  min-height: 42px;
+  padding: 8px 14px;
+}
+#delete {
+  background: #b32938;
+  border-color: #b32938;
+  color: white;
+}
+button:hover {
+  filter: brightness(0.93);
+}
+button:focus-visible {
+  outline: 3px solid #405cd6;
+  outline-offset: 3px;
+}
+@media (max-width: 360px) {
+  body {
+    padding: 6px;
+  }
+  section {
+    padding: 12px;
+  }
+  button {
+    padding: 6px 9px;
+    font-size: 12px;
+  }
+  footer {
+    margin-top: 14px;
+    gap: 6px;
+  }
+}
+@media (max-width: 210px) {
+  h1 {
+    font-size: 16px;
+  }
+  section {
+    padding: 8px;
+  }
+  button {
+    width: 100%;
+  }
+}

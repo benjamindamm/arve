@@ -1,3 +1,4 @@
+import { viewMode, tool } from './controls.mjs'
 import { strict as assert } from 'node:assert'
 import { once } from 'node:events'
 import { join } from 'node:path'
@@ -111,13 +112,7 @@ async function run(kind) {
     server = studioServer({ studio, origin, publicDir }).listen(port, '127.0.0.1')
     await once(server, 'listening')
   }
-  const button = (name, area = page) =>
-    area.getByRole('button', {
-      name: ['Änderungen', 'Bilder', 'Gespräch', 'Meine Notizen'].includes(name)
-        ? new RegExp('^' + name + '(?: [0-9]+)?$')
-        : name,
-      exact: true,
-    })
+  const button = (name, area = page) => area.getByRole('button', { name, exact: true })
   const click = (name, area) => button(name, area).click()
   const frame = (side) => page.frameLocator('.canvas[data-side=' + side + '] > iframe')
   const wait = () => page.locator('.app[aria-busy=false]').waitFor()
@@ -150,7 +145,7 @@ async function run(kind) {
     await signIn(author, draft.id)
     const sample = frame('incoming').frameLocator('iframe[title=Prüfmuster]')
     await sample.getByRole('button', { name: 'Senden' }).click()
-    await click('Weitere Aktionen')
+    await tool(page, 'Weitere Aktionen')
     await click('Stories ausprobieren')
     await page.locator('.story-list button').first().click()
     await page.getByRole('combobox', { name: 'label' }).selectOption({ label: 'Speichern' })
@@ -195,7 +190,7 @@ async function run(kind) {
     await frame('incoming').getByAltText('Beispiel im Team').waitFor()
     await click('Editor schliessen')
     if (repo) {
-      await click('Weitere Aktionen')
+      await tool(page, 'Weitere Aktionen')
       await click('Zusammenarbeit und Übergabe')
       await click('Im Team speichern')
       await wait()
@@ -203,7 +198,7 @@ async function run(kind) {
       assert.match(repo.raw('show', 'arve/draft-' + draft.id + ':' + repo.prefix + '/' + file), /example.org/)
       await click('Bereich schliessen')
     }
-    await click('Weitere Aktionen')
+    await tool(page, 'Weitere Aktionen')
     await click('Zur Prüfung geben')
     await page.locator('.app[data-status=review]').waitFor()
     assert.equal((await adapter.target()).stamp, before.stamp)
@@ -213,7 +208,7 @@ async function run(kind) {
     assert.equal(await button('Korrigieren').count(), 0)
     await frame('incoming').getByAltText('Beispiel im Team').waitFor()
     await frame('incoming').locator('a[href="https://example.org/guide"]').waitFor()
-    await click('Weitere Aktionen')
+    await tool(page, 'Weitere Aktionen')
     await click('Änderungen anfordern')
     await page.getByRole('dialog').getByRole('textbox').fill('Bitte die Beschriftung prüfen.')
     await click('Änderungen anfordern')
@@ -222,17 +217,17 @@ async function run(kind) {
       await page.locator('.app').evaluate((el) => getComputedStyle(el, '::after').borderTopColor),
       'rgb(156, 100, 12)',
     )
-    await click('Gespräch')
+    await tool(page, 'Gespräch')
     await click('Erledigen')
     await wait()
     await signIn(publisher, draft.id)
-    await click('Original')
+    await viewMode(page, 'Original')
     await page.locator('.app[data-status=unassigned]').waitFor()
-    await click('Ergebnis')
+    await viewMode(page, 'Ergebnis')
     await frame('result').locator('.sample-frame[data-state=ready]').waitFor()
     await click('Freigeben')
     await page.getByLabel('Ich habe das Ergebnis geprüft.').check()
-    await click('Nur freigeben')
+    await click('Seite freigeben')
     await page.locator('.app[data-status=checked]').waitFor()
     assert.equal((await adapter.target()).stamp, before.stamp)
     await click('Übernehmen')
@@ -256,6 +251,7 @@ async function run(kind) {
         },
         { action, payload },
       )
+    await click('Handbuch')
     for (let i = 0; i < 20; i++) {
       const payload = { draft: contributor.draft.id, page: i % 2 ? pageId : 'pilot-layout-start' }
       await measure(metric.render, async () => {
@@ -271,11 +267,11 @@ async function run(kind) {
     }
     await page.goto(origin + '/?draft=' + contributor.draft.id + '&page=pilot-layout-start')
     await frame('result').locator('article[data-page=pilot-layout-start]').waitFor()
-    await click('Weitere Aktionen')
+    await tool(page, 'Weitere Aktionen')
     await click('Seite zur Prüfung aufnehmen')
     await wait()
     await page.locator('.app[data-status=draft]').waitFor()
-    await click('Weitere Aktionen')
+    await tool(page, 'Weitere Aktionen')
     await click('Seite aus der Prüfung nehmen')
     await wait()
     await page.locator('.app[data-status=unassigned]').waitFor()

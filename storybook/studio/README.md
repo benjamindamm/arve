@@ -4,6 +4,12 @@ Studio vergleicht Änderungen an Markdown, Beispielen, Bildern und Navigation. E
 
 [Anleitung für die Redaktion](../../docs/arve-handbuch/studio.md) · [Format und Agenten](format.md) · [Betrieb und Wiederanlauf](betrieb.md) · [Prüfbericht](../../openspec/changes/add-arve-studio/verification.md)
 
+## Vergleich und Freigabe
+
+Die Auswahl gehört zur jeweiligen Vorschau. Unten bleiben die Pfeile, die Liste der Änderungen und höchstens eine Hauptaktion. Die Pfeile behalten ihre Position, wenn die Aktion erscheint. Das Ansichtsmenü öffnet einzelne Fassungen und bei Konflikten die gemeinsame Basis. **Werkzeuge** bündelt Bilder, Fragen und Notizen. Die Freigabe erfolgt erst nach der Prüfung des Ergebnisses.
+
+Die [öffentliche Übung](https://benjamindamm.github.io/arve/studio-demo/) verwendet denselben Arbeitsbereich mit erfundenen Daten. [Browserprüfung](tests/browser.mjs) und [Demotest](../tests/showcase.mjs) prüfen die Positionen und den Ablauf einschliesslich kleiner Bildschirme im Hoch- und Querformat.
+
 ## Lokale Demo
 
 Unter Linux mit Node ab 22.18 und npm im Repository starten. Die Demo kopiert das shadcn-Handbuch und legt einen Vorschlag für „Button“ und „Abstände und Grössen“ an. Eingriffe in der Demo gelten nur für die Kopie. Der erste Start baut die lokale Beispielbibliothek, falls sie fehlt.

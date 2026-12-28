@@ -1,32 +1,9 @@
 import React, { lazy, Suspense, useState, useRef, useEffect } from 'react'
-import {
-  ArrowRight,
-  Check,
-  ChevronRight,
-  ChevronLeft,
-  X,
-  CircleHelp,
-  Layers,
-  Image,
-  PenLine,
-  MessageSquare,
-  MoreHorizontal,
-  Search,
-  Plus,
-  Inbox,
-  BookOpen,
-  Undo2,
-  Columns2,
-  List,
-  Link2,
-  Unlink,
-  NotebookPen,
-  CircleCheck,
-  PackageCheck,
-} from 'lucide-react'
+import { Check, ChevronRight, CircleHelp, Layers, Plus, Inbox, BookOpen } from 'lucide-react'
 import { Status, IconButton, statusFor, api } from './shared'
 import { Canvas } from './Canvas'
 import { Details, Decision, Actions } from './ReviewTools'
+import { PageTools, ReviewBar } from './ReviewBar'
 const Editor = __EDITOR__ ? lazy(() => import('./Editor')) : null
 
 function TreePage({ row, selected, navigate, depth, all }) {
@@ -74,11 +51,16 @@ function TreePage({ row, selected, navigate, depth, all }) {
   )
 }
 
-function Tree({ view, navigate, setModal, list, showNav, sys, openPanel, data, mode }) {
+function Tree({ view, navigate, setModal, list, showNav, openPanel, data, mode }) {
   const { selected, draft } = view
   const rows = view.rows.map((r) => ({ ...r, status: statusFor(r, mode) }))
   const home = rows.find((p) => p.role === 'home')
   const changes = rows.filter((r) => r.changes || r.required || r.questions)
+  const inDraft = changes.some((r) => r.id === selected.id)
+  const [browse, setBrowse] = useState(!inDraft)
+  useEffect(() => {
+    if (!inDraft) setBrowse(true)
+  }, [inDraft])
 
   const others = data.drafts.filter(
     (d) =>
@@ -135,32 +117,35 @@ function Tree({ view, navigate, setModal, list, showNav, sys, openPanel, data, m
             </p>
           ))}
           <div className="tree-line" />
-          <div className="tree-top">
-            <h3>Handbuch</h3>
-            <IconButton title="Im Handbuch suchen" onClick={() => setModal('find')}>
-              <Search />
-            </IconButton>
+          <button
+            className="browse-book"
+            aria-expanded={browse}
+            aria-controls="handbook-pages"
+            onClick={() => setBrowse(!browse)}
+          >
+            <BookOpen /> Handbuch <ChevronRight />
+          </button>
+          <div id="handbook-pages" hidden={!browse}>
+            {home && (
+              <button
+                className="draft-page"
+                data-page={home.id}
+                data-current={selected.id === home.id}
+                aria-current={selected.id === home.id ? 'page' : undefined}
+                onClick={() => navigate(home.id)}
+              >
+                <Status compact status={home.status} />
+                <span>{home.title}</span>
+              </button>
+            )}
+            <ul>
+              {rows
+                .filter((p) => p.role === 'chapter')
+                .map((p) => (
+                  <TreePage key={p.id} row={p} {...{ selected, navigate, depth: 0, all: rows }} />
+                ))}
+            </ul>
           </div>
-          {home && (
-            <button
-              className="draft-page"
-              data-page={home.id}
-              data-current={selected.id === home.id}
-              aria-current={selected.id === home.id ? 'page' : undefined}
-              onClick={() => navigate(home.id)}
-            >
-              <Status compact status={home.status} />
-              <BookOpen aria-hidden="true" />
-              <span>{home.title}</span>
-            </button>
-          )}
-          <ul>
-            {rows
-              .filter((p) => p.role === 'chapter')
-              .map((p) => (
-                <TreePage key={p.id} row={p} {...{ selected, navigate, depth: 0, all: rows }} />
-              ))}
-          </ul>
         </nav>
         <div className="tree-bottom">
           {view.needed > 0 && (
@@ -185,15 +170,8 @@ function Tree({ view, navigate, setModal, list, showNav, sys, openPanel, data, m
   )
 }
 
-const names = {
-  target: 'Original',
-  compare: 'Nebeneinander',
-  incoming: 'Entwurf',
-  result: 'Ergebnis',
-  base: 'Ausgangslage',
-}
 const labels = {
-  take: 'Vorschlag übernommen',
+  take: 'Entwurf gewählt',
   keep: 'Original bleibt',
   auto: 'Vorschlag vorausgewählt',
   ask: 'Zu klären',
@@ -224,6 +202,7 @@ export function Workspace(ctx) {
   const [jump, setJump] = useState(0)
   const [sync, together] = useState(true)
   const [loaded, rendered] = useState({})
+  const [returnMode, setReturnMode] = useState('compare')
 
   const bridge = useRef({})
   const active = draft.state === 'active'
@@ -257,9 +236,16 @@ export function Workspace(ctx) {
     const match = ordered.findIndex((c) =>
       anchor?.section ? c.section === anchor.section : c.key === previous,
     )
-    point(Math.max(match, 0))
-    selectSection(anchor?.section ?? ordered[Math.max(match, 0)]?.section)
-    ctx.trackSection(anchor?.section ?? ordered[Math.max(match, 0)]?.section)
+    const initial =
+      match >= 0
+        ? match
+        : Math.max(
+            ordered.findIndex((c) => c.decision === 'open'),
+            0,
+          )
+    point(initial)
+    selectSection(anchor?.section ?? ordered[initial]?.section)
+    ctx.trackSection(anchor?.section ?? ordered[initial]?.section)
     setJump(anchor?.section || match >= 0 ? Date.now() : 0)
     if (!view.hasBase) switchTo('incoming')
     else if (!ordered.length) switchTo('result')
@@ -269,12 +255,20 @@ export function Workspace(ctx) {
   function openPanel(name) {
     if (!guard()) return
     ctx.setDirty(false)
-    if (name === 'editor') switchTo('incoming')
+    if (panel === 'editor') switchTo(returnMode)
+    else if (name === 'editor') {
+      setReturnMode(mode)
+      switchTo('incoming')
+    }
     showPanel((prev) => (name === prev ? '' : name))
   }
   function setMode(name) {
+    if (panel && !guard()) return
+    if (panel) {
+      ctx.setDirty(false)
+      showPanel('')
+    }
     switchTo(name)
-    if (panel === 'editor' && !dirty) showPanel('')
   }
   async function choose(choice, item = focus) {
     if (!item) return
@@ -292,12 +286,10 @@ export function Workspace(ctx) {
     if (!guard()) return
     ctx.setDirty(false)
     showPanel('')
-    if (mode !== 'result' && access.publish && !view.open && !view.pending && !view.errors.length) {
+    if (mode !== 'result' && access.publish) {
       switchTo('result')
-      ctx.announce('Ergebnis prüfen und anschliessend freigeben')
     } else setModal('decision')
   }
-  const canDecide = active && selected.required && access.review
   const ctx2 = {
     ...ctx,
     preview,
@@ -315,7 +307,17 @@ export function Workspace(ctx) {
     section,
     active,
   }
-  const talks = view.comments.filter((c) => c.page === selected.id).length
+  const showBar = (!panel || panel === 'fields') && view.hasBase
+  const choice = mode === 'compare' &&
+    focus &&
+    active &&
+    access.review && {
+      choose,
+      decision: focus.decision,
+      disabled: changed || dirty,
+      busy,
+    }
+  const status = statusFor(selected, mode)
   const frameReady = (side, ok) => rendered((prev) => ({ ...prev, [keyFor(side)]: ok }))
   return (
     <main className={'studio' + (nav ? ' has-nav' : '') + (panel ? ' has-panel' : '')}>
@@ -323,100 +325,24 @@ export function Workspace(ctx) {
       <div className="desk">
         <header className="page-heading">
           <div className="identity">
-            <div className="kicker">
-              {sys.title} <ChevronRight /> {selected.chapter}
-            </div>
             <div>
-              <h1>{selected.title}</h1>
-              <Status status={statusFor(selected, mode)} />
+              <h1 title={selected.title}>{selected.title}</h1>
+              {ctx.briefHint && mode === 'compare' ? (
+                <span className="status" data-status="clarify" role="status" title={ctx.hint}>
+                  {ctx.briefHint}
+                </span>
+              ) : (
+                (!ctx.simulation || status !== 'unassigned') && <Status status={status} />
+              )}
             </div>
           </div>
-          <div className="actions">
-            {canEdit && (
-              <button
-                className="outline correction"
-                aria-label="Korrigieren"
-                aria-pressed={panel === 'editor'}
-                onClick={() => openPanel('editor')}
-              >
-                <PenLine />
-                <span>Korrigieren</span>
-              </button>
-            )}
-            {active && view.ready && access.publish ? (
-              <button
-                className="primary"
-                onClick={() => setModal('integrate')}
-                disabled={changed || busy || !sys.capabilities.integrate}
-              >
-                <PackageCheck />
-                Übernehmen
-              </button>
-            ) : active && view.complete && access.publish ? (
-              <button className="primary" onClick={evaluate}>
-                Gesamtstand prüfen
-              </button>
-            ) : selected.status === 'checked' && next ? (
-              <button className="primary" onClick={() => navigate(next.id)}>
-                Nächste Seite
-                <ArrowRight />
-              </button>
-            ) : canDecide ? (
-              <button className="primary" onClick={evaluate} disabled={changed || busy || dirty}>
-                <CircleCheck />
-                {access.publish ? (mode === 'result' ? 'Freigeben' : 'Ergebnis prüfen') : 'Prüfen'}
-              </button>
-            ) : (
-              <button className="outline" onClick={() => openPanel('team')}>
-                <Layers />
-                {active ? 'Übergeben' : draft.status}
-              </button>
-            )}
-            <IconButton title="Weitere Aktionen" onClick={() => setModal('actions')}>
-              <MoreHorizontal />
-            </IconButton>
-          </div>
+          <PageTools {...ctx2} sync={sync} setSync={together} />
         </header>
-        <div className="tools">
-          <div className="switch" role="group" aria-label="Ansicht">
-            {Object.keys(names)
-              .filter((k) =>
-                view.hasBase ? k !== 'base' || focus?.conflict : ['target', 'incoming'].includes(k),
-              )
-              .map((k) => (
-                <button key={k} aria-pressed={mode === k} onClick={() => setMode(k)}>
-                  {k === 'compare' && <Columns2 />}
-                  {k === 'target' && view.targetPublished ? 'Veröffentlicht' : names[k]}
-                </button>
-              ))}
-          </div>
-          <div className="grow" />
-          {mode === 'compare' && (
-            <IconButton title="Synchron scrollen" aria-pressed={sync} onClick={() => together(!sync)}>
-              {sync ? <Link2 /> : <Unlink />}
-            </IconButton>
-          )}
-          <span className="sep" />
-          {[
-            [List, 'Änderungen', 'fields', changes.length],
-            [Image, 'Bilder', 'images', view.versions.incoming?.images.length],
-            [MessageSquare, 'Gespräch', 'talk', talks],
-            [NotebookPen, 'Meine Notizen', 'notes'],
-          ].map(([Icon, name, key, n]) => (
-            <button
-              key={key}
-              aria-label={n > 0 ? name + ' ' + n : name}
-              title={name}
-              className="tool"
-              aria-pressed={panel === key}
-              onClick={() => openPanel(key)}
-            >
-              <Icon />
-              {key === 'fields' && <span>{name} </span>}
-              {n > 0 && <small>{n}</small>}
-            </button>
-          ))}
-        </div>
+        {ctx.hint && mode === 'result' && (
+          <p role="status" className="banner">
+            {ctx.hint}
+          </p>
+        )}
         {!active && (
           <div className="banner">
             {draft.status}
@@ -439,11 +365,17 @@ export function Workspace(ctx) {
           </div>
         )}
         <div className="display">
-          <div className={'panes mode-' + mode}>
+          <div
+            className={'panes mode-' + mode}
+            role={choice ? 'group' : undefined}
+            aria-label={choice ? 'Fassung wählen · ' + focus.label : undefined}
+          >
             {sides.map((side) => (
               <Canvas
                 key={keyFor(side)}
                 {...{ side, view, bridge, jump, sync, section, live }}
+                compare={mode === 'compare'}
+                choice={choice}
                 highlight={mode === 'compare' && focus}
                 onFind={() => setModal('find')}
                 onPosition={ctx.trackSection}
@@ -459,78 +391,7 @@ export function Workspace(ctx) {
           )}
           {panel && panel !== 'editor' && <Details key={panel + selected.id} {...ctx2} />}
         </div>
-        {focus && panel !== 'editor' && (
-          <footer className="resolve">
-            <div className="step">
-              <IconButton title="Vorherige Änderung" onClick={() => goto(position - 1)}>
-                <ChevronLeft />
-              </IconButton>
-              <button
-                className="change-title"
-                aria-live="polite"
-                aria-atomic="true"
-                title={focus.label}
-                onClick={() => openPanel('fields')}
-              >
-                <span>
-                  {position + 1} / {ordered.length}
-                </span>
-                <strong>{focus.label}</strong>
-              </button>
-              <IconButton title="Nächste Änderung" onClick={() => goto(position + 1)}>
-                <ChevronRight />
-              </IconButton>
-            </div>
-            <span className="grow" />
-            {focus.conflict && (
-              <button
-                aria-pressed={mode === 'base'}
-                onClick={() => setMode(mode === 'base' ? 'compare' : 'base')}
-              >
-                Basis
-              </button>
-            )}
-            {active && access.review ? (
-              <div className="decision-buttons" role="group" aria-label="Änderung auswählen">
-                {!['auto', 'open'].includes(focus.decision) && (
-                  <IconButton title="Auswahl zurücknehmen" onClick={() => choose('reset')} disabled={busy}>
-                    <Undo2 />
-                  </IconButton>
-                )}
-                <button
-                  aria-label="Klären"
-                  disabled={busy || changed || dirty}
-                  className="clarify"
-                  aria-pressed={focus.decision === 'ask'}
-                  onClick={() => choose('ask')}
-                >
-                  <CircleHelp />
-                  <span>Klären</span>
-                </button>
-                <button
-                  disabled={busy || changed || dirty}
-                  className="outline reject"
-                  aria-pressed={focus.decision === 'keep'}
-                  onClick={() => choose('keep')}
-                >
-                  <X />
-                  Original behalten
-                </button>
-                <button
-                  disabled={busy || changed || dirty}
-                  className="accept"
-                  aria-pressed={['auto', 'take'].includes(focus.decision)}
-                  onClick={() => choose('take')}
-                >
-                  <Check />
-                  {focus.decision === 'take' ? 'Ausgewählt' : 'Vorschlag wählen'}
-                </button>
-              </div>
-            ) : (
-              <p>{labels[focus.decision]}</p>
-            )}
-          </footer>
-        )}
+        {showBar && <ReviewBar {...ctx2} position={position} next={next} labels={labels} />}
       </div>
       {['decision', 'integrate', 'publish', 'close', 'clarify'].includes(modal) && <Decision {...ctx2} />}
       {modal === 'actions' && <Actions {...ctx2} />}

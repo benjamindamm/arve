@@ -1,0 +1,43 @@
+{
+  "name": "design-system-workspace",
+  "version": "0.0.0",
+  "private": true,
+  "scripts": {
+    "build": "nx build demo",
+    "build:stories": "nx build-storybook ui",
+    "preview:stories": "nx storybook ui",
+    "check:ui": "tsc --noEmit -p libs/ui/.storybook/tsconfig.json"
+  },
+  "dependencies": {
+    "@angular/common": "22.3.3",
+    "@angular/compiler": "22.3.3",
+    "@angular/core": "22.3.3",
+    "@angular/platform-browser": "22.3.3",
+    "@angular/forms": "22.3.3",
+    "@angular/router": "22.3.3",
+    "rxjs": "7.8.2",
+    "zone.js": "0.16.4",
+    "tslib": "^2.8.1"
+  },
+  "devDependencies": {
+    "@angular-devkit/core": "22.3.1",
+    "@angular-devkit/architect": "0.2203.1",
+    "@angular-devkit/schematics": "22.3.1",
+    "@schematics/angular": "22.3.1",
+    "@angular/build": "22.3.1",
+    "@angular/cli": "22.3.1",
+    "@angular/compiler-cli": "22.3.3",
+    "@nx/angular": "24.1.1",
+    "@nx/devkit": "24.1.1",
+    "@nx/workspace": "24.1.1",
+    "@nx/js": "24.1.1",
+    "@storybook/angular-vite": "11.0.6",
+    "@storybook/addon-docs": "11.0.6",
+    "@types/node": "24.19.2",
+    "nx": "24.1.1",
+    "storybook": "11.0.6",
+    "typescript": "6.0.3",
+    "vite": "8.4.4",
+    "@analogjs/vite-plugin-angular": "3.2.0"
+  }
+}

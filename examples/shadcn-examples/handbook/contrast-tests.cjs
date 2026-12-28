@@ -74,15 +74,25 @@ module.exports = async function contrast(p, { load, controls, settle, assert }) 
   const currentTab = p.locator('[role="tab"][aria-selected="true"]').first()
   assert.match(await currentTab.evaluate((el) => getComputedStyle(el).boxShadow), /inset/)
   await load(p, 'toggle-group')
-  const activeTools = () =>
-    p
-      .getByRole('button', { name: 'Fett', exact: true })
-      .evaluate((el) => getComputedStyle(el).textDecorationLine)
-  assert.equal(await activeTools(), 'underline')
-  await p.getByRole('button', { name: 'Fett', exact: true }).click()
-  assert.equal(await activeTools(), 'none')
+  const bold = button('Fett')
+  const italic = button('Kursiv')
+  const fill = (target) => target.evaluate((el) => {
+    const { backgroundColor, color, textDecorationLine } = getComputedStyle(el)
+    return { backgroundColor, color, textDecorationLine }
+  })
+  const on = await fill(bold)
+  const off = await fill(italic)
+  assert.notEqual(on.backgroundColor, off.backgroundColor)
+  assert.notEqual(on.color, off.color)
+  assert.equal(on.textDecorationLine, 'none')
+  await bold.press('Space')
+  assert.equal(await bold.getAttribute('aria-pressed'), 'false')
+  assert.deepEqual(await fill(bold), off)
   await p.emulateMedia({ forcedColors: 'active' })
   try {
+    await bold.press('Space')
+    assert.equal(await bold.getAttribute('aria-pressed'), 'true')
+    assert.notEqual((await fill(bold)).backgroundColor, (await fill(italic)).backgroundColor)
     const visibleFill = async (selector) => {
       const sample = p.locator(selector).first()
       assert(

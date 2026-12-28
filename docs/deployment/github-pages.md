@@ -2,6 +2,12 @@
 
 [Die öffentliche Referenz](https://benjamindamm.github.io/arve/) besteht aus dem Arve-Portal, dem nativen Storybook-Manager und einer eingebundenen shadcn-Bibliothek. Die Seiten und Beispiele lassen sich durchsuchen und bedienen. Die Redaktion, ihre Schnittstellen und private Inhalte bleiben ausserhalb der Website.
 
+## Studio im Browser ausprobieren
+
+Der Einstieg **Studio ausprobieren** öffnet unter `/arve/studio-demo/` ein erfundenes Handbuch. Probiere beide Varianten des Löschdialogs, wähle Text und Beispiel getrennt und prüfe das Ergebnis. **Neu starten** oder ein Neuladen verwirft die Auswahl.
+
+Beim Build berechnet [Studio](../../storybook/studio/showcase/fixture.mjs) die möglichen Ergebnisse aus drei künstlichen Dateiständen. Der Browser zeigt sie mit dem gleichen Vergleich, den gleichen Auswahlfeldern und der gleichen Freigabeansicht wie der lokale Dienst. Die Demo benötigt weder Anmeldung noch Git oder einen API-Aufruf. Sie kann keine Dateien schreiben, echten Freigaben vorgreifen oder Inhalte veröffentlichen. Projekte aus der [CLI](../cli.md) enthalten diese Übung nicht.
+
 ## Lokaler Build ohne Archiv
 
 Node ab 22.18 und npm genügen. Die Referenz läuft in der CI unter Linux mit Node 24.
@@ -47,6 +53,7 @@ Das Archiv stammt aus der veröffentlichten Ausgabe des [Laufs 49652811982](http
 - Der frühere öffentliche Bestand umfasst 5’393 Dateien, darunter 447 HTML-Dateien, 119 Handbucheinträge und 141 Dateien unter `arve-data/`. Der Test kontrolliert interne Links, Assets, Prüfsummen und die eingebetteten Skill-Quellen.
 - [Der MCP-Test](../../scripts/static-mcp.integration.ts) installiert das gepackte Programm in einem temporären Ordner. Er vergleicht 898 Abfragen sowie Werkzeug- und Ressourcenlisten mit den [Referenzwerten](../../scripts/static-mcp.v1.json) des früheren Anbieters. Die Prüfsummen wurden vor dem Wechsel zweimal unabhängig ermittelt. Objektfelder werden sortiert und der temporäre Testserver erhält eine feste Adresse. Reihenfolge der Ergebnisse, Texte und Inhalte bleiben Teil des Vergleichs.
 - [Der Browsercheck](../../storybook/tests/github-pages.mjs) prüft die zusammengesetzte Seite mit 169 Direktlinks, Composition, Suche, Darstellung, Beispielen, Weiterleitungen und Dateien. Die Website enthält keine Studio-Projekte. Die öffentliche Referenz lehnt redaktionelle Arbeitsstände und lokale Konfigurationen ab.
+- [Der Demo-Test](../../storybook/tests/showcase.mjs) prüft unter anderem den Vergleich, den interaktiven Dialog, das Zurücksetzen und die Trennung von der privaten API auf Desktop- und Mobilbreiten.
 
 Der [MCP-Datenstand](https://benjamindamm.github.io/arve/arve-data/current.json) ist eingefroren. Änderungen in Markdown erscheinen beim nächsten Build im Storybook. Die Veröffentlichung neuer maschinenlesbarer Daten wäre ein eigener Export mit eigener Prüfung.
 

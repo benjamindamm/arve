@@ -1,14 +1,22 @@
 # Changelog
 
-Änderungen an Arve. Arve und das [MCP-Paket](packages/arve-mcp/README.md) verwenden dieselbe Versionsnummer.
+Änderungen an Arve. [CLI](packages/arve-cli/README.md) und [MCP](packages/arve-mcp/README.md) verwenden dieselbe Versionsnummer wie Arve.
 
 ## [Unreleased]
 
+## [0.9.0] - 2026-12-28
+
 ### Hinzugefügt
+- `@arve/cli` verbindet vorhandene Storybooks und Markdown-Handbücher. `arve init` zeigt vor der Einrichtung einen Plan. `dev`, `studio` und `build` verwenden dieselbe Projektdatei. Die Bibliotheken behalten ihre eigenen Build-Befehle.
+- Die statische Studio-Demo zeigt anhand eines Löschdialogs, wie die Redaktion Text und Beispiel vergleicht, zusammenführt und freigibt. Die Auswahl bleibt im Browser.
+- Installationsprüfungen mit dem Paketarchiv, unter anderem für Nx mit Angular, Vite, Webpack, pnpm und Yarn Plug’n’Play. CLI und MCP haben getrennte Freigaben für die Veröffentlichung.
+- MIT-Lizenz für eigenen Code, Handbuch und Anleitungen. Das CLI-Paket enthält die Rechtehinweise der mitgelieferten Bibliotheken.
 - Sechs gemeinsame Vorlagen für Systemstart, Kapitel und Layout-Unterkapitel. Eigene Systeme können mit leeren Kapiteln oder mit Beispielseiten beginnen. Die Quellen enthalten Hinweise für Redaktion und Agenten.
 - Die shadcn-Referenz zeigt 69 Komponentenvorschauen, vier Layoutskizzen und 28 durchsuchbare Abläufe. Bei den interaktiven Beispielen lassen sich JSX und passende Projektdateien kopieren oder herunterladen.
 
 ### Geändert
+- In Arve Studio wählst du Original oder Entwurf direkt über der jeweiligen Vorschau. Die Pfeile unten bleiben beim Wechsel an ihrem Platz. Daneben erscheint jeweils der nächste Schritt.
+- Die shadcn-Seite für Toggle Group zeigt verbundene Segmente und die Voreinstellung mit Abstand. Eine gefüllte Fläche kennzeichnet aktive Formate.
 - Portal und Handbücher führen von einer Aufgabe zum passenden Abschnitt. Die Suche unterstützt Filter auf kleinen Bildschirmen. Die Kataloge behalten auf dem Rückweg die Auswahl und den Fokus.
 - Der Schnellzugriff gruppiert Komponenten nach Aufgabe. Storybook Composition trennt die Auswahl und Story-Argumente gleichnamiger Einträge aus mehreren Bibliotheken.
 - GitHub Pages öffnet das Arve-Portal mit Abschnittssuche, Storybook Composition und interaktiven Beispielen. Bestehende shadcn-Links, Downloads und statische MCP-Daten bleiben erreichbar. Die Redaktion läuft separat in Arve Studio.

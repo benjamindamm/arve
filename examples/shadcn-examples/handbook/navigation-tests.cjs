@@ -251,14 +251,36 @@ module.exports = async function navigation(p, { load, controls, settle, assert }
       assert.equal(await role('tab', 'Einzelheiten').last().getAttribute('aria-selected'), 'true')
     }
     await load(p, 'toggle-group', part)
+    const group = p.getByRole('group', { name: 'Textformat' })
+    const first = button(part === 'task' ? 'Fett' : 'Fett formatieren')
     const tool = button(part === 'task' ? 'Kursiv' : 'Kursiv formatieren')
+    assert.equal(await group.getByRole('button').count(), 2)
+    const [a, b] = await Promise.all([first.boundingBox(), tool.boundingBox()])
+    assert(a.height >= 44 && b.height >= 44)
+    if (part === 'task') {
+      assert.equal(a.y, b.y)
+      assert.equal(a.x + a.width, b.x)
+      assert.equal(await first.evaluate((el) => getComputedStyle(el).borderTopRightRadius), '0px')
+      assert.equal(await tool.evaluate((el) => getComputedStyle(el).borderTopLeftRadius), '0px')
+    } else {
+      assert.equal(a.x, b.x)
+      assert(b.y > a.y + a.height)
+    }
     await key('Tab')
+    await assertInsetFocus(first)
     await key(part === 'task' ? 'ArrowRight' : 'ArrowDown')
     await assertInsetFocus(tool)
+    assert.equal(await tool.getAttribute('aria-pressed'), 'false')
+    assert.equal(await first.getAttribute('aria-pressed'), 'true')
     await tool.tap()
     assert.equal(await tool.getAttribute('aria-pressed'), 'true')
+    const title = p.getByText('Rückblick auf den Oktober', { exact: true })
+    assert.deepEqual(await title.evaluate((el) => [el.style.fontWeight, el.style.fontStyle]), ['700', 'italic'])
+    await first.tap()
+    assert.deepEqual(await title.evaluate((el) => [el.style.fontWeight, el.style.fontStyle]), ['400', 'italic'])
     await click('Bericht anheften')
     await visible('Bericht angeheftet')
+    assert.equal(await first.getAttribute('aria-pressed'), 'false')
     assert.equal(await tool.getAttribute('aria-pressed'), 'true')
   }
 }

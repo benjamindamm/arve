@@ -1,0 +1,24 @@
+{
+  "name": "demo",
+  "projectType": "application",
+  "sourceRoot": "apps/demo/src",
+  "targets": {
+    "build": {
+      "executor": "@angular/build:application",
+      "outputs": [
+        "{options.outputPath}"
+      ],
+      "options": {
+        "outputPath": "dist/apps/demo",
+        "index": "apps/demo/src/index.html",
+        "browser": "apps/demo/src/main.ts",
+        "tsConfig": "apps/demo/tsconfig.app.json",
+        "styles": [
+          "apps/demo/src/styles.css"
+        ],
+        "optimization": true,
+        "sourceMap": false
+      }
+    }
+  }
+}

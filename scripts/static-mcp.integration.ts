@@ -72,7 +72,7 @@ try {
   await mkdir('.runtime', { recursive: true })
   const pack = JSON.parse(run(['pack', './packages/arve-mcp', '--pack-destination', temp, '--json']))[0]
   assert.equal(pack.version, arveVersion)
-  assert.deepEqual(pack.files.map((f: any) => f.path).sort(), ['README.md', 'dist/cli.js', 'package.json'])
+  assert.deepEqual(pack.files.map((f: any) => f.path).sort(), ['LICENSE', 'README.md', 'dist/cli.js', 'package.json'])
   await writeFile(path.join(temp, 'package.json'), JSON.stringify({ private: true, type: 'module' }))
   run([
     'install',

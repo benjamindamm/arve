@@ -4,7 +4,7 @@ Für neue Komponenten eignen sich die Stories der jeweiligen Bibliothek. Das [Ha
 
 ## Versionierte Beispielpakete der Referenz
 
-Die mitgelieferten statischen Beispiele bleiben als Dateien verfügbar. Ein YAML-Block vom Typ `extensionExample` verweist auf Paket, Version, Eintrag und Schema. Das [Manifest](../../extension-packages/dev.arve.shadcn-examples/3.0.14/manifest.json) enthält die Einträge und den lokalen Quellordner unter `static.directory`. Historische URLs und Image-Angaben bleiben Teil der ursprünglichen Paketmetadaten.
+Die mitgelieferten statischen Beispiele bleiben als Dateien verfügbar. Ein YAML-Block vom Typ `extensionExample` verweist auf Paket, Version, Eintrag und Schema. Das [Manifest](../../extension-packages/dev.arve.shadcn-examples/3.0.15/manifest.json) enthält die Einträge und den lokalen Quellordner unter `static.directory`. Historische URLs und Image-Angaben bleiben Teil der ursprünglichen Paketmetadaten.
 
 Beim Build liest [copyExamples](../../storybook/scripts/assets.mjs) den freigegebenen Ordner unter `examples/`. Es prüft die Zuordnung, kopiert die Dateien in den öffentlichen Bereich der Bibliothek und erhält die Parameter des Beispiels. Für einige ältere Pakete korrigiert es relative Schriftpfade in der Ausgabekopie.
 

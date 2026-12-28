@@ -4,6 +4,7 @@ Die öffentliche Dokumentation ist eine statische Website. Für die Redaktion be
 
 | Aufgabe | Anleitung |
 | --- | --- |
+| Arve im eigenen Projekt installieren oder entfernen | [CLI und Assistent](cli.md) |
 | Plain Storybook, Composition oder Portal starten | [Storybook](../storybook/README.md) |
 | Dateien, Git, Konten und Rechte einrichten | [Studio](../storybook/studio/README.md) |
 | Extern schreiben und Seiten validieren | [Quellformat](../storybook/studio/format.md) |

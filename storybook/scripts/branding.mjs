@@ -14,11 +14,11 @@ const schema = z.strictObject({
 
 // An installation has one identity, independent of the systems it documents.
 // Only the selected public images go into the build, never the configuration directory.
-export function readBrand(file) {
+export function readBrand(file, defaults = resolve(repo, 'public')) {
   if (file && !isAbsolute(file)) throw Error('ARVE_BRAND_FILE benötigt einen absoluten Pfad.')
   const config = schema.parse(file ? json(file) : { name: 'Arve', logo: 'arve-mark.svg' })
   if (!config.showName && !config.logo) throw Error('Ohne sichtbaren Namen ist ein Logo erforderlich.')
-  const directory = realpathSync(file ? dirname(file) : resolve(repo, 'public'))
+  const directory = realpathSync(file ? dirname(file) : defaults)
   const assets = new Map()
   function image(path) {
     const ext = extname(path).toLowerCase()
@@ -43,7 +43,13 @@ export function readBrand(file) {
   return { brand, favicon, assets }
 }
 
-export function branding() {
+export function branding(portable = false) {
+  // The installed CLI fills the identity from the selected project, after the
+  // application has been built. Keep build-machine settings out of the package.
+  if (portable) return {
+    name: 'arve-project-brand',
+    config: () => ({ define: { __BRAND__: 'globalThis.__ARVE__.brand' } }),
+  }
   const { brand, favicon, assets } = readBrand(process.env.ARVE_BRAND_FILE)
   return {
     name: 'arve-branding',

@@ -58,7 +58,7 @@ export function BoundStory({ data }) {
         <small>
           {state === 'failed'
             ? 'Diese Story konnte nicht bestätigt werden.'
-            : 'Externe Story ohne Feldmarkierungen. Bitte die sichtbare Variante prüfen.'}
+            : 'Im Beispiel sind Änderungen nicht markiert.'}
         </small>
       )}
     </figure>
@@ -71,8 +71,8 @@ export function Example({ data }) {
   const [state, setState] = useState('loading')
   const [attempt, retry] = useState(0)
   const title = data.alternativeTitle || data.title
-  const { url, verify, renderExampleTools } = useHandbook()
-  const host = (url || '.') + '/'
+  const { url, exampleUrl, verify, renderExampleTools } = useHandbook()
+  const host = (exampleUrl || url || '.') + '/'
   const origin = new URL(host, location.href).origin
   const src = data.story
     ? host + 'iframe.html?viewMode=story&id=' + encodeURIComponent(data.story) + '&handbook=1'

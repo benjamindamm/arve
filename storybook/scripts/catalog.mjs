@@ -37,6 +37,9 @@ export function catalog(settings) {
     stories,
     examples: projection.examples,
     contracts: projection.contracts,
+    // An approved build can serve the same library at a different origin.
+    // Retain the URL-sensitive stamp for Studio's existing approval checks.
+    contentStamp: digest([ref, version, stories, projection, source]),
     stamp: digest([ref, url, version, stories, projection, source]),
   }
 }

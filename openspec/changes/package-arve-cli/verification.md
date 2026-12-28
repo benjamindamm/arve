@@ -1,5 +1,7 @@
 # Prüfung des Entwurfs
 
+Der [Abnahmebericht für das Paket](implementation.md) beschreibt die spätere Umsetzung. Die folgenden Ergebnisse beziehen sich ausschliesslich auf den ursprünglichen Entwurf.
+
 Stand 16. Dezember 2026, OpenSpec CLI 2.3.0. Dieser Nachweis betrifft die Planung für 0.9.0.
 
 | Prüfung | Ergebnis |
@@ -14,4 +16,4 @@ Stand 16. Dezember 2026, OpenSpec CLI 2.3.0. Dieser Nachweis betrifft die Planun
 
 Die strenge Gesamtprüfung beanstandet weiterhin lange Anforderungstexte in `arve-product-ui` (3), `canonical-page-structure` (14) und `page-contract-assets` (2). Diese älteren Entwürfe bleiben unverändert.
 
-Der [getrennte Integrationsbericht](compatibility.md) dokumentiert die Versuche mit dem heutigen Quellstand und die lokale Installation des bisherigen privaten Storybook-Archivs. Die [Paket- und Produktabnahme](acceptance.md) für 0.9.0 steht aus. Die vorgeschlagene CLI wurde noch nicht gebaut. Es gab keine Veröffentlichung oder Versionsanhebung.
+Der [getrennte Integrationsbericht](compatibility.md) dokumentiert die Versuche mit dem damaligen Quellstand und die lokale Installation des bisherigen privaten Storybook-Archivs. Die [Paket- und Produktabnahme](acceptance.md) stand am 16. Dezember noch aus.

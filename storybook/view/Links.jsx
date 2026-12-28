@@ -21,14 +21,25 @@ export function revealSection(target) {
 
 export function focusSection(target) {
   revealSection(target)
-  return requestAnimationFrame(() => {
+  let frame = requestAnimationFrame(() => {
     if (!target.isConnected) return
     revealSection(target)
     const focus = target.closest('a,summary') ?? target.querySelector(':scope > summary') ?? target
     if (!focus.matches('a,summary,button,input,select,[tabindex]')) focus.tabIndex = -1
     target.scrollIntoView()
-    focus.focus({ preventScroll: true })
+    // A newly visible WebKit frame may still ignore focus on its first paint.
+    // Never take focus back from another control or a newer navigation.
+    function apply(remaining) {
+      focus.focus({ preventScroll: true })
+      if (remaining && document.activeElement === document.body) {
+        frame = requestAnimationFrame(() => {
+          if (focus.isConnected && document.activeElement === document.body) apply(remaining - 1)
+        })
+      }
+    }
+    apply(3)
   })
+  return () => cancelAnimationFrame(frame)
 }
 
 // The manager owns the URL. A composed preview can be cross-origin, so keep

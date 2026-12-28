@@ -1,23 +1,62 @@
 # Arve veröffentlichen
 
-Das Produkt, das Storybook-Projekt und das [MCP-Paket](../packages/arve-mcp/README.md) verwenden eine gemeinsame Version. Die öffentliche Referenz kann unabhängig von einem Software-Release über [GitHub Pages](deployment/github-pages.md) aktualisiert werden.
+Arve, das Storybook-Projekt, [`@arve/cli`](../packages/arve-cli/README.md) und [`@benjamindamm/arve-mcp`](../packages/arve-mcp/README.md) verwenden dieselbe Version. Die öffentliche [Referenz auf GitHub Pages](deployment/github-pages.md) kann unabhängig davon aktualisiert werden. Die folgenden lokalen Prüfungen führen keinen Upload aus.
+
+## Paket lokal prüfen
+
+Verwende ein sauberes Arbeitsverzeichnis mit Node 24 und npm. Die Paketierung braucht auch die Abhängigkeiten des optionalen Editors. Für Teams, die das fertige Archiv installieren, genügt [die CLI](cli.md).
+
+```sh
+npm ci
+npm ci --prefix storybook
+npm ci --prefix storybook/studio/editor
+npm test
+npm run stage:cli
+npm run test:cli:unit
+(cd .runtime/cli-check && sha256sum -c package.sha256)
+npm run pack:mcp
+cp .runtime/cli-check/arve-cli-*.tgz .runtime/
+ARVE_TEST_PACKAGES=.runtime node --test scripts/release-artifacts.test.mjs
+```
+
+`stage:cli` benötigt einen neuen Ausgabeordner. Mit `npm run stage:cli -- /pfad/zum/prueflauf` kannst du einen weiteren Lauf getrennt ablegen. Eine einzelne Archivprobe mit `npm run pack:cli` legt nur das geprüfte CLI-Archiv unter `.runtime/` ab.
+
+- `inventory.json` hält Basiscommit, Änderungen am Arbeitsstand, Node- und npm-Version, Paketnamen, Dateiliste, Darstellung und SHA-256 des Archivs fest. Ein lokaler Lauf mit `modified: true` dient der Entwicklung. Der CI-Lauf setzt einen unveränderten Checkout voraus.
+- `package.sha256` bindet die Paketdatei, das Inventar und `checks.tar.gz`. Das Prüfarchiv enthält synthetische Workspaces und Tests. Es gehört weder ins CLI-Paket noch ins Release.
+- Der [CLI-Workflow](../.github/workflows/cli.yml) erzeugt einmal das Paket. Die anschliessenden Jobs installieren genau diese Datei ohne Arve-Checkout. Sie prüfen den Assistenten und Studio unter Node 22.18.0 und 24. Native Builds, Browserwechsel und der öffentliche Export laufen unter Node 24. Die [Abnahmefälle](../openspec/changes/package-arve-cli/acceptance.md) erläutern die Kombinationen.
+- Die lokale Versandprobe prüft beide Archive mit simulierten Registry-Antworten sowie einem Offline-Probelauf von npm. Vertauschte Namen, eine geänderte Prüfsumme oder eine fehlende Zustimmung brechen den jeweiligen Schritt ab.
 
 ## Version vorbereiten
 
-1. Änderungen in [CHANGELOG.md](../CHANGELOG.md) unter `Unreleased` sammeln.
-2. Im Projektstamm `npm ci`, `npm test` und `npm run check:archive` ausführen. Für die vollständige Website braucht der Checkout auch den [öffentlichen Archivcommit](deployment/github-pages.md#die-öffentliche-ausgabe-nachvollziehen).
-3. Im Ordner `storybook/` die [Prüfungen für Dokumentation](../storybook/README.md#tests) und [Redaktion](../storybook/studio/README.md#den-piloten-prüfen) ausführen.
-4. Nach Freigabe der Versionsnummer im Projektstamm `npm run release:prepare -- X.Y.Z` ausführen. Der Befehl verschiebt die Einträge, aktualisiert die Manifeste und beide Lockfiles. `node scripts/release.mjs check --version X.Y.Z` muss den vorbereiteten Stand bestätigen.
-5. Änderungen einschliesslich Changelog und Lockfiles prüfen und nach Freigabe auf `main` übernehmen.
+1. Änderungen in [CHANGELOG.md](../CHANGELOG.md) unter `Unreleased` sammeln. Prüfe die [MIT-Lizenz](../LICENSE) für eigenen Code, Handbuch und Anleitungen sowie die Fremdhinweise der gebündelten Ressourcen. Prüfe geänderte Skills fachlich vor einer Aktualisierung ihrer [Prüfsummen](../packages/arve-cli/skills.json).
+2. Nach Freigabe der Versionsnummer im Projektstamm `npm run release:prepare -- X.Y.Z` ausführen. Der Befehl aktualisiert Changelog, Manifeste, die beiden Versionsstände in den Lockfiles sowie die CLI-Installationsbeispiele. `node scripts/release.mjs check --version X.Y.Z` prüft sie gemeinsam.
+3. Erneut das Paket prüfen. Zusätzlich `npm run check:archive` und im Ordner `storybook/` die [Dokumentationsprüfungen](../storybook/README.md#tests) und [Studiotests](../storybook/studio/README.md#den-piloten-prüfen) ausführen. Für die vollständige Website braucht der Checkout den [öffentlichen Archivcommit](deployment/github-pages.md#die-öffentliche-ausgabe-nachvollziehen).
+4. Änderungen auf fremde Inhalte, private Dateien und Zugangsdaten prüfen. Nach entsprechender Freigabe auf `main` übernehmen.
 
-## Release erstellen
+## Ziele für den Versand
 
-[Release Arve](../.github/workflows/release.yml) wird manuell für `main` mit der vorbereiteten Version gestartet. Der Workflow prüft den ausgewählten Commit, Studio, Storybook, die öffentliche Website und den installierten MCP-Client. Er verweigert eine abweichende Version, ausstehende Änderungen im Changelog und bereits belegte Tags oder Releases.
+Der manuelle Workflow [Release Arve](../.github/workflows/release.yml) akzeptiert `main` und eine vorbereitete Version. Wähle die drei Schalter bewusst. Für einen reinen Prüflauf schalte alle drei aus.
 
-Der Tag lautet `arve-vX.Y.Z`. Neben dem Quellcode stehen die geprüfte öffentliche Website als `arve-pages.tar.gz`, das MCP-Paket als `.tgz`, der Commit und `SHA256SUMS` zur Verfügung. Zum Prüfen alle vier Dateien in dasselbe Verzeichnis laden und `sha256sum --check SHA256SUMS` ausführen. Die Website ist für den Projektpfad `/arve/` gebaut. Studio wird aus den Quellen [separat eingerichtet](../storybook/studio/README.md).
+| Schalter | Vorgabe | Wirkung |
+| --- | --- | --- |
+| `create_release` | an | Erstellt den Tag `arve-vX.Y.Z` und das GitHub-Release. |
+| `publish_cli` | aus | Sendet ausschliesslich `@arve/cli` an `https://registry.npmjs.org/` mit öffentlichem Lesezugriff. |
+| `publish_package` | aus | Sendet ausschliesslich `@benjamindamm/arve-mcp` an `https://npm.pkg.github.com/`. |
 
-Die Veröffentlichung des npm-Pakets auf GitHub Packages ist optional und standardmässig aus. [Check Arve MCP package](../.github/workflows/mcp-package.yml) erzeugt unabhängig davon ein Prüfpaket ohne Veröffentlichung.
+### Öffentliche CLI
+
+Vor dem ersten Versand muss ein berechtigtes Konto den npm-Scope `@arve` verwalten und die Berechtigung für `@arve/cli` prüfen. Der Name im Manifest belegt keine Reservierung. Richte für das Paket den [vertrauenswürdigen Herausgeber bei npm](https://docs.npmjs.com/trusted-publishers/) mit GitHub Actions ein. Verwende `benjamindamm` als Eigentümer, `arve` als Repository, `release.yml` als Dateinamen und `npm` als Environment. Erlaube die direkte Veröffentlichung. Falls sich die Zuordnung für ein neues Paket noch nicht vornehmen lässt, kläre die Ersteinrichtung separat vor dem Versand.
+
+Schütze das GitHub-Environment `npm` mit den vorgesehenen Prüfpersonen und beschränke es auf `main`. Der Job nutzt einen von GitHub betriebenen Runner, Node 24, npm ab 11.5.1 und `id-token: write`. Er prüft die Zuordnung der Artefakte, verlangt OIDC, veröffentlicht mit Herkunftsnachweis und lehnt statische npm-Token ab. Das GitHub-Paket hat einen eigenen Job mit `packages: write` und eigenem Zugang. Eine lokale Probe kann die Kontoinhaberschaft oder die echte OIDC-Freigabe nicht bestätigen.
+
+### Unveränderte Archive und Wiederanlauf
+
+Der Workflow verknüpft das von der Matrix geprüfte CLI-Archiv, das MCP-Paket, die Website, den Commit und die Versionshinweise. Vor jedem Versand werden Zuordnung, Dateiliste und Prüfsummen erneut geprüft. Der jeweilige Job fragt die Zielregistry nach der Version. Eine vorhandene Version stoppt den Versand. Ein Fehler bei der Abfrage oder eine unerwartete Antwort stoppt ihn ebenfalls.
+
+Bei einem Teilerfolg prüfe zuerst die bereits ausgelieferten Fassungen und deren Prüfsummen. Wiederhole möglichst den noch fehlenden Job desselben Laufs. Bei einem neuen Lauf deaktiviere die bereits erledigten Schritte und vergleiche die Archive. Bei abweichendem Inhalt ist eine neue Version erforderlich. Belegte Tags oder Releases werden nicht überschrieben.
+
+Zum Prüfen des Downloads lege `arve-cli-X.Y.Z.tgz`, `benjamindamm-arve-mcp-X.Y.Z.tgz`, `arve-pages.tar.gz`, `arve-release-notes.md`, `COMMIT` und `SHA256SUMS` in ein Verzeichnis. Führe dort `sha256sum --check SHA256SUMS` aus und vergleiche `COMMIT` mit dem freigegebenen Commit. Die Website ist für `/arve/` gebaut. Die darin enthaltene Studio-Übung läuft ohne privaten Dienst.
 
 ## Rückkehr zu einer früheren Version
 
-Vor dem Wechsel Studio anhalten, [Sicherung und Prüfsumme](../storybook/studio/betrieb.md) getrennt aufbewahren und Git-Referenzen sichern. Den früheren Softwarestand zunächst mit einer passenden Sicherung isoliert erproben. Erst nach Prüfung die redaktionelle und öffentliche Ausgabe wechseln. Ältere Versionen mit Datenbank haben einen eigenen [Archivweg](payload-einstieg.md).
+Vor dem Wechsel Studio anhalten, [Sicherung und Prüfsumme](../storybook/studio/betrieb.md) getrennt aufbewahren und Git-Referenzen sichern. Den früheren Softwarestand mit einer passenden Sicherung isoliert erproben. Die [Schritte für Kundenprojekte](cli.md#version-wechseln-und-arve-entfernen) erhalten eigene Inhalte. Ältere Versionen mit Datenbank haben einen eigenen [Archivweg](payload-einstieg.md).

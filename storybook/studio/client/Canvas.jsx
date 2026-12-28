@@ -1,12 +1,14 @@
 import React, { useEffect, useRef, useState } from 'react'
-import { PanelTop, ArrowUpRight, ImageOff } from 'lucide-react'
-import { Status, picture } from './shared'
+import { ArrowUpRight, ImageOff } from 'lucide-react'
+import { picture } from './shared'
 
 const previewFailure = 'Vorschau unvollständig. Bitte Verbindung und Beispiel prüfen.'
 
 export function Canvas({
   view,
   side,
+  compare,
+  choice,
   section,
   jump,
   highlight,
@@ -27,12 +29,13 @@ export function Canvas({
     target: view.targetPublished ? 'Veröffentlicht' : 'Original',
     incoming: 'Entwurf',
     result: 'Ergebnis',
-    base: 'Ausgangslage',
+    base: 'Basis',
   }[side]
   const args = {
     nonce,
     stamp: version?.stamp,
     section,
+    example: highlight?.kind === 'example',
     kind: highlight ? (side === 'target' ? 'before' : 'after') : null,
   }
   const post = (message) =>
@@ -119,27 +122,48 @@ export function Canvas({
     return () => clearTimeout(timer)
   }, [loaded])
   const img = version?.images?.find((i) => i.path === highlight?.field)
+  const original = side === 'target'
+  const chosen = original ? choice?.decision === 'keep' : ['auto', 'take'].includes(choice?.decision)
   return (
     <section className="canvas" aria-label={name} data-side={side}>
-      <header>
-        <span className="pane-name">
-          <PanelTop />
-          {name}
-        </span>
-        {side === 'result' && <Status status={view.selected.status} />}
-        {side === 'incoming' && <span className="origin">{view.draft.origin}</span>}
-        {side === 'target' && view.library && version?.page.docsId && (
-          <a
-            className="external"
-            href={view.library.url + '/?path=/docs/' + version.page.docsId}
-            title="In Storybook öffnen"
-            target="_blank"
-            rel="noopener"
-          >
-            Storybook <ArrowUpRight />
-          </a>
-        )}
-      </header>
+      {(compare || (side === 'target' && view.library && version?.page.docsId)) && (
+        <header className={choice ? 'with-choice' : undefined}>
+          {choice ? (
+            <label className="pick-version">
+              <input
+                type="radio"
+                name="version"
+                value={original ? 'keep' : 'take'}
+                aria-label={original ? 'Original behalten' : 'Entwurf wählen'}
+                checked={chosen}
+                disabled={choice.disabled}
+                aria-disabled={choice.busy}
+                onChange={(event) => {
+                  if (!choice.busy) choice.choose(event.target.value)
+                }}
+              />
+              <span>
+                {original ? 'Original' : 'Entwurf'}
+                <span className="choice-verb">{original ? ' behalten' : ' wählen'}</span>
+              </span>
+            </label>
+          ) : (
+            <span className="pane-name">{name}</span>
+          )}
+          {side === 'target' && view.library && version?.page.docsId && (
+            <a
+              className="external"
+              href={view.library.url + '/?path=/docs/' + version.page.docsId}
+              title="In Storybook öffnen"
+              aria-label="In Storybook öffnen"
+              target="_blank"
+              rel="noopener"
+            >
+              <ArrowUpRight />
+            </a>
+          )}
+        </header>
+      )}
       {failure && (
         <p className="failure" role="alert">
           {failure}
@@ -165,7 +189,7 @@ export function Canvas({
             ref={frame}
             hidden={highlight?.kind === 'image'}
             title={name + ' · ' + view.selected.title}
-            src={'/preview.html#' + nonce}
+            src={'./preview.html#' + nonce}
           />
         </>
       ) : (

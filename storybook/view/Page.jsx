@@ -243,8 +243,7 @@ function Page({ data: page }) {
     if (!anchor) return
     const target = document.getElementById(anchor)
     if (!target) return
-    const tick = focusSection(target)
-    return () => cancelAnimationFrame(tick)
+    return focusSection(target)
   }, [page])
   return (
     <article

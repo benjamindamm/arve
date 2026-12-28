@@ -1,6 +1,6 @@
 {
   "name": "arve",
-  "version": "0.8.0",
+  "version": "0.9.0",
   "private": true,
   "type": "module",
   "engines": {
@@ -14,7 +14,7 @@
     "studio:core": "npm --prefix storybook run studio:core",
     "test": "npm run check:release && npm run typecheck && npm run check:connector && npm run check:mcp:unit && npm run check:mcp:protocol && npm run check:shared",
     "check:shared": "node --import tsx --test src/docs/*.test.ts",
-    "check:release": "node --test scripts/release.test.mjs && node scripts/release.mjs check",
+    "check:release": "node --test scripts/release.test.mjs scripts/release-artifacts.test.mjs && node scripts/release.mjs check",
     "release:prepare": "node scripts/release.mjs prepare",
     "typecheck": "tsc --noEmit",
     "prepare:archive": "node storybook/scripts/public-archive.mjs",
@@ -26,6 +26,11 @@
     "check:mcp:protocol": "node --import tsx --test --test-timeout=20000 scripts/mcp-protocol.test.ts",
     "check:mcp:static": "node --import tsx scripts/static-mcp.integration.ts",
     "build:mcp": "node packages/arve-mcp/build.mjs",
+    "build:cli": "node packages/arve-cli/build.mjs",
+    "pack:cli": "node packages/arve-cli/pack.mjs",
+    "stage:cli": "node packages/arve-cli/stage.mjs",
+    "test:cli": "npm run build:cli && npm run test:cli:unit",
+    "test:cli:unit": "node --test packages/arve-cli/tests/*.test.mjs",
     "pack:mcp": "node --input-type=module -e \"import {mkdirSync} from 'node:fs'; mkdirSync('.runtime',{recursive:true})\" && npm pack ./packages/arve-mcp --pack-destination .runtime"
   },
   "devDependencies": {
@@ -35,6 +40,7 @@
     "@types/node": "24.19.2",
     "@types/react": "19.3.0",
     "@types/react-dom": "19.3.0",
+    "acorn": "8.19.2",
     "class-variance-authority": "0.7.1",
     "clsx": "2.1.1",
     "esbuild": "0.28.2",
@@ -47,5 +53,6 @@
     "tsx": "4.23.15",
     "typescript": "5.9.3",
     "zod": "4.6.7"
-  }
+  },
+  "license": "MIT"
 }

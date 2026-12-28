@@ -2,7 +2,7 @@
 
 ## Context
 
-Im [Nx-Versuch](analysis.md) war die Integration technisch möglich. Das Team musste dazu eine bestimmte Arve-Fassung beschaffen, ein zweites Projekt einrichten und die internen Funktionen für Portal, Host und Handbuch aufrufen. Diese Aufgaben soll das installierte Werkzeug übernehmen. Alle Beispiele zeigen den vorgeschlagenen Stand.
+Im [Nx-Versuch](analysis.md) war die Integration technisch möglich. Das Team musste dazu eine bestimmte Arve-Fassung beschaffen, ein zweites Projekt einrichten und die internen Funktionen für Portal, Host und Handbuch aufrufen. Diese Aufgaben übernimmt das installierte Werkzeug. Für die Einrichtung der umgesetzten Fassung gelten die [CLI-Anleitung](../../../docs/cli.md) und der [Abnahmebericht](implementation.md).
 
 ## Goals / Non-Goals
 
@@ -187,9 +187,9 @@ Die Freigabeliste enthält die Schemaversion, die Projektkennung und je freigege
 2. Beim Wechsel aus der bisherigen Quellkopie dieselben IDs, Referenzen, URLs, Inhaltsordner und die vorhandene Marke übernehmen. Gegenüber dem alten Startweg einen getrennten Build vergleichen. Aufträge und Zugänge der Redaktion getrennt sichern.
 3. Erst nach der [Abnahme](acceptance.md) eine öffentliche Version vorschlagen. Die Entscheidung zum Veröffentlichen gehört zum Release. Zur Rückkehr die letzte funktionierende Version und das passende Lockfile beziehungsweise den bisherigen Startweg verwenden. Eigene Inhalte, Skills und private Ablagen erhalten. Plain Storybook lässt sich jederzeit unabhängig starten.
 
-## Open Questions
+## Entscheidungen für die Verteilung
 
-- Welcher npm-Namespace steht dem Herausgeber für die Erstveröffentlichung zur Verfügung?
-- Unter welcher Lizenz sollen Programm, Handbuch und beigepackte Anleitungen verteilt werden?
+- Am 28. Dezember 2026 hat der Auftraggeber den Namen `@arve/cli` und die MIT-Lizenz für eigenen Code, Handbuch und Anleitungen bestätigt. Eingebundene Drittinhalte behalten ihre Lizenztexte.
+- Der lokale Stand wird auf `0.9.0` vorbereitet. Für die öffentliche Erstveröffentlichung sind die Rechte am npm-Scope und die [Zuordnung zum Herausgeber](../../../docs/releases.md#öffentliche-cli) beim Anbieter zu prüfen.
 
-Beides ist vor einer öffentlichen Veröffentlichung zu entscheiden. Ein isolierter Pakettest kann vorab stattfinden.
+Commit, Push, Release und Veröffentlichung bleiben getrennte Schritte.

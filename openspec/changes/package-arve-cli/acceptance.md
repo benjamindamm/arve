@@ -1,6 +1,6 @@
 # Abnahmeplan für 0.9.0
 
-**Geplante Prüfungen.** Die [Integrationsproben](compatibility.md) betreffen den Quellbetrieb. Für die Abnahme von 0.9.0 muss sich jeder Fall mit dem gepackten Archiv und ohne Arve-Checkout wiederholen lassen.
+**Abnahmekriterien.** Die [Integrationsproben](compatibility.md) betreffen den Quellbetrieb. Für die Abnahme von 0.9.0 muss sich jeder Fall mit dem gepackten Archiv und ohne Arve-Checkout wiederholen lassen. Der [Abnahmebericht](implementation.md) führt die tatsächlichen Prüfungen getrennt auf.
 
 ## Prüfaufbau
 

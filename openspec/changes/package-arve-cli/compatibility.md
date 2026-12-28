@@ -1,6 +1,6 @@
 # Storybook-Integration im Quellbetrieb
 
-**16. Dezember 2026.** Getestet wurde Arve 0.8.0 auf Basis von `6a2a41fc` mit den lokalen Integrationskorrekturen. Der Host lief auf Storybook 11.0.6. Die [Abnahme des installierten 0.9-Pakets](acceptance.md) steht aus.
+**16. Dezember 2026.** Getestet wurde Arve 0.8.0 auf Basis von `6a2a41fc` mit den lokalen Integrationskorrekturen. Der Host lief auf Storybook 11.0.6. Die spätere [Abnahme des installierten 0.9-Pakets](implementation.md) hat einen eigenen Bericht.
 
 Die Versuche verwendeten synthetische Projekte ausserhalb des Repositorys, Linux ARM64, Node 24.24.0, npm 11.21.3 und Playwright 1.58.2. Für den Produktbau wurden nur die Abhängigkeiten aus `storybook/` installiert. Auf Node 22.18.0, 24.24.0 und 26.15.0 bestanden jeweils 23 Unit-Tests und der Bau von Host und Portal.
 

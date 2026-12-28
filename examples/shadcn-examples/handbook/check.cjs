@@ -1,12 +1,12 @@
 const assert = require('node:assert/strict')
 const { resolve } = require('node:path')
 const fs = require('node:fs')
-const root = resolve(__dirname, '../dist/3.0.14')
+const root = resolve(__dirname, '../dist/3.0.15')
 const url = process.env.EXAMPLE_URL || 'http://examples.test'
 const errors = []
 const settle = (p, t = 350) => p.waitForTimeout(t)
 async function load(p, entry, part = 'task') {
-  await p.goto(url + '/3.0.14/index.html?entry=' + entry + '&part=' + part)
+  await p.goto(url + '/3.0.15/index.html?entry=' + entry + '&part=' + part)
   await p.locator('main[data-case="' + entry + '"][data-part="' + part + '"]').waitFor()
   await p.evaluate(() => document.fonts.ready)
   await settle(p, 125)
@@ -147,8 +147,8 @@ async function run() {
     p.setDefaultTimeout(3500)
     p.on('pageerror', (err) => errors.push(p.url() + ' ' + err.message))
     if (!process.env.EXAMPLE_URL)
-      await p.route('http://examples.test/3.0.14/**', (r) => {
-        const file = resolve(root, '.' + new URL(r.request().url()).pathname.slice('/3.0.14'.length))
+      await p.route('http://examples.test/3.0.15/**', (r) => {
+        const file = resolve(root, '.' + new URL(r.request().url()).pathname.slice('/3.0.15'.length))
         if (!file.startsWith(root + '/') || !fs.existsSync(file)) return r.abort()
         return r.fulfill({ path: file })
       })

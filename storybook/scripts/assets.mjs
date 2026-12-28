@@ -4,7 +4,7 @@ import { cpSync, existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync
 import { dirname, join, posix, relative, resolve } from 'node:path'
 import { generated, repo, json } from './paths.mjs'
 
-const defaultOutput = join(generated, 'public')
+const defaultOutput = /* @__PURE__ */ join(generated, 'public')
 const read = (file) => readFileSync(file, 'utf8')
 const safeId = /^[a-z0-9][a-z0-9.-]*$/
 
@@ -158,6 +158,10 @@ export function copyEvidence(pages, output = defaultOutput) {
 }
 
 export function writeRoutes(targets, output = defaultOutput) {
+  return writeHandbookRoutes(targets, output)
+}
+
+export function writeHandbookRoutes(targets, output) {
   for (const [path, id] of targets) {
     assert.match(path, /^\/systems\/[a-z][a-z0-9-]*(\/[\w-]+)*$/)
     const dir = join(output, path)

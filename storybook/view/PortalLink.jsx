@@ -11,6 +11,13 @@ export function PortalLink({ page }) {
     const ref = new URLSearchParams(location.search).get('refId')
     const send = (type, props = {}) =>
       window.top.postMessage({ type: 'arve/' + type, ref, id: page.docsId, ...props }, origin)
+    let visibility, cancelFocus
+    function cancelJump() {
+      visibility?.disconnect()
+      visibility = null
+      cancelFocus?.()
+      cancelFocus = null
+    }
     function receive(e) {
       if (
         e.source !== window.top ||
@@ -19,9 +26,18 @@ export function PortalLink({ page }) {
         e.data?.id !== page.docsId
       )
         return
+      cancelJump()
       const target = document.getElementById(e.data.section)
       if (!target?.closest('.handbook')) return
-      focusSection(target)
+      // Composition can render the document while its frame is still hidden.
+      // WebKit ignores focus there. Wait for the frame, not the target, which
+      // may be below the fold or inside a closed section.
+      visibility = new IntersectionObserver((entries, observer) => {
+        if (observer !== visibility || !entries.at(-1)?.isIntersecting) return
+        cancelJump()
+        cancelFocus = focusSection(target)
+      })
+      visibility.observe(document.documentElement)
     }
     let raf
     let previous = ''
@@ -40,6 +56,7 @@ export function PortalLink({ page }) {
     window.addEventListener('scroll', scroll, { passive: true })
     send('document')
     return () => {
+      cancelJump()
       cancelAnimationFrame(raf)
       window.removeEventListener('message', receive)
       window.removeEventListener('scroll', scroll)

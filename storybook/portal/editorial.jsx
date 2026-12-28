@@ -19,7 +19,7 @@ export function useEditorial(system) {
   const [rows, set] = useState(null)
   useEffect(() => {
     set(null)
-    if (!__STUDIO__ || !active || !system) return
+    if (!__STUDIO__ || !active || !system || __REFS__[system.ref]?.studio === false) return
     let ended = false
     let counter = 0
     async function refresh() {
@@ -62,7 +62,7 @@ export function ReviewIndicator({ item, review }) {
 }
 
 export function StudioLink({ item, section, review }) {
-  if (!__STUDIO__ || item.viewMode !== 'docs') return null
+  if (!__STUDIO__ || item.viewMode !== 'docs' || __REFS__[item.ref]?.studio === false) return null
   const row = review.rows?.[item.ref]?.[item.id]
   const page = item.content?.id ?? row?.id
   if (!page) return null

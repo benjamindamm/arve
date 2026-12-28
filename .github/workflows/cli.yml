@@ -1,0 +1,172 @@
+name: Arve CLI consumer tests
+on:
+  workflow_call:
+    outputs:
+      sha256:
+        description: SHA-256 of the CLI installed by all consumers
+        value: ${{ jobs.package.outputs.sha256 }}
+      archive:
+        description: Tested npm filename
+        value: ${{ jobs.package.outputs.archive }}
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  STORYBOOK_DISABLE_TELEMETRY: '1'
+  CI: 'true'
+
+jobs:
+  package:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    outputs:
+      sha256: ${{ steps.prepare.outputs.sha256 }}
+      archive: ${{ steps.prepare.outputs.archive }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '24'
+          cache: npm
+          cache-dependency-path: |
+            package-lock.json
+            storybook/package-lock.json
+            storybook/studio/editor/package-lock.json
+      - run: npm ci && npm ci --prefix storybook && npm ci --prefix storybook/studio/editor
+      - run: npm run check:release
+      - name: Pack once and record the inventory and checksum
+        id: prepare
+        run: npm run stage:cli
+      - run: npm run test:cli:unit
+      - name: Offline rehearsal with both real archives
+        run: |
+          npm run pack:mcp
+          cp ".runtime/cli-check/${{ steps.prepare.outputs.archive }}" .runtime/
+          ARVE_TEST_PACKAGES=.runtime node --test scripts/release-artifacts.test.mjs
+      - uses: actions/upload-artifact@v6
+        with:
+          name: arve-cli-checked
+          path: .runtime/cli-check/
+          if-no-files-found: error
+          include-hidden-files: true
+
+  # Consumer jobs do not check out Arve. They only receive verified bytes,
+  # the black-box tests and synthetic workspaces.
+  install:
+    needs: package
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    strategy:
+      matrix:
+        node: ['22.18.0', '24']
+    env:
+      CLI: ${{ needs.package.outputs.archive }}
+      SHA: ${{ needs.package.outputs.sha256 }}
+    steps:
+      - uses: actions/setup-node@v7
+        with:
+          node-version: ${{ matrix.node }}
+          package-manager-cache: false
+      - uses: actions/download-artifact@v7
+        with:
+          name: arve-cli-checked
+      - run: |
+          printf '%s  %s\n' "$SHA" "$CLI" | sha256sum -c -
+          sha256sum -c package.sha256
+          tar xzf checks.tar.gz
+          node --version && npm --version
+          node installation.mjs "$CLI"
+          node lifecycle.mjs "$CLI"
+          node studio.mjs "$CLI"
+
+  native:
+    needs: package
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - job: vite
+            cases: angular angularCurrent
+          - job: webpack
+            cases: angularWebpack angularCurrentPlugin
+          - job: plugin
+            cases: angular10
+          - job: workspace
+            cases: react vue web
+          - job: frameworks
+            cases: next svelteUntyped svelte svelte11
+          - job: versions
+            cases: react9 react10 html webpack
+    env:
+      CLI: ${{ needs.package.outputs.archive }}
+      SHA: ${{ needs.package.outputs.sha256 }}
+      CASES: ${{ matrix.cases }}
+    steps:
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '24'
+          package-manager-cache: false
+      - uses: actions/download-artifact@v7
+        with:
+          name: arve-cli-checked
+      - run: |
+          printf '%s  %s\n' "$SHA" "$CLI" | sha256sum -c -
+          sha256sum -c package.sha256
+          tar xzf checks.tar.gz
+          npm install --no-audit --no-fund --ignore-scripts --no-save playwright@1.58.2
+          npx playwright install --with-deps chromium --only-shell
+          read -ra variants <<< "$CASES"
+          node matrix.mjs "$CLI" samples "${variants[@]}"
+          tar czf "builds-${{ matrix.job }}.tar.gz" -C samples .
+      - uses: actions/upload-artifact@v6
+        with:
+          name: cli-native-${{ matrix.job }}
+          path: builds-*.tar.gz
+          if-no-files-found: error
+          retention-days: 2
+
+  composition:
+    needs: [package, native]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        engine: [chromium, firefox, webkit]
+    env:
+      CLI: ${{ needs.package.outputs.archive }}
+      SHA: ${{ needs.package.outputs.sha256 }}
+      ENGINE: ${{ matrix.engine }}
+    steps:
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '24'
+          package-manager-cache: false
+      - uses: actions/download-artifact@v7
+        with:
+          name: arve-cli-checked
+      - uses: actions/download-artifact@v7
+        with:
+          pattern: cli-native-*
+          merge-multiple: true
+      - run: |
+          printf '%s  %s\n' "$SHA" "$CLI" | sha256sum -c -
+          sha256sum -c package.sha256
+          tar xzf checks.tar.gz
+          mkdir samples
+          for file in builds-*.tar.gz; do tar xzf "$file" -C samples; done
+          npm install --no-audit --no-fund --ignore-scripts --no-save playwright@1.58.2
+          npx playwright install --with-deps "$ENGINE"
+          node composition.mjs "$CLI" samples "$ENGINE"
+      - name: File review, export and read-only site under a project path
+        if: matrix.engine == 'chromium'
+        run: |
+          node static.mjs "$CLI" samples/angular
+          node guide.mjs "$CLI" samples/angular

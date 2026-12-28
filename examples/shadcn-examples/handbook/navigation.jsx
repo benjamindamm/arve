@@ -1,6 +1,6 @@
 import { Fragment, useCallback, useEffect, useRef, useState } from 'react'
 import * as U from '../.bound'
-import { Pin, ChevronRight, ChevronLeft } from 'lucide-react'
+import { Bold, Italic, Pin, ChevronRight, ChevronLeft } from 'lucide-react'
 import { B, Feedback, useMediaQuery } from './common'
 import { Workspace, Side } from './workspace'
 
@@ -484,8 +484,9 @@ function ReportTabs({ auto = false, line = false }) {
   )
 }
 function Format({ long = false }) {
-  const [tools, set] = useState(['Fett']),
-    [pinned, pin] = useState(false)
+  const [tools, setTools] = useState(['Fett'])
+  const [pinned, setPinned] = useState(false)
+  const pressed = 'aria-pressed:bg-primary aria-pressed:text-primary-foreground'
   return (
     <>
       <h2>Monatsbericht</h2>
@@ -497,9 +498,15 @@ function Format({ long = false }) {
       >
         Rückblick auf den Oktober
       </p>
-      <div className="line text-tools">
+      <div
+        className={
+          long ? 'text-tools flex flex-col items-start gap-6' : 'text-tools flex flex-wrap items-center gap-5'
+        }
+      >
         <U.ToggleGroup
           multiple
+          spacing={long ? 2 : 0}
+          size="lg"
           orientation={long ? 'vertical' : 'horizontal'}
           variant="outline"
           aria-label="Textformat"
@@ -512,17 +519,19 @@ function Format({ long = false }) {
             keys[(n + (e.key === 'ArrowDown' ? 1 : -1) + keys.length) % keys.length].focus()
           }}
           value={tools}
-          onValueChange={set}
+          onValueChange={setTools}
         >
-          {['Fett', 'Kursiv'].map((t) => (
-            <U.ToggleGroupItem key={t} value={t}>
-              {t}
-              {long ? ' formatieren' : ''}
-            </U.ToggleGroupItem>
-          ))}
+          <U.ToggleGroupItem value="Fett" className={pressed}>
+            <Bold aria-hidden />
+            {long ? 'Fett formatieren' : 'Fett'}
+          </U.ToggleGroupItem>
+          <U.ToggleGroupItem value="Kursiv" className={pressed}>
+            <Italic aria-hidden />
+            {long ? 'Kursiv formatieren' : 'Kursiv'}
+          </U.ToggleGroupItem>
         </U.ToggleGroup>
-        <U.Toggle variant="outline" pressed={pinned} onPressedChange={pin}>
-          <Pin aria-hidden />
+        <U.Toggle size="lg" variant="outline" className={pressed} pressed={pinned} onPressedChange={setPinned}>
+          <Pin aria-hidden fill={pinned ? 'currentColor' : 'none'} />
           Bericht anheften
         </U.Toggle>
       </div>

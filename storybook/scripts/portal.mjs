@@ -16,12 +16,12 @@ export async function buildPortal(
   mode,
   output = resolve(root, 'dist', mode, 'arve'),
   manager = '../',
-  { withLegacy = false } = {},
+  { withLegacy = false, portable = false, connected = false, showcase = false } = {},
 ) {
-  const refs = portalReferences(mode)
+  const refs = portable ? {} : portalReferences(mode)
   const metadata = {}
   const directories = []
-  const studio = process.env.ARVE_STUDIO_ORIGIN || ''
+  const studio = portable ? '' : process.env.ARVE_STUDIO_ORIGIN || ''
   if (
     studio &&
     (new URL(studio).origin !== studio ||
@@ -32,7 +32,7 @@ export async function buildPortal(
   )
     throw Error('Ungültige Studio-Adresse')
   // A custom library can share an ID with the demo. Only explicit sources belong to it.
-  const sources = JSON.parse(process.env.ARVE_PORTAL_CONTENT || '{}')
+  const sources = portable ? {} : JSON.parse(process.env.ARVE_PORTAL_CONTENT || '{}')
   const demo = mode !== 'release' && !process.env.ARVE_REFERENCES_FILE
   for (const ref of Object.keys(refs)) {
     const dir = sources[ref] ?? (demo ? resolve(root, 'systems', ref, 'content') : undefined)
@@ -43,7 +43,7 @@ export async function buildPortal(
   }
   await build({
     root: resolve(root, 'portal'),
-    plugins: [branding()],
+    plugins: [branding(portable)],
     resolve: {
       dedupe: [
         'react',
@@ -59,12 +59,13 @@ export async function buildPortal(
     base: './',
     css: { postcss: { plugins: [] } },
     define: {
-      __REFS__: JSON.stringify(refs),
+      __REFS__: portable ? 'globalThis.__ARVE__.refs' : JSON.stringify(refs),
       __MANAGER__: JSON.stringify(manager),
       __MANAGER_REVISION__: JSON.stringify(managerRevision),
       __WITH_LEGACY__: JSON.stringify(withLegacy),
-      __STUDIO__: JSON.stringify(studio),
-      __SEARCH__: JSON.stringify(metadata),
+      __STUDIO_SHOWCASE__: JSON.stringify(showcase),
+      __STUDIO__: portable && connected ? 'globalThis.__ARVE__.studio' : JSON.stringify(studio),
+      __SEARCH__: portable ? 'globalThis.__ARVE__.search' : JSON.stringify(metadata),
       __MANUAL__: JSON.stringify(readManual()),
     },
     build: {

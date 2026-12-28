@@ -1,3 +1,4 @@
+import { viewMode, tool } from './controls.mjs'
 import assert from 'node:assert/strict'
 import { once } from 'node:events'
 import { join } from 'node:path'
@@ -24,15 +25,7 @@ try {
   const page = await browser.newPage({ viewport: { width: 1376, height: 850 } })
   page.setDefaultTimeout(10000)
   await page.addInitScript({ path: process.env.AXE_PATH ?? join(root, 'node_modules/axe-core/axe.min.js') })
-  const click = (name) =>
-    page
-      .getByRole('button', {
-        name: ['Änderungen', 'Bilder', 'Gespräch', 'Meine Notizen'].includes(name)
-          ? new RegExp('^' + name + '(?: [0-9]+)?$')
-          : name,
-        exact: true,
-      })
-      .click()
+  const click = (name) => page.getByRole('button', { name, exact: true }).click()
   const inspect = async (scope, name) => {
     const result = await scope.evaluate(async () => {
       const audit = await window.axe.run(document, {
@@ -62,11 +55,22 @@ try {
   await page.locator('.results .option').first().waitFor()
   await inspect(page, 'Suche')
   await page.keyboard.press('Escape')
-  await click('Gespräch')
+  await page.getByRole('button', { name: /^Ansicht · / }).press('Enter')
+  await page.locator('[role=menuitem]:focus').waitFor()
+  await page.keyboard.press('ArrowDown')
+  await page.getByRole('menuitem', { name: 'Original' }).and(page.locator(':focus')).waitFor()
+  await inspect(page, 'Ansichtsmenü')
+  await page.keyboard.press('Escape')
+  await page.locator('.view-trigger:focus').waitFor()
+  await click('Werkzeuge')
+  await page.getByRole('menuitem', { name: 'Weitere Aktionen' }).waitFor()
+  await inspect(page, 'Werkzeuge')
+  await page.keyboard.press('Escape')
+  await tool(page, 'Gespräch')
   await inspect(page, 'Gespräch')
-  await click('Meine Notizen')
+  await tool(page, 'Meine Notizen')
   await inspect(page, 'Notizen')
-  await click('Bilder')
+  await tool(page, 'Bilder')
   await inspect(page, 'Bilder')
   await click('Korrigieren')
   await page.getByRole('textbox', { name: 'Text korrigieren' }).waitFor()
@@ -79,7 +83,7 @@ try {
   await inspect(page, 'Freigabe')
   await page.keyboard.press('Escape')
   await page.setViewportSize({ width: 320, height: 760 })
-  await click('Nebeneinander')
+  await viewMode(page, 'Vergleich')
   await inspect(page, 'Vergleich mobil')
   await click('Weitere Optionen')
   await inspect(page, 'Kopfmenü mobil')
@@ -95,6 +99,13 @@ try {
   await click('Alle Entwürfe')
   await page.locator('.dashboard').waitFor()
   await inspect(page, 'Entwürfe mobil')
+  await click('Filter')
+  await inspect(page, 'Filter mobil')
+  const status = page.getByRole('combobox', { name: 'Status' })
+  await status.selectOption({ index: 1 })
+  await page.getByRole('button', { name: 'Zurücksetzen', exact: true }).click()
+  assert.equal(await status.inputValue(), '')
+  assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth))
   await click('Weitere Optionen')
   await page.getByRole('menuitem', { name: 'Design-Systeme' }).click()
   await click('System anlegen')

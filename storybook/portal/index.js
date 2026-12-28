@@ -30,7 +30,7 @@ export function systemFromIndex(ref, { title, url, start }, index, metadata) {
     if (!['story', 'docs'].includes(entry?.type)) continue
     const story = entry.type === 'story'
     if (
-      !id.trim() ||
+      !/^[\p{L}\p{N}_-]+$/u.test(id) ||
       entry.id !== id ||
       typeof entry.title !== 'string' ||
       !entry.title.trim() ||

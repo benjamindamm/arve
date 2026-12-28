@@ -1,3 +1,4 @@
+import { reviewLayout, viewMode, tool } from './controls.mjs'
 import { chromium } from 'playwright'
 import { strict as assert } from 'node:assert'
 import { mkdtempSync, readFileSync, rmSync, appendFileSync, readdirSync } from 'node:fs'
@@ -35,7 +36,7 @@ async function checkStatus(page, state, name, color) {
   const app = page.locator('.app[data-status=' + state + ']')
   await app.waitFor()
   assert.equal(await app.locator('.page-heading .status').innerText(), name)
-  const current = app.locator('.nav-item[aria-current=page]')
+  const current = app.locator('#tree .draft-page[aria-current=page]').first()
   await current.waitFor()
   const dot = current.locator('.dot')
   const frame = await app.evaluate((el) => {
@@ -69,13 +70,7 @@ async function phase(editor, test) {
   const ctx = await browser.newContext({ viewport: { width: 1440, height: 920 }, hasTouch: true })
   const page = await ctx.newPage()
   page.setDefaultTimeout(15000)
-  const buttonByName = (name, scope = page) =>
-    scope.getByRole('button', {
-      name: ['Änderungen', 'Bilder', 'Gespräch', 'Meine Notizen'].includes(name)
-        ? new RegExp('^' + name + '(?: [0-9]+)?$')
-        : name,
-      exact: true,
-    })
+  const buttonByName = (name, scope = page) => scope.getByRole('button', { name, exact: true })
   const click = (name, scope) => buttonByName(name, scope).click()
   const wait = async () => page.locator('.app[aria-busy=false]').waitFor()
   const go = async (name) => {
@@ -115,9 +110,14 @@ async function phase(editor, test) {
 }
 try {
   await phase(false, async ({ page, frame, click, wait }) => {
+    assert.equal(
+      await page.getByRole('button', { name: 'Handbuch', exact: true }).getAttribute('aria-expanded'),
+      'false',
+    )
+    await click('Handbuch')
     await page.locator('#tree [data-page="shadcn-uebersicht"]').click()
     await wait()
-    await click('Nebeneinander')
+    await viewMode(page, 'Vergleich')
     for (const side of ['target', 'incoming']) {
       const home = frame(side).locator('[data-template="arve.system-home@1.0.0"]')
       await home.waitFor()
@@ -125,7 +125,7 @@ try {
       assert.equal(await home.locator('.home-topics a').count(), 5)
       assert(await home.evaluate((el) => el.scrollWidth <= el.clientWidth + 1))
     }
-    await click('Ergebnis')
+    await viewMode(page, 'Ergebnis')
     const start = frame('result').locator('.home-topics')
     const symbol = frame('result').locator('#home-flow h3 svg')
     await symbol.evaluate((el) => el.removeAttribute('data-icon'))
@@ -146,14 +146,14 @@ try {
     await page.getByText(/Prüfe das Ziel für „Grundlagen“/).waitFor()
     await page.locator('.nav-item[data-page="shadcn-grundlagen"]').click()
     await wait()
-    await click('Nebeneinander')
+    await viewMode(page, 'Vergleich')
     for (const side of ['target', 'incoming']) {
       const article = frame(side).locator('[data-page="shadcn-grundlagen"]')
       await article.waitFor()
       assert.equal(await article.locator('a.fo-card > .fo-preview').count(), 8)
       assert.match(await article.locator('a.fo-card').nth(5).getAttribute('href'), /animation--handbuch$/)
     }
-    await click('Ergebnis')
+    await viewMode(page, 'Ergebnis')
     const cards = frame('result').locator('.handbook > .fo-grid > .fo-card')
     await cards.last().waitFor()
     const issue = page.getByText(/Grundlagenübersicht unvollständig/)
@@ -174,9 +174,9 @@ try {
     assert(!readdirSync(join(root, 'dist/studio-core/assets')).some((f) => /^Editor-/.test(f)))
     assert.equal(await buttonByName('Korrigieren').count(), 0)
     await checkStatus(page, 'review', 'Im Review', 'rgb(33, 97, 140)')
-    await click('Original')
+    await viewMode(page, 'Original')
     await checkStatus(page, 'unassigned', 'Nicht eingeordnet', 'rgb(115, 115, 115)')
-    await click('Nebeneinander')
+    await viewMode(page, 'Vergleich')
     await frame('incoming').locator('[data-state=ready]').first().waitFor()
     const example = frame('incoming').frameLocator('iframe[title="PDF vorbereiten"]')
     await example.getByText('PDF vorbereiten', { exact: true }).first().click()
@@ -187,14 +187,20 @@ try {
       '4px',
     )
     await click('Navigation')
-    await click('Bilder')
+    await tool(page, 'Bilder')
     assert.equal(await page.locator('.media-compare figure img').count(), 2)
     await click('Bereich schliessen')
-    await click('Änderungen')
+    await tool(page, 'Änderungen')
+    assert.equal(await page.locator('.delta[open]').count(), 0)
+    await page.getByText('Fassungen im Detail').click()
+    await page.locator('.delta .plus').waitFor()
     await page.locator('.change').filter({ hasText: 'button.png' }).locator('.option').click()
-    await go('Original behalten')
+    const original = page.getByRole('radio', { name: 'Original behalten' })
+    await original.click()
+    await wait()
+    assert(await original.isChecked())
     await click('Bereich schliessen')
-    await click('Ergebnis')
+    await viewMode(page, 'Ergebnis')
     assert(
       (await frame('result')
         .getByText(/Ein Button löst eine Aktion/)
@@ -204,11 +210,11 @@ try {
           .waitFor()
           .then(() => true)),
     )
-    await click('Meine Notizen')
+    await tool(page, 'Meine Notizen')
     await page.getByLabel('Meine Notizen', { exact: true }).filter({ visible: true }).last().fill(marker)
     await page.getByText('Persönliche Notiz gesichert').waitFor()
     await click('Bereich schliessen')
-    await click('Gespräch')
+    await tool(page, 'Gespräch')
     await page.getByText('Agentenhinweis', { exact: false }).first().waitFor()
     await click('Bereich schliessen')
     const query = page.getByRole('searchbox', { name: 'Suchbegriff' })
@@ -219,7 +225,7 @@ try {
     await page.getByRole('dialog').waitFor({ state: 'hidden' })
     for (const width of [320, 390, 640, 820, 1024, 1440]) {
       await page.setViewportSize({ width, height: width < 800 ? 812 : 880 })
-      await click('Nebeneinander')
+      await viewMode(page, 'Vergleich')
       await page.waitForTimeout(250)
       const info = await page.evaluate(() => ({
         width: document.body.scrollWidth,
@@ -228,10 +234,14 @@ try {
       }))
       assert(info.width <= width && info.content <= width, JSON.stringify(info))
       assert.equal(info.direction, width < 700 ? 'column' : 'row')
+      const anchors = await reviewLayout(page)
       if (width === 320) {
         await buttonByName('Nächste Änderung').tap()
+        assert.deepEqual(await reviewLayout(page), anchors)
+        await buttonByName(/^Änderungen · /).tap()
         const control = await buttonByName('Klären').boundingBox()
-        assert(control.width >= 36 && control.height >= 36)
+        assert(control.width >= 40 && control.height >= 40)
+        await click('Bereich schliessen')
       }
     }
     const cdp = await page.context().newCDPSession(page)
@@ -253,23 +263,25 @@ try {
     await page.locator('#tree').waitFor()
     const ax = await cdp.send('Accessibility.getFullAXTree')
     assert(ax.nodes.some((n) => n.name?.value === 'Redaktion · Im Review'))
-    await click('Ergebnis')
+    await viewMode(page, 'Ergebnis')
     await frame('result').locator('article').waitFor()
+    assert.equal(await original.count(), 0)
     await click('Freigeben')
     await page.getByLabel('Ich habe das Ergebnis geprüft.').check()
-    await go('Nur freigeben')
+    await go('Seite freigeben')
     await checkStatus(page, 'checked', 'Geprüft', 'rgb(25, 111, 61)')
     assert.equal(sys.adapter.target().stamp, target.stamp)
     await measured('navigation', async () => {
       await click('Nächste Seite')
       await frame('incoming').locator('[data-page=shadcn-abstaende]').waitFor()
     })
-    await click('Ergebnis')
+    await viewMode(page, 'Ergebnis')
     await frame('result').locator('article').waitFor()
     await checkStatus(page, 'draft', 'Entwurf', 'rgb(115, 115, 115)')
+    assert.equal(await original.count(), 0)
     await click('Freigeben')
     await page.getByLabel('Ich habe das Ergebnis geprüft.').check()
-    await measured('save', () => go('Nur freigeben'))
+    await measured('save', () => go('Seite freigeben'))
     await click('Übernehmen')
     await click('Übernehmen', page.getByRole('dialog'))
     await wait()
@@ -287,6 +299,7 @@ try {
   })
   await phase(true, async ({ page, click, go, frame, draft, sys, wait }) => {
     await click('Korrigieren')
+    assert.equal(await page.locator('.resolve').count(), 0)
     const field = page.getByRole('textbox', { name: 'Text korrigieren' })
     await field.click()
     await page.keyboard.press('Control+End')
@@ -323,8 +336,8 @@ try {
     await page.getByRole('menuitem', { name: 'Aktualisieren' }).click()
     await wait()
     await frame('incoming').getByText('Aktualisierung aus externem Werkzeug').waitFor()
-    await click('Ergebnis')
-    await click('Weitere Aktionen')
+    await viewMode(page, 'Ergebnis')
+    await tool(page, 'Weitere Aktionen')
     await click('Änderungen anfordern')
     await page.getByLabel('Was soll sich ändern?').fill('Bitte das neue Motiv prüfen.')
     await click('Änderungen anfordern', page.getByRole('dialog'))

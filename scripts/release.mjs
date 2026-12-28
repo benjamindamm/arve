@@ -31,9 +31,11 @@ function isNewer(next,current){
  const different=a.findIndex((n,i)=>n!==b[i])
  return different>=0&&a[different]>b[different]
 }
-export function checkRelease({manifest,lock,mcp,storybook,changelog},requested,{publishing=false}={}){
+export function checkRelease({manifest,lock,mcp,cli,storybook,changelog},requested,{publishing=false}={}){
  versionParts(manifest.version)
  assert.equal(mcp?.version,manifest.version,'MCP package version differs from Arve')
+ assert.equal(cli?.name,'@arve/cli','Wrong CLI package')
+ assert.equal(cli.version,manifest.version,'CLI package version differs from Arve')
  assert.equal(lock.version,manifest.version,'Lockfile version differs')
  assert.equal(lock.packages?.['']?.version,manifest.version,'Root package lock version differs')
  if(storybook){
@@ -55,6 +57,7 @@ export function prepareRelease(state,next,date=new Date().toLocaleDateString('en
  assert(!entries.some(e=>e.version===next),'Version already exists in changelog')
  const updated={manifest:structuredClone(state.manifest),lock:structuredClone(state.lock),mcp:structuredClone(state.mcp),changelog:state.changelog.replace(/^## \[Unreleased\]\s*\n/m,`## [Unreleased]\n\n## [${next}] - ${date}\n\n`)}
  updated.manifest.version=next;updated.mcp.version=next;updated.lock.version=next;updated.lock.packages[''].version=next
+ updated.cli={...state.cli,version:next}
  if(state.storybook){
   updated.storybook=structuredClone(state.storybook)
   updated.storybook.manifest.version=next
@@ -69,11 +72,23 @@ export async function releaseCommand(args,root=process.cwd()){
  assert(['check','prepare'].includes(command),'Use check [--version X.Y.Z] [--notes FILE] or prepare X.Y.Z')
  const state={mcp:JSON.parse(await readFile(resolve(root,'packages/arve-mcp/package.json'),'utf8')),manifest:JSON.parse(await readFile(resolve(root,'package.json'),'utf8')),lock:JSON.parse(await readFile(resolve(root,'package-lock.json'),'utf8')),changelog:await readFile(resolve(root,'CHANGELOG.md'),'utf8')}
  const readStorybook=async file=>JSON.parse(await readFile(resolve(root,'storybook',file),'utf8'))
+ state.cli=JSON.parse(await readFile(resolve(root,'packages/arve-cli/package.json'),'utf8'))
  state.storybook={manifest:await readStorybook('package.json'),lock:await readStorybook('package-lock.json')}
+ const guides=['README.md','packages/arve-cli/README.md','docs/cli.md']
+ const installExample=/(arve-cli-|@arve\/cli@)(\d+\.\d+\.\d+)/g
+ const documentation=[]
+ for(const file of guides){
+  const text=await readFile(resolve(root,file),'utf8')
+  const samples=[...text.matchAll(installExample)]
+  assert(samples.length&&samples.every(m=>m[2]===state.manifest.version),file+' · CLI installation example differs from Arve')
+  documentation.push([file,text])
+ }
  if(command==='prepare'){
   assert.equal(rest.length,1,'prepare requires exactly one version')
   const next=prepareRelease(state,rest[0])
   const extra=next.storybook?[
+   ...documentation.map(([file,text])=>[file,text.replace(installExample,(_,prefix)=>prefix+next.cli.version)]),
+   ['packages/arve-cli/package.json',JSON.stringify(next.cli,null,2)+'\n'],
    ['storybook/package.json',JSON.stringify(next.storybook.manifest,null,2)+'\n'],
    ['storybook/package-lock.json',JSON.stringify(next.storybook.lock,null,2)+'\n'],
   ]:[]
@@ -85,7 +100,7 @@ export async function releaseCommand(args,root=process.cwd()){
   if(notesPath)assert(requested,'Release notes require an explicit --version')
   const result=checkRelease(state,requested,{publishing:requested!==undefined})
   if(notesPath){const file=resolve(root,notesPath);await mkdir(dirname(file),{recursive:true});await writeFile(file,`# Arve ${result.version}\n\n${result.notes}\n`)}
-  console.log(`Arve ${result.version}: Arve, MCP, lockfile and changelog agree (${result.tag}).`)
+  console.log(`Arve ${result.version}: Arve, CLI, MCP, lockfiles and changelog agree (${result.tag}).`)
  }
 }
 if(process.argv[1]&&resolve(process.argv[1])===fileURLToPath(import.meta.url)){

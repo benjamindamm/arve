@@ -1,7 +1,6 @@
 import React, { useState, useEffect } from 'react'
 import {
   X,
-  FileText,
   Check,
   CircleHelp,
   MessageSquare,
@@ -10,7 +9,6 @@ import {
   ArrowUpRight,
   Layers,
   History,
-  Eye,
   ArrowRight,
   PackageCheck,
   Copy,
@@ -32,9 +30,25 @@ const labels = {
   open: 'Beide Seiten geändert',
 }
 const who = (view, id) => view.people.find((p) => p.id === id)?.name ?? id
-function Fields({ view, focus, ordered, goto, setMode, active, act, openPanel, busy, choose }) {
+function Fields({
+  view,
+  focus,
+  ordered,
+  goto,
+  active,
+  act,
+  openPanel,
+  busy,
+  simulation,
+  mode,
+  choose,
+  changed,
+  dirty,
+}) {
   const { versions, selected, access } = view
   const page = versions.result?.page ?? versions.incoming?.page
+  const deciding = active && access.review && mode === 'compare'
+  const disabled = busy || changed || dirty
   return (
     <>
       {view.errors.map((message) => (
@@ -70,18 +84,18 @@ function Fields({ view, focus, ordered, goto, setMode, active, act, openPanel, b
       ))}
       {ordered.length > 0 && (
         <>
-          <p className="muted">
-            Unabhängige Änderungen sind vorausgewählt. Die Freigabe gilt für das Ergebnis.
-          </p>
-          {active && access.review && (
+          {deciding && ordered.length > 1 && (
             <div className="bulk">
               <button
-                disabled={busy}
+                disabled={disabled}
                 onClick={() => act('select', { choice: 'keep' }, 'Original beibehalten')}
               >
                 Alle ablehnen
               </button>
-              <button disabled={busy} onClick={() => act('select', { choice: 'take' }, 'Seite ausgewählt')}>
+              <button
+                disabled={disabled}
+                onClick={() => act('select', { choice: 'take' }, 'Seite ausgewählt')}
+              >
                 Alle auswählen
               </button>
             </div>
@@ -90,20 +104,27 @@ function Fields({ view, focus, ordered, goto, setMode, active, act, openPanel, b
             <div key={c.key} className="change" data-focus={focus === c}>
               <button
                 className="option"
-                aria-expanded={focus === c}
+                aria-current={focus === c ? 'true' : undefined}
                 onClick={() => {
                   goto(i)
-                  setMode('compare')
+                  if (window.matchMedia('(max-width: 990px)').matches) openPanel('')
                 }}
               >
                 <span>
                   <strong>{c.label}</strong>
                   <small>{labels[c.decision]}</small>
                 </span>
-                {c.conflict ? <CircleHelp /> : c.decision === 'keep' ? <X /> : <Check />}
+                {['ask', 'open'].includes(c.decision) ? (
+                  <CircleHelp />
+                ) : c.decision === 'keep' ? (
+                  <X />
+                ) : (
+                  <Check />
+                )}
               </button>
               {focus === c && (
-                <div className="delta">
+                <details className="delta">
+                  <summary>Fassungen im Detail</summary>
                   {c.conflict && (
                     <div>
                       <b>Ausgangslage</b>
@@ -118,6 +139,22 @@ function Fields({ view, focus, ordered, goto, setMode, active, act, openPanel, b
                     <b>Entwurf</b>
                     <p>{c.after ?? 'Entfernt'}</p>
                   </div>
+                </details>
+              )}
+              {focus === c && deciding && (
+                <div className="change-actions">
+                  {!simulation && c.decision !== 'ask' && (
+                    <button disabled={disabled} onClick={() => choose('ask')}>
+                      <MessageSquare />
+                      Klären
+                    </button>
+                  )}
+                  {!['auto', 'open'].includes(c.decision) && (
+                    <button disabled={disabled} onClick={() => choose('reset')}>
+                      <Undo2 />
+                      Auswahl zurücknehmen
+                    </button>
+                  )}
                 </div>
               )}
             </div>
@@ -144,9 +181,9 @@ function Fields({ view, focus, ordered, goto, setMode, active, act, openPanel, b
         </button>
       )}
       {view.parallel.length > 0 && <Notice>Im Original geändert · {view.parallel.join(', ')}</Notice>}
-      {page && (
-        <>
-          <h3>Seitendetails</h3>
+      {page && !simulation && (
+        <details>
+          <summary>Seitendetails</summary>
           <dl>
             <dt>Darstellung</dt>
             <dd>
@@ -178,7 +215,7 @@ function Fields({ view, focus, ordered, goto, setMode, active, act, openPanel, b
               </>
             )}
           </dl>
-        </>
+        </details>
       )}
       {view.errors.length > 0 && (
         <button className="outline" onClick={() => openPanel('team')}>
@@ -186,10 +223,12 @@ function Fields({ view, focus, ordered, goto, setMode, active, act, openPanel, b
           Zur technischen Klärung übergeben
         </button>
       )}
-      <button onClick={() => openPanel('talk')}>
-        <MessageSquare />
-        Rückfrage stellen
-      </button>
+      {!simulation && !(deciding && focus && focus.decision !== 'ask') && (
+        <button onClick={() => openPanel('talk')}>
+          <MessageSquare />
+          Rückfrage stellen
+        </button>
+      )}
     </>
   )
 }
@@ -720,6 +759,8 @@ export function Details(ctx) {
 }
 
 export function Decision({
+  simulation,
+  hint,
   view,
   sys,
   modal,
@@ -761,9 +802,11 @@ export function Decision({
   return (
     <Dialog title={titles[modal]} close={close}>
       {error && <Notice bad>{error}</Notice>}
-      <p className="kicker">
-        {sys.title} · {draft.title}
-      </p>
+      {!simulation && (
+        <p className="kicker">
+          {sys.title} · {draft.title}
+        </p>
+      )}
       {activeReview || ask ? (
         <>
           <h3>
@@ -772,9 +815,11 @@ export function Decision({
           {!ask && (
             <>
               <p>
-                Die Freigabe gilt für diese Seitenfassung einschliesslich ihrer Beispiele und Bilder. Das
-                Original bleibt bis zur Übernahme unverändert.
+                {simulation
+                  ? 'Die Freigabe gilt nur in dieser Demo.'
+                  : 'Du prüfst die Seite mit Beispielen und Bildern. Das Original ändert sich erst bei der Übernahme.'}
               </p>
+              {hint && <Notice>{hint}</Notice>}
               {(view.errors.length > 0 || view.pending + view.open > 0) && (
                 <Notice bad>
                   {view.errors[0] || 'Bitte zuerst alle offenen Entscheidungen und Rückfragen klären.'}
@@ -783,10 +828,6 @@ export function Decision({
               {view.complete && (
                 <Notice>Alle Seiten sind geprüft. Bitte den aktualisierten Gesamtstand bestätigen.</Notice>
               )}
-              <button className="outline" onClick={close}>
-                <Eye />
-                Ergebnis ansehen
-              </button>
               {access.publish && (
                 <label className="inline">
                   <input type="checkbox" checked={confirmed} onChange={(e) => sign(e.target.checked)} />
@@ -822,9 +863,11 @@ export function Decision({
               </>
             ) : (
               <>
-                <button disabled={blocked} onClick={() => setModal('clarify')}>
-                  Änderungen anfordern
-                </button>
+                {!simulation && (
+                  <button disabled={blocked} onClick={() => setModal('clarify')}>
+                    Änderungen anfordern
+                  </button>
+                )}
                 {access.publish ? (
                   <button
                     className="primary"
@@ -842,7 +885,9 @@ export function Decision({
                       ? 'Freigeben und veröffentlichen'
                       : view.complete
                         ? 'Stand bestätigen'
-                        : 'Nur freigeben'}
+                        : combined
+                          ? 'Nur freigeben'
+                          : 'Seite freigeben'}
                   </button>
                 ) : (
                   access.write && (
@@ -938,10 +983,6 @@ export function Actions({ view, sys, data, act, setModal, openPanel, close, acti
       <button className="option" onClick={() => tool('team')}>
         <Layers />
         Zusammenarbeit und Übergabe
-      </button>
-      <button className="option" onClick={() => tool('fields')}>
-        <FileText />
-        Änderungen und Seitendetails
       </button>
       {view.library && (
         <button className="option" onClick={() => tool('stories')}>

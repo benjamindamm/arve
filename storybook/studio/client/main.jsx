@@ -258,6 +258,8 @@ function App() {
   async function list(key = system) {
     if (!guard() || state.current.busy) return
     try {
+      clearTimeout(timer.current)
+      notify('')
       request.current++
       setData(await api('list'))
       setView(null)

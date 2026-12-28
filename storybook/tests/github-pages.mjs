@@ -6,6 +6,7 @@ import { strFromU8, unzipSync } from 'fflate'
 import { legacy, output, pagesURL, routes } from '../scripts/pages.mjs'
 import { json } from '../scripts/paths.mjs'
 import { managerRevision } from '../host/.arve/entry.mjs'
+import { showcase } from './showcase.mjs'
 
 const base = pagesURL()
 const withLegacy = process.argv.includes('--with-legacy')
@@ -105,8 +106,19 @@ try {
   const docs = manager.frameLocator('iframe[src*="refId=shadcn"]')
   const open = async (path) => page.goto(new URL(path, base).href, { waitUntil: 'domcontentloaded' })
   try {
+    const demo = new URL('studio-demo/', base).href
+    await showcase(ctx, demo)
+    await showcase(ctx, demo, { mobile: true })
     await open('?redaktion=1')
     await page.getByRole('heading', { name: 'UX für Teams und Agenten' }).waitFor()
+    const demoLink = page.getByRole('link', { name: 'Studio ausprobieren', exact: true })
+    assert.equal(new URL(await demoLink.getAttribute('href'), base).href, demo)
+    await more.click()
+    assert.equal(
+      new URL(await menu.getByRole('menuitem', { name: 'Studio ausprobieren' }).getAttribute('href'), base).href,
+      demo,
+    )
+    await page.keyboard.press('Escape')
     const brand = page.getByRole('link', { name: 'Arve · Startseite' })
     assert.equal(await brand.locator('.brand-name').innerText(), 'Arve')
     assert(

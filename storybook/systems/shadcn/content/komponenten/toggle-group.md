@@ -33,7 +33,7 @@ Nutze Toggle für eine bleibende Einstellung am Objekt und Toggle Group für ver
 
 ## Beispiel
 
-Schalte Kursiv für die bereits fette Zeile «Rückblick auf den Oktober» hinzu. Danach kannst du Fett wieder lösen. «Bericht anheften» verändert den Bericht unabhängig von beiden Formatierungen.
+Tippe auf «Kursiv». Die Zeile «Rückblick auf den Oktober» ist jetzt fett und kursiv. Tippe auf «Fett», um nur diese Formatierung zu lösen. «Bericht anheften» wirkt unabhängig davon.
 
 <!-- block: sample-toggle-group-example -->
 
@@ -45,13 +45,15 @@ Schalte Kursiv für die bereits fette Zeile «Rückblick auf den Oktober» hinzu
 
 ## Aufbau
 
-Beschrifte die Gruppe nach ihrem gemeinsamen Gegenstand. Trenne die einzelne Berichtsfunktion räumlich ab. Bei wenig Breite verschiebe zuerst die ganze Gruppe unter den Text. Trenne die zwei Formatierungen nicht voneinander.
+Die beiden Formatierungen teilen sich im Beispiel eine Kontur. Mit `spacing={0}` schliessen die Segmente direkt aneinander an. Reicht die Breite nicht, rückt «Bericht anheften» in die nächste Zeile. Die Gruppe bleibt zusammen.
 
 <!-- section: variants -->
 
 ## Varianten
 
-Bei Mehrfachwahl können Fett und Kursiv zusammen wirken. Bei Einfachwahl bleibt höchstens eines gedrückt. Erneutes Aktivieren kann die Wahl leeren. default und outline unterscheiden die Begrenzung, sm und lg den Platzbedarf. Nimm bei häufiger Berührung die grössere Fläche.
+Die [Voreinstellung von shadcn/ui](https://ui.shadcn.com/docs/components/base/toggle-group#changelog) lässt mit `spacing={2}` Platz zwischen den Tasten. Hier stehen die langen Beschriftungen untereinander. Beide Tasten gehören weiterhin zur Gruppe «Textformat».
+
+Die Mehrfachwahl erlaubt beide Formate gleichzeitig. Bei Einfachwahl bleibt höchstens eines gedrückt. Eine erneute Aktivierung kann die Auswahl leeren.
 
 <!-- block: sample-toggle-group-variants -->
 
@@ -59,7 +61,7 @@ Bei Mehrfachwahl können Fett und Kursiv zusammen wirken. Bei Einfachwahl bleibt
 
 ## Zustände und Interaktion
 
-Eine gedrückte Fläche zeigt die aktuelle Wirkung. Die Fokuslinie zeigt das nächste bedienbare Werkzeug. Beide müssen zugleich erkennbar sein. Lass zwischen getrennten Aufgaben genug Raum für einen sicheren Tipp.
+Eine dunkle Fläche zeigt das aktive Format. Die Fokuslinie zeigt, welche Taste du mit der Tastatur bedienen kannst. Auf dem Touchscreen schaltet ein Tipp auf Symbol oder Text das Format sofort um. Ein zweiter Tipp macht die Auswahl rückgängig.
 
 <!-- section: labels -->
 
@@ -83,4 +85,4 @@ Benenne die Gruppe «Textformat». Jedes Werkzeug meldet seinen eigenen gedrück
 
 ## Quellen
 
-Toggle und ToggleGroup aus shadcn/ui. Die Probe unterstreicht aktive Tasten. Die Vorlage richtet die Gruppe senkrecht aus. Pfeil hoch und Pfeil runter ergänzt das Beispiel.
+[Toggle](https://ui.shadcn.com/docs/components/base/toggle) und [Toggle Group](https://ui.shadcn.com/docs/components/base/toggle-group) von shadcn/ui mit Base UI. Die Beispiele verwenden `variant="outline"` und `size="lg"`. Die stärkere Füllung aktiver Tasten und die Pfeiltasten für die senkrechte Gruppe sind Anpassungen dieser Beispiele.

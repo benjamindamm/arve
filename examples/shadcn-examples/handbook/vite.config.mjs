@@ -5,5 +5,5 @@ export default {
   ...registry,
   root: 'handbook',
   base: './',
-  build: { ...registry.build, outDir: resolve('dist/3.0.14') },
+  build: { ...registry.build, outDir: resolve('dist/3.0.15') },
 }

@@ -767,7 +767,10 @@ function App({ systems, items, initial, notices }) {
               href={system.url + '/?path=/' + selected.viewMode + '/' + encodeURIComponent(selected.id)}
             >
               <ArrowUpRight />
-              Original öffnen
+              <span>
+                Original öffnen
+                {systems.length > 1 && !selected.content && <small>Vollständige Typangaben und Add-ons</small>}
+              </span>
             </Menu.LinkItem>
           )}
           {selected.viewMode === 'docs' && tools !== null && (

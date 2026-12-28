@@ -86,7 +86,7 @@ const ready = () => {
     [...document.querySelectorAll('.arve-picture')].some((img) => !img.complete)
   send('rendered', { stamp: current.stamp, missing, pending, issue })
 }
-function focusSection({ section, jump, kind }) {
+function focusSection({ section, jump, kind, example }) {
   const old = document.querySelector('[data-changed]')
   old?.removeAttribute('data-changed')
   if (!section) {
@@ -103,8 +103,19 @@ function focusSection({ section, jump, kind }) {
     ignore = true
     requestAnimationFrame(() => {
       revealSection(el)
-      const next = el.getBoundingClientRect().top + window.scrollY
-      scrollTo(0, Math.max(0, next - Math.min(100, innerHeight * 0.14)))
+      const rect = el.getBoundingClientRect()
+      let top = rect.top + scrollY - Math.min(100, innerHeight * 0.14)
+      // On a short comparison pane the caption can fill most of the visible area.
+      // Align to the example itself without inspecting its embedded document.
+      const sample = example && el.querySelector('iframe')
+      if (sample && rect.height > innerHeight) {
+        const box = sample.getBoundingClientRect()
+        top = box.top + scrollY - Math.max(0, (innerHeight - box.height) / 2)
+      } else if (rect.bottom + scrollY <= innerHeight) {
+        const title = document.querySelector('.handbook > h1')?.getBoundingClientRect()
+        if (title && top < title.bottom + scrollY) top = 0
+      }
+      scrollTo(0, Math.max(0, top))
       requestAnimationFrame(() => {
         ignore = false
       })

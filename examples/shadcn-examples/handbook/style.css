@@ -431,19 +431,33 @@ body:has(#live[data-case='toast']) #root {
   border: 1px solid var(--foreground);
 }
 #live .text-tools {
-  align-items: flex-start;
-  gap: 14px;
+  gap: 12px 24px;
+}
+#live .text-tools [data-slot='toggle-group'][data-spacing='0'] {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 1fr;
+  gap: 0;
+  max-width: 100%;
+}
+#live .text-tools button {
+  min-height: 44px;
+  gap: 8px;
+  padding-inline: 14px;
+}
+#live .text-tools svg {
+  width: 16px;
+  height: 16px;
 }
 #live .text-tools:has([data-orientation='vertical']) {
-  flex-direction: column;
+  gap: 24px;
 }
-#live [data-slot='toggle-group'][data-orientation='vertical'] {
-  display: flex;
+#live .text-tools [data-orientation='vertical'] {
   flex-direction: column;
   align-items: stretch;
 }
-#live [data-slot='toggle-group-item'] {
-  min-height: 36px;
+#live .text-tools [data-orientation='vertical'] > button {
+  justify-content: flex-start;
 }
 #live [data-slot='tabs-content']:focus-visible {
   outline-offset: 3px;
@@ -938,9 +952,13 @@ body [role='alertdialog'] .cn-button-variant-destructive,
   #live [data-slot='tabs-list']:not([data-variant='line']) [role='tab'][aria-selected='true'] {
     box-shadow: inset 0 0 0 1px #737373;
   }
-  #live :is([data-slot='toggle-group-item'], [data-slot='toggle']):is([aria-pressed='true'], [data-pressed]) {
-    text-decoration: underline 2px;
-    text-underline-offset: 0.18em;
+  #live .text-tools button[aria-pressed='true'] {
+    background: var(--primary);
+    color: var(--primary-foreground);
+  }
+  #live .text-tools button[aria-pressed='true']:focus-visible {
+    outline: 2px solid var(--primary-foreground);
+    outline-offset: -4px;
   }
 }
 
@@ -1066,6 +1084,17 @@ body [role='alertdialog'] .cn-button-variant-destructive,
   outline-offset: -4px;
 }
 @media (forced-colors: active) {
+  #live .text-tools button[aria-pressed='true'] {
+    forced-color-adjust: none;
+    background: Highlight;
+    color: HighlightText;
+    border-color: ButtonText;
+    text-decoration: none;
+  }
+  #live .text-tools button[aria-pressed='true']:focus-visible {
+    outline: 2px solid HighlightText;
+    outline-offset: -4px;
+  }
   #live
     :is(
       [data-slot='tabs-trigger'],

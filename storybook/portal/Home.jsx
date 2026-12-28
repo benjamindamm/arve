@@ -133,6 +133,9 @@ function HomeHeader({ finding, onSearch }) {
                 Handbuch pflegen <span aria-hidden="true">↗</span>
               </Menu.LinkItem>
             )}
+            {__STUDIO_SHOWCASE__ && (
+              <Menu.LinkItem closeOnClick href="./studio-demo/">Studio ausprobieren</Menu.LinkItem>
+            )}
             {__WITH_LEGACY__ && (
               <>
                 <Menu.Separator />
@@ -193,6 +196,11 @@ export function Home({ systems, notices, loading, pathUrl, finding, onSearch }) 
                 {__STUDIO__ && (
                   <a className="platform-text-link" referrerPolicy="no-referrer" href={__STUDIO__}>
                     Handbuch pflegen <span aria-hidden="true">→</span>
+                  </a>
+                )}
+                {__STUDIO_SHOWCASE__ && (
+                  <a className="platform-text-link" href="./studio-demo/">
+                    Studio ausprobieren <span aria-hidden="true">→</span>
                   </a>
                 )}
               </div>

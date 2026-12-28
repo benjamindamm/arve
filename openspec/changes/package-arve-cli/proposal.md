@@ -4,7 +4,7 @@ Teams mit einem bestehenden Storybook sollen Arve in ihrem eigenen Projekt insta
 
 ## What Changes
 
-**Ziel für 0.9.0, Stand 16. Dezember 2026.** Alle folgenden Paketnamen, Dateien und Befehle sind Entwürfe. `@arve/cli` ist ein Arbeitstitel.
+**Ziel für 0.9.0, formuliert am 16. Dezember 2026.** Der Paketname `@arve/cli` wurde am 28. Dezember bestätigt. Die [Anleitung](../../../docs/cli.md) beschreibt die lokale Verwendung vor der Veröffentlichung. Der [Abnahmebericht](implementation.md) hält Umsetzung und Grenzen fest.
 
 - Ein öffentlich installierbares npm-Paket liefert den Befehl `arve`, das Portal, die Werkzeuge für Handbücher und das optional startbare Studio. Ein Betrieb ohne Datenbank, Docker, Git und MCP bleibt möglich.
 - `npx @arve/cli@latest init` führt durch die Ersteinrichtung. Das Team sieht vor jeder Änderung den Plan und kann abbrechen. Im Projekt wird die aufgelöste Version festgehalten.

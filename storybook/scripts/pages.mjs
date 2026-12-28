@@ -15,6 +15,7 @@ import { join, relative } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { root, system, json } from './paths.mjs'
 import { buildHost, buildPortal } from './portal.mjs'
+import { buildShowcase } from '../studio/showcase/build.mjs'
 import { readHandbook } from './content.mjs'
 import { readManual } from './manual.mjs'
 import { prepare } from './prepare.mjs'
@@ -159,7 +160,8 @@ async function buildPages() {
     )
     const withLegacy = process.argv.includes('--with-legacy')
     if (withLegacy) prepareArchive()
-    await buildPortal('release', output, './storybook/', { withLegacy })
+    await buildPortal('release', output, './storybook/', { withLegacy, showcase:true })
+    await buildShowcase(join(output,'studio-demo'))
     buildHost('release', join(output, 'storybook'))
     prepare()
     execFileSync(
