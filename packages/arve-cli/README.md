@@ -4,18 +4,20 @@ Binde ein vorhandenes Storybook über seine Adresse oder seinen fertigen Ausgabe
 
 ## Einrichten
 
-Starte im Projektordner. Der Assistent aus `arve-cli` zeigt den vollständigen Plan vor der Bestätigung. Nach der Installation verwendest du den lokalen Befehl `arve`.
+Starte im Projektordner. In einem leeren Verzeichnis legst du zuerst mit `npm init -y` eine `package.json` an. Der Assistent aus `arve-cli` zeigt dir den Plan. Bestätige die lokale Installation und starte danach die Vorschau mit `arve`.
 
 ```sh
 npx arve-cli init
 npx arve dev
 ```
 
-Mit `npx arve-cli@0.9.0 init` wählst du die Version gezielt aus. Für eine lokale Archivprobe installierst du zuerst `npm install -D ./arve-cli-0.9.0.tgz` und verwendest `npx arve init --no-install`.
+Mit `npx arve-cli@0.9.1 init` wählst du die Version gezielt aus. Für eine lokale Archivprobe installierst du zuerst `npm install -D ./arve-cli-0.9.1.tgz` und verwendest `npx arve init --no-install`.
 
 Heisst dein Projekt in der `package.json` selbst `arve-cli`, verwende beim ersten Start `npx arve-cli@latest init`. So lädt npm den Assistenten aus der Registry.
 
-Du kannst die Auswahl auch direkt angeben. Diese Befehle verwenden die bereits installierte CLI.
+### Ohne Dialog
+
+Wenn du die CLI bereits installiert hast, kannst du ein Handbuch zunächst zur Probe planen und dann anlegen.
 
 ```sh
 npx arve --help
@@ -29,6 +31,18 @@ npx arve dev
 In pnpm und Yarn das Paket direkt mit dem Paketmanager des Projekts installieren. Danach `pnpm exec arve init --no-install` oder `yarn arve init --no-install` ausführen. Alterssperren, Plug’n’Play und Skriptfreigaben gelten weiterhin.
 
 `arve dev` nennt die Adresse der Vorschau. `arve studio --help` führt zur privaten Redaktion, `arve build --help` zum geprüften statischen Stand. Die [Anleitung für Teams](https://github.com/benjamindamm/arve/blob/main/docs/cli.md) erklärt Konfiguration, Freigaben und Updates. Das Paket enthält sie auch zum Offline-Lesen unter `dist/cli.md`.
+
+## Bestehendes npm-Projekt aktualisieren
+
+Beende die laufenden Dienste und teste den Wechsel in einer Projektkopie. Im Ordner mit der bisherigen `arve-cli`-Abhängigkeit genügt ein Paketupdate. Deine `arve.config.ts` und deine Quellen bleiben erhalten. Du brauchst kein zweites `init`.
+
+```sh
+npm install --save-dev --save-exact arve-cli@0.9.1
+npx arve --version
+npx arve dev
+```
+
+Prüfe die Vorschau und übernimm die Änderungen an `package.json` und Lockfile gemeinsam. Für Studio und frühere Testarchive beachte die [Hinweise zum Versionswechsel](https://github.com/benjamindamm/arve/blob/main/docs/cli.md#version-wechseln-und-arve-entfernen).
 
 ## Nach einem Abbruch
 

@@ -66,18 +66,18 @@ Bei den shadcn-Komponenten zeigt **Code anzeigen** die React-Datei der jeweilige
 
 ## Im eigenen Projekt arbeiten
 
-Starte den Assistenten aus [`arve-cli`](https://www.npmjs.com/package/arve-cli) im Projektordner mit Node.js ab 22.18.0 und einer `package.json`. Nach der Installation steht der lokale Befehl `arve` bereit.
+Du brauchst Node.js ab 22.18.0 und eine `package.json`. Starte im Projektordner den Assistenten aus [`arve-cli`](https://www.npmjs.com/package/arve-cli). Bestätige den Installationsplan und öffne anschliessend die Vorschau mit dem lokalen Befehl `arve`.
 
 ```sh
 npx arve-cli init
 npx arve dev
 ```
 
-Mit `npx arve-cli@0.9.0 init` wählst du die Version beim Einstieg gezielt aus. Für einen lokalen Test gibt es den [Weg über das geprüfte Paketarchiv](docs/cli.md#paketarchiv).
+Wähle im Assistenten das Handbuch, ein laufendes oder gebautes Storybook oder beides. Bei Nx bleiben die vorhandenen Targets für App und Storybook zuständig. [Beispiele für Nx mit Angular, weitere Systeme und die Freigabe einer Website](docs/cli.md).
 
-Heisst dein Projekt in der `package.json` selbst `arve-cli`, verwende beim ersten Start `npx arve-cli@latest init`. So lädt npm den Assistenten aus der Registry.
+Für eine feste Startversion verwende `npx arve-cli@0.9.1 init`. Heisst das Projekt selbst `arve-cli`, verwende `npx arve-cli@latest init`. Die [Teaminstallation](docs/cli.md#paketarchiv) beschreibt auch den Weg über das Paketarchiv.
 
-Wähle im Assistenten das Handbuch, ein laufendes oder gebautes Storybook oder beides. Prüfe den Plan und bestätige ihn. Bei Nx bleiben die vorhandenen Targets für App und Storybook zuständig. [Beispiele für Nx mit Angular, weitere Systeme und die Freigabe einer Website](docs/cli.md).
+**Arve ist bereits eingerichtet?** [Aktualisiere die lokale CLI](docs/cli.md#version-wechseln-und-arve-entfernen) mit `npm install --save-dev --save-exact arve-cli@0.9.1`. Ein erneutes `init` entfällt.
 
 Mit einer [gemeinsamen Konfigurationsdatei](storybook/README.md#firmenlogo-und-schriftzug-ersetzen) kannst du in Portal und Studio das Firmenlogo, den Schriftzug, die mobile Kurzform und das Browser-Icon ersetzen. Bei einer fertigen Wortbildmarke kannst du den zusätzlichen Text ausblenden.
 

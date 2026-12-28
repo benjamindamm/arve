@@ -4,6 +4,15 @@
 
 ## [Unreleased]
 
+## [0.9.1] - 2026-12-28
+
+### Behoben
+- Studio behält bestehende Seitenfreigaben, wenn sich im Storybook-Lockfile nur Arves eigene Versionsnummer ändert. Änderungen an der Vorschau und ihren Abhängigkeiten erfordern weiterhin eine neue Prüfung.
+
+### Verbessert
+- Die Installationsanleitung unterscheidet zwischen der ersten Einrichtung mit `npx arve-cli init` und dem Paketupdate in einem bestehenden Projekt. Sie zeigt auch, wie du das veröffentlichte Archiv für eine Offline-Installation beziehst.
+- Die Release-Anleitung beschreibt die Freigabe der CLI über GitHub Actions, die einmalige Einrichtung von npm Trusted Publishing und den Vergleich des veröffentlichten Archivs mit dem geprüften Stand.
+
 ## [0.9.0] - 2026-12-28
 
 ### Hinzugefügt

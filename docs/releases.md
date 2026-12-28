@@ -33,6 +33,8 @@ ARVE_TEST_PACKAGES=.runtime node --test scripts/release-artifacts.test.mjs
 3. Erneut das Paket prüfen. Zusätzlich `npm run check:archive` und im Ordner `storybook/` die [Dokumentationsprüfungen](../storybook/README.md#tests) und [Studiotests](../storybook/studio/README.md#den-piloten-prüfen) ausführen. Für die vollständige Website braucht der Checkout den [öffentlichen Archivcommit](deployment/github-pages.md#die-öffentliche-ausgabe-nachvollziehen).
 4. Änderungen auf fremde Inhalte, private Dateien und Zugangsdaten prüfen. Nach entsprechender Freigabe auf `main` übernehmen.
 
+Bei reinen Versionswechseln muss der Darstellungsstand in `dist/resources.json` des CLI-Pakets gleich bleiben. Der [Studio-Build](../storybook/studio/renderer-version.mjs) verwendet für die beiden eigenen Versionsfelder des Storybook-Lockfiles die Schreibweise des ersten öffentlichen Pakets. Abhängigkeiten, Integritätswerte und Vorschauquellen fliessen weiterhin in die Prüfung ein. Für den Export ist nach einem CLI-Update ein [neuer Nachweis](cli.md#version-wechseln-und-arve-entfernen) erforderlich.
+
 ## Ziele für den Versand
 
 Der manuelle Workflow [Release Arve](../.github/workflows/release.yml) akzeptiert `main` und eine vorbereitete Version. Wähle die drei Schalter bewusst. Für einen reinen Prüflauf schalte alle drei aus.
@@ -47,11 +49,32 @@ Der manuelle Workflow [Release Arve](../.github/workflows/release.yml) akzeptier
 
 Das Paket [`arve-cli`](https://www.npmjs.com/package/arve-cli) stellt den lokalen Befehl `arve` bereit.
 
-#### Weitere Versionen über GitHub Actions
+#### Nur die CLI über GitHub Actions veröffentlichen
 
-1. Öffne [Release Arve](https://github.com/benjamindamm/arve/actions/workflows/release.yml) auf `main` und gib die vorbereitete Version ein.
-2. Aktiviere `publish_cli`. Für eine reine npm-Veröffentlichung deaktiviere `create_release` und lasse `publish_package` ausgeschaltet.
-3. Prüfe nach den Tests Commit und Paket und bestätige auf GitHub die Bereitstellung in der Umgebung `npm`. Der Job veröffentlicht das geprüfte Archiv mit Trusted Publishing. Ein Push auf `main` aktualisiert allein die Website.
+Ein Push auf `main` startet normalerweise die [Website](../.github/workflows/pages.yml). Für einen reinen npm-Versionscommit ohne Website-Deployment kannst du den automatischen Push-Lauf mit [`[skip ci]`](https://docs.github.com/en/actions/how-tos/manage-workflow-runs/skip-workflow-runs) in der Commit-Nachricht auslassen. Das betrifft alle Workflows auf `push` und `pull_request`. Der manuelle Release-Lauf führt die vollständigen Prüfungen einschliesslich des Website-Builds aus.
+
+1. Öffne [Release Arve](https://github.com/benjamindamm/arve/actions/workflows/release.yml) auf `main` und gib die vorbereitete Version ein. Aktiviere ausschliesslich `publish_cli`. Schalte dabei auch das vorausgewählte `create_release` aus.
+2. Warte auf die erfolgreichen Prüfungen. Lade im selben Lauf das Artefakt `arve-release` herunter. Vergleiche `COMMIT` mit dem freigegebenen Commit und prüfe im entpackten Ordner `sha256sum --check SHA256SUMS`. Die CLI-Prüfsumme muss mit `package.sha256` aus `arve-cli-checked` übereinstimmen.
+3. Wähle im Lauf **Review deployments**, die Umgebung **npm** und **Approve and deploy**. Der Job veröffentlicht das geprüfte Archiv über Trusted Publishing. GitHub-Release, Tag und MCP-Paket bleiben bei dieser Auswahl unverändert.
+
+Alternativ kannst du Schritt 1 aus dem Arve-Checkout mit der GitHub CLI starten. Prüfe vorher die aus `package.json` gelesene Version und den Stand von `main`.
+
+```sh
+version=$(node -p "require('./package.json').version")
+gh workflow run release.yml --repo benjamindamm/arve --ref main \
+  -f version="$version" -f create_release=false -f publish_package=false -f publish_cli=true
+```
+
+Prüfe nach dem Versand die Version hinter `latest` und den Herkunftsnachweis auf der [npm-Paketseite](https://www.npmjs.com/package/arve-cli). Vergleiche das öffentliche Archiv in einem frischen Verzeichnis mit dem geprüften Archiv. Setze `version` auf die gerade veröffentlichte Nummer.
+
+```sh
+npm view arve-cli@latest version
+npm view "arve-cli@$version" dist.attestations.url
+npm pack "arve-cli@$version" --ignore-scripts
+sha256sum "arve-cli-$version.tgz"
+```
+
+Teste anschliessend die [Ersteinrichtung und den Versionswechsel](cli.md) in getrennten Projekten.
 
 #### Erste Veröffentlichung und Einrichtung
 
@@ -64,7 +87,17 @@ Für die erste Veröffentlichung brauchst du ein npm-Konto mit Zwei-Faktor-Authe
 5. Lade die eingereichte Datei mit `npm stage download <stage-id>` in einen separaten Ordner herunter und vergleiche ihre Prüfsumme mit dem Original. Gib die Version nach dem Vergleich bei npm mit dem zweiten Faktor frei.
 6. Prüfe die veröffentlichte Datei mit `npm pack arve-cli@X.Y.Z --ignore-scripts` in einem neuen Ordner. Vergleiche die Prüfsumme mit dem Original und teste `npx arve-cli init` in einem frischen Projekt.
 
-Für weitere Versionen richte den [vertrauenswürdigen Herausgeber bei npm](https://docs.npmjs.com/trusted-publishers/) mit GitHub Actions ein. Verwende `benjamindamm` als Eigentümer, `arve` als Repository, `release.yml` als Dateinamen und `npm` als Environment. Erlaube die direkte Veröffentlichung mit `npm publish`. Der Schalter `publish_cli` im Workflow setzt diese Zuordnung voraus.
+#### Trusted Publishing einmalig einrichten
+
+Für `arve-cli` ist GitHub Actions bereits als [vertrauenswürdiger Herausgeber bei npm](https://docs.npmjs.com/trusted-publishers/) eingetragen. Nur bei einer Neueinrichtung benötigt die verantwortliche Person nach der ersten Veröffentlichung diesen [npm-Befehl](https://docs.npmjs.com/cli/v12/commands/npm-trust/).
+
+```sh
+npm trust github arve-cli --repo benjamindamm/arve --file release.yml --env npm --allow-publish
+```
+
+Bestätige die Einrichtung im Browser mit dem berechtigten npm-Konto. Falls eine eingebettete Ansicht den einmaligen Link vorzeitig öffnet, kopiere den nächsten Link direkt in den Browser, in dem du angemeldet bist.
+
+**Innerhalb von zwei Tagen** muss die erste Veröffentlichung über diese Zuordnung gelingen. Wähle dafür eine neue Version. Ein reiner Prüflauf reicht nicht aus. npm bindet die Zuordnung damit an die unveränderliche Repository-ID. Eine [abgelaufene Zuordnung](https://docs.npmjs.com/trusted-publishers/#trusted-publisher-configuration-expiry) muss neu eingerichtet werden.
 
 Schütze das GitHub-Environment `npm` mit den vorgesehenen Prüfpersonen und beschränke es auf `main`. Der Job nutzt einen von GitHub betriebenen Runner, Node 24, npm ab 11.5.1 und `id-token: write`. Er prüft die Zuordnung der Artefakte, verlangt OIDC, veröffentlicht mit Herkunftsnachweis und lehnt statische npm-Token ab. Das GitHub-Paket hat einen eigenen Job mit `packages: write` und eigenem Zugang. Eine lokale Probe kann die Kontoinhaberschaft oder die echte OIDC-Freigabe nicht bestätigen.
 

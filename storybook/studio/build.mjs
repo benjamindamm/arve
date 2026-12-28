@@ -1,9 +1,9 @@
 import { build } from 'vite'
-import { join, relative } from 'node:path'
-import { readFileSync, statSync } from 'node:fs'
+import { join } from 'node:path'
+import { statSync } from 'node:fs'
 import { root, repo } from '../scripts/paths.mjs'
 import { branding } from '../scripts/branding.mjs'
-import { digest, hash } from './server/files.mjs'
+import { rendererVersion } from './renderer-version.mjs'
 
 const editor = !process.argv.includes('--no-editor')
 const portable = process.argv.includes('--portable')
@@ -15,7 +15,7 @@ const renderer = {
   name: 'studio-renderer-version',
   generateBundle() {
     const seen = new Set()
-    const files = new Set([join(root, 'package-lock.json')])
+    const files = new Set()
     const visit = (id) => {
       if (seen.has(id) || id.includes('/node_modules/') || id.startsWith('\0')) return
       seen.add(id)
@@ -25,7 +25,7 @@ const renderer = {
     }
     visit(join(base, 'preview.jsx'))
     if (!files.has(join(root, 'view/Page.jsx'))) throw Error('Die Vorschau konnte nicht versioniert werden.')
-    const version = digest([...files].sort().map((file) => [relative(repo, file), hash(readFileSync(file))]))
+    const version = rendererVersion(repo, files, join(root, 'package-lock.json'))
     this.emitFile({ type: 'asset', fileName: 'renderer.json', source: JSON.stringify({ version }) })
   },
 }
