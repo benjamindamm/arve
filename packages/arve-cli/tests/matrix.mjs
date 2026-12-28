@@ -219,20 +219,18 @@ async function exercise(variant) {
     else await command(root, ['yarn', 'add', '-D', archive])
     await local(setup)
   } else {
-    const npmrc = join(lab, variant + '.npmrc')
     const isolated = await registry([archive], lab)
-    writeFileSync(npmrc, '@arve:registry=' + isolated.url + '\n')
     try {
       const extra = {
-        npm_config_userconfig: npmrc,
+        ...isolated.env,
         npm_config_cache: join(lab, 'first-' + variant),
-        npm_config_fetch_retries: '0',
       }
       const first = ['npx', '--yes', name + '@' + version, ...init]
       await command(cwd, [...first, '--dry-run'], 0, extra)
       assert.equal(snapshot, await git(root, 'status', '--porcelain'))
       await command(cwd, [...first, '--yes'], 0, extra)
-      assert(isolated.requests.length > 0 && isolated.requests.every((r) => r.startsWith('GET @arve/cli')))
+      const downloads = Object.keys(isolated.archives).map((file) => 'GET ' + file)
+      assert.deepEqual(new Set(isolated.requests), new Set(['GET ' + name, ...downloads]))
       assert.equal(json(pkg).devDependencies[name], version)
     } finally {
       isolated.close()

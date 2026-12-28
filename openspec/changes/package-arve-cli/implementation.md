@@ -2,7 +2,15 @@
 
 **Ziel** ist die Installation im eigenen Projekt. Teams behalten ihr Storybook, ihre Targets, ihre Inhalte und ihre Paketverwaltung. Den Einstieg zeigt die [Anleitung für Teams](../../../docs/cli.md). Die folgenden Ergebnisse beziehen sich auf den [Abnahmeplan](acceptance.md) und das gepackte Archiv. Die [älteren Versuche](compatibility.md) betrafen noch den Quellbetrieb.
 
-## Prüfstand vom 28. Dezember 2026
+## Öffentlicher Paketname
+
+Der Einstieg für das öffentliche Paket lautet `npx arve init`. Das Archiv heisst `arve-0.9.0.tgz`. Vor der ersten Veröffentlichung gelten die [Schritte zur Freigabe](../../../docs/releases.md#öffentliche-cli). Die `package.json` im Projektstamm behält `private: true`. Nur das geprüfte Archiv aus `packages/arve-cli/` ist für npm vorgesehen.
+
+Der lokale Probelauf mit dem neuen Namen verwendete eine isolierte Registry. Die Installation in einem Projekt und im Workspace bestand unter Node 22.18.0 und 24.24.0. Ein Test mit Nx 24.2.1, Angular 22.3.4 und Storybook 11.1.1 prüfte den nativen Build vor und nach der Installation, die unveränderten Targets, Controls, Actions und das Beenden der Dienste. Die mitgelieferte Anleitung führte durch die Einrichtung mit Angular, die Studio-Prüfung und den statischen Export. Das Ergebnis bestätigt keine Berechtigung für einen öffentlichen Upload.
+
+## Prüfstand vor der Umbenennung vom 28. Dezember 2026
+
+Der [Testlauf auf GitHub](https://github.com/benjamindamm/arve/actions/runs/52355491796) prüfte den ursprünglichen Namen und bestätigte die folgende Prüfsumme auch in einem sauberen Checkout. Für den neuen Namen sind eigene Prüfsummen und eine erneute Abnahme erforderlich.
 
 | Merkmal | Geprüfter Stand |
 | --- | --- |
@@ -20,7 +28,7 @@ Zur Wiederholung zuerst [das Paket prüfen](../../../docs/releases.md#paket-loka
 ```sh
 sha256sum -c package.sha256
 tar xzf checks.tar.gz
-CLI="$PWD/arve-cli-0.9.0.tgz"
+CLI="$PWD/arve-0.9.0.tgz"
 node installation.mjs "$CLI"
 node lifecycle.mjs "$CLI"
 node studio.mjs "$CLI"
@@ -137,4 +145,4 @@ Der lokale GitHub-Pages-Build mit geprüftem Archiv entstand aus dem Storybook-P
 
 Die Ergebnisse gelten für die genannten synthetischen Projekte unter Linux arm64. Sie ersetzen keine Abnahme im Firmen-Workspace, mit Nutzern, auf physischen Mobilgeräten oder mit dem Git-Anbieter des Teams. WebKit unter Linux ist kein Test auf einem iPhone. Die privaten Git- und Dateidienste sowie die HTTPS-Ziele wurden ausschliesslich lokal geprüft. Ein externes Storybook muss seinen Index und die Einbettung für die vorgesehenen Adressen erlauben. Eine spätere Änderung an einer fremden URL kann die CLI nicht verhindern.
 
-Der [Pages-Workflow](../../../.github/workflows/pages.yml) aktualisiert die [öffentliche Referenz](https://benjamindamm.github.io/arve/) aus `main`. Die Veröffentlichung der Pakete erfolgt separat. Vor dem Versand sind der tatsächliche Zugriff auf `@arve/cli`, der vertrauenswürdige Herausgeber und das geschützte Environment zu prüfen. Nach Freigabe des Quellstands ist der [Release-Workflow](../../../docs/releases.md) auf einem sauberen Commit in GitHub Actions auszuführen. Das Inventar dieses lokalen Arbeitsstands ist kein öffentlicher Herkunftsnachweis.
+Der [Pages-Workflow](../../../.github/workflows/pages.yml) aktualisiert die [öffentliche Referenz](https://benjamindamm.github.io/arve/) aus `main`. Die Veröffentlichung der Pakete erfolgt separat. Vor dem Versand sind der Zugriff auf den Paketnamen und die zum Veröffentlichungsweg gehörigen Freigaben zu prüfen. Nach Freigabe des Quellstands ist der [Release-Workflow](../../../docs/releases.md) auf einem sauberen Commit in GitHub Actions auszuführen. Das Inventar dieses lokalen Arbeitsstands ist kein öffentlicher Herkunftsnachweis.

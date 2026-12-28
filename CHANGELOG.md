@@ -7,7 +7,7 @@
 ## [0.9.0] - 2026-12-28
 
 ### Hinzugefügt
-- `@arve/cli` verbindet vorhandene Storybooks und Markdown-Handbücher. `arve init` zeigt vor der Einrichtung einen Plan. `dev`, `studio` und `build` verwenden dieselbe Projektdatei. Die Bibliotheken behalten ihre eigenen Build-Befehle.
+- `arve` verbindet vorhandene Storybooks und Markdown-Handbücher. `arve init` zeigt vor der Einrichtung einen Plan. `dev`, `studio` und `build` verwenden dieselbe Projektdatei. Die Bibliotheken behalten ihre eigenen Build-Befehle.
 - Die statische Studio-Demo zeigt anhand eines Löschdialogs, wie die Redaktion Text und Beispiel vergleicht, zusammenführt und freigibt. Die Auswahl bleibt im Browser.
 - Installationsprüfungen mit dem Paketarchiv, unter anderem für Nx mit Angular, Vite, Webpack, pnpm und Yarn Plug’n’Play. CLI und MCP haben getrennte Freigaben für die Veröffentlichung.
 - MIT-Lizenz für eigenen Code, Handbuch und Anleitungen. Das CLI-Paket enthält die Rechtehinweise der mitgelieferten Bibliotheken.

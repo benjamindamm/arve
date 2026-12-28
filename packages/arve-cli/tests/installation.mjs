@@ -8,7 +8,7 @@ import { manifest, registry, run } from './registry.mjs'
 
 const archive = resolve(process.argv[2])
 const { name, version } = manifest(archive)
-assert.equal(name, '@arve/cli')
+assert.equal(name, 'arve')
 const dir = mkdtempSync(join(tmpdir(), 'arve-install-'))
 const { env, requests, close } = await registry([archive], dir)
 const args = ['init', '--system', 'atlas', '--title', 'Atlas', '--content', 'docs/atlas']
@@ -38,7 +38,8 @@ try {
     if (workspace)
       writeFileSync(join(cwd, 'package.json'), JSON.stringify({ ...pkg, name: '@team/ui', version: '1.0.0' }))
     const bin = join(root, 'node_modules/.bin/arve')
-    const first = (...flags) => run(cwd, env, 'npx', ['--yes', name + '@latest', ...args, ...flags])
+    const spec = workspace ? name + '@latest' : name
+    const first = (...flags) => run(cwd, env, 'npx', ['--yes', spec, ...args, ...flags])
     const initial = tree(root)
     const dry = await first('--dry-run')
     assert.equal(tree(root), initial)
@@ -87,7 +88,7 @@ try {
       console.log('PTY 38 columns · NO_COLOR · exit 130, back, correct and apply', text.out)
     }
   }
-  assert(requests.length > 0 && requests.every((req) => req.startsWith('GET @arve/cli')))
+  assert.deepEqual(new Set(requests), new Set(['GET arve', 'GET arve/-/arve-' + version + '.tgz']))
   console.log('OK', requests.length, 'local GET requests')
 } finally {
   close()

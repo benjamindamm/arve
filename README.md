@@ -66,13 +66,14 @@ Bei den shadcn-Komponenten zeigt **Code anzeigen** die React-Datei der jeweilige
 
 ## Im eigenen Projekt arbeiten
 
-Für ein vorhandenes Angular-, React- oder anderes Storybook genügt das [Paket `@arve/cli`](docs/cli.md). Du kannst auch mit einem leeren Handbuch starten. Installiere das geprüfte Paketarchiv im Projekt mit `package.json` und Node.js ab 22.18.0.
+Mit Node.js ab 22.18.0 und einer `package.json` kannst du im eigenen Projekt beginnen. Sobald [Arve auf npm](https://www.npmjs.com/package/arve) verfügbar ist, starte den Assistenten im Projektordner.
 
 ```sh
-npm install -D ./arve-cli-0.9.0.tgz
-npx arve init --no-install
+npx arve init
 npx arve dev
 ```
+
+Mit `npx arve@0.9.0 init` wählst du die Version beim Einstieg gezielt aus. Für einen lokalen Test gibt es den [Weg über das geprüfte Paketarchiv](docs/cli.md#paketarchiv).
 
 Wähle im Assistenten das Handbuch, ein laufendes oder gebautes Storybook oder beides. Prüfe den Plan und bestätige ihn. Bei Nx bleiben die vorhandenen Targets für App und Storybook zuständig. [Beispiele für Nx mit Angular, weitere Systeme und die Freigabe einer Website](docs/cli.md).
 

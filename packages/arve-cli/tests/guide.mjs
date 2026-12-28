@@ -8,7 +8,7 @@ import { manifest, run } from './registry.mjs'
 import { clipath, port, save, service, token } from './services.mjs'
 
 const archive = resolve(process.argv[2])
-const { version } = manifest(archive)
+const { name: packageName, version } = manifest(archive)
 const built = resolve(process.argv[3])
 const lab = mkdtempSync(join(tmpdir(), 'arve-guide-'))
 const env = {
@@ -27,8 +27,13 @@ async function project(name) {
   await run(cwd, env, 'npm', ['init', '-y'])
   await run(cwd, env, 'npm', ['install', '-D', './' + file])
   assert.equal((await cli('--version')).out.trim(), version)
-  const guide = readFileSync(join(cwd, 'node_modules/@arve/cli/dist/cli.md'), 'utf8')
+  const guide = readFileSync(join(cwd, 'node_modules', packageName, 'dist/cli.md'), 'utf8')
   assert(guide.includes('npm install -D ./' + file))
+  assert(guide.includes('\nnpx arve init\nnpx arve dev\n'))
+  if (process.env.GITHUB_SHA) {
+    const releaseGuide = '/blob/' + process.env.GITHUB_SHA + '/docs/releases.md#'
+    assert(guide.includes(releaseGuide + encodeURI('paket-lokal-prüfen')))
+  }
   const blocks = (language) =>
     [...guide.matchAll(new RegExp('```' + language + '\\n([\\s\\S]*?)\\n```', 'g'))].map((m) => m[1])
   const lines = blocks('sh').flatMap((text) => text.replace(/\\\n\s+/g, ' ').split('\n'))

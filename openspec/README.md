@@ -2,7 +2,7 @@
 
 Für den aktiven Produktweg gelten die [Storybook-Migration](changes/migrate-shadcn-to-storybook/proposal.md) und [Arve Studio](changes/add-arve-studio/proposal.md). Der [Archivbericht](../docs/payload-einstieg.md) beschreibt den Wechsel und die Kompatibilitätsgrenzen.
 
-Die [Paketierung für 0.9.0](changes/package-arve-cli/proposal.md) beschreibt `@arve/cli` und den Einrichtungsassistenten. [Installation](../docs/cli.md) · [Architektur](changes/package-arve-cli/design.md) · [Umsetzung](changes/package-arve-cli/tasks.md) · [Abnahmefälle](changes/package-arve-cli/acceptance.md) · [Prüfbericht](changes/package-arve-cli/implementation.md)
+Die [Paketierung für 0.9.0](changes/package-arve-cli/proposal.md) beschreibt `arve` und den Einrichtungsassistenten. [Installation](../docs/cli.md) · [Architektur](changes/package-arve-cli/design.md) · [Umsetzung](changes/package-arve-cli/tasks.md) · [Abnahmefälle](changes/package-arve-cli/acceptance.md) · [Prüfbericht](changes/package-arve-cli/implementation.md)
 
 Die früheren Entwürfe zu Payload, Seeds, Containern und der damaligen Redaktion beziehen sich auf den archivierten Quellstand. Ihre Pfade und Befehle gelten dort. Die [Modularisierung](modularity-roadmap.md) bleibt ein Entwurf.
 

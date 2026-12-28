@@ -14,7 +14,7 @@ Ein Entwickler richtet Arve einmal im bestehenden Projekt ein. Redakteurinnen ö
 
 ### 1. Ein öffentliches Paket mit einem Einstieg
 
-Vorgeschlagener Ort im Arve-Repository ist `packages/arve-cli/`. Das [npm-Manifest](https://docs.npmjs.com/cli/v11/configuring-npm/package-json/) stellt über `bin` den Befehl `arve` bereit. Die bestehenden privaten Manifeste bleiben privat. `@arve/cli` ist der vorgeschlagene Name. Vor dem ersten öffentlichen Versand sind Namespace, Nutzungsbedingungen für den Code und Rechte an mitgelieferten Ressourcen zu klären.
+Das Paket `arve` liegt im Arve-Repository unter `packages/arve-cli/`. Das [npm-Manifest](https://docs.npmjs.com/cli/v11/configuring-npm/package-json/) stellt über `bin` den Befehl `arve` bereit. Die bestehenden privaten Manifeste bleiben privat. Das Paket ohne Scope braucht keine eigene npm-Organisation.
 
 | Bestandteil | Auslieferung |
 | --- | --- |
@@ -30,12 +30,12 @@ Arve löst seine eigenen Storybook-, React- und Vite-Werkzeuge relativ zum Paket
 
 ### 2. Installation als nachvollziehbare Änderung
 
-`npx @arve/cli@latest init` dient dem ersten Aufruf. Das bewegliche Tag gilt nur für die Auswahl beim Einstieg. Die tatsächlich gestartete, im Plan angezeigte Version wird als exakte Entwicklungsabhängigkeit des ausgewählten Projekts eingetragen. Das Lockfile verwaltet der Paketmanager. Spätere Befehle verwenden die lokale Version. Erneutes `init` aktualisiert keine bestehende Installation.
+`npx arve init` dient dem ersten Aufruf. Das bewegliche Tag gilt nur für die Auswahl beim Einstieg. Die tatsächlich gestartete, im Plan angezeigte Version wird als exakte Entwicklungsabhängigkeit des ausgewählten Projekts eingetragen. Das Lockfile verwaltet der Paketmanager. Spätere Befehle verwenden die lokale Version. Erneutes `init` aktualisiert keine bestehende Installation.
 
 Beispiel für den geplanten Einstieg in einem npm-Projekt. Nach der Einrichtung löst `npx` den Befehl `arve` aus der lokalen Abhängigkeit auf.
 
 ```sh
-npx @arve/cli@latest init
+npx arve init
 npx arve dev
 ```
 
@@ -131,7 +131,7 @@ Die Kundendatei enthält keine Schlüssel, Konten oder absoluten Pfade der Redak
 
 ```sh
 # Vorschau für ein noch nicht eingerichtetes npm-Projekt
-npx @arve/cli@0.9.0 init --non-interactive --dry-run \
+npx arve@0.9.0 init --non-interactive --dry-run \
   --system werkstatt --title Werkstatt --content docs/werkstatt \
   --ref ui --storybook-url http://127.0.0.1:6006 --start aktionen-freigabe--docs \
   --studio off --skills no
@@ -168,7 +168,7 @@ Die Freigabeliste enthält die Schemaversion, die Projektkennung und je freigege
 ### 6. Release und Versionswechsel
 
 - Die spätere Release-Vorbereitung gleicht die CLI-Version mit den vorhandenen Manifesten, Lockfiles und dem Changelog ab. Ein Manifest mit expliziter Dateiliste begrenzt das npm-Archiv. Tests installieren und prüfen genau die erzeugte Datei ausserhalb des Arve-Repositorys.
-- Öffentliches Ziel ist die [npm-Registry für öffentliche Pakete](https://docs.npmjs.com/creating-and-publishing-scoped-public-packages/). Der manuell freigegebene Workflow verwendet für die CLI einen eigenen Schritt mit [Trusted Publishing](https://docs.npmjs.com/trusted-publishers/). Erstregistrierung und Berechtigungen vorab klären. GitHub Release erhält Archiv und Prüfsumme. Veröffentlichung von MCP und Deployment der Website sind unabhängig davon.
+- Öffentliches Ziel ist die [npm-Registry für öffentliche Pakete](https://docs.npmjs.com/creating-and-publishing-unscoped-public-packages/). Der manuell freigegebene Workflow verwendet für die CLI einen eigenen Schritt mit [Trusted Publishing](https://docs.npmjs.com/trusted-publishers/). Erstregistrierung und Berechtigungen vorab klären. GitHub Release erhält Archiv und Prüfsumme. Veröffentlichung von MCP und Deployment der Website sind unabhängig davon.
 - Ein Update ist ein bewusster Versionswechsel über den Paketmanager. Konfiguration, Fachtexte, Medien und kopierte Skills bleiben kundeneigene Dateien. Die CLI nennt inkompatible Schemaversionen und veränderte Skill-Fassungen. Für einen späteren Abgleich bleiben Herkunft und Version der übernommenen Skills nachvollziehbar. Automatische Migration und Update-Assistent folgen separat.
 
 ## Risks / Trade-offs
@@ -189,7 +189,7 @@ Die Freigabeliste enthält die Schemaversion, die Projektkennung und je freigege
 
 ## Entscheidungen für die Verteilung
 
-- Am 28. Dezember 2026 hat der Auftraggeber den Namen `@arve/cli` und die MIT-Lizenz für eigenen Code, Handbuch und Anleitungen bestätigt. Eingebundene Drittinhalte behalten ihre Lizenztexte.
-- Der lokale Stand wird auf `0.9.0` vorbereitet. Für die öffentliche Erstveröffentlichung sind die Rechte am npm-Scope und die [Zuordnung zum Herausgeber](../../../docs/releases.md#öffentliche-cli) beim Anbieter zu prüfen.
+- Der öffentliche Paketname `arve` erlaubt die Einrichtung mit `npx arve init`. Eigener Code, Handbuch und Anleitungen stehen unter MIT. Eingebundene Drittinhalte behalten ihre Lizenztexte.
+- Für die erste Veröffentlichung von `arve@0.9.0` gelten die [Prüfung des Paketnamens und die Freigabe bei npm](../../../docs/releases.md#öffentliche-cli). Spätere Versionen verwenden den dort eingetragenen GitHub-Workflow.
 
 Commit, Push, Release und Veröffentlichung bleiben getrennte Schritte.

@@ -1,20 +1,19 @@
 # Arve im eigenen Projekt
 
-Mit `@arve/cli` kannst du ein eigenes Handbuch anlegen und ein oder mehrere Storybooks verbinden. Die CLI bringt Portal, Suche, Storybook-Manager und Studio mit. Für den Einstieg genügen Node.js ab 22.18.0 und ein Projekt mit `package.json`. Die [Arve-Referenz](../storybook/README.md) hat eine separate Entwicklungsumgebung.
+Mit `arve` kannst du ein eigenes Handbuch anlegen und ein oder mehrere Storybooks verbinden. Die CLI bringt Portal, Suche, Storybook-Manager und Studio mit. Für den Einstieg genügen Node.js ab 22.18.0 und ein Projekt mit `package.json`. Die [Arve-Referenz](../storybook/README.md) hat eine separate Entwicklungsumgebung.
 
 [Einrichten](#einrichten) · [Nx und Angular](#nx-und-angular) · [Projektdatei](#projektdatei) · [Studio](#studio-einrichten) · [Statische Website](#statische-website) · [Updates](#version-wechseln-und-arve-entfernen)
 
 ## Einrichten
 
-Starte im gewünschten Projekt. In einem leeren Ordner legt `npm init -y` ein Manifest an. Für den Test vor der Veröffentlichung brauchst du das [geprüfte Paketarchiv](releases.md#paket-lokal-prüfen). Passe den Pfad an, wenn es in einem anderen Ordner liegt.
+Starte im gewünschten Projekt. In einem leeren Ordner legt `npm init -y` ein Manifest an. Wenn `arve` in deiner npm-Registry verfügbar ist, genügen diese zwei Befehle.
 
 ```sh
-npm install -D ./arve-cli-0.9.0.tgz
-npx arve init --no-install
+npx arve init
 npx arve dev
 ```
 
-Sobald die Version in der verwendeten Registry verfügbar ist, kannst du stattdessen direkt `npx @arve/cli@0.9.0 init` aufrufen. In einem eindeutigen npm-Projekt kann der Assistent die genaue Version als Entwicklungsabhängigkeit eintragen. Bei mehreren Manifesten wähle das Projekt im Dialog oder mit `--root .`. Arbeite nach der Installation mit der lokalen CLI.
+Mit `npx arve@0.9.0 init` wählst du beim Einstieg eine bestimmte Version aus. In einem eindeutigen npm-Projekt kann der Assistent die genaue Version als Entwicklungsabhängigkeit eintragen. Bei mehreren Manifesten wähle das Projekt im Dialog oder mit `--root .`. Arbeite danach mit der lokalen CLI. Ohne Registry kannst du das [Paketarchiv](#paketarchiv) installieren.
 
 1. **Wähle den Einstieg.** Beginne mit Markdown, einem vorhandenen Storybook oder beidem. Für das Handbuch erhältst du einen Systemstart und fünf Kapitel. `starter` ergänzt neutrale Beispiele, darunter Layout-Unterkapitel.
 2. **Benenne die Quellen.** Der Titel erscheint in der Navigation. Kennungen sind dauerhaft in Links enthalten. Das Handbuch verwendet die Systemkennung. Eine zusätzliche Bibliothek braucht ihre eigene Kennung.
@@ -34,13 +33,15 @@ npx arve dev
 
 Die gleiche Auswahl kannst du wiederholen. Für ein weiteres System wiederhole `init` mit neuer Kennung und eigenen Quellen. Ändere eine bestehende Zuordnung bewusst in `arve.config.ts`. Ein anderes Profil überschreibt kein bestehendes Handbuch.
 
-Bei pnpm, Yarn oder uneindeutiger Paketverwaltung installiere das Archiv explizit im Zielpaket. Verwende jeweils den vorhandenen Manager und seine Projektregeln.
+### Paketarchiv
+
+Für einen lokalen Test installiere das [geprüfte Paketarchiv](releases.md#paket-lokal-prüfen) im Zielpaket. Passe den Pfad an, wenn es in einem anderen Ordner liegt. Verwende den vorhandenen Paketmanager. Bei pnpm, Yarn oder uneindeutiger Paketverwaltung installierst du Arve selbst und startest den Assistenten mit `--no-install`.
 
 | Paketverwaltung | Installieren | Assistent |
 | --- | --- | --- |
-| npm | `npm install -D ./arve-cli-0.9.0.tgz` | `npx arve init --no-install` |
-| pnpm | `pnpm add -D ./arve-cli-0.9.0.tgz` | `pnpm exec arve init --no-install` |
-| Yarn Plug’n’Play | `yarn add -D @arve/cli@file:./arve-cli-0.9.0.tgz` | `yarn arve init --no-install` |
+| npm | `npm install -D ./arve-0.9.0.tgz` | `npx arve init --no-install` |
+| pnpm | `pnpm add -D ./arve-0.9.0.tgz` | `pnpm exec arve init --no-install` |
+| Yarn Plug’n’Play | `yarn add -D arve@file:./arve-0.9.0.tgz` | `yarn arve init --no-install` |
 
 `--help` funktioniert auch pro Befehl. Erfolg liefert Exitcode `0`, falsche Eingaben oder eine unpassende Konfiguration `2`, ein fehlgeschlagener Betrieb `1` und ein abgebrochener Dialog `130`. Bei unterbrochener Einrichtung zuerst die [Hinweise zum Wiederanlauf](../packages/arve-cli/README.md#nach-einem-abbruch) lesen. Das private Verzeichnis `.arve-init` darf nicht ins Repository.
 
@@ -250,9 +251,11 @@ Du kannst den Pfad auch über `ARVE_RELEASE_FILE` setzen. Stelle den Inhalt von 
 
 ## Version wechseln und Arve entfernen
 
+Falls du das frühere Testarchiv unter `@arve/cli` installiert hast, entferne zuerst diese Entwicklungsabhängigkeit mit `npm uninstall -D @arve/cli`. Installiere danach `arve` mit deinem Paketmanager. Beide Pakete stellen den Befehl `arve` bereit. Behalte deine bestehende Konfiguration und die Inhalte.
+
 1. Beende die Dienste. Sichere Projektdatei, Quellen, persönliche Anpassungen der Skills, Manifest und Lockfile sowie die [private Ablage und Git-Referenzen](../storybook/studio/betrieb.md). Halte die bisherige Paketversion verfügbar.
 2. Installiere das neue Archiv in einer isolierten Projektkopie mit derselben Paketverwaltung. `init` übernimmt keinen Versionswechsel. Prüfe `npx arve --version`, den nativen Build, die Vorschau und `studio admin check`. Nach einer Darstellungsänderung können neue Freigaben nötig sein. Erstelle einen neuen Export samt Nachweis für die verwendete Version.
 3. Für die Rückkehr stelle die vorherige Paketversion und den dazu passenden geprüften Stand wieder her. Vergleiche die Arbeitskopien vor einer Wiederherstellung mit neueren Änderungen.
-4. Zum Entfernen verwende im npm-Projekt `npm uninstall -D @arve/cli`. Markdown, YAML, Bilder, `arve.config.ts` und kopierte Anleitungen bleiben erhalten. Entscheide einzeln über deren weitere Verwendung. Baue das bisherige Storybook wieder über sein eigenes Target.
+4. Zum Entfernen verwende im npm-Projekt `npm uninstall -D arve`. Markdown, YAML, Bilder, `arve.config.ts` und kopierte Anleitungen bleiben erhalten. Entscheide einzeln über deren weitere Verwendung. Baue das bisherige Storybook wieder über sein eigenes Target.
 
 Die [Abnahmematrix](../openspec/changes/package-arve-cli/acceptance.md) beschreibt die geprüften Varianten und die Grenzen des Versuchs. Für Betriebssysteme, Geräte und beliebige Framework-Versionen ausserhalb der Prüfungen empfehlen wir einen eigenen Test mit dem archivierten Paket.

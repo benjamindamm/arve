@@ -10,7 +10,7 @@ import { versionParts } from './release.mjs'
 
 export const destinations = {
   cli: {
-    name: '@arve/cli',
+    name: 'arve',
     registry: 'https://registry.npmjs.org/',
     executable: 'arve',
     entry: 'dist/cli.mjs',
@@ -35,7 +35,7 @@ function read(dir, file) {
 export function filename(kind, version) {
   versionParts(version)
   assert(order.includes(kind), 'Unknown target')
-  return destinations[kind].name.slice(1).replace('/', '-') + '-' + version + '.tgz'
+  return destinations[kind].name.replace(/^@/, '').replace('/', '-') + '-' + version + '.tgz'
 }
 function archive(dir, kind, version) {
   const expected = destinations[kind]

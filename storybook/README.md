@@ -1,6 +1,6 @@
 # Arve mit Storybook
 
-Diese Anleitung beschreibt die Arve-Referenz aus dem Quellrepository. Für eine eigene Anwendung oder einen Nx-Workspace gibt es die [Installation mit `@arve/cli`](../docs/cli.md).
+Diese Anleitung beschreibt die Arve-Referenz aus dem Quellrepository. Für eine eigene Anwendung oder einen Nx-Workspace gibt es die [Installation mit `arve`](../docs/cli.md).
 
 Der [Host](host/Start.mdx) verbindet eigenständige Handbücher über [Storybook Composition](https://storybook.js.org/docs/sharing/storybook-composition). Das erste Handbuch ist [shadcn](systems/shadcn/content/index.md). Es hat fünf Kapitel, 116 Docs-Seiten und 144 native Stories. Ein zweites Storybook dient ausschliesslich dem Integrationstest.
 

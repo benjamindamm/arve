@@ -1,5 +1,6 @@
 import { build } from 'esbuild'
-import { chmodSync, mkdirSync, readFileSync, readdirSync, rmSync } from 'node:fs'
+import { execFileSync } from 'node:child_process'
+import { chmodSync, existsSync, mkdirSync, readFileSync, readdirSync, rmSync } from 'node:fs'
 import { join, resolve } from 'node:path'
 import { z } from 'zod'
 import { surfaces } from './surfaces.mjs'
@@ -37,7 +38,12 @@ await build({
 chmodSync(entry, 0o755)
 save(dist, 'project.schema.json', json(z.toJSONSchema(projectSchema)))
 save(dist, 'release.schema.json', json(z.toJSONSchema(releaseSchema)))
-const docs = product.homepage.split('/tree/')[0] + '/blob/arve-v' + product.version + '/docs/'
+// An npm release need not create a GitHub tag. Pin links to the checkout used
+// to build the package. A source archive can also be built without Git.
+const revision = existsSync(join(repo, '.git'))
+  ? execFileSync('git', ['rev-parse', '--verify', 'HEAD'], { cwd: repo, encoding: 'utf8' }).trim()
+  : 'main'
+const docs = product.homepage.split('/tree/')[0] + '/blob/' + revision + '/docs/'
 const guide = readFileSync(join(repo, 'docs/cli.md'), 'utf8')
 save(
   dist,
