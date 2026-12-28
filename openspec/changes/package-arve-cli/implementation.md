@@ -1,10 +1,31 @@
-# Abnahme von Arve 0.9.0 im lokalen Arbeitsstand
+# Abnahme von Arve 0.9.0
 
 **Ziel** ist die Installation im eigenen Projekt. Teams behalten ihr Storybook, ihre Targets, ihre Inhalte und ihre Paketverwaltung. Den Einstieg zeigt die [Anleitung für Teams](../../../docs/cli.md). Die folgenden Ergebnisse beziehen sich auf den [Abnahmeplan](acceptance.md) und das gepackte Archiv. Die [älteren Versuche](compatibility.md) betrafen noch den Quellbetrieb.
 
 ## Öffentlicher Paketname
 
-Der Einstieg für das öffentliche Paket lautet `npx arve-cli init`. Das Archiv heisst `arve-cli-0.9.0.tgz`. Vor der ersten Veröffentlichung gelten die [Schritte zur Freigabe](../../../docs/releases.md#öffentliche-cli). Die `package.json` im Projektstamm behält `private: true`. Nur das geprüfte Archiv aus `packages/arve-cli/` ist für npm vorgesehen.
+Am 28. Dezember 2026 wurde [`arve-cli@0.9.0`](https://www.npmjs.com/package/arve-cli/v/0.9.0) mit dem Tag `latest` veröffentlicht. Starte im Projektordner mit `npx arve-cli init`. Nach der Installation öffnet `npx arve dev` die Vorschau. Die `package.json` im Projektstamm behält `private: true`.
+
+| Merkmal | Veröffentlichter Stand |
+| --- | --- |
+| Quellstand | [`cf47d6d6`](https://github.com/benjamindamm/arve/commit/cf47d6d6531358a385949fc2e009cf2ae37142ac) |
+| npm-Archiv | `arve-cli-0.9.0.tgz`, 5 848 021 Bytes, 247 Dateien |
+| SHA-256 | `8fb506347d3acc9edcf4f69b03a2e7eaa4eba26707251fde7e66978209bd6ee1` |
+| Prüfung | [14 erfolgreiche Jobs](https://github.com/benjamindamm/arve/actions/runs/52373058886) und [GitHub Pages](https://github.com/benjamindamm/arve/actions/runs/52373058333) |
+
+Das frühere Testpaket `@arve/cli` erzeugte denselben Dateinamen. Prüfe in einem leeren Verzeichnis den Inhalt und die Prüfsumme der veröffentlichten Version.
+
+```sh
+npm pack arve-cli@0.9.0 --ignore-scripts --registry=https://registry.npmjs.org/
+tar -xOzf arve-cli-0.9.0.tgz package/package.json
+sha256sum arve-cli-0.9.0.tgz
+```
+
+Das lokal gebaute Archiv, das in GitHub Actions getestete Paket, der Download aus der npm-Freigabe und der öffentliche Download waren bytegleich. Die erste Veröffentlichung wurde persönlich bei npm bestätigt. Der [Ablauf für weitere Versionen](../../../docs/releases.md#öffentliche-cli) verwendet einen eigenen GitHub-Job. Dieser Job blieb beim ersten Release ausgeschaltet.
+
+- **Installation aus der öffentlichen Registry.** Drei leere Projekte unter Linux arm64 verwendeten Node 22.18.0 mit npm 10.9.3, Node 24.24.0 mit npm 11.21.3 und Node 26.15.0 mit npm 12.2.3. Ohne npm-Anmeldung legte der Assistent sechs Handbuchseiten an. Die Entwicklungsabhängigkeit und das Lockfile enthielten die genaue Version. Alle 247 installierten Dateien stimmten mit dem Archiv überein. Chromium öffnete das Handbuch, Strg+C beendete die Vorschau.
+- **Integration mit dem geprüften Archiv.** GitHub Actions prüfte 16 synthetische Projekte, darunter Nx 24.2.1 mit Angular 22.3.4 und Storybook 11.1.1. Die Composition-Tests liefen in Chromium, Firefox und WebKit. Chromium prüfte zusätzlich einen echten Git-Konflikt in Studio und den statischen Export.
+- **Wechsel vom Testarchiv `arve`.** Bei `empty` mit sechs und `starter` mit 15 Seiten blieben eigene Textänderungen, Konfiguration, Hinweise in `navigation.yaml` und die Prüfsumme der Quelle erhalten. Ein erneuter Aufruf von `init` meldete keine Änderungen.
 
 ## Vorheriger Versuch mit `arve`
 
@@ -14,7 +35,7 @@ Der lokale Probelauf mit `arve` verwendete eine isolierte Registry. Die Installa
 
 ## Prüfstand vor der Umbenennung vom 28. Dezember 2026
 
-Der [Testlauf auf GitHub](https://github.com/benjamindamm/arve/actions/runs/52355491796) prüfte den ursprünglichen Namen und bestätigte die folgende Prüfsumme auch in einem sauberen Checkout. Für den neuen Namen sind eigene Prüfsummen und eine erneute Abnahme erforderlich.
+Der [Testlauf auf GitHub](https://github.com/benjamindamm/arve/actions/runs/52355491796) prüfte den ursprünglichen Namen und bestätigte die folgende Prüfsumme auch in einem sauberen Checkout. Für das veröffentlichte Paket gilt die [Prüfsumme im ersten Abschnitt](#öffentlicher-paketname).
 
 | Merkmal | Geprüfter Stand |
 | --- | --- |
