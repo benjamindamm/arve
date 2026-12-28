@@ -13,6 +13,8 @@ npx arve dev
 
 Mit `npx arve@0.9.0 init` wählst du die Version gezielt aus. Für eine lokale Archivprobe installierst du zuerst `npm install -D ./arve-0.9.0.tgz` und verwendest `npx arve init --no-install`.
 
+Heisst dein Projekt in der `package.json` selbst `arve`, verwende beim ersten Start `npx arve@latest init`. So lädt npm den Assistenten aus der Registry.
+
 Du kannst die Auswahl auch direkt angeben. Diese Befehle verwenden die bereits installierte CLI.
 
 ```sh

@@ -88,6 +88,16 @@ try {
       console.log('PTY 38 columns · NO_COLOR · exit 130, back, correct and apply', text.out)
     }
   }
+  // A bare npx command can resolve the project itself before the CLI is installed.
+  // A registry tag works even when the root name and version are identical.
+  const same = join(dir, 'same-name')
+  mkdirSync(same)
+  writeFileSync(join(same, 'package.json'), JSON.stringify({ name, version, private: true }))
+  await run(same, env, 'npx', ['--yes', name + '@latest', ...args, '--yes'])
+  assert.equal(json(join(same, 'package.json')).devDependencies[name], version)
+  assert.equal(json(join(same, 'package-lock.json')).packages['node_modules/' + name].version, version)
+  assert.equal((await run(same, env, 'npx', [name, '--version'])).out.trim(), version)
+  console.log('OK same project name and version · @latest init and local npx')
   assert.deepEqual(new Set(requests), new Set(['GET arve', 'GET arve/-/arve-' + version + '.tgz']))
   console.log('OK', requests.length, 'local GET requests')
 } finally {

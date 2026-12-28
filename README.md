@@ -75,6 +75,8 @@ npx arve dev
 
 Mit `npx arve@0.9.0 init` wählst du die Version beim Einstieg gezielt aus. Für einen lokalen Test gibt es den [Weg über das geprüfte Paketarchiv](docs/cli.md#paketarchiv).
 
+Heisst dein Projekt in der `package.json` selbst `arve`, verwende beim ersten Start `npx arve@latest init`. So lädt npm den Assistenten aus der Registry.
+
 Wähle im Assistenten das Handbuch, ein laufendes oder gebautes Storybook oder beides. Prüfe den Plan und bestätige ihn. Bei Nx bleiben die vorhandenen Targets für App und Storybook zuständig. [Beispiele für Nx mit Angular, weitere Systeme und die Freigabe einer Website](docs/cli.md).
 
 Mit einer [gemeinsamen Konfigurationsdatei](storybook/README.md#firmenlogo-und-schriftzug-ersetzen) kannst du in Portal und Studio das Firmenlogo, den Schriftzug, die mobile Kurzform und das Browser-Icon ersetzen. Bei einer fertigen Wortbildmarke kannst du den zusätzlichen Text ausblenden.

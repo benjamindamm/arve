@@ -15,6 +15,8 @@ npx arve dev
 
 Mit `npx arve@0.9.0 init` wählst du beim Einstieg eine bestimmte Version aus. In einem eindeutigen npm-Projekt kann der Assistent die genaue Version als Entwicklungsabhängigkeit eintragen. Bei mehreren Manifesten wähle das Projekt im Dialog oder mit `--root .`. Arbeite danach mit der lokalen CLI. Ohne Registry kannst du das [Paketarchiv](#paketarchiv) installieren.
 
+Heisst dein Projekt in der `package.json` selbst `arve`, verwende beim ersten Start `npx arve@latest init`. So lädt npm den Assistenten aus der Registry. Für eine feste Version bei gleichem Namen installiere zuerst `npm install -D -E arve@0.9.0` und starte dann `npx arve init --no-install`.
+
 1. **Wähle den Einstieg.** Beginne mit Markdown, einem vorhandenen Storybook oder beidem. Für das Handbuch erhältst du einen Systemstart und fünf Kapitel. `starter` ergänzt neutrale Beispiele, darunter Layout-Unterkapitel.
 2. **Benenne die Quellen.** Der Titel erscheint in der Navigation. Kennungen sind dauerhaft in Links enthalten. Das Handbuch verwendet die Systemkennung. Eine zusätzliche Bibliothek braucht ihre eigene Kennung.
 3. **Prüfe den Plan.** `z` geht einen Schritt zurück, `q` bricht ab. Vor dem Anwenden kannst du Antworten korrigieren. Bestehende Handbücher werden geprüft. Mit `--skills yes` werden die geprüften Autorenanleitungen angelegt. Bei einem lokalen Konflikt bleibt die ganze betroffene Anleitung erhalten.
