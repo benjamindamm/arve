@@ -8,7 +8,7 @@ import { manifest, registry, run } from './registry.mjs'
 
 const archive = resolve(process.argv[2])
 const { name, version } = manifest(archive)
-assert.equal(name, 'arve')
+assert.equal(name, 'arve-cli')
 const dir = mkdtempSync(join(tmpdir(), 'arve-install-'))
 const { env, requests, close } = await registry([archive], dir)
 const args = ['init', '--system', 'atlas', '--title', 'Atlas', '--content', 'docs/atlas']
@@ -50,6 +50,7 @@ try {
     if (workspace) assert(!json(join(root, 'package.json')).devDependencies)
     assert.equal(json(join(root, 'package-lock.json')).packages['node_modules/' + name].version, version)
     assert(!workspace || !readdirSync(cwd).includes('package-lock.json'))
+    assert.equal((await run(cwd, env, 'npx', ['arve', '--version'])).out.trim(), version)
     const latest = tree(root)
     const n = requests.length
     const again = await run(cwd, env, bin, [...args, '--yes'])
@@ -96,9 +97,10 @@ try {
   await run(same, env, 'npx', ['--yes', name + '@latest', ...args, '--yes'])
   assert.equal(json(join(same, 'package.json')).devDependencies[name], version)
   assert.equal(json(join(same, 'package-lock.json')).packages['node_modules/' + name].version, version)
-  assert.equal((await run(same, env, 'npx', [name, '--version'])).out.trim(), version)
+  assert.equal((await run(same, env, 'npx', ['arve', '--version'])).out.trim(), version)
   console.log('OK same project name and version · @latest init and local npx')
-  assert.deepEqual(new Set(requests), new Set(['GET arve', 'GET arve/-/arve-' + version + '.tgz']))
+  const archiveName = name.split('/').at(-1) + '-' + version + '.tgz'
+  assert.deepEqual(new Set(requests), new Set(['GET ' + name, 'GET ' + name + '/-/' + archiveName]))
   console.log('OK', requests.length, 'local GET requests')
 } finally {
   close()

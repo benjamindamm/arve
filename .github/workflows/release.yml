@@ -15,7 +15,7 @@ on:
         type: boolean
         default: false
       publish_cli:
-        description: Publish the tested arve archive to the public npm registry
+        description: Publish the tested arve-cli archive to the public npm registry
         type: boolean
         default: false
 permissions:
@@ -62,7 +62,7 @@ jobs:
           test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
           mkdir .runtime/release
           node scripts/release.mjs check --version "$RELEASE_VERSION" --notes .runtime/release/arve-release-notes.md
-          test "$CLI_ARCHIVE" = "arve-$RELEASE_VERSION.tgz"
+          test "$CLI_ARCHIVE" = "arve-cli-$RELEASE_VERSION.tgz"
           cp ".runtime/cli-check/$CLI_ARCHIVE" .runtime/release/
           npm pack ./packages/arve-mcp --pack-destination .runtime/release
           tar -czf .runtime/release/arve-pages.tar.gz -C storybook/dist/pages .
@@ -175,7 +175,7 @@ jobs:
           GH_REPO: ${{ github.repository }}
         run: |
           gh release create "arve-v$RELEASE_VERSION" \
-            "release/arve-$RELEASE_VERSION.tgz" "release/benjamindamm-arve-mcp-$RELEASE_VERSION.tgz" \
+            "release/arve-cli-$RELEASE_VERSION.tgz" "release/benjamindamm-arve-mcp-$RELEASE_VERSION.tgz" \
             release/SHA256SUMS release/arve-pages.tar.gz release/COMMIT release/arve-release-notes.md \
             --target "$RELEASE_COMMIT" --title "Arve $RELEASE_VERSION" \
             --notes-file release/arve-release-notes.md --latest

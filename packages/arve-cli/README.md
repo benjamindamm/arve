@@ -4,16 +4,16 @@ Binde ein vorhandenes Storybook über seine Adresse oder seinen fertigen Ausgabe
 
 ## Einrichten
 
-Starte im Projektordner. Der Assistent zeigt den vollständigen Plan vor der Bestätigung.
+Starte im Projektordner. Der Assistent aus `arve-cli` zeigt den vollständigen Plan vor der Bestätigung. Nach der Installation verwendest du den lokalen Befehl `arve`.
 
 ```sh
-npx arve init
+npx arve-cli init
 npx arve dev
 ```
 
-Mit `npx arve@0.9.0 init` wählst du die Version gezielt aus. Für eine lokale Archivprobe installierst du zuerst `npm install -D ./arve-0.9.0.tgz` und verwendest `npx arve init --no-install`.
+Mit `npx arve-cli@0.9.0 init` wählst du die Version gezielt aus. Für eine lokale Archivprobe installierst du zuerst `npm install -D ./arve-cli-0.9.0.tgz` und verwendest `npx arve init --no-install`.
 
-Heisst dein Projekt in der `package.json` selbst `arve`, verwende beim ersten Start `npx arve@latest init`. So lädt npm den Assistenten aus der Registry.
+Heisst dein Projekt in der `package.json` selbst `arve-cli`, verwende beim ersten Start `npx arve-cli@latest init`. So lädt npm den Assistenten aus der Registry.
 
 Du kannst die Auswahl auch direkt angeben. Diese Befehle verwenden die bereits installierte CLI.
 

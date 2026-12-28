@@ -10,7 +10,7 @@ import { versionParts } from './release.mjs'
 
 export const destinations = {
   cli: {
-    name: 'arve',
+    name: 'arve-cli',
     registry: 'https://registry.npmjs.org/',
     executable: 'arve',
     entry: 'dist/cli.mjs',

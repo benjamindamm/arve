@@ -29,7 +29,7 @@ async function project(name) {
   assert.equal((await cli('--version')).out.trim(), version)
   const guide = readFileSync(join(cwd, 'node_modules', packageName, 'dist/cli.md'), 'utf8')
   assert(guide.includes('npm install -D ./' + file))
-  assert(guide.includes('\nnpx arve init\nnpx arve dev\n'))
+  assert(guide.includes('\nnpx ' + packageName + ' init\nnpx arve dev\n'))
   if (process.env.GITHUB_SHA) {
     const releaseGuide = '/blob/' + process.env.GITHUB_SHA + '/docs/releases.md#'
     assert(guide.includes(releaseGuide + encodeURI('paket-lokal-prüfen')))

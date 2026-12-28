@@ -4,9 +4,13 @@
 
 ## Öffentlicher Paketname
 
-Der Einstieg für das öffentliche Paket lautet `npx arve init`. Das Archiv heisst `arve-0.9.0.tgz`. Vor der ersten Veröffentlichung gelten die [Schritte zur Freigabe](../../../docs/releases.md#öffentliche-cli). Die `package.json` im Projektstamm behält `private: true`. Nur das geprüfte Archiv aus `packages/arve-cli/` ist für npm vorgesehen.
+Der Einstieg für das öffentliche Paket lautet `npx arve-cli init`. Das Archiv heisst `arve-cli-0.9.0.tgz`. Vor der ersten Veröffentlichung gelten die [Schritte zur Freigabe](../../../docs/releases.md#öffentliche-cli). Die `package.json` im Projektstamm behält `private: true`. Nur das geprüfte Archiv aus `packages/arve-cli/` ist für npm vorgesehen.
 
-Der lokale Probelauf mit dem neuen Namen verwendete eine isolierte Registry. Die Installation in einem Projekt und im Workspace bestand unter Node 22.18.0 und 24.24.0. Ein Test mit Nx 24.2.1, Angular 22.3.4 und Storybook 11.1.1 prüfte den nativen Build vor und nach der Installation, die unveränderten Targets, Controls, Actions und das Beenden der Dienste. Die mitgelieferte Anleitung führte durch die Einrichtung mit Angular, die Studio-Prüfung und den statischen Export. Das Ergebnis bestätigt keine Berechtigung für einen öffentlichen Upload.
+## Vorheriger Versuch mit `arve`
+
+Der [Prüflauf für `arve`](https://github.com/benjamindamm/arve/actions/runs/52370372666) bestand. npm lehnte den Namen wegen Ähnlichkeit zu bestehenden Paketen ab. Eine leere Suche in der Registry genügt deshalb nicht als Nachweis der Verfügbarkeit.
+
+Der lokale Probelauf mit `arve` verwendete eine isolierte Registry. Die Installation in einem Projekt und im Workspace bestand unter Node 22.18.0 und 24.24.0. Ein Test mit Nx 24.2.1, Angular 22.3.4 und Storybook 11.1.1 prüfte den nativen Build vor und nach der Installation, die unveränderten Targets, Controls, Actions und das Beenden der Dienste. Die mitgelieferte Anleitung führte durch die Einrichtung mit Angular, die Studio-Prüfung und den statischen Export. Das Ergebnis bestätigt keine Berechtigung für einen öffentlichen Upload.
 
 ## Prüfstand vor der Umbenennung vom 28. Dezember 2026
 
@@ -28,7 +32,7 @@ Zur Wiederholung zuerst [das Paket prüfen](../../../docs/releases.md#paket-loka
 ```sh
 sha256sum -c package.sha256
 tar xzf checks.tar.gz
-CLI="$PWD/arve-0.9.0.tgz"
+CLI="$PWD/arve-cli-0.9.0.tgz"
 node installation.mjs "$CLI"
 node lifecycle.mjs "$CLI"
 node studio.mjs "$CLI"

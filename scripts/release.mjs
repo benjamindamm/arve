@@ -34,7 +34,7 @@ function isNewer(next,current){
 export function checkRelease({manifest,lock,mcp,cli,storybook,changelog},requested,{publishing=false}={}){
  versionParts(manifest.version)
  assert.equal(mcp?.version,manifest.version,'MCP package version differs from Arve')
- assert.equal(cli?.name,'arve','Wrong CLI package')
+ assert.equal(cli?.name,'arve-cli','Wrong CLI package')
  assert.equal(cli.version,manifest.version,'CLI package version differs from Arve')
  assert.equal(lock.version,manifest.version,'Lockfile version differs')
  assert.equal(lock.packages?.['']?.version,manifest.version,'Root package lock version differs')
@@ -75,8 +75,8 @@ export async function releaseCommand(args,root=process.cwd()){
  state.cli=JSON.parse(await readFile(resolve(root,'packages/arve-cli/package.json'),'utf8'))
  state.storybook={manifest:await readStorybook('package.json'),lock:await readStorybook('package-lock.json')}
  const guides=['README.md','packages/arve-cli/README.md','docs/cli.md']
- // Match the CLI only, including its archive in a path. Other packages may end in "arve".
- const installExample=/(?<![\w@-])(arve-(?=\d+\.\d+\.\d+\.tgz\b)|(?<!\/)arve@)(\d+\.\d+\.\d+)\b/g
+ // Match the CLI only, including its archive in a path. Keep other packages with similar names unchanged.
+ const installExample=/(?<![\w@-])(arve-cli-(?=\d+\.\d+\.\d+\.tgz\b)|(?<!\/)arve-cli@)(\d+\.\d+\.\d+)\b/g
  const documentation=[]
  for(const file of guides){
   const text=await readFile(resolve(root,file),'utf8')

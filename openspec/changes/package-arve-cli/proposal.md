@@ -4,10 +4,10 @@ Teams mit einem bestehenden Storybook sollen Arve in ihrem eigenen Projekt insta
 
 ## What Changes
 
-**Ziel für 0.9.0, formuliert am 16. Dezember 2026.** Der öffentliche Paketname ist `arve`. Die [Anleitung](../../../docs/cli.md) beschreibt die Einrichtung über npm und aus dem geprüften Paketarchiv. Der [Abnahmebericht](implementation.md) hält Umsetzung und Grenzen fest.
+**Ziel für 0.9.0, formuliert am 16. Dezember 2026.** Der öffentliche Paketname ist `arve-cli`. Die [Anleitung](../../../docs/cli.md) beschreibt die Einrichtung über npm und aus dem geprüften Paketarchiv. Der [Abnahmebericht](implementation.md) hält Umsetzung und Grenzen fest.
 
 - Ein öffentlich installierbares npm-Paket liefert den Befehl `arve`, das Portal, die Werkzeuge für Handbücher und das optional startbare Studio. Ein Betrieb ohne Datenbank, Docker, Git und MCP bleibt möglich.
-- `npx arve init` führt durch die Ersteinrichtung. Das Team sieht vor jeder Änderung den Plan und kann abbrechen. Im Projekt wird die aufgelöste Version festgehalten.
+- `npx arve-cli init` führt durch die Ersteinrichtung. Das Team sieht vor jeder Änderung den Plan und kann abbrechen. Im Projekt wird die aufgelöste Version festgehalten.
 - `arve.config.ts` verbindet ein oder mehrere Storybooks mit optionalen Markdown-Quellen, Marke und gewählter Redaktionsart. Die bestehende Komponentenbibliothek behält ihre Build-Werkzeuge und ihren eigenen Zugang.
 - `arve dev` öffnet die lokale Vorschau, `arve studio` startet die private Redaktion und `arve build` erzeugt eine statische Leseansicht aus zugelassenen Ständen. Hilfe, Versionsausgabe und Fehler sind auch in der CI nutzbar.
 - Die Abnahme installiert dasselbe Archiv in fremden Projektstrukturen. Sie umfasst Nx mit Angular und die [weiteren Storybook-Konstellationen](compatibility.md) mit eigenen Paketmanagern, unterschiedlichen Buildern und überlappenden Kennungen.

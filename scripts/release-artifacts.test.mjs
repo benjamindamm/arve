@@ -57,14 +57,14 @@ const auth = {
 const never = () => assert.fail('Unexpected side effect')
 test('The CLI and MCP ship to distinct registries with independent approvals', async (t) => {
   const { dir, opts } = stage(t)
-  assert.equal(filename('cli', version), 'arve-' + version + '.tgz')
+  assert.equal(filename('cli', version), 'arve-cli-' + version + '.tgz')
   assert.equal(filename('mcp', version), 'benjamindamm-arve-mcp-' + version + '.tgz')
   const plans = verify(dir, opts)
   assert.equal(plans.length, 2)
   for (const plan of plans) {
     const { kind, registry, file, name } = plan
     assert.equal(registry, kind === 'cli' ? 'https://registry.npmjs.org/' : 'https://npm.pkg.github.com/')
-    assert.equal(name, kind === 'cli' ? 'arve' : '@benjamindamm/arve-mcp')
+    assert.equal(name, kind === 'cli' ? 'arve-cli' : '@benjamindamm/arve-mcp')
     const env = { ...permitted, ...auth[kind] }
     const alternate = kind === 'cli' ? 'mcp' : 'cli'
     await assert.rejects(dispatch(dir, alternate, opts, env, never, never), /Missing publication approval/)

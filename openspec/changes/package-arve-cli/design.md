@@ -14,7 +14,7 @@ Ein Entwickler richtet Arve einmal im bestehenden Projekt ein. Redakteurinnen ö
 
 ### 1. Ein öffentliches Paket mit einem Einstieg
 
-Das Paket `arve` liegt im Arve-Repository unter `packages/arve-cli/`. Das [npm-Manifest](https://docs.npmjs.com/cli/v11/configuring-npm/package-json/) stellt über `bin` den Befehl `arve` bereit. Die bestehenden privaten Manifeste bleiben privat. Das Paket ohne Scope braucht keine eigene npm-Organisation.
+Das Paket `arve-cli` liegt im Arve-Repository unter `packages/arve-cli/`. Das [npm-Manifest](https://docs.npmjs.com/cli/v11/configuring-npm/package-json/) stellt über `bin` den Befehl `arve` bereit. Die bestehenden privaten Manifeste bleiben privat. Der Paketname gehört zur Veröffentlichung. Der lokale Befehl bleibt `arve`.
 
 | Bestandteil | Auslieferung |
 | --- | --- |
@@ -30,12 +30,12 @@ Arve löst seine eigenen Storybook-, React- und Vite-Werkzeuge relativ zum Paket
 
 ### 2. Installation als nachvollziehbare Änderung
 
-`npx arve init` dient dem ersten Aufruf. Das bewegliche Tag gilt nur für die Auswahl beim Einstieg. Die tatsächlich gestartete, im Plan angezeigte Version wird als exakte Entwicklungsabhängigkeit des ausgewählten Projekts eingetragen. Das Lockfile verwaltet der Paketmanager. Spätere Befehle verwenden die lokale Version. Erneutes `init` aktualisiert keine bestehende Installation.
+`npx arve-cli init` dient dem ersten Aufruf. Das bewegliche Tag gilt nur für die Auswahl beim Einstieg. Die tatsächlich gestartete, im Plan angezeigte Version wird als exakte Entwicklungsabhängigkeit des ausgewählten Projekts eingetragen. Das Lockfile verwaltet der Paketmanager. Spätere Befehle verwenden die lokale Version. Erneutes `init` aktualisiert keine bestehende Installation.
 
 Beispiel für den geplanten Einstieg in einem npm-Projekt. Nach der Einrichtung löst `npx` den Befehl `arve` aus der lokalen Abhängigkeit auf.
 
 ```sh
-npx arve init
+npx arve-cli init
 npx arve dev
 ```
 
@@ -131,7 +131,7 @@ Die Kundendatei enthält keine Schlüssel, Konten oder absoluten Pfade der Redak
 
 ```sh
 # Vorschau für ein noch nicht eingerichtetes npm-Projekt
-npx arve@0.9.0 init --non-interactive --dry-run \
+npx arve-cli@0.9.0 init --non-interactive --dry-run \
   --system werkstatt --title Werkstatt --content docs/werkstatt \
   --ref ui --storybook-url http://127.0.0.1:6006 --start aktionen-freigabe--docs \
   --studio off --skills no
@@ -189,7 +189,7 @@ Die Freigabeliste enthält die Schemaversion, die Projektkennung und je freigege
 
 ## Entscheidungen für die Verteilung
 
-- Der öffentliche Paketname `arve` erlaubt die Einrichtung mit `npx arve init`. Eigener Code, Handbuch und Anleitungen stehen unter MIT. Eingebundene Drittinhalte behalten ihre Lizenztexte.
-- Für die erste Veröffentlichung von `arve@0.9.0` gelten die [Prüfung des Paketnamens und die Freigabe bei npm](../../../docs/releases.md#öffentliche-cli). Spätere Versionen verwenden den dort eingetragenen GitHub-Workflow.
+- Der öffentliche Paketname `arve-cli` erlaubt die Einrichtung mit `npx arve-cli init`. Eigener Code, Handbuch und Anleitungen stehen unter MIT. Eingebundene Drittinhalte behalten ihre Lizenztexte.
+- Für die erste Veröffentlichung von `arve-cli@0.9.0` gelten die [Prüfung des Paketnamens und die Freigabe bei npm](../../../docs/releases.md#öffentliche-cli). Spätere Versionen verwenden den dort eingetragenen GitHub-Workflow.
 
 Commit, Push, Release und Veröffentlichung bleiben getrennte Schritte.

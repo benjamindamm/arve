@@ -32,7 +32,7 @@ const icon = /^public\/handbook\/icons\/lucide\/[a-z-]+\.svg$/
 export function verifyPack(result, archive, base = source) {
   assert.equal(result.name, manifest.name)
   assert.equal(result.version, manifest.version)
-  assert.equal(result.filename, manifest.name + '-' + manifest.version + '.tgz')
+  assert.equal(result.filename, manifest.name.replace(/^@/, '').replace('/', '-') + '-' + manifest.version + '.tgz')
   const index = JSON.parse(readFileSync(join(base, 'dist/resources.json')))
   assert.equal(index.version, manifest.version)
   assert.equal(index.package, manifest.name)

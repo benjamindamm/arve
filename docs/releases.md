@@ -1,6 +1,6 @@
 # Arve veröffentlichen
 
-Arve, das Storybook-Projekt, [`arve`](../packages/arve-cli/README.md) und [`@benjamindamm/arve-mcp`](../packages/arve-mcp/README.md) verwenden dieselbe Version. Die öffentliche [Referenz auf GitHub Pages](deployment/github-pages.md) kann unabhängig davon aktualisiert werden. Die folgenden lokalen Prüfungen führen keinen Upload aus.
+Arve, das Storybook-Projekt, [`arve-cli`](../packages/arve-cli/README.md) und [`@benjamindamm/arve-mcp`](../packages/arve-mcp/README.md) verwenden dieselbe Version. Die öffentliche [Referenz auf GitHub Pages](deployment/github-pages.md) kann unabhängig davon aktualisiert werden. Die folgenden lokalen Prüfungen führen keinen Upload aus.
 
 ## Paket lokal prüfen
 
@@ -15,7 +15,7 @@ npm run stage:cli
 npm run test:cli:unit
 (cd .runtime/cli-check && sha256sum -c package.sha256)
 npm run pack:mcp
-cp .runtime/cli-check/arve-[0-9]*.tgz .runtime/
+cp .runtime/cli-check/arve-cli-[0-9]*.tgz .runtime/
 ARVE_TEST_PACKAGES=.runtime node --test scripts/release-artifacts.test.mjs
 ```
 
@@ -40,19 +40,29 @@ Der manuelle Workflow [Release Arve](../.github/workflows/release.yml) akzeptier
 | Schalter | Vorgabe | Wirkung |
 | --- | --- | --- |
 | `create_release` | an | Erstellt den Tag `arve-vX.Y.Z` und das GitHub-Release. |
-| `publish_cli` | aus | Sendet ausschliesslich `arve` an `https://registry.npmjs.org/` mit öffentlichem Lesezugriff. |
+| `publish_cli` | aus | Sendet ausschliesslich `arve-cli` an `https://registry.npmjs.org/` mit öffentlichem Lesezugriff. |
 | `publish_package` | aus | Sendet ausschliesslich `@benjamindamm/arve-mcp` an `https://npm.pkg.github.com/`. |
 
 ### Öffentliche CLI
 
-Die öffentliche CLI heisst `arve` und verwendet keinen Organisationsnamen. Für die erste Veröffentlichung brauchst du ein npm-Konto mit Zwei-Faktor-Authentifizierung und npm ab 11.15.0.
+Das Paket [`arve-cli`](https://www.npmjs.com/package/arve-cli) stellt den lokalen Befehl `arve` bereit.
+
+#### Weitere Versionen über GitHub Actions
+
+1. Öffne [Release Arve](https://github.com/benjamindamm/arve/actions/workflows/release.yml) auf `main` und gib die vorbereitete Version ein.
+2. Aktiviere `publish_cli`. Für eine reine npm-Veröffentlichung deaktiviere `create_release` und lasse `publish_package` ausgeschaltet.
+3. Prüfe nach den Tests Commit und Paket und bestätige auf GitHub die Bereitstellung in der Umgebung `npm`. Der Job veröffentlicht das geprüfte Archiv mit Trusted Publishing. Ein Push auf `main` aktualisiert allein die Website.
+
+#### Erste Veröffentlichung und Einrichtung
+
+Für die erste Veröffentlichung brauchst du ein npm-Konto mit Zwei-Faktor-Authentifizierung und npm ab 11.15.0.
 
 1. Starte [Release Arve](../.github/workflows/release.yml) auf `main`. **Deaktiviere alle drei Schalter**, auch `create_release`.
 2. Lade nach erfolgreichem Lauf das Artefakt `arve-release` herunter. Vergleiche `COMMIT` mit dem freigegebenen Commit und prüfe `sha256sum --check SHA256SUMS` im entpackten Ordner.
-3. Prüfe mit `npm whoami` das angemeldete Konto und prüfe den Paketnamen in der öffentlichen Registry. Bei einem belegten Namen oder einem unklaren Ergebnis den Versand stoppen.
-4. Reiche nach Freigabe für den Upload das geprüfte CLI-Archiv mit `npm stage publish ./arve-X.Y.Z.tgz --access public --ignore-scripts --registry=https://registry.npmjs.org/` ein. Ersetze `X.Y.Z` durch die geprüfte Version. [npm Staging](https://docs.npmjs.com/staged-publishing/) veröffentlicht bei einem neuen Namen sofort den Platzhalter `0.0.0-stage`.
+3. Prüfe mit `npm whoami` das angemeldete Konto und prüfe den Paketnamen in der öffentlichen Registry. Prüfe bei einem Fehler auch `npm stage list arve-cli`. Eine leere Suche garantiert keine Freigabe des Namens. npm kann ihn wegen Ähnlichkeit zu bestehenden Paketen ablehnen.
+4. Reiche nach Freigabe für den Upload das geprüfte CLI-Archiv mit `npm stage publish ./arve-cli-X.Y.Z.tgz --access public --ignore-scripts --registry=https://registry.npmjs.org/` ein. Ersetze `X.Y.Z` durch die geprüfte Version. [npm Staging](https://docs.npmjs.com/staged-publishing/) veröffentlicht bei einem neuen Namen sofort den Platzhalter `0.0.0-stage`.
 5. Lade die eingereichte Datei mit `npm stage download <stage-id>` in einen separaten Ordner herunter und vergleiche ihre Prüfsumme mit dem Original. Gib die Version nach dem Vergleich bei npm mit dem zweiten Faktor frei.
-6. Prüfe die veröffentlichte Datei mit `npm pack arve@X.Y.Z --ignore-scripts` in einem neuen Ordner. Vergleiche die Prüfsumme mit dem Original und teste `npx arve init` in einem frischen Projekt.
+6. Prüfe die veröffentlichte Datei mit `npm pack arve-cli@X.Y.Z --ignore-scripts` in einem neuen Ordner. Vergleiche die Prüfsumme mit dem Original und teste `npx arve-cli init` in einem frischen Projekt.
 
 Für weitere Versionen richte den [vertrauenswürdigen Herausgeber bei npm](https://docs.npmjs.com/trusted-publishers/) mit GitHub Actions ein. Verwende `benjamindamm` als Eigentümer, `arve` als Repository, `release.yml` als Dateinamen und `npm` als Environment. Erlaube die direkte Veröffentlichung mit `npm publish`. Der Schalter `publish_cli` im Workflow setzt diese Zuordnung voraus.
 
@@ -64,7 +74,7 @@ Der Workflow verknüpft das von der Matrix geprüfte CLI-Archiv, das MCP-Paket, 
 
 Bei einem Teilerfolg prüfe zuerst die bereits ausgelieferten Fassungen und deren Prüfsummen. Wiederhole möglichst den noch fehlenden Job desselben Laufs. Bei einem neuen Lauf deaktiviere die bereits erledigten Schritte und vergleiche die Archive. Bei abweichendem Inhalt ist eine neue Version erforderlich. Belegte Tags oder Releases werden nicht überschrieben.
 
-Zum Prüfen des Downloads lege `arve-X.Y.Z.tgz`, `benjamindamm-arve-mcp-X.Y.Z.tgz`, `arve-pages.tar.gz`, `arve-release-notes.md`, `COMMIT` und `SHA256SUMS` in ein Verzeichnis. Führe dort `sha256sum --check SHA256SUMS` aus und vergleiche `COMMIT` mit dem freigegebenen Commit. Die Website ist für `/arve/` gebaut. Die darin enthaltene Studio-Übung läuft ohne privaten Dienst.
+Zum Prüfen des Downloads lege `arve-cli-X.Y.Z.tgz`, `benjamindamm-arve-mcp-X.Y.Z.tgz`, `arve-pages.tar.gz`, `arve-release-notes.md`, `COMMIT` und `SHA256SUMS` in ein Verzeichnis. Führe dort `sha256sum --check SHA256SUMS` aus und vergleiche `COMMIT` mit dem freigegebenen Commit. Die Website ist für `/arve/` gebaut. Die darin enthaltene Studio-Übung läuft ohne privaten Dienst.
 
 ## Rückkehr zu einer früheren Version
 
