@@ -339,6 +339,41 @@ async function identical() {
         hold.resolve()
       }
     })
+    await tab(async (page) => {
+      // Restore the initial story once after an early selection, as can happen
+      // while the composed manager finishes loading its first reference.
+      await page.addInitScript(() => {
+        if (window === window.top) {
+          const hold = (event) => {
+            if (event.origin !== location.origin || event.data?.type !== 'arve/path') return
+            if (event.data.restored) window.removeEventListener('message', hold, true)
+            else event.stopImmediatePropagation()
+          }
+          window.addEventListener('message', hold, true)
+        } else if (window.name === 'arve-manager') {
+          const restore = (event) => {
+            if (event.source !== parent || event.data?.type !== 'arve/select') return
+            event.stopImmediatePropagation()
+            window.removeEventListener('message', restore, true)
+            const path = new URLSearchParams(location.search).get('path')
+            parent.postMessage({ type: 'arve/path', path, restored: true }, location.origin)
+          }
+          window.addEventListener('message', restore, true)
+        }
+      })
+      await page.goto(url + storyLink('ang'))
+      const action = embedded(page, 'ang').doc.getByRole('button', { name: 'Auftrag freigeben' })
+      const atlas = embedded(page, 'atlas').doc
+      await action.waitFor()
+      await find(page, 'atlas', 'fremde Hilfe', 'atlas_leitf', true)
+      await atlas.locator('#notes:focus').waitFor()
+      await page.goBack()
+      await page.waitForURL(url + storyLink('ang'))
+      await action.waitFor()
+      await page.goForward()
+      await atlas.locator('#notes').waitFor()
+      console.log('OK early selection survives initial route restore, back and forward')
+    })
     await tab((page) => workspace(page, url, root))
   })
 }

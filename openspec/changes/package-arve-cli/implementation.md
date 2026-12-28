@@ -6,9 +6,9 @@
 
 | Merkmal | Geprüfter Stand |
 | --- | --- |
-| Basis | `4802a9555185892b71dbfc41d238f8d50f0212a0` und lokale Änderungen am Abschnittsfokus. Das Inventar meldet `modified: true`. |
-| Paket | `@arve/cli@0.9.0`, `arve-cli-0.9.0.tgz`, 5 847 465 Bytes, 247 Dateien |
-| SHA-256 des npm-Archivs | `4473a4998be6281680ae2312fa34993ffdd390c00da8f7762538fa0201fd18d3` |
+| Basis | `833689d96460440ff901f7a2216a9919bcbcce72` und lokale Änderungen an Suche, Fokus und Bibliothekswechsel. Das Inventar meldet `modified: true`. |
+| Paket | `@arve/cli@0.9.0`, `arve-cli-0.9.0.tgz`, 5 847 621 Bytes, 247 Dateien |
+| SHA-256 des npm-Archivs | `86f8158c499aac84e1d6ac2e4cf11c2f6ad58bf6a198ccbd61b0d35235b9bd5d` |
 | Umgebung | Linux arm64. Node 24.24.0 mit npm 11.21.3 für Paket, Anwendung, Storybooks und Browser. Zusätzlich Node 22.18.0 mit npm 10.9.3 für Einrichtung, Dienste und Studio. |
 | Browser | Playwright 1.58.2 mit Chromium 145.0.7632.0, Firefox 146.0.1 und WebKit 26.0 |
 | Herkunft | Eigener Code, Handbuch und Anleitungen unter [MIT](../../../LICENSE). Fremdhinweise im Archiv unter `dist/THIRD_PARTY_NOTICES.txt` und beim Icon-Bestand. |
@@ -96,6 +96,11 @@ Die folgenden Störfälle sind zusätzliche Chromium-Tests.
 Beim Testen traten zwei zeitabhängige Probleme auf. WebKit ignorierte gelegentlich den Fokus im soeben eingeblendeten Dokument. Der Sprung wartet jetzt auf die sichtbare Vorschau und wiederholt die Übergabe nur kurz, solange kein anderes Element den Fokus hat. Sechs neue WebKit-Tabs mit jeweils mehreren Wechseln bestanden die Wiederholung. Ausserdem konnte bei einer Markdown-Änderung zwischen dem Abruf von HTML und Daten der bisherige Dateiname entfallen. Der Entwicklungsserver liefert die aktuellen Daten unter einer festen Adresse mit `no-store` und hält bereits geöffnete Dateien bis zum Übertragungsende fest. Der Test hält die Anfragen für Portal, Manager und Handbuch über einen Quellenwechsel hinweg zurück. Statische Dateien behalten ihre inhaltsabhängigen Namen.
 
 Beim [ersten Pages-Lauf](https://github.com/benjamindamm/arve/actions/runs/52341436342) verlor das Menü nach einem Neuladen den Fokus. Der Abschnitt aus der Suche konnte ihn nachträglich übernehmen. Jetzt wartet Arve beim Wechsel von einer Story zurück zur Dokumentation auf die neue Seite. Wenn jemand inzwischen das Menü bedient, scrollt die Vorschau zum gewünschten Abschnitt und lässt den Fokus im Menü. Der [Portaltest](../../../storybook/tests/portal.mjs) prüft den Suchsprung vor und nach dem Neuladen. Eine weitere Prüfung hält den Sprung bis zur ersten Pfeiltaste zurück und kontrolliert dann die zweite Pfeiltaste im Menü.
+
+Nach dem [ersten erfolgreichen Deployment](https://github.com/benjamindamm/arve/actions/runs/52345768130) zeigten die installierten Testprojekte noch zwei Probleme.
+
+- Nach einer Markdown-Änderung konnte Storybook während des Starts die alte Seite über einen neuen Suchtreffer legen. Arve prüft die erste Rückmeldung und sendet die letzte Auswahl bei einer Abweichung einmal erneut. Der [Composition-Test](../../../packages/arve-cli/tests/composition.mjs) stellt diesen Ablauf gezielt nach und prüft den Fokus sowie Zurück und Vorwärts. Bei der Fokusübergabe findet Arve die Vorschau über ihr registriertes Fenster. Sie darf auf einem anderen Server liegen.
+- Beim schnellen Wechsel zwischen Storybooks mit gleicher Story-ID konnte die Vorschau die vorigen Controls samt URL zurückschreiben. Arve aktualisiert einen bereits geladenen Frame erst, wenn die Storybook-API den neuen Pfad bestätigt. Vier WebKit-Durchläufe mit Storybook 10 und 11 prüften die unabhängigen Beschriftungen, den Wechsel zur Dokumentation und den Verlauf.
 
 ## Studio und Veröffentlichung eines Handbuchs
 

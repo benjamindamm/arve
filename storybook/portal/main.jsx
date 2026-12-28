@@ -600,6 +600,7 @@ function App({ systems, items, initial, notices }) {
   const [visible, show] = useState(!mobile.matches && preference('arve.nav') !== 'closed')
   const [finding, find] = useFinder()
   const [ready, setReady] = useState(false)
+  const startup = useRef(null)
   const reading = selected.viewMode === 'manual'
   const system = systems.find((s) => s.ref === selected.ref)
   const review = useEditorial(system)
@@ -624,7 +625,15 @@ function App({ systems, items, initial, notices }) {
       )
         return
       const focus = document.activeElement === document.body || document.activeElement === frame.current
-      if (focus) doc.source.focus()
+      if (focus) {
+        // A browser may ignore Window.focus() after an asynchronous search.
+        // Identify the frame by its registered window, independent of the
+        // preview's origin and of Storybook's DOM structure and identifiers.
+        const frames = frame.current.contentDocument?.getElementsByTagName('iframe') ?? []
+        const preview = Array.from(frames).find((element) => element.contentWindow === doc.source)
+        preview?.focus({ preventScroll: true })
+        if (!preview?.matches(':focus')) doc.source.focus()
+      }
       doc.source.postMessage(
         { type: 'arve/jump', section: request.section, id: doc.item.id, focus },
         doc.origin,
@@ -648,6 +657,7 @@ function App({ systems, items, initial, notices }) {
     pending.current = item.section ? { path: item.path, section: item.section } : null
     activeRef.current = item.ref
     track({ path: item.path, section: item.section })
+    if (startup.current) startup.current.choice = item
     if (item.path === selected.path && jump(item)) return
     if (ready) post(frame.current, item)
     else frame.current.src = embeddedUrl(item)
@@ -679,8 +689,19 @@ function App({ systems, items, initial, notices }) {
       if (origin !== location.origin || source !== frame.current?.contentWindow) return
       if (data?.type === 'arve/search') find(true)
       if (data?.type === 'arve/ready') {
+        startup.current = {}
         setReady(true)
         setTools(null)
+      }
+      if (data?.type === 'arve/path' && startup.current) {
+        // The manager can still restore its initial route after registration.
+        // Reapply only the last early choice, once, if the first route differs.
+        const choice = startup.current.choice
+        startup.current = null
+        if (choice && choice.path !== data.path) {
+          post(frame.current, choice)
+          return
+        }
       }
       if (data?.type === 'arve/unavailable') {
         const item = items.find((i) => i.ref === data.ref && i.id === data.id)

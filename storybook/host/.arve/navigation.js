@@ -32,18 +32,25 @@ if (window !== parent && window.name === 'arve-manager') {
     // A retained preview may still show another page when the manager changes
     // references without changing the local ID. Only notify that stale preview.
     const displayed = new Map()
-    let activeId
-    function syncPreview() {
-      const route = new URLSearchParams(location.search).get('path')?.match(/^\/(docs|story)\/([^_]+)_(.+)$/)
+    let activeId, retryFrame
+    function syncPreview(remaining = 4) {
+      cancelAnimationFrame(retryFrame)
+      const path = new URLSearchParams(location.search).get('path')
+      const route = path?.match(/^\/(docs|story)\/([^_]+)_(.+)$/)
       if (!route) return
       const [, viewMode, ref, id] = route
       const cached = displayed.get(ref)
-      const sameId = activeId === id
+      const refresh = activeId === id && cached && cached !== id
       if (!activeId && ref !== Object.keys(api.getRefs())[0]) void resolveStory(ref, id)
+      // The URL can change before the manager commits the new reference.
+      // setCurrentStory also persists Controls and would restore the old URL.
+      if (refresh && api.getUrlState().path !== path) {
+        if (remaining) retryFrame = requestAnimationFrame(() => syncPreview(remaining - 1))
+        return
+      }
       activeId = id
       displayed.set(ref, id)
-      if (sameId && cached && cached !== id)
-        api.emit('setCurrentStory', { storyId: id, viewMode, options: { target: ref } })
+      if (refresh) api.emit('setCurrentStory', { storyId: id, viewMode, options: { target: ref } })
     }
     syncPreview()
     let selection = 0
