@@ -11,7 +11,7 @@ keywords: Storybook Composition Arve Studio Design-Systeme GitHub Pages
 
 - [Im richtigen System suchen](navigation.md) – Eine Aufgabe, ein Kapitel oder eine Story finden.
 - [Beispiele in Storybook prüfen](beispiele.md) – Einen Zustand ausprobieren und den Code ansehen.
-- [Eine Gestaltung entscheiden](wissen/index.md) – Varianten vergleichen und selbst ausprobieren.
+- [Betrieb und Zusammenarbeit](wissen/index.md) – Storybook anbinden, Beiträge prüfen und Versionen vergleichen.
 - [Änderungen in Arve Studio prüfen](studio.md) – Zwei Fassungen vergleichen und ein Ergebnis freigeben.
 - [Ein eigenes System aufbauen](eigenes-system.md) – Von der ersten Aufgabe zur gemeinsamen Regel.
 - [Eine Regel mit einem Agenten überarbeiten](agenten.md) – Eine Änderung beauftragen und beurteilen.
@@ -49,6 +49,6 @@ Zwei Antworten sollen gleichzeitig lesbar bleiben. Im Beispiel klappt die erste 
 3. [Den fehlerhaften Entwurf ausprobieren und korrigieren](aenderungen-pruefen.md)
 4. [Die geprüfte Fassung freigeben](rechte-und-freigabe.md)
 
-## Was möchtest du gestalten?
+## Wo stehen die Gestaltungsregeln?
 
-Die [Leitfäden für die Gestaltung](wissen/index.md) enthalten Übungen und Entscheidungshilfen zu Auswahl, Formularen, Tabellen und Rückmeldungen. Für die technische Prüfung kannst du [UI Contracts](ui-contracts.md) hinzuziehen.
+Die Regeln und Übungen zu Auswahl, Formularen, Tabellen und Rückmeldungen findest du im jeweiligen Design-System unter **Grundlagen** und **UX-Patterns**. Im Arve-Handbuch erfährst du, wie du eine [Entscheidung dokumentierst](arbeitsweise.md) und [zur Prüfung übergibst](wissen/mitwirken.md). Für die technische Prüfung kannst du [UI Contracts](ui-contracts.md) hinzuziehen.

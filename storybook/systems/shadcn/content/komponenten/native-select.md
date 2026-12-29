@@ -39,7 +39,7 @@ Wähle eine verfügbare Region. Die erste Probe geht von einer bereits gespeiche
 
 <!-- text: related-topics -->
 
-[Select](select.md)  ·  [Combobox](combobox.md)  ·  [Radio Group](radio-group.md)
+[Select](select.md) ,  [Combobox](combobox.md) ,  [Radio Group](radio-group.md)
 
 <!-- section: anatomy -->
 

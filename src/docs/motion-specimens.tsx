@@ -40,7 +40,7 @@ function MotionRoles({ block }: { block: Roles }) {
           comparison || selected === null || selected === i ? (
             <div key={r.label}>
               <p className="mv-note">
-                {(comparison || selected === null) && <strong>{r.label}{!comparison && " · "}</strong>}
+                {(comparison || selected === null) && <strong>{r.label}{!comparison && ", "}</strong>}
                 {r.trigger}
               </p>
               <div className="mv-pair">
@@ -56,7 +56,7 @@ function MotionRoles({ block }: { block: Roles }) {
               </div>
               <p>{r.meaning}</p>
               <p>
-                <strong>Ohne Bewegung</strong> · {r.reduced}
+                <strong>Ohne Bewegung</strong>, {r.reduced}
               </p>
             </div>
           ) : null,
@@ -155,12 +155,12 @@ function Tracks({ block }: { block: Timing }) {
       <div className="mv-meta">
         <span>
           {curves
-            ? 'Gleiche Dauer · ' + rows[0].duration + ' ms'
+            ? 'Gleiche Dauer, ' + rows[0].duration + ' ms'
             : 'Gleicher Weg und Verlauf'}
         </span>
         <span role="status">
           {reduced
-            ? 'Endlage · Bewegung reduziert'
+            ? 'Endlage, Bewegung reduziert'
             : reduced === null
               ? ''
               : {
@@ -222,7 +222,7 @@ function Tracks({ block }: { block: Timing }) {
         <summary>Verlaufswerte</summary>
         {(curves ? rows : rows.slice(0, 1)).map((row) => (
           <div key={row.label}>
-            {curves ? row.label : 'Alle Spuren'} ·{' '}
+            {curves ? row.label : 'Alle Spuren'},{' '}
             <code>{recipe(row.curve)}</code>
           </div>
         ))}

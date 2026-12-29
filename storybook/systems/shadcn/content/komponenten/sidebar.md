@@ -39,7 +39,7 @@ Eine Sidebar passt zu wiederkehrenden Wechseln zwischen Arbeitsbereichen. Für d
 
 <!-- text: decision-context -->
 
-[Tabs](tabs.md)  ·  [Breadcrumb](breadcrumb.md)  ·  [Seitenrahmen und Navigation](../layout/seitenrahmen.md)
+[Tabs](tabs.md) ,  [Breadcrumb](breadcrumb.md) ,  [Seitenrahmen und Navigation](../layout/seitenrahmen.md)
 
 <!-- section: anatomy -->
 

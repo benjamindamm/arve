@@ -39,7 +39,7 @@ Folge der oberen Kante vom März über den April zum Mai. Wie viel fehlt dem Mai
 
 <!-- text: related-topics -->
 
-[Chart Line](chart-line.md)  ·  [Chart Bar](chart-bar.md)  ·  [Beschriftung, Achsen und Legenden](../datenvisualisierung/beschriftung-achsen-legenden.md)
+[Chart Line](chart-line.md) ,  [Chart Bar](chart-bar.md) ,  [Beschriftung, Achsen und Legenden](../datenvisualisierung/beschriftung-achsen-legenden.md)
 
 <!-- section: anatomy -->
 

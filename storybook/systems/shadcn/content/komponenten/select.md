@@ -39,7 +39,7 @@ Verwende Select, wenn die Optionen bekannt sind und sichtbare Einzelantworten zu
 
 <!-- text: related-topics -->
 
-[Combobox](combobox.md)  ·  [Native Select](native-select.md)  ·  [Radio Group](radio-group.md)
+[Combobox](combobox.md) ,  [Native Select](native-select.md) ,  [Radio Group](radio-group.md)
 
 <!-- section: anatomy -->
 
@@ -67,7 +67,7 @@ Aktualisiere die Abholorte. Entfällt die Auswahl, benenne den fehlenden Ort und
 
 ## Beschriftung
 
-Gleichnamige Ziele brauchen ihren Kontext auch im geschlossenen Feld. «Bahnhof · Basel» bleibt von «Bahnhof · Bern» unterscheidbar. «Abholort wählen» ist die Aufforderung bei fehlender Auswahl.
+Gleichnamige Ziele brauchen ihren Kontext auch im geschlossenen Feld. «Bahnhof, Basel» bleibt von «Bahnhof, Bern» unterscheidbar. «Abholort wählen» ist die Aufforderung bei fehlender Auswahl.
 
 <!-- section: keyboard -->
 

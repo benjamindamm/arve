@@ -39,7 +39,7 @@ Füge am Ende einen Beitrag hinzu. Lies dann weiter oben und füge einen weitere
 
 <!-- text: related-topics -->
 
-[Scroll Area](scroll-area.md)  ·  [Marker](marker.md)
+[Scroll Area](scroll-area.md) ,  [Marker](marker.md)
 
 <!-- section: anatomy -->
 

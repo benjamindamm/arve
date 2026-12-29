@@ -67,13 +67,13 @@ Der Seitenkopf benennt den Status. Rahmen und Punkte in der Navigation helfen di
 
 | Status | Was du als Nächstes tun kannst |
 | --- | --- |
-| Nicht eingeordnet oder Entwurf · grau | Bearbeite die Seite oder gib sie zur Prüfung. |
-| Zu klären · ocker | Kläre eine offene Stelle und prüfe die aktualisierte Fassung. |
-| Im Review · blau | Prüfe den Text, die Bilder und das Verhalten der Beispiele. |
-| Geprüft · grün | Für diese Fassung entfallen Rahmen und Punkt. Gehe zur nächsten Seite. |
+| Nicht eingeordnet oder Entwurf, grau | Bearbeite die Seite oder gib sie zur Prüfung. |
+| Zu klären, ocker | Kläre eine offene Stelle und prüfe die aktualisierte Fassung. |
+| Im Review, blau | Prüfe den Text, die Bilder und das Verhalten der Beispiele. |
+| Geprüft, grün | Für diese Fassung entfallen Rahmen und Punkt. Gehe zur nächsten Seite. |
 
 Sobald die offenen Stellen und Rückfragen geklärt sind, wähle **Ergebnis prüfen** und anschliessend **Freigeben**. Kontrolliere den Umfang und bestätige die Prüfung mit **Seite freigeben**. Bietet Studio auch die Veröffentlichung an, lässt **Nur freigeben** die Auslieferung offen. Hat sich auch die Regel für Abstände geändert, prüfe sie über **Nächste Seite**.
 
 **Übernehmen** überträgt die geprüfte Zusammenstellung ins Projekt oder reicht sie zur externen Prüfung ein. Erst die bestätigte Auslieferung führt zu **Veröffentlicht**. Bei einer unvollständigen Vorschau öffne die Details und kläre die Ursache vor der Entscheidung.
 
-[Eine Prüfung ausprobieren](aenderungen-pruefen.md) · [Zuständigkeiten klären](rechte-und-freigabe.md)
+[Eine Prüfung ausprobieren](aenderungen-pruefen.md), [Zuständigkeiten klären](rechte-und-freigabe.md)

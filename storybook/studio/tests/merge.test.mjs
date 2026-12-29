@@ -21,8 +21,8 @@ function edit(...edits) {
   return createBook(files, system)
 }
 
-test('all 116 pages stay byte-identical, mixed CRLF and unknown details survive a scoped change', () => {
-  assert.equal(base.pages.length, 116)
+test('all 126 pages stay byte-identical, mixed CRLF and unknown details survive a scoped change', () => {
+  assert.equal(base.pages.length, 126)
   for (const p of base.pages) {
     const bytes = original.files.get(p.file)
     assert.deepEqual(joinPage(splitPage(bytes)), bytes)

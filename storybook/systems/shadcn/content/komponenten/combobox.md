@@ -40,7 +40,7 @@ Ersetze «Bern» durch «Bahnhof». Prüfe vor dem Bestätigen die Stadt. Das Ei
 
 <!-- text: related-topics -->
 
-[Select](select.md)  ·  [Input](input.md)
+[Select](select.md) ,  [Input](input.md)
 
 <!-- section: anatomy -->
 
@@ -66,7 +66,7 @@ Kein Treffer ist ein Suchergebnis und kein Ladefehler. Lass den Suchtext korrigi
 
 ## Beschriftung
 
-Zeige bei gleichnamigen Stationen den Ort und die Haltestelle zusammen, etwa «Bern · Bahnhof» und «Basel · Bahnhof». Der Unterschied muss auch in der übernommenen Eingabe stehen.
+Zeige bei gleichnamigen Stationen den Ort und die Haltestelle zusammen, etwa «Bern, Bahnhof» und «Basel, Bahnhof». Der Unterschied muss auch in der übernommenen Eingabe stehen.
 
 <!-- section: keyboard -->
 

@@ -36,7 +36,7 @@ export function BoundStory({ data }) {
     const timer = setTimeout(() => setState('failed'), 10000)
     return () => clearTimeout(timer)
   }, [verify, loaded])
-  if (!data.url) return <p role="alert">Story nicht verfügbar · {data.storyId}</p>
+  if (!data.url) return <p role="alert">Story nicht verfügbar: {data.storyId}</p>
   const title = data.title || data.storyId
   return (
     <figure className="sample-frame" data-state={state}>

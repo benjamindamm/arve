@@ -59,9 +59,9 @@ Die Beispiele verwenden die lokale Arve-Studie für shadcn vom 23. und 24. Novem
 
 ## Weiterführende Quellen
 
-[Form und Ebenen](form-und-ebenen.md) · [Typografie](typografie.md) · [Icons](icons.md) · [Seitenanordnungen](../layout/page-layouts/index.md)
+[Form und Ebenen](form-und-ebenen.md), [Typografie](typografie.md), [Icons](icons.md), [Seitenanordnungen](../layout/page-layouts/index.md)
 
-[Carbon · Spacing](https://www.carbondesignsystem.com/building-blocks/foundations/spacing/overview) · [Tailwind · Spacing](https://tailwindcss.com/docs/theme#default-theme-variable-reference) · [WAI · Target Size Minimum](https://www.w3.org/WAI/WCAG22/Understanding/target-size-minimum.html) · [WAI · Target Size Enhanced](https://www.w3.org/WAI/WCAG22/Understanding/target-size-enhanced.html)
+[Carbon: Spacing](https://www.carbondesignsystem.com/building-blocks/foundations/spacing/overview), [Tailwind: Spacing](https://tailwindcss.com/docs/theme#default-theme-variable-reference), [WAI: Target Size Minimum](https://www.w3.org/WAI/WCAG22/Understanding/target-size-minimum.html), [WAI: Target Size Enhanced](https://www.w3.org/WAI/WCAG22/Understanding/target-size-enhanced.html)
 
 <!-- section: accessibility -->
 
@@ -70,3 +70,5 @@ Die Beispiele verwenden die lokale Arve-Studie für shadcn vom 23. und 24. Novem
 Bei Vergrösserung wächst die Höhe mit dem Text. Die 20 px grossen Zeichen der Probe haben je 44 × 44 px Bedienfläche und 8 px Abstand. Prüfe an den Rändern, ob du das gewünschte Ziel mit dem Finger triffst. Ein Tipp dazwischen kann eine Aktion auslösen. Vergrössere den Abstand, wenn benachbarte Tasten leicht zu verwechseln sind. Mit Tab und Enter muss jede Taste einzeln erreichbar sein.
 
 <!-- block: space-targets -->
+
+<!-- block: study-spacing -->

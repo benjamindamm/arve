@@ -4,17 +4,18 @@ import { overviewTemplates, showsCharts, templateId } from './overview-templates
 export function navigation({ pages, categories, guidance }) {
   const nav = pages
     .map(
-      ({ id, title, summary, parent, order, docsId, catalogue, component, role, chapterRole, sections }) => ({
+      ({ id, title, summary, parent, order, docsId, navigation, catalogue, component, role, chapterRole, sections, presentation }) => ({
         id,
         title,
         summary,
         parent,
         order,
         docsId,
+        ...(navigation ? { navigation } : {}),
         catalogue,
         component,
         ...(role === 'chapter' || role === 'subchapter' ? { role, chapterRole } : {}),
-        ...(showsCharts({ role, chapterRole, sections }) ? { charts: true } : {}),
+        ...(showsCharts({ role, chapterRole, sections, presentation }) ? { charts: true } : {}),
       }),
     )
     .sort((a, b) => a.order - b.order || a.title.localeCompare(b.title, 'de'))

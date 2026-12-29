@@ -5,6 +5,7 @@ import { spawnSync } from 'node:child_process'
 import { join } from 'node:path'
 import { tmpdir } from 'node:os'
 import { frontmatter, parse, parsePage, readHandbook } from '../scripts/content.mjs'
+import { readManual } from '../scripts/manual.mjs'
 import { homeSlots } from '../scripts/overview-templates.mjs'
 import { convert } from '../scripts/convert.mjs'
 import { json, repo, root, system } from '../scripts/paths.mjs'
@@ -26,12 +27,17 @@ test('public inventory, paths, chapter structure, metadata, skills and block cov
     original.report.reduce((n, p) => n + p.total, 0),
     1254,
   )
-  assert.equal(pages.length, 116)
-  assert.equal(targets.size, 136)
-  assert.equal(guidance.length, 14)
+  assert.equal(pages.length, 126)
+  assert.equal(targets.size, 148)
+  const redirects = new Map()
+  const manual = readManual(undefined, redirects)
+  assert.equal(redirects.size, 11)
+  assert.equal(guidance.length, 3)
+  for (const link of guidance) assert(manual.some((entry) => entry.path === link.url))
+  for (const id of redirects.values()) assert(pages.some((p) => p.id === id))
   assert.deepEqual(
     countBy(pages, (p) => p.type),
-    { guide: 6, overview: 4, foundation: 9, component: 69, layout: 23, pattern: 5 },
+    { guide: 6, overview: 4, foundation: 10, component: 69, layout: 24, pattern: 13 },
   )
   assert.equal(pages.filter((p) => p.role === 'chapter').length, 5)
   assert.equal(pages.filter((p) => p.contract).length, 69)
@@ -47,10 +53,10 @@ test('public inventory, paths, chapter structure, metadata, skills and block cov
       motionDuration: 1,
       motionCurves: 1,
       contrastComparison: 5,
-      colorPalette: 6,
+      colorPalette: 8,
       externalEmbed: 3,
-      presentationCard: 14,
-      study: 8,
+      presentationCard: 15,
+      study: 7,
       layoutSpecimen: 6,
     },
   )
@@ -58,11 +64,30 @@ test('public inventory, paths, chapter structure, metadata, skills and block cov
   assert.equal(new Set(examples.map((s) => s.packageId + '/' + s.packageVersion)).size, 11)
   const source = library(snapshot)
   for (const p of pages) {
+    if ([...redirects.values()].includes(p.id)) continue
+    if (p.id === 'shadcn-beispiele-terminliste') {
+      assert.equal(p.parent, 'shadcn-beispiele')
+      assert(p.sections.some((s) => s.name === 'layout-trefferliste' && s.data.showNarrow))
+      continue
+    }
     const before = source.pages.find((b) => b.slug === p.id)
     assert.equal(before._status, 'published')
     assert.equal(p.parent, before.parent)
     assert.equal(p.type, before.pageType)
-    assert.deepEqual(p.searchMetadata, before.searchMetadata)
+    if (p.id === 'shadcn-patterns') {
+      const { catalogue, ...metadata } = p.searchMetadata
+      assert.equal(Object.keys(catalogue.categories).length, 8)
+      const restored = structuredClone(metadata)
+      for (const [i, item] of restored.guidance.entries()) {
+        const initial = before.searchMetadata.guidance[i].synonyms
+        const all = [...metadata.guidance.flatMap(entry => entry.synonyms), ...Object.values(catalogue.items).flatMap(entry => [entry.title, ...(entry.aliases ?? [])])]
+        for (const term of initial) assert(all.includes(term), term)
+        item.synonyms = initial
+      }
+      assert.deepEqual(restored, before.searchMetadata)
+    } else if (p.id === 'shadcn-komponenten') {
+      assert.equal(p.searchMetadata.componentNames.tabelle, 'Table')
+    } else assert.deepEqual(p.searchMetadata, before.searchMetadata)
     const samples = p.sections.map((s) => s.data).filter((b) => b?.type === 'extensionExample')
     const params = (b) => [b.packageId, b.packageVersion, b.entryId, b.propsSchemaVersion, b.props ?? {}]
     const expected = before.content.filter((b) => b.blockType === 'extensionExample').map(params)
@@ -71,6 +96,17 @@ test('public inventory, paths, chapter structure, metadata, skills and block cov
     if (p.id === 'shadcn-toggle-group') {
       assert.deepEqual(expected.map(([, version]) => version), ['3.0.11', '3.0.11'])
       for (const example of expected) example[1] = '3.0.15'
+    }
+    if (p.id === 'shadcn-grundlagen') expected.pop()
+    if (p.id === 'shadcn-interaktion')
+      expected.push(params(source.pages.find((b) => b.slug === 'shadcn-grundlagen').content.find((b) => b.blockType === 'extensionExample')))
+    if (p.id === 'shadcn-datenvisualisierung') {
+      assert.equal(expected.length, 1)
+      assert.equal(expected.shift().at(-1).part, 'visits')
+    }
+    if (p.id === 'shadcn-datenvisualisierung-charts-einordnen') {
+      const former = source.pages.find((b) => b.slug === 'shadcn-datenvisualisierung')
+      expected.unshift(params(former.content.find((b) => b.blockType === 'extensionExample')))
     }
     assert.deepEqual(samples.map(params), expected, p.id)
     if (p.type === 'component') {
@@ -87,7 +123,20 @@ test('migration retains all overview bindings and the slots of the former system
     const source = original.outputs.get(page.file)
     const head = parse(frontmatter.exec(source)[1])
     assert.ok(head.presentation, page.file)
-    assert.deepEqual(head.presentation, page.presentation, page.file)
+    const { sketches, ...binding } = page.presentation
+    if (page.id === 'shadcn-datenvisualisierung') {
+      const children = pages.filter((child) => child.parent === page.id).sort((a, b) => a.order - b.order)
+      assert.deepEqual(page.sections.map((s) => s.name), ['guide-links','next-steps','related-links'])
+      assert.deepEqual(Object.keys(sketches), children.map((child) => child.id))
+      assert.deepEqual(Object.entries(page.links).filter(([href]) => page.sections[0].text.includes('](' + href + ')')).map(([,link]) => link.page), Object.keys(sketches))
+      assert.deepEqual(Object.values(sketches), ['comparison', 'series', 'forms', 'gap', 'point', 'table'])
+    } else if (page.id === 'shadcn-layout') {
+      const children = pages.filter((child) => child.parent === page.id).sort((a, b) => a.order - b.order)
+      assert.deepEqual(Object.keys(sketches), children.map((child) => child.id))
+      assert.deepEqual(Object.values(sketches), ['task', 'reflow', 'field', 'frame', 'appointment'])
+      assert.deepEqual(page.sections.map((s) => s.name), ['guide-links','next-steps'])
+    } else assert.equal(sketches, undefined)
+    assert.deepEqual(binding, page.chapterRole === 'foundation' ? { ...head.presentation, order: 'navigation' } : head.presentation, page.file)
     if (page.role !== 'home') continue
     assert.deepEqual(
       [...source.matchAll(/<!-- text: (home-[\w-]+) -->/g)].map((m) => m[1]),
@@ -97,7 +146,7 @@ test('migration retains all overview bindings and the slots of the former system
     assert.match(source, /### Qualität und Zusammenarbeit/)
     assert.deepEqual(
       page.sections.map((s) => s.name).filter((n) => n?.startsWith('home-')),
-      homeSlots,
+      [],
     )
   }
 })

@@ -53,4 +53,4 @@ Der Platz neben der Navigation zählt. Für 27 rem Hauptinhalt, 13,5 rem Lagepla
 
 Die Skizzen zeigen nur die Aufteilung. Die Breiten sind ein Rechenbeispiel für den Lageplan.
 
-[Cloudscape · Layout](https://cloudscape.design/foundation/visual-foundation/layout/)
+[Cloudscape: Layout](https://cloudscape.design/foundation/visual-foundation/layout/)

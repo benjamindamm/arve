@@ -39,7 +39,7 @@ Schliesse den Hinweis zur Sitzungsnotiz. Du kannst sie im Archiv weiterhin wiede
 
 <!-- text: related-topics -->
 
-[Alert](alert.md)  ·  [Alert Dialog](alert-dialog.md)
+[Alert](alert.md) ,  [Alert Dialog](alert-dialog.md)
 
 <!-- section: anatomy -->
 

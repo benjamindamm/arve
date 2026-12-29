@@ -49,7 +49,7 @@ function Worklist() {
           {detail.name}
         </h2>
         <p>
-          {detail.by} · fällig am {detail.day}. Mai
+          {detail.by}, fällig am {detail.day}. Mai
         </p>
         <p>{detail.info}</p>
         <div>
@@ -76,7 +76,7 @@ function Worklist() {
         onChange={(e) => apply({ ...filter, query: e.target.value })}
       />
       <Check checked={mine} set={(v) => apply({ ...filter, mine: v })}>
-        Nur meine Aufgaben · Alex
+        Nur meine Aufgaben, Alex
       </Check>
       <div className="line">
         <B
@@ -101,12 +101,12 @@ function Worklist() {
       </div>
       {saved && (
         <small>
-          Gemerkt · {saved.mine ? 'Nur meine Aufgaben' : 'Alle Personen'}
-          {saved.query.trim() ? ' · ' + saved.query : ''}
+          Gemerkt, {saved.mine ? 'Nur meine Aufgaben' : 'Alle Personen'}
+          {saved.query.trim() ? ', ' + saved.query : ''}
         </small>
       )}
       <Feedback>
-        {note} {shown.length} Treffer · früheste Frist zuerst
+        {note} {shown.length} Treffer, früheste Frist zuerst
       </Feedback>
       {shown.length ? (
         <ul className="ly-lines">
@@ -124,7 +124,7 @@ function Worklist() {
                 {r.name}
               </button>
               <span>
-                {r.day}. Mai · {r.by}
+                {r.day}. Mai, {r.by}
               </span>
               {r.key === recent && <U.Badge variant="secondary">Zuletzt geöffnet</U.Badge>}
             </li>
@@ -167,13 +167,13 @@ function Overview() {
   const [drill, open] = useState(false)
   return (
     <>
-      <h2>Projekt Garten · 11.–17. Mai</h2>
+      <h2>Projekt Garten, 11.–17. Mai</h2>
       <Samples>
         <U.Card className="ly-card">
           <h3>Diese Woche fällig</h3>
           <strong className="ly-value">3 Aufgaben</strong>
           <p>Eine mehr als vom 4. bis 10. Mai (2 Aufgaben)</p>
-          <small>Stand 11. Mai · 09:00</small>
+          <small>Stand 11. Mai, 09:00</small>
           <div>
             <B aria-expanded={drill} aria-controls="due" onClick={() => open(!drill)}>
               {drill ? 'Aufgaben schliessen' : '3 Aufgaben ansehen'}
@@ -197,7 +197,7 @@ function Overview() {
           <h3>Offene Rückfragen im Projekt</h3>
           <strong className="ly-value">1 Rückfrage</strong>
           <small>
-            Letzter bekannter Stand 10. Mai · 18:00
+            Letzter bekannter Stand 10. Mai, 18:00
             <br />
             Aktualisierung ausstehend
           </small>
@@ -214,7 +214,7 @@ function Service() {
       <U.Card className="ly-card">
         <h2>Gartenbeet beantragen</h2>
         <p>Für Personen aus dem Quartier</p>
-        <p>Etwa 5 Minuten · Adresse und gewünschte Fläche bereithalten. Keine Unterlagen nötig.</p>
+        <p>Etwa 5 Minuten, Adresse und gewünschte Fläche bereithalten. Keine Unterlagen nötig.</p>
         {!step ? (
           <div>
             <B
@@ -231,7 +231,7 @@ function Service() {
         ) : (
           <>
             <h3 tabIndex={-1} id="begin">
-              Schritt 1 von 3 · Wohnort
+              Schritt 1 von 3, Wohnort
             </h3>
             <p>Die Adresse klärt, ob dein Wohnort zum Quartier gehört.</p>
             <div>
@@ -256,7 +256,7 @@ function Service() {
           auf.
         </p>
         <strong>Beratung vor Ort</strong>
-        <p>Nordtor · Mo–Fr, 9 bis 12 Uhr</p>
+        <p>Nordtor, Mo–Fr, 9 bis 12 Uhr</p>
       </U.Card>
     </Samples>
   )
@@ -275,7 +275,7 @@ function MissingObject() {
       <Sample label="Änderungsrecht">
         <U.Card className="ly-card">
           <h2>Quartiergarten</h2>
-          <p>Entwurf · Nr. 23</p>
+          <p>Entwurf, Nr. 23</p>
           {entry == null ? (
             <>
               <div>
@@ -329,7 +329,7 @@ function MissingObject() {
       <Sample label="Leserecht">
         <U.Card className="ly-card">
           <h2>Quartiergarten</h2>
-          <p>Entwurf · Nr. 23</p>
+          <p>Entwurf, Nr. 23</p>
           <dl className="ly-lines">
             <div>
               <dt>Zusatzwunsch</dt>
@@ -346,7 +346,7 @@ function MissingObject() {
       <Sample label="Kein Wunsch, Termin offen">
         <U.Card className="ly-card">
           <h2>Gemeinschaftsgarten</h2>
-          <p>Entwurf · Nr. 24</p>
+          <p>Entwurf, Nr. 24</p>
           <dl className="ly-lines">
             <div>
               <dt>Zusatzwunsch</dt>
@@ -366,7 +366,7 @@ function MissingObject() {
               <h2 tabIndex={-1} id="projects">
                 Meine Projekte
               </h2>
-              <p>Obstwiese · Leserecht</p>
+              <p>Obstwiese, Leserecht</p>
               <div>
                 <B
                   onClick={() => {
@@ -482,7 +482,7 @@ function Revision() {
                         : 'Noch nicht gespeichert')}
           </span>
         </Feedback>
-        <small>Im Team gespeichert · {server}</small>
+        <small>Im Team gespeichert, {server}</small>
         {restore && (
           <div>
             <B type="button" onClick={() => commit(server, 'Sams Änderung wurde übernommen.')}>
@@ -509,8 +509,8 @@ function Revision() {
             Stand hat sich geändert
           </U.AlertTitle>
           <U.AlertDescription>
-            <p>Sam · {server}</p>
-            <p>Dein Text · {draft}</p>
+            <p>Sam, {server}</p>
+            <p>Dein Text, {draft}</p>
             <div className="line">
               <B onClick={() => commit(server, 'Teamstand übernommen.')}>Teamstand verwenden</B>
               <B
@@ -547,10 +547,10 @@ function Review() {
     return (
       <section className="stack" aria-labelledby="confirmation">
         <h2 id="confirmation" tabIndex={-1}>
-          Eingang bestätigt · Nr. 42
+          Eingang bestätigt, Nr. 42
         </h2>
         <p>Antwort an {given.mail}</p>
-        <p>Zusatzwunsch · {given.note || 'Nicht angegeben'}</p>
+        <p>Zusatzwunsch, {given.note || 'Nicht angegeben'}</p>
         <p>Die Projektleitung antwortet innerhalb von drei Arbeitstagen.</p>
         <div>
           <B

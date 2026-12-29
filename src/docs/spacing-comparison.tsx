@@ -94,7 +94,7 @@ function Padding({ data, pad, mode }: { data: Inset; pad: number; mode: string }
   const lastId = useId()
   return (
     <>
-      {stack && <a className="sc-jump" href={'#' + lastId} aria-label={`Direkt zu «${data.items.at(-1)?.label}» · ${mode}`}>Direkt zu «{data.items.at(-1)?.label}»</a>}
+      {stack && <a className="sc-jump" href={'#' + lastId} aria-label={`Direkt zu «${data.items.at(-1)?.label}», ${mode}`}>Direkt zu «{data.items.at(-1)?.label}»</a>}
       <div className="sc-boxes" data-stack={stack||undefined} data-outline={stack&&pad>0||undefined}>
         {data.items.map((row, i) => (
           <Fragment key={i}>
@@ -158,15 +158,15 @@ export function SpacingComparison(data: Comparison) {
           )}
           {comparesWidths(data) && (
             <p className="sc-frame-note">
-              Abstände bei {data.referencePx} px pro rem ·{' '}
+              Abstände bei {data.referencePx} px pro rem,{' '}
               {measure(data.modes[0].relatedRem, data.referencePx)} innerhalb
-              einer Angabe · {measure(data.modes[0].itemRem, data.referencePx)}{' '}
-              zwischen Angaben ·{' '}
+              einer Angabe, {measure(data.modes[0].itemRem, data.referencePx)}{' '}
+              zwischen Angaben,{' '}
               {measure(data.modes[0].topicRem, data.referencePx)} zwischen
               Abschnitten
             </p>
           )}
-          {!comparesWidths(data) && <small>Bezugsgrösse · {data.referencePx} px pro rem</small>}
+          {!comparesWidths(data) && <small>Bezugsgrösse: {data.referencePx} px pro rem</small>}
           <details>
             <summary>Werte in rem</summary>
             {data.modes.map((m, i) => (
@@ -175,19 +175,19 @@ export function SpacingComparison(data: Comparison) {
                 {data.blockType === 'spacingRelations' && (
                   <>
                     {' '}
-                    · innerhalb einer Angabe {metric(
+                   , innerhalb einer Angabe {metric(
                       data.modes[i].relatedRem,
                     )}{' '}
-                    · zwischen Angaben {metric(data.modes[i].itemRem)} ·
+                   , zwischen Angaben {metric(data.modes[i].itemRem)},
                     zwischen Abschnitten {metric(data.modes[i].topicRem)}
                   </>
                 )}
-                {' · Innenabstand '}
+                {', Innenabstand '}
                 {metric(m.paddingRem)}
               </div>
             ))}
             {data.blockType === 'spacingInset' && (
-              <div>Zwischen Flächen · {metric(data.outerRem)}</div>
+              <div>Zwischen Flächen, {metric(data.outerRem)}</div>
             )}
           </details>
           {data.blockType === 'spacingRelations' &&
@@ -196,7 +196,7 @@ export function SpacingComparison(data: Comparison) {
                 row.help &&
                 row.longHelp && (
                   <p key={i}>
-                    <strong>{row.label} · längere Hilfe</strong> {row.longHelp}
+                    <strong>{row.label}, längere Hilfe</strong> {row.longHelp}
                   </p>
                 ),
             )}

@@ -43,7 +43,7 @@ Die gemeinsame Frage, der Pflichtstatus und ein vorhandener Fehler gehören zur 
 
 ## Weiter im Entwurf
 
-[Erstellen und Bearbeiten](../page-types/create-edit.md) · [Formulare und Validierung](../../patterns/formulare-validierung.md)
+[Erstellen und Bearbeiten](../page-types/create-edit.md), [Formulare und Validierung](../../patterns/formulare-validierung.md)
 
 <!-- text: guide-evidence -->
 
@@ -51,4 +51,4 @@ Die gemeinsame Frage, der Pflichtstatus und ein vorhandener Fehler gehören zur 
 
 Die lokale Prüfung sendet keine Angaben. Die Frage benennt die Radiogruppe einmal. Die genaue Reihenfolge der Ansage hängt von Browser und Screenreader ab.
 
-[WAI · Felder gruppieren](https://www.w3.org/WAI/tutorials/forms/grouping/) · [GOV.UK · Fieldset](https://design-system.service.gov.uk/components/fieldset/)
+[WAI: Felder gruppieren](https://www.w3.org/WAI/tutorials/forms/grouping/), [GOV.UK: Fieldset](https://design-system.service.gov.uk/components/fieldset/)

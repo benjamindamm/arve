@@ -39,7 +39,7 @@ Wähle Teile des Exports und übernimm die Auswahl. Entferne danach einen Haken.
 
 <!-- text: related-topics -->
 
-[Radio Group](radio-group.md)  ·  [Switch](switch.md)
+[Radio Group](radio-group.md) ,  [Switch](switch.md)
 
 <!-- section: anatomy -->
 

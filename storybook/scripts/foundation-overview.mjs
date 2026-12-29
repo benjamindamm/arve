@@ -14,7 +14,8 @@ const topics = [
   ['motion', 'Bewegung', 'Übergänge planen und eine Variante mit weniger Bewegung vorsehen.'],
   ['themes', 'Themes und Zustände', 'Auswahl und Fokus auf hellen und dunklen Flächen prüfen.'],
   ['interaction', 'Interaktion', 'Bedienung, Fokus und Rückmeldung mit Tastatur und Touch prüfen.'],
-].map(([preview, title, summary]) => ({ preview, title, summary }))
+  ['accessibility', 'Barrierefreiheit', 'Bedienung mit Tastatur und Hilfsmitteln prüfen.', true],
+].map(([preview, title, summary, optional]) => ({ preview, title, summary, optional }))
 
 export function isFoundationOverview(page) {
   return page.role === 'chapter' && page.chapterRole === 'foundation' && page.type === 'overview'
@@ -58,9 +59,9 @@ export function foundationCardIssue(page) {
   }
 }
 
-export function foundationCards(cards) {
+export function foundationCards(cards, page, nav) {
   const byTopic = new Map(cards.map((card) => [card.data.preview, card]))
-  return topics.map((topic) => {
+  const result = topics.filter((topic) => !topic.optional || byTopic.has(topic.preview)).map((topic) => {
     const card = byTopic.get(topic.preview)
     return {
       ...card,
@@ -72,4 +73,9 @@ export function foundationCards(cards) {
       },
     }
   })
+  if (page?.presentation?.order === 'navigation') {
+    const rank = new Map(nav.map((entry, i) => [entry.id, i]))
+    result.sort((a, b) => (rank.get(a.data.pageSlug) ?? Infinity) - (rank.get(b.data.pageSlug) ?? Infinity))
+  }
+  return result
 }

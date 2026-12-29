@@ -39,7 +39,7 @@ Gehe vom Schulhaus Nord zu «Bauprojekte» und von dort zurück zum Schulhaus. P
 
 <!-- text: related-topics -->
 
-[Sidebar](sidebar.md)  ·  [Seitenrahmen und Navigation](../layout/seitenrahmen.md)
+[Sidebar](sidebar.md) ,  [Seitenrahmen und Navigation](../layout/seitenrahmen.md)
 
 <!-- section: anatomy -->
 

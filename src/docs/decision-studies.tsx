@@ -218,7 +218,7 @@ export function DecisionStudy({ blockName: kind, title, summary, steps, caption,
                       filter: i && kind === 'status-pairs' ? 'grayscale(1)' : undefined,
                     }}
                   />
-                  {s.title} · {s.description}
+                  {s.title}{kind === 'legend-order' ? ': ' : ' '}{s.description}
                   {kind === 'legend-order' && maximum !== undefined && (
                     <span aria-hidden="true" className="ds-swatch-bar">
                       <i style={{backgroundColor:'var(--series-color, currentColor)',width:(100*number(s.description)/maximum)+'%'}} />
@@ -246,7 +246,7 @@ export function DecisionStudy({ blockName: kind, title, summary, steps, caption,
                 ))}
               </div>
               <small>
-                Innen je {pad} px · Zwischenräume je {space} px
+                Innen je {pad} px, Zwischenräume je {space} px
               </small>
             </div>
           )

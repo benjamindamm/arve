@@ -151,8 +151,8 @@ export function Dashboard({ data, system, sys, list, open, setModal, act }) {
               <span>
                 <strong>{d.title}</strong>
                 <small>
-                  {all && data.systems.find((s) => s.id === d.system)?.title + ' · '}
-                  {d.pages.length} {d.pages.length === 1 ? 'Seite' : 'Seiten'} ·{' '}
+                  {all && data.systems.find((s) => s.id === d.system)?.title + ': '}
+                  {d.pages.length} {d.pages.length === 1 ? 'Seite' : 'Seiten'},{' '}
                   {d.assigned === data.user.id ? 'Mir zugewiesen' : d.origin}
                 </small>
               </span>
@@ -181,7 +181,7 @@ export function Dashboard({ data, system, sys, list, open, setModal, act }) {
           )}
         </div>
         {data.demo && (
-          <p className="muted">Lokale Demo · Alle Änderungen bleiben in einer separaten Kopie.</p>
+          <p className="muted">Lokale Demo: Alle Änderungen bleiben in einer separaten Kopie.</p>
         )}
       </div>
     </main>
@@ -215,7 +215,7 @@ export function NewDraft({ sys, system, act, busy, close, error }) {
             close()
         }}
       >
-        <p>{sys.title} · Zusammengehörige Seiten gemeinsam prüfen.</p>
+        <p>{sys.title}: Zusammengehörige Seiten gemeinsam prüfen.</p>
         <label>
           Titel
           <input
@@ -286,7 +286,7 @@ export function SystemForm({ act, busy, close, error }) {
         </label>
         {custom === null ? (
           <div className="system-id">
-            <span>{name.trim() ? 'Kennung · ' + key : 'Die Kennung entsteht aus dem Namen.'}</span>
+            <span>{name.trim() ? 'Kennung: ' + key : 'Die Kennung entsteht aus dem Namen.'}</span>
             <button type="button" onClick={() => editId(name.trim() ? key : '')}>
               Ändern
             </button>
@@ -426,7 +426,7 @@ export function Finder({ data, view, sys, close, navigate, open }) {
         )}
       </div>
       <p className="muted" role="status">
-        {view && sys.title + ' · Ergebnis · '}
+        {view && sys.title + ': Ergebnis für '}
         {hits.length} Treffer
       </p>
       <div className="results">
@@ -441,7 +441,7 @@ export function Finder({ data, view, sys, close, navigate, open }) {
           >
             <FileText />
             <span>
-              <strong>{p.title}</strong> {p.heading && ' · ' + p.heading}
+              <strong>{p.title}</strong> {p.heading && ': ' + p.heading}
               <small>{p.snippet ?? p.status}</small>
             </span>
           </button>

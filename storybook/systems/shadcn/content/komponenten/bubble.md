@@ -39,7 +39,7 @@ Lea meldet den fertigen Bericht. Reagiere mit «Danke». Nur die Zahl an Leas Au
 
 <!-- text: related-topics -->
 
-[Alert](alert.md)  ·  [Card](card.md)  ·  [Message](message.md)
+[Alert](alert.md) ,  [Card](card.md) ,  [Message](message.md)
 
 <!-- section: anatomy -->
 

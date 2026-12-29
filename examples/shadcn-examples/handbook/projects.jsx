@@ -100,7 +100,7 @@ function ExampleField({ invalid }) {
     const issue = errorFor(value)
     setError(issue)
     if (issue) go(id)
-    else tell('Gültiger Name · ' + value.trim())
+    else tell('Gültiger Name, ' + value.trim())
   }
   return (
     <Sample label={invalid ? 'Nach leerer Eingabe' : 'Vorausgefüllt'}>
@@ -167,11 +167,11 @@ function Unknown() {
       <h2 id="unfinished" tabIndex={-1}>
         Bestätigung steht aus
       </h2>
-      <p>P-101 · zuletzt bestätigt «Alpen»</p>
+      <p>P-101, zuletzt bestätigt «Alpen»</p>
       <U.Alert>
         <U.AlertTitle>Es ist noch unklar, ob die Änderungen gespeichert wurden.</U.AlertTitle>
         <U.AlertDescription>
-          <p>Anfrage 42 · «Alpen Nord»</p>
+          <p>Anfrage 42, «Alpen Nord»</p>
           <p>
             Die Statusabfrage ist noch nicht verfügbar. Bewahre die Nummer auf und sende den Namen nicht noch
             einmal.
@@ -329,7 +329,7 @@ export function ProjectPilot({ fromSearch = false }) {
           <div role="status">
             {bookmark && (
               <>
-                {message} Gemerkt · {bookmark.q || 'Alle Namen'} · {bookmark.status}
+                {message} Gemerkt, {bookmark.q || 'Alle Namen'}, {bookmark.status}
               </>
             )}
           </div>
@@ -359,7 +359,7 @@ export function ProjectPilot({ fromSearch = false }) {
         </div>
         {previous && !last && (
           <p>
-            {previous.name} · {previous.id} passt nicht mehr zu diesen Kriterien.
+            {previous.name}, {previous.id} passt nicht mehr zu diesen Kriterien.
           </p>
         )}
         {!results.length ? (
@@ -369,7 +369,7 @@ export function ProjectPilot({ fromSearch = false }) {
             {results.map((item) => (
               <li key={item.id} className="ly-pair">
                 <button type="button" id={item.id} onClick={() => move('detail', item)}>
-                  {item.name} · {item.id}
+                  {item.name}, {item.id}
                 </button>
                 <span>{item.state}</span>
                 {item.id === previous?.id && <U.Badge variant="secondary">Zuletzt geöffnet</U.Badge>}
@@ -390,8 +390,8 @@ export function ProjectPilot({ fromSearch = false }) {
             <h2 id="pilot-title" tabIndex={-1}>
               {current.name}
             </h2>
-            <p>Projekt-ID · {current.id}</p>
-            <p>Status · {current.state}</p>
+            <p>Projekt-ID, {current.id}</p>
+            <p>Status, {current.state}</p>
           </div>
           {current.state === 'Aktiv' ? (
             <B primary onClick={() => move('edit')}>
@@ -413,7 +413,7 @@ export function ProjectPilot({ fromSearch = false }) {
         <p>ID und Status vergibt das System.</p>
       ) : (
         <p>
-          Bestätigt · {current.name} · {current.id} · {current.state}
+          Bestätigt, {current.name}, {current.id}, {current.state}
         </p>
       )}
       <fieldset disabled={waiting}>

@@ -44,4 +44,4 @@ Sobald Titel und Befehle einander verdrängen, stehen die Aktionen unter dem vol
 
 Die ersten beiden Köpfe haben dieselben Rechte. Auf schmalen Geräten kann auch die erste Befehlszeile umbrechen. Die Simulation legt kein Projekt an und greift weder auf Drucker noch Zwischenablage zu.
 
-[Cloudscape · Aktionen im Kontext](https://cloudscape.design/patterns/general/actions/incontext-actions/) · [WAI · Überschriften](https://www.w3.org/WAI/tutorials/page-structure/headings/)
+[Cloudscape: Aktionen im Kontext](https://cloudscape.design/patterns/general/actions/incontext-actions/), [WAI: Überschriften](https://www.w3.org/WAI/tutorials/page-structure/headings/)

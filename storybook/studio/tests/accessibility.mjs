@@ -55,7 +55,7 @@ try {
   await page.locator('.results .option').first().waitFor()
   await inspect(page, 'Suche')
   await page.keyboard.press('Escape')
-  await page.getByRole('button', { name: /^Ansicht · / }).press('Enter')
+  await page.getByRole('button', { name: /^Ansicht: / }).press('Enter')
   await page.locator('[role=menuitem]:focus').waitFor()
   await page.keyboard.press('ArrowDown')
   await page.getByRole('menuitem', { name: 'Original' }).and(page.locator(':focus')).waitFor()

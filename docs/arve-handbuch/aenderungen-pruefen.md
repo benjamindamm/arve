@@ -33,4 +33,4 @@ Wähle **Korrigierten Entwurf simulieren** und wiederhole dieselben Schritte. Pr
 
 Eine persönliche Notiz erreicht den Agenten erst, wenn du sie ins Gespräch übernimmst. Halte bei einem echten Review die geprüfte Revision, den Umfang und offene Fragen fest. Studio merkt sich deine Auswahl und zeigt an, wenn sich die betroffene Stelle inzwischen geändert hat.
 
-[Prüfung und Freigabe](rechte-und-freigabe.md) · [Antwort des Agenten beurteilen](agenten.md)
+[Prüfung und Freigabe](rechte-und-freigabe.md), [Antwort des Agenten beurteilen](agenten.md)

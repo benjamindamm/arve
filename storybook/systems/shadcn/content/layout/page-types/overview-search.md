@@ -50,7 +50,7 @@ Die Probe öffnet Aufgaben einzeln. Bei einer Auswahl über mehrere Seiten zeige
 
 ## Weiter im Entwurf
 
-[Kartenraster](../page-layouts/card-grid.md) · [Detailansicht](detail.md) · [Suchen und Filtern](../../patterns/suchen-filtern.md)
+[Kartenraster](../page-layouts/card-grid.md), [Detailansicht](detail.md), [Suchen und Filtern](../../patterns/suchen-filtern.md)
 
 <!-- text: guide-evidence -->
 
@@ -58,4 +58,4 @@ Die Probe öffnet Aufgaben einzeln. Bei einer Auswahl über mehrere Seiten zeige
 
 Die lokale Suche hält einen Filtersatz im Arbeitsspeicher. Die Speicherung über Sitzungen oder Personen hinweg braucht eigene Regeln.
 
-[Cloudscape · Filter erhalten](https://cloudscape.design/patterns/general/filter-patterns/filter-persistence-in-collection-views/) · [Carbon · Datentabellen](https://www.carbondesignsystem.com/building-blocks/core/components/data-table/guidelines)
+[Cloudscape: Filter erhalten](https://cloudscape.design/patterns/general/filter-patterns/filter-persistence-in-collection-views/), [Carbon: Datentabellen](https://www.carbondesignsystem.com/building-blocks/core/components/data-table/guidelines)

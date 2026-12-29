@@ -46,8 +46,8 @@ layer-comparison:
       title: Modales Sheet
       description: Projektfilter
       next: |-
-        Status · Aktiv
-        Team · Alle
+        Status, Aktiv
+        Team, Alle
       tone: normal
     - key: dialog
       title: Modaler Dialog
@@ -59,7 +59,7 @@ layer-comparison:
         Archivieren
       tone: normal
   caption: Beim Popover bleibt die Seite bedienbar. Die Abdunklung zeigt, wo Eingaben im Hintergrund gesperrt sind.
-  source: Schema · Lage der Flächen
+  source: Schema, Lage der Flächen
 layer-sequence:
   type: workflowStudy
   title: Der Weg zur Formatliste
@@ -87,7 +87,7 @@ layer-sequence:
       tone: normal
   caption: Der Rahmen folgt dem Fokus vom Feld in die Liste. Beim Schliessen führt der Weg über das Feld zurück
     zu «Aktionen».
-  source: Schematische Darstellung · Position und Fokus
+  source: Schematische Darstellung, Position und Fokus
 sample-foundations-export:
   type: extensionExample
   packageId: dev.arve.shadcn-examples
@@ -99,3 +99,12 @@ sample-foundations-export:
   alternativeTitle: Vom Menü zum Format und zurück
   alternativeText: Aktionen öffnet das Menü. Projekt exportieren öffnet einen Dialog mit dem Feld Format. Escape
     schliesst zuerst die offene Auswahlliste, danach den Dialog. Der Fokus kehrt zu Aktionen zurück.
+
+study-shape:
+  type: study
+  kind: shape
+  title: Form und Ebenen
+  explanation: Titel und Abstand gruppieren Name und E-Mail. Eine Kontur schliesst die Gruppe ein, ein Schatten
+    hebt das vorübergehende Aktionsmenü davon ab. Die Checkbox hat 4 px Radius, der kleine Button 6 px,
+    Eingabefeld und Standardbutton je 10 px. Der Schalter hat Pillenform.
+  source: Radien der Komponenten aus dem Export.

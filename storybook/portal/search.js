@@ -1,3 +1,4 @@
+import { searchPatterns } from '../scripts/pattern-index.mjs'
 import { normal, searchTerms, sectionTerms } from '../scripts/search-terms.mjs'
 import { overviewRole, showsCharts } from '../scripts/overview-templates.mjs'
 export { normal }
@@ -24,6 +25,7 @@ function excerpt({ text, heading }, words) {
 export function searchPage(page, system, categories = []) {
   const group = page.catalogue && categories.find((c) => c.key === page.catalogue.category)
   return {
+    patterns: page.patternIndex?.records,
     id: page.id,
     title: page.title,
     system,
@@ -33,6 +35,7 @@ export function searchPage(page, system, categories = []) {
     group: group && { key: group.key, title: group.title, order: categories.indexOf(group) },
     role: page.role,
     order: page.order,
+    ...(page.navigation ? { navigation: page.navigation } : {}),
     parent: page.parent,
     chapter: page.storyTitle?.split('/')[0] ?? page.chapter,
     summary: page.summary,
@@ -80,7 +83,27 @@ export function findSections(pages, query, { system = '', type = '', chapter = '
       title.includes(w) ? 25 : keywords.includes(w) ? 14 : summary.includes(w) ? 9 : 0,
     )
     let best
+    if (q && page.patterns && title !== q) {
+      const hit = searchPatterns(page.patterns, query)[0]
+      if (hit) {
+        const { record, rank } = hit
+        best = {
+          id: page.id,
+          title: page.title,
+          system: page.system,
+          chapter: page.chapter,
+          type: page.type,
+          section: record.key,
+          heading: record.title,
+          snippet: record.summary,
+          partial: false,
+          rank: rank + 40,
+          destination: record.target !== page.id ? { id: record.target, section: record.section } : undefined,
+        }
+      }
+    }
     for (const section of page.sections.length ? page.sections : [{ text: page.summary ?? '' }]) {
+      if (q && page.patterns?.some((r) => r.key === section.name)) continue
       const h = normal(section.heading)
       const content = normal(section.text)
       const aliases = (section.terms ?? []).map(normal)

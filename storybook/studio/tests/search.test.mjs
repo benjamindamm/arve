@@ -50,3 +50,52 @@ test('catalogue synonyms take the reader to the exact entry, not its introductio
   assert.equal(layouts.title, 'Seitenanordnungen')
   assert.equal(layouts.section, undefined)
 })
+
+test('pattern decisions resolve to the same system section across catalogue and portal', async () => {
+  const { searchPatterns } = await import('../../scripts/pattern-index.mjs')
+  const { search } = await import('../../portal/index.js')
+  const { pages } = readHandbook()
+  const { records } = pages.find((p) => p.patternIndex).patternIndex
+  const items = pages.map((p) => ({
+    ref: 'reference',
+    name: p.title.toLowerCase(),
+    label: p.title,
+    trail: '',
+    terms: '',
+    content: searchPage(p, 'reference'),
+  }))
+  for (const [query, key] of [
+    ['Nulltreffer', 'search-empty'],
+    ['Suche liefert nichts', 'search-empty'],
+    ['Filter löschen', 'reset-filters'],
+    ['Projekt löschen', 'delete-object'],
+    ['Löschen', 'delete-object'],
+    ['Formularfehler', 'form-check'],
+    ['Eingabe ungültig', 'form-check'],
+    ['Gesamtsumme', 'UX-021'],
+    ['Entwurf verwerfen', 'exit-with-changes'],
+    ['Speichern ohne Antwort', 'save-unknown'],
+    ['Empty State', 'empty-or-failed'],
+    ['Ladefehler', 'failed-load'],
+  ]) {
+    const [{ record }] = searchPatterns(records, query)
+    assert.equal(record.key, key, query)
+    const [result] = search(items, query)
+    assert.equal(result.content.id, record.target, query)
+    assert.equal(result.section, record.section, query)
+  }
+  assert.equal(
+    searchPatterns(records, 'Löschen').some((h) => h.record.key === 'search-empty'),
+    false,
+  )
+  assert.equal(searchPatterns(records, 'Formularfehler', { category: ['Finden'] }).length, 0)
+  assert.equal(
+    searchPatterns(records, '', {
+      category: ['Eingeben', 'Bearbeiten'],
+      context: ['Formular'],
+      situation: ['Abbruch'],
+    }).length,
+    2,
+  )
+  assert.equal(searchPatterns(records, '').length, 44)
+})

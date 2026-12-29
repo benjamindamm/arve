@@ -2,7 +2,7 @@
 
 Diese Anleitung beschreibt die Arve-Referenz aus dem Quellrepository. Für eine eigene Anwendung oder einen Nx-Workspace gibt es die [Installation mit `arve-cli`](../docs/cli.md).
 
-Der [Host](host/Start.mdx) verbindet eigenständige Handbücher über [Storybook Composition](https://storybook.js.org/docs/sharing/storybook-composition). Das erste Handbuch ist [shadcn](systems/shadcn/content/index.md). Es hat fünf Kapitel, 116 Docs-Seiten und 144 native Stories. Ein zweites Storybook dient ausschliesslich dem Integrationstest.
+Der [Host](host/Start.mdx) verbindet eigenständige Handbücher über [Storybook Composition](https://storybook.js.org/docs/sharing/storybook-composition). Das erste Handbuch ist [shadcn](systems/shadcn/content/index.md). Es hat fünf Kapitel, 126 Docs-Seiten und 144 native Stories. Ein zweites Storybook dient ausschliesslich dem Integrationstest.
 
 Für eigene Systeme liefern beide [Startprofile in Studio](studio/README.md) dieselben [sechs Übersichtsvorlagen](../docs/contracts/overview-templates.md). Systemstart, Kapitel und Layout-Unterkapitel sind auch im eigenständigen Storybook nutzbar. Die [Wege durch Arve](../docs/handbook/wege-durch-arve.md) erklären, wie Startseite, Suche und Beispiele zusammenspielen.
 

@@ -55,7 +55,7 @@ Starte «PDF vorbereiten». Der Name zeigt die laufende Arbeit. Ein zweiter Tipp
 
 <!-- text: decision-context -->
 
-[Button Group](button-group.md)  ·  [Toggle & Toggle Group](toggle-group.md)
+[Button Group](button-group.md) ,  [Toggle & Toggle Group](toggle-group.md)
 
 <!-- section: anatomy -->
 

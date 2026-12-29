@@ -78,13 +78,13 @@ Die Beispiele verwenden shadcn/ui. Sie verstärken die Kontur der leeren Felder 
 
 ## Tastatur und sichtbare Signale
 
-[Fokus](https://www.w3.org/WAI/WCAG22/Understanding/focus-visible.html) · [Farbe](https://www.w3.org/WAI/WCAG22/Understanding/use-of-color.html) · [Bewegung](https://www.w3.org/WAI/WCAG22/Understanding/animation-from-interactions.html) · [Links](https://www.w3.org/WAI/ARIA/apg/patterns/link/) · [Buttons](https://www.w3.org/WAI/ARIA/apg/patterns/button/) · [Tastatur und Auswahl](https://www.w3.org/WAI/ARIA/apg/practices/keyboard-interface/) · [Dialoge](https://www.w3.org/WAI/ARIA/apg/patterns/dialog-modal/) · [Einfügemarke](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/caret-color)
+[Fokus](https://www.w3.org/WAI/WCAG22/Understanding/focus-visible.html), [Farbe](https://www.w3.org/WAI/WCAG22/Understanding/use-of-color.html), [Bewegung](https://www.w3.org/WAI/WCAG22/Understanding/animation-from-interactions.html), [Links](https://www.w3.org/WAI/ARIA/apg/patterns/link/), [Buttons](https://www.w3.org/WAI/ARIA/apg/patterns/button/), [Tastatur und Auswahl](https://www.w3.org/WAI/ARIA/apg/practices/keyboard-interface/), [Dialoge](https://www.w3.org/WAI/ARIA/apg/patterns/dialog-modal/), [Einfügemarke](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/caret-color)
 
 <!-- text: interaction-related -->
 
 ## Im Handbuch
 
-[Button](../komponenten/button.md) · [Input](../komponenten/input.md) · [Visuelle Zustände](themes-und-zustaende.md) · [Barrierefreiheit](https://benjamindamm.github.io/arve/handbuch/wissen/barrierefreiheit)
+[Button](../komponenten/button.md), [Input](../komponenten/input.md), [Visuelle Zustände](themes-und-zustaende.md), [Barrierefreiheit](barrierefreiheit.md)
 
 <!-- section: accessibility -->
 
@@ -111,3 +111,17 @@ Zeige ein Kürzel direkt beim Befehl. «Speichern» muss auch per Tipp und über
 Öffne den Dialog und ändere den Namen. Escape und «Abbrechen» verwerfen die Eingabe. «Übernehmen» speichert sie nur für dieses Beispiel. In beiden Fällen kehrt der Fokus zu «Name bearbeiten» zurück.
 
 <!-- block: interaction-example-rename -->
+
+<!-- text: overview-task -->
+
+## Eine Aktion von Anfang bis Ende prüfen
+
+Von der ersten Gestaltungsidee zur Prüfung eines vollständigen Zustandswechsels.
+
+Nenne die Folge, etwa «Bericht speichern». Wähle dann in [Farbe](farben.md) das Paar für Aktion und Text. Gleiche es mit den [Theme-Variablen](themes-und-zustaende.md) ab.
+
+Erreichst du die Aktion mit Tab und erkennst du ihren [Fokus](interaktion.md) in Hell und Dunkel? Tippe sie an. Die Bestätigung muss auch bei [reduzierter Bewegung](bewegung.md) lesbar bleiben. Die [Checkliste zur Barrierefreiheit](barrierefreiheit.md) hilft bei der Prüfung des ganzen Ablaufs.
+
+<!-- block: overview-example -->
+
+<!-- block: study-overview -->

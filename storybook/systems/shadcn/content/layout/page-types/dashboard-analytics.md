@@ -38,7 +38,7 @@ Ein Stand vom Vorabend gehört direkt zur betroffenen Zahl. Behandle fehlende Da
 
 ## Weiter im Entwurf
 
-[Kartenraster](../page-layouts/card-grid.md) · [Charts einordnen](../../datenvisualisierung/charts-einordnen.md) · [Interaktion und kleine Ansichten](../../datenvisualisierung/interaktion-und-kleine-ansichten.md) · [Zugänglichkeit](../../datenvisualisierung/zugaenglichkeit.md)
+[Kartenraster](../page-layouts/card-grid.md), [Charts einordnen](../../datenvisualisierung/charts-einordnen.md), [Interaktion und kleine Ansichten](../../datenvisualisierung/interaktion-und-kleine-ansichten.md), [Zugänglichkeit](../../datenvisualisierung/zugaenglichkeit.md)
 
 <!-- text: guide-evidence -->
 
@@ -46,4 +46,4 @@ Ein Stand vom Vorabend gehört direkt zur betroffenen Zahl. Behandle fehlende Da
 
 Woche und Datenstände sind Beispieldaten. Die feste Reihenfolge ist eine Empfehlung für gemeinsame Entscheidungen.
 
-[Carbon · Dashboards](https://www.carbondesignsystem.com/building-blocks/data-visualization/dashboards) · [Cloudscape · Vom Messwert zum Detail](https://cloudscape.design/patterns/general/data-vis/chart-metric-drill-down/)
+[Carbon: Dashboards](https://www.carbondesignsystem.com/building-blocks/data-visualization/dashboards), [Cloudscape: Vom Messwert zum Detail](https://cloudscape.design/patterns/general/data-vis/chart-metric-drill-down/)

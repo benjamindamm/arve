@@ -38,7 +38,7 @@ Nenne die Einschränkung, einen verlässlichen Zeitpunkt und einen erreichbaren 
 
 ## Weiter im Entwurf
 
-[Kartenraster](../page-layouts/card-grid.md) · [Abschnittskopf und Aktionen](../content-layouts/section-header.md) · [Seitenrahmen und Navigation](../seitenrahmen.md)
+[Kartenraster](../page-layouts/card-grid.md), [Abschnittskopf und Aktionen](../content-layouts/section-header.md), [Seitenrahmen und Navigation](../seitenrahmen.md)
 
 <!-- text: guide-evidence -->
 
@@ -46,4 +46,4 @@ Nenne die Einschränkung, einen verlässlichen Zeitpunkt und einen erreichbaren 
 
 Zeiten, Antragsdaten und Beratungsort dienen als Beispiel. Ermittle reale Dauer und Voraussetzungen mit dem zuständigen Team.
 
-[GOV.UK · Einen Service beginnen](https://design-system.service.gov.uk/patterns/start-using-a-service/)
+[GOV.UK: Einen Service beginnen](https://design-system.service.gov.uk/patterns/start-using-a-service/)

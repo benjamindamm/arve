@@ -20,7 +20,7 @@ path: /systems/shadcn/grundlagen/themes-und-zustaende
 
 Die wichtigste Handlung bleibt in beiden Themes dieselbe. In shadcn/ui bezeichnen [Theme-Variablen](https://ui.shadcn.com/docs/theming) wie --primary und --primary-foreground die Fläche und den Text. Ihr könnt diese Rollen unterschiedlich belegen. Die folgenden Werte sind die lokale Palette des Handbuchs.
 
-Vergleiche den Text, die Feldgrenze und den Fokus vor und nach dem Wechsel. Bei einem Bild oder einem Verlauf prüfst du in jedem Theme die [schwächste Stelle hinter dem Text](farben.md#abschnitt-ein-titel-auf-wechselndem-grund).
+Vergleiche den Text, die Feldgrenze und den Fokus vor und nach dem Wechsel. Bei einem Bild oder einem Verlauf prüfst du in jedem Theme die schwächste Stelle hinter dem Text.
 
 <!-- text: col-states -->
 
@@ -44,7 +44,7 @@ Das Menü hebt sich durch seine Kontur vom Inhalt ab. Ein Schatten kann diese Gr
 
 ## Was die Aktion gerade tut
 
-Beim Drücken muss die Aktion sofort reagieren. Bei «Sekundär · Dunkel» teilen sich Hover und Druck denselben Farbwert. Verstärke deshalb beim Drücken zusätzlich die Innenkontur. Auf Touch entfällt der Hover. Gib das Ergebnis nach dem Loslassen an. Erkläre Sperren neben der Aktion.
+Beim Drücken muss die Aktion sofort reagieren. Bei «Sekundär: Dunkel» teilen sich Hover und Druck denselben Farbwert. Verstärke deshalb beim Drücken zusätzlich die Innenkontur. Auf Touch entfällt der Hover. Gib das Ergebnis nach dem Loslassen an. Erkläre Sperren neben der Aktion.
 
 Links bleiben unterstrichen. Hilft eine Besuchsfarbe beim Wiederfinden, prüfe ihren Kontrast in beiden Themes. Ist der Unterschied für die Aufgabe wichtig, kennzeichne besuchte Ziele zusätzlich mit «Bereits geöffnet». «Gelesen» setzt eine eigene Bestätigung voraus.
 
@@ -52,8 +52,24 @@ Links bleiben unterstrichen. Hilft eine Besuchsfarbe beim Wiederfinden, prüfe i
 
 <!-- block: contrast-pairs-all -->
 
+<!-- block: contrast-gradient -->
+
+<!-- text: col-feedback -->
+
+## Handlung oder Rückmeldung?
+
+«Entwurf löschen» kündigt einen Verlust an. «Adresse ungültig» beschreibt ein Problem. Rot allein unterscheidet beides nicht. Benenne die Folge auf der Aktion und die Korrektur am Feld.
+
+Ersetze testweise alle Farbtöne durch Grau. Vergleiche danach mit einer Simulation für Rot-Grün- und Blau-Gelb-Sehschwächen. Bleiben Zeichen, Text und Ort eindeutig? Prüfe ausserdem die schwächste Stelle hinter dem Text.
+
+<!-- block: status-pairs -->
+
+<!-- block: contrast-pairs-check -->
+
 <!-- text: col-evidence -->
 
 ## Welche Werte gelten?
 
 Die [Farbskalen](farben.md) und die Zuordnung der Rollen sind lokale Gestaltungsentscheidungen. Einmalige Flächen, etwa eine Medienvorschau, brauchen eine eigene Messung. Prüfe auch die tatsächlichen Ringstärken, Mischfarben und Zustände in der verwendeten Version.
+
+<!-- block: study-themes -->

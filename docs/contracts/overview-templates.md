@@ -18,7 +18,7 @@ Der Systemstart hat `role: home`. Alle Kapitel haben `role: chapter` und ein `ch
 | Rolle | Schlüssel und Version | Sichtbare Leistung |
 | --- | --- | --- |
 | `home` | `arve.system-home@1.0.0` | Aufgaben mit Icons, Linkgruppen, Beispiel, alle Kapitel und kuratierte Arbeitshilfen |
-| `foundation` | `arve.foundations-overview@1.0.0` | Acht Themenvorschauen, optionale Ziele und weitere Unterseiten |
+| `foundation` | `arve.foundations-overview@1.0.0` | Acht Standardvorschauen, eine optionale Vorschau, eigene Ziele und weitere Unterseiten |
 | `layout` | `arve.layout-overview@1.0.0` | Entscheidungsfragen, Skizzen und Unterseiten auf beiden Ebenen |
 | `pattern` | `arve.pattern-catalog@1.0.0` | Einstiege, beobachtete Abläufe, Filter und Sprünge zu Regeln |
 | `guide` | `arve.guide-overview@1.0.0` | Kuratierte Auswahl, ergänzende Unterseiten und vertiefende Abschnitte |
@@ -36,7 +36,7 @@ Der Inhalt bestimmt Bezeichnungen, Aufgaben, Reihenfolge und Ziele. Das Systemve
 
 ## Systemstart ausfüllen
 
-Die Einleitung steht vor dem ersten Marker. Ein befüllter Platz beginnt mit einem eigenen Marker und anschliessend der Überschrift. Ein Minimalbeispiel für eine Aufgabe im Startprofil ist hier gezeigt.
+Neue Systeme beginnen mit dem Kapitelverzeichnis. Ältere Aufgaben und Linkgruppen bleiben als optionale Abschnitte verfügbar. Die Einleitung steht vor dem ersten Marker. Ein befüllter Platz beginnt mit einem eigenen Marker und anschliessend der Überschrift. Ein Minimalbeispiel für eine Aufgabe im Startprofil ist hier gezeigt.
 
 ```markdown
 <!-- text: home-tasks -->
@@ -67,8 +67,32 @@ Die Plätze sind optional. Fülle nur die benötigten. Ein Platz kommt höchsten
 - **Grundlagen** folgen dem [Vertrag für Themenvorschauen](page-presentations.md#grundlagenübersicht). In einer `presentationCard` benennt `pageSlug` die Seiten-ID. Die Darstellung leitet das Ziel nie aus Titel oder Dateiname ab.
 - **Layouts und Leitfäden** können in `<!-- text: guide-links -->` eine Liste von Markdown-Links erhalten. In `[Was muss sichtbar bleiben? · Seitenanordnungen](page-layouts/index.md)` trennt der mittlere Punkt Frage und Ziel. Auch ein einfacher Link geht. Bei Layouts wählen `guide-sketch-single`, `guide-sketch-main-sidebar`, `guide-sketch-grid` und `guide-sketch-sections` je eine Skizze aus. Beschreibe die Entscheidung auch im Text. Eine eigene Auswahl ersetzt nur die dort bereits aufgeführten Unterseiten. Eine Erwähnung im Fliesstext lässt keine Seite aus dem Verzeichnis verschwinden.
 - **Komponenten** erhalten über `catalogue.category` eine Gruppe aus `navigation.yaml`. `description` beschreibt die Aufgabe, `keywords` enthält gebräuchliche Suchwörter. `shape` wählt die [Zeichnung](../../src/docs/component-catalogue-miniature.tsx). Eine unbekannte Form verwendet das neutrale Motiv `content`. Ein Eintrag ohne `catalogue` bleibt als Textziel erreichbar. Namen, Slugs und Bibliotheken steuern keine Zeichnung.
-- **Patterns** können neben ihren Unterseiten mehrere Einstiege zur gleichen Seite haben. `presentationCard` benennt jeweils Aufgabe und Ziel. `workflowStudy` zeigt Beobachtungen und Schritte. Die Kategorie steht am Anfang von `caption` im Format `Kategorie: Name · …`. Unter `searchMetadata.patterns` verknüpft `patternId` die Beobachtung mit Suchbegriffen und Regelzielen in `relations`. Prüfe Zielseite und Abschnitt, einschliesslich der Rückkehr zum geöffneten Ablauf. Der Kategoriefilter gilt für Abläufe. Die Textsuche gilt auch für die Einstiege.
-- **Beide Kataloge** bieten bei mehreren Einträgen eine Suche und bei mehreren Gruppen eine Auswahl. Ein einzelner Eintrag bleibt direkt erreichbar. Halte leere Kapitel frei von Scheinzielen und unbrauchbaren Filtern.
+- **Patterns** können neben ihren Unterseiten mehrere Einstiege zur gleichen Seite haben. `presentationCard` benennt jeweils Aufgabe und Ziel. `workflowStudy` zeigt Beobachtungen und Schritte. Die Kategorie steht am Anfang von `caption` im Format `Kategorie: Name · …`. Unter `searchMetadata.patterns` verknüpft `patternId` die Beobachtung mit Suchbegriffen und Regelzielen in `relations`. Prüfe Zielseite und Abschnitt, einschliesslich der Rückkehr zum geöffneten Ablauf. Suche und Filter gelten für alle Einträge. Mehrere Werte derselben Gruppe erweitern die Auswahl. Verschiedene Gruppen grenzen sie ein.
+
+### Abschluss einer Übersicht
+
+Für jede Übersicht einschliesslich Unterkapiteln stehen dieselben beiden optionalen Abschnitte vor den Quellen bereit. Pro Zeile steht ein kurzer Markdown-Link. Arve zeigt die Überschriften und leitet die Symbole aus dem Zielkapitel ab. Verwende für eine nächste Handlung ein Verb und für eine verwandte Seite den Namen. Lass leere Abschnitte weg.
+
+```markdown
+<!-- text: next-steps -->
+
+- [Layout wählen](../layout/index.md)
+
+<!-- text: related-links -->
+
+- [Grundlagen](../foundation/index.md)
+```
+
+### Katalog und lokale Suche
+
+Das Komponentenverzeichnis zeigt alle Komponenten gleichzeitig unter den Kategorien aus `navigation.yaml`. Jede Gruppe hat eine Überschrift mit Anzahl und eine offene Liste mit Miniaturen. Die Seitenleiste sortiert Komponentennamen alphabetisch. Stories bleiben bei ihrer Komponente. Die Suche bevorzugt den exakten Namen. Beispiele in Kategoriehinweisen gelten nur für die Gruppe. Begriffe wie „Tabelle“ lassen sich im Kapitel unter `searchMetadata.componentNames` einem konkreten Namen zuordnen. Die Suchschlüssel werden kleingeschrieben und ohne Akzente angegeben. Für die Kurzbeschreibung und die Piktogramme bleiben die Felder der jeweiligen Komponenten massgeblich.
+
+
+Unter `searchMetadata.catalogue.categories` stehen die Aufgaben mit kurzem Beschreibungstext in Anzeigereihenfolge. `items` verwendet als Schlüssel den Kartennamen, die Beobachtungs-ID oder die Seiten-ID. Für zusätzliche Entscheidungen auf einer Seite vergib einen stabilen Schlüssel mit `title`, `target` (Seiten-ID) und `section` (Abschnitt). Optionale Felder sind `category`, `context`, `situation`, `question` und `aliases`. Nimm auch Formulierungen aus dem Arbeitsalltag auf. Prüfe ähnliche Suchanfragen mit verschiedenen Zielen wie „Filter löschen“ und „Projekt löschen“. Eine einzelne Seite braucht noch keine Suche.
+
+Agenten suchen lokal aus dem Verzeichnis `storybook` mit `node scripts/patterns.mjs "Suchbegriff" /pfad/zum/content`. Ohne Verzeichnis wird die mitgelieferte Referenz durchsucht. Eine leere Suchanfrage liefert das Verzeichnis aller Einträge. Prüfe System, Quelldatei und Abschnitt. `observation` bezeichnet eine Beobachtung und `guide` einen Leitfaden. Der Fingerabdruck kennzeichnet den gelesenen Inhalt. Die lokale Suche prüft keine Teamfreigabe. Nur eine separat nachgewiesene, im Zielsystem gültige Regel darf als verbindlich gelten.
+
+- **Beide Kataloge** bieten bei mehreren Einträgen eine Suche. Die UX-Patterns bieten zudem eine Auswahl nach Aufgabe. Ein einzelner Eintrag bleibt direkt erreichbar. Halte leere Kapitel frei von Scheinzielen und unbrauchbaren Filtern.
 
 ## Ältere Inhalte übernehmen
 

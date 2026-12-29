@@ -18,7 +18,7 @@ path: /systems/shadcn/layout/beispiele/projektpilot
 
 ## Zum Arbeitsschritt
 
-[Detail](#abschnitt-detail) · [Bearbeiten](#abschnitt-bearbeiten) · [Erstellen](#abschnitt-erstellen) · [Fehler und Rückweg](#abschnitt-fehler-und-ruckweg)
+[Detail](#abschnitt-detail), [Bearbeiten](#abschnitt-bearbeiten), [Erstellen](#abschnitt-erstellen), [Fehler und Rückweg](#abschnitt-fehler-und-ruckweg)
 
 <!-- text: pilot-detail--example -->
 
@@ -88,4 +88,4 @@ Maximal 640 px für das Formular, 24 px zwischen Feldgruppen. Unter 640 px stehe
 
 Grundlage sind die lokalen Projektregeln vom November 2026 für Web und de-CH. Für die Namensgrenze gelten Unicode-Graphemcluster. Serverseitige Bestätigung, Statusprüfung und Verlauf sind Aufgaben der Anwendung.
 
-[Cloudscape · Ungespeicherte Änderungen](https://cloudscape.design/patterns/general/unsaved-changes/) · [WAI · Rückmeldungen](https://www.w3.org/WAI/tutorials/forms/notifications/)
+[Cloudscape: Ungespeicherte Änderungen](https://cloudscape.design/patterns/general/unsaved-changes/), [WAI: Rückmeldungen](https://www.w3.org/WAI/tutorials/forms/notifications/)

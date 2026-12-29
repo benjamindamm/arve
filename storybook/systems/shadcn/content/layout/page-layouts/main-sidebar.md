@@ -59,4 +59,4 @@ Die kurze Bedienprobe zeigt das Öffnen und Schliessen. Im vollständigen Garten
 
 Die Masse gelten für den Gartenentwurf. Der aufrufbare Plan zeigt nur die Abfolge der Orte und öffnet sich innerhalb der Probe. Prüfe den Wechsel mit langen Ortsnamen, grosser Schrift und geringer Höhe.
 
-[Cloudscape · Zusatzbereiche](https://cloudscape.design/patterns/general/secondary-panels/) · [WAI · Seitenbereiche](https://www.w3.org/WAI/tutorials/page-structure/regions/)
+[Cloudscape: Zusatzbereiche](https://cloudscape.design/patterns/general/secondary-panels/), [WAI: Seitenbereiche](https://www.w3.org/WAI/tutorials/page-structure/regions/)

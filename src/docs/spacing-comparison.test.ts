@@ -129,7 +129,7 @@ test('stack comparison preserves the same row spacing and reserves the rest belo
     assert.equal(html.split('data-outline="true"').length,2)
     const targets=[...html.matchAll(/class="sc-jump" href="#([^"]+)"/g)].map(([,id])=>id)
     assert.equal(new Set(targets).size,2)
-    for (const mode of data.modes) assert.ok(html.includes('aria-label="Direkt zu «B» · '+mode.label+'"'))
+    for (const mode of data.modes) assert.ok(html.includes('aria-label="Direkt zu «B», '+mode.label+'"'))
     for (const id of targets) assert.ok(html.includes('<h3 id="'+id+'" tabindex="-1">B</h3>'))
     assert.equal(html.split('height:'+data.outerRem+'rem').length,3)
     assert.doesNotMatch(html,/<button|role="tab"/)

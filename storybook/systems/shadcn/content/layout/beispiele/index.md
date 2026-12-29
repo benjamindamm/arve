@@ -25,6 +25,7 @@ presentation:
 - [Passt der Status neben das Projekt? · Zusatzinfos](detail.md)
 - [Vier gleichwertige Ziele anbieten · Einstiegskarten](uebersicht.md)
 - [Änderungen in zeitlicher Folge lesen · Aktivitätsliste](arbeitsflaeche.md)
+- [Wohin rückt der Treffpunkt bei wenig Platz? · Terminliste](terminliste.md)
 
 <!-- text: transfer -->
 
@@ -38,4 +39,4 @@ presentation:
 
 Die Auswahl zeigt lokale Webbeispiele. Die Aufgaben ergeben sich aus der shadcn-Referenz.
 
-[Cloudscape · Demos](https://cloudscape.design/demos/)
+[Cloudscape: Demos](https://cloudscape.design/demos/)

@@ -39,7 +39,7 @@ Tippe auf «Kursiv». Die Zeile «Rückblick auf den Oktober» ist jetzt fett un
 
 <!-- text: related-topics -->
 
-[Button](button.md)  ·  [Radio Group](radio-group.md)  ·  [Tabs](tabs.md)
+[Button](button.md) ,  [Radio Group](radio-group.md) ,  [Tabs](tabs.md)
 
 <!-- section: anatomy -->
 

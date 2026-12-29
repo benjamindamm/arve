@@ -106,7 +106,7 @@ function Documents({ name, long = false, size = 'default', solo = false }) {
               next.current = false
               open(i)
             }}
-            aria-label={(alert ? 'Löschen' : sheet ? 'Details' : 'Bearbeiten') + ' · ' + v}
+            aria-label={(alert ? 'Löschen' : sheet ? 'Details' : 'Bearbeiten') + ', ' + v}
           >
             {alert ? 'Löschen …' : sheet ? 'Details' : 'Bearbeiten'}
           </B>
@@ -194,8 +194,8 @@ function Documents({ name, long = false, size = 'default', solo = false }) {
             >
               {long && (
                 <div className="stack">
-                  <p>Projekt · Sommerausstellung</p>
-                  <p>Verantwortlich · Nora Keller</p>
+                  <p>Projekt, Sommerausstellung</p>
+                  <p>Verantwortlich, Nora Keller</p>
                 </div>
               )}
               {field}
@@ -279,7 +279,7 @@ function Filters({ long = false }) {
     <div className="between">
       <div>
         <h2>{summary(saved)}</h2>
-        <small>{saved.map((i) => choices[i]).join(' · ') || 'Alle Aufträge'}</small>
+        <small>{saved.map((i) => choices[i]).join(', ') || 'Alle Aufträge'}</small>
       </div>
       <UI.Drawer
         open={open}
@@ -387,7 +387,7 @@ function Profile({ short = false }) {
     <>
       <h2>Kundenportal</h2>
       <p>
-        Verantwortlich ·{' '}
+        Verantwortlich,{' '}
         <UI.HoverCard>
           <UI.HoverCardTrigger
             id="person"
@@ -416,9 +416,9 @@ function Profile({ short = false }) {
         aria-label={'Profil ' + who}
       >
         <h3>
-          {who} · {job}
+          {who}, {job}
         </h3>
-        <p>Team Digitale Dienste · Bern</p>
+        <p>Team Digitale Dienste, Bern</p>
         <p>
           {short
             ? 'Entwirft die Formulare im Kundenportal.'
@@ -535,7 +535,7 @@ function Menus({ name, limited = false }) {
       <h2>{title}</h2>
       <small>
         {grid ? 'Raster eingeblendet' : 'Raster ausgeblendet'}
-        {context ? '' : ' · ' + view}
+        {context ? '' : ', ' + view}
       </small>
     </div>
   )
@@ -556,7 +556,7 @@ function Menus({ name, limited = false }) {
         </div>
       ) : (
         <>
-          {limited && <small>Leserechte · Änderungen sind gesperrt</small>}
+          {limited && <small>Leserechte, Änderungen sind gesperrt</small>}
           {bar ? (
             <UI.Menubar aria-label="Monatsbericht bearbeiten">
               <UI.MenubarMenu>
@@ -792,7 +792,7 @@ function Batch() {
           >
             Archiv
           </h2>
-          <p>Kick-off · Entwurf{retry ? ' · Budget' : ''}</p>
+          <p>Kick-off, Entwurf{retry ? ', Budget' : ''}</p>
           {!retry && (
             <div className="stack">
               <p id="archive-failed">«Budget» konnte nicht archiviert werden.</p>
@@ -854,8 +854,8 @@ export const layers = {
         </Sample>
         <Sample label="Direkt lesbare Angabe">
           <h2>Kundenportal</h2>
-          <p>Lea Brunner · Gestaltung</p>
-          <small>Team Digitale Dienste · Bern</small>
+          <p>Lea Brunner, Gestaltung</p>
+          <small>Team Digitale Dienste, Bern</small>
         </Sample>
       </Samples>
     ),

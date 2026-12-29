@@ -18,6 +18,7 @@ import { api, op, IconButton, Dialog, Notice, roles, statusFor } from './shared'
 import { Workspace } from './Workspace'
 import { Dashboard, NewDraft, SystemForm, Finder } from './Dashboard'
 import './style.css'
+import '../../view/native-select.css'
 
 function Login({ connect, error }) {
   const [token, set] = useState('')
@@ -99,7 +100,7 @@ function App() {
     }
     setError(
       (e.status ? e.message : 'Die Verbindung wurde unterbrochen. Bitte erneut versuchen.') +
-        (e.status >= 500 ? ' · ' + e.request : ''),
+        (e.status >= 500 ? ': ' + e.request : ''),
     )
   }
   async function connect(token) {
@@ -178,7 +179,7 @@ function App() {
   }, [])
   useEffect(() => {
     if (!view) return
-    document.title = view.selected.title + ' · ' + view.draft.title + ' · ' + studioName
+    document.title = view.selected.title + ': ' + view.draft.title + ', ' + studioName
     let ended = false
     let checking = false
     async function poll() {
@@ -268,7 +269,7 @@ function App() {
       setError('')
       close()
       history.replaceState({}, '', '/?list&system=' + encodeURIComponent(key))
-      document.title = 'Entwürfe · ' + studioName
+      document.title = 'Entwürfe, ' + studioName
     } catch (e) {
       fail(e)
     }
@@ -463,7 +464,7 @@ function App() {
       {modal === 'profile' && (
         <Dialog title="Mein Zugang" close={close}>
           <h3>{user.name}</h3>
-          <p>{user.roles.map((r) => roles[r]).join(' · ')}</p>
+          <p>{user.roles.map((r) => roles[r]).join(', ')}</p>
           {data.demo ? (
             <Notice>
               Lokale Demo mit einer eigenen Kopie des Handbuchs. Änderungen bleiben in diesem Arbeitsbereich.

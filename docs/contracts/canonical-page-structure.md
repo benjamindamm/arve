@@ -29,6 +29,8 @@ Die [Bindung](../../src/docs/authoring-skill-binding.ts) lässt sich auf der Sei
 
 Die [allgemeinen Leitfäden](../arve-handbuch/wissen/) gehören zum Arve-Handbuch und liegen ausserhalb der Systemquellen. Ein System kann sie über `guidance` in `navigation.yaml` verlinken. Inhalt und Zieladresse bleiben zentral.
 
+Vorgaben für Darstellung, Texte, Interaktion und Zustände gehören zum jeweiligen System. Auch eine übertragbare Regel ist erst nach der Entscheidung des zuständigen Teams für dessen System verbindlich. Übungen zu solchen Regeln liegen neben der Regel. Unter `guidance` stehen Arbeitshilfen zur Bedienung von Arve. Ehemalige Adressen mit `redirectTo` verweisen auf eine bestehende Seitenkennung und erscheinen nicht als zweiter Suchtreffer.
+
 ## Systemstart und Kapitel
 
 Alle Systeme folgen den [versionierten Übersichtsvorlagen](overview-templates.md). Der Systemstart hat fünf Kapitelrollen, Layouts dürfen Unterkapitel haben. Die Rolle bestimmt die Darstellung auch dann, wenn der fachliche Seitentyp `layout` oder `pattern` lautet. Die Skill-Zuordnung ist unabhängig davon. Die [Abnahme](overview-templates.md#abnahme) umfasst Navigation, visuelle Auswahl, Suche und Rückweg.
@@ -40,7 +42,7 @@ Alle Systeme folgen den [versionierten Übersichtsvorlagen](overview-templates.m
 | Grundlagenübersicht | `type: overview`, `role: chapter`, `chapterRole: foundation` | [Kapitelseite](../../storybook/systems/shadcn/content/grundlagen/index.md) |
 | Farben, Typografie oder andere Themen | `type: foundation`, `role: page`, direkt unter dem Kapitel | [Farbseite](../../storybook/systems/shadcn/content/grundlagen/farben.md) |
 
-Die [feste Grundlagenübersicht](page-presentations.md#grundlagenübersicht) zeigt acht Themen mit Vorschauen. Eine Karte verlinkt nur eine ausdrücklich zugeordnete Seite desselben Systems. Die [Blockdaten](../../storybook/studio/format.md#grundlagenübersicht) liegen in der gleichnamigen YAML-Datei. Prüfe vor einer Übernahme, ob Darstellung und Inhalt für das Zielsystem belegt sind.
+Die [feste Grundlagenübersicht](page-presentations.md#grundlagenübersicht) zeigt acht Standardthemen und optional Barrierefreiheit. Eine Karte verlinkt nur eine ausdrücklich zugeordnete Seite desselben Systems. Die [Blockdaten](../../storybook/studio/format.md#grundlagenübersicht) liegen in der gleichnamigen YAML-Datei. Prüfe vor einer Übernahme, ob Darstellung und Inhalt für das Zielsystem belegt sind.
 
 ## Prüfung
 

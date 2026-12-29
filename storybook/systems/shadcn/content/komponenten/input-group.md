@@ -39,7 +39,7 @@ Leere die Berichtssuche und beginne direkt mit einer neuen Eingabe. Das Lupensym
 
 <!-- text: related-topics -->
 
-[Input](input.md)  ·  [Textarea](textarea.md)
+[Input](input.md) ,  [Textarea](textarea.md)
 
 <!-- section: anatomy -->
 

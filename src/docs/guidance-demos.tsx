@@ -45,11 +45,11 @@ function Location({ mode }: { mode: string }) {
           )}
         </>
       )}
-      <p>Auswahl · {value || 'Offen'}</p>
+      <p>Auswahl, {value || 'Offen'}</p>
       <Button disabled={!value} onClick={() => confirm(value)}>
         Übernehmen
       </Button>
-      <p role="status">{confirmed ? 'Bestätigt · ' + confirmed : 'Noch nicht bestätigt'}</p>
+      <p role="status">{confirmed ? 'Bestätigt, ' + confirmed : 'Noch nicht bestätigt'}</p>
     </fieldset>
   )
 }
@@ -206,7 +206,7 @@ function Projects() {
         </table>
       </div>
       <p role="status">
-        {selected.length} von 4 ausgewählt ·{' '}
+        {selected.length} von 4 ausgewählt,{' '}
         {rows
           .filter((x) => selected.includes(x.id))
           .map((p) => p.name)
@@ -218,7 +218,7 @@ function Projects() {
       <div aria-live="polite">
         {item && (
           <p>
-            {item.name} · {item.id} · {item.status} · {item.days} Tage
+            {item.name}, {item.id}, {item.status}, {item.days} Tage
           </p>
         )}
       </div>
@@ -240,7 +240,7 @@ function Pilot() {
   return (
     <>
       <h3 tabIndex={-1} ref={title}>
-        {['1 · Projekt finden', '2 · Projektdetails', '3 · Namen bearbeiten'][step]}
+        {['1, Projekt finden', '2, Projektdetails', '3, Namen bearbeiten'][step]}
       </h3>
       {!step ? (
         <>
@@ -258,7 +258,7 @@ function Pilot() {
           </label>
           {matches ? (
             <>
-              <p>{name} · P-101 · Aktiv</p>
+              <p>{name}, P-101, Aktiv</p>
               <Button onClick={() => change(1)}>Projekt öffnen</Button>
             </>
           ) : (
@@ -277,7 +277,7 @@ function Pilot() {
         </>
       ) : step === 1 ? (
         <>
-          <p>{name} · P-101 · Aktiv</p>
+          <p>{name}, P-101, Aktiv</p>
           <div className="gd-actions">
             <Button onClick={() => change(2)}>Namen bearbeiten</Button>
             <Button variant="outline" onClick={() => change(0)}>
@@ -437,7 +437,7 @@ export function GuidanceDemo({ kind }: { kind: GuidanceDemoKey }) {
   const Demo = demos[kind]
   return Demo ? (
     <div className="gd-demo">
-      <p className="guide-caption">Lokale Übung · Beim Neuladen werden alle Änderungen verworfen.</p>
+      <p className="guide-caption">Lokale Übung, Beim Neuladen werden alle Änderungen verworfen.</p>
       <Demo />
     </div>
   ) : (

@@ -74,7 +74,7 @@ Halte Kosten, Bedingungen und offene Fragen vor der abschliessenden Aktion sicht
 
 ## Weiter im Entwurf
 
-[Erstellen und Bearbeiten](create-edit.md) · [Ein Inhaltsbereich](../page-layouts/single-content.md) · [Formulare und Validierung](../../patterns/formulare-validierung.md)
+[Erstellen und Bearbeiten](create-edit.md), [Ein Inhaltsbereich](../page-layouts/single-content.md), [Formulare und Validierung](../../patterns/formulare-validierung.md)
 
 <!-- text: guide-evidence -->
 
@@ -82,4 +82,4 @@ Halte Kosten, Bedingungen und offene Fragen vor der abschliessenden Aktion sicht
 
 Die Eingangsnummer und die Antwortfrist sind Beispiele. Die zweite Probe zeigt nur, welche Rechte zur Entscheidung vorliegen.
 
-[GOV.UK · Antworten prüfen](https://design-system.service.gov.uk/patterns/check-answers/)
+[GOV.UK: Antworten prüfen](https://design-system.service.gov.uk/patterns/check-answers/)

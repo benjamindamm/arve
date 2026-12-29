@@ -1,15 +1,16 @@
+import {ColorText, ColorValue} from './color-value'
 import {contrastNumber,contrastTarget} from './contrast'
 import {contrastSample,isInfoContour,gradientEndpoints,isOpaqueColor,pairAssessment,type ColorPaletteData,type ContrastComparisonData,type ContrastPair} from './color-block-data'
 
 export function ColorPalette({title,description,colors,source,blockName}:ColorPaletteData){
   const scale=blockName==='tone-scale'||blockName?.startsWith('tone-scale-')
-  return <section className="color-palette" data-compact={scale||undefined}>
-    <h2>{title}</h2>{description&&<p>{description}</p>}
+  return <section className="color-palette" data-compact={scale||undefined} data-roles={blockName==='color-roles'||undefined}>
+    <h2>{title}</h2>{description&&<p><ColorText text={description}/></p>}
     <ul className="color-palette-grid">{colors.map((color,index)=><li key={index}>
       <div className="color-palette-swatch" aria-hidden="true" style={isOpaqueColor(color.value)?{backgroundColor:color.value}:undefined}/>
-      <div className="color-palette-label"><h3>{color.name}</h3><code>{color.value}</code>{color.token&&<span>{color.token}</span>}{color.usage&&<p>{color.usage}</p>}</div>
+      <div className="color-palette-label"><h3>{color.name}</h3><code>{color.value}</code>{color.token&&<span>{color.token}</span>}{color.usage&&<p><ColorText text={color.usage}/></p>}</div>
     </li>)}</ul>
-    {source&&<p className="color-block-source">{source}</p>}
+    {source&&<p className="color-block-source"><ColorText text={source}/></p>}
   </section>
 }
 function PairPreview({pair}:{pair:ContrastPair}){
@@ -31,19 +32,19 @@ export function ContrastComparison({title,description,pairs,source,initiallyVisi
         <h3>{pair.label}</h3>{!(gradient && index<2)&&<PairPreview pair={pair}/>}
         <p className="contrast-pair-result" data-result={result.meetsTarget==null?'open':result.meetsTarget?'pass':'fail'}><strong>{result.ratio==null?'Offen':contrastNumber(result.ratio)+':1'}</strong><span>{result.label}</span></p>
         {sample&&<p className={compact?'sr-only':'contrast-pair-sample'}>{sample}</p>}
-        {compact?<p className="contrast-values">{pair.foregroundName} <code>{pair.foreground}</code> auf {pair.backgroundName} <code>{pair.background}</code>{result.target!=null&&<> · Ziel {contrastTarget(result.target)}:1</>}</p>:<dl><div><dt>{isInfoContour(pair)?'Symbol':pair.preview==='focus'?'Fokusmarkierung':pair.preview==='boundary'?'Kontur':'Text'}</dt><dd>{pair.foregroundName} <code>{pair.foreground}</code></dd></div>
-          <div><dt>Angrenzende Fläche</dt><dd>{pair.backgroundName} <code>{pair.background}</code></dd></div>
+        {compact?<p className="contrast-values"><span>{pair.foregroundName} <code><ColorValue value={pair.foreground}/></code></span> <span>auf {pair.backgroundName} <code><ColorValue value={pair.background}/></code></span>{result.target!=null&&<small>Ziel {contrastTarget(result.target)}:1</small>}</p>:<dl><div><dt>{isInfoContour(pair)?'Symbol':pair.preview==='focus'?'Fokusmarkierung':pair.preview==='boundary'?'Kontur':'Text'}</dt><dd>{pair.foregroundName} <code><ColorValue value={pair.foreground}/></code></dd></div>
+          <div><dt>Angrenzende Fläche</dt><dd>{pair.backgroundName} <code><ColorValue value={pair.background}/></code></dd></div>
           <div><dt>Gewähltes Ziel</dt><dd>{result.target==null?'Noch nicht festgelegt':contrastTarget(result.target)+':1'}</dd></div></dl>}
-        {pair.context&&<p className="contrast-pair-context">{pair.context}</p>}
+        {pair.context&&<p className="contrast-pair-context"><ColorText text={pair.context}/></p>}
       </li>
     })
   return <section className="contrast-comparison" data-compact={compact||undefined}>
-    <h2>{title}</h2>{description&&<p>{description}</p>}
+    <h2>{title}</h2>{description&&<p><ColorText text={description}/></p>}
     {gradient&&<div className="contrast-endpoints" aria-hidden="true" style={{background:'linear-gradient(90deg,'+gradient.start+' 22%, '+gradient.end+' 78%)',color:gradient.foreground}}>
       <span>{gradient.sample}</span><span>{gradient.sample}</span>
     </div>}
     <ul className="contrast-pair-grid">{cards.slice(0,visible)}</ul>
     {cards.length>visible&&<details className="contrast-pair-more"><summary>Weitere Vergleiche ({cards.length-visible})</summary><ul className="contrast-pair-grid">{cards.slice(visible)}</ul></details>}
-    <p className="color-block-source">Berechnet für opake sRGB-Farbpaare. Das Ergebnis gilt für das gezeigte Paar, nicht für die gesamte Komponente.{source&&<> {source}</>}</p>
+    <p className="color-block-source">Berechnet für opake sRGB-Farbpaare. Das Ergebnis gilt für das gezeigte Paar, nicht für die gesamte Komponente.{source&&<> <ColorText text={source}/></>}</p>
   </section>
 }

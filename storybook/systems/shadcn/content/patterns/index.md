@@ -12,6 +12,108 @@ summary: Suche nach einer Aufgabe wie «Änderungen verwerfen». Die Leitfäden 
 authoringSkillMode: inherit
 authoringSkill: arve-pattern-handbook
 searchMetadata:
+  catalogue:
+    categories:
+      Finden: Suchen, filtern und sortieren
+      Auswählen: Einzelne oder mehrere Einträge wählen
+      Eingeben: Felder erklären und Fehler korrigieren
+      Verstehen: Folgen erkennen und Optionen vergleichen
+      Zustände: Laden, leere Listen und Fehler unterscheiden
+      Handeln: Aktionen anbieten und Löschen bestätigen
+      Navigieren: Ansichten wechseln und zurückfinden
+      Bearbeiten: Änderungen speichern oder verwerfen
+    items:
+      search-empty:
+        category: Finden
+        context: Liste
+        situation: Keine Treffer
+        section: search-states
+        question: Was hilft, wenn die Suche nichts findet?
+        aliases: [Suche liefert nichts, leere Suche, Suche ohne Ergebnis, no results]
+      reset-filters:
+        category: Finden
+        context: Liste
+        situation: Keine Treffer
+        title: Filter zurücksetzen
+        question: Wie komme ich zurück zu allen Einträgen?
+        target: shadcn-suchen-filtern
+        section: search-states
+        aliases: [Filter löschen, Filter entfernen, Filter leeren, Filter aufheben, clear filters]
+      empty-or-failed:
+        category: Zustände
+        context: Liste
+        situation: Leerer Bestand
+        section: states-empty
+        question: Fehlen Daten, der Zugriff oder passende Treffer?
+        aliases: [Empty State, leerer Zustand, keine Daten, leere Liste]
+      failed-load:
+        category: Zustände
+        context: Liste
+        situation: Fehler
+        title: Fehlgeschlagenen Abruf wiederholen
+        question: Wann hilft ein erneuter Versuch?
+        target: shadcn-laden-leer-fehler
+        section: states-error
+        aliases: [Ladefehler, Abruf fehlgeschlagen, Fehler beim Laden, Netzwerkfehler, offline, retry]
+      save-unknown:
+        category: Bearbeiten
+        context: Formular
+        situation: Unklarer Ausgang
+        title: Speichern wurde nicht bestätigt
+        question: Was bleibt erhalten und wann darf ich erneut senden?
+        target: shadcn-laden-leer-fehler
+        section: states-unknown
+        aliases: [Speichern ohne Antwort, unbestätigtes Speichern, unbestätigte Speicherung, Speichern ohne Bestätigung, Timeout beim Speichern, keine Antwort, save timeout]
+      exit-with-changes:
+        category: Bearbeiten
+        context: Formular
+        situation: Abbruch
+        section: exit-states
+        question: Wann muss ich vor dem Verlust von Eingaben warnen?
+        aliases: [Entwurf verwerfen, ungespeicherte Änderungen, unsaved changes, discard changes]
+      delete-object:
+        category: Handeln
+        context: Dialog
+        situation: Datenverlust
+        title: Destruktive Aktionen bestätigen
+        target: shadcn-destruktive-aktionen
+        section: regeln
+        question: Wann braucht das Löschen eine Bestätigung?
+        aliases: [Löschen, löschen bestätigen, Delete, Entfernen, rückgängig machen, Undo, Papierkorb]
+      form-check:
+        category: Eingeben
+        context: Formular
+        situation: Fehler
+        section: validation
+        question: Wo zeige ich Fehler und wie komme ich zum betroffenen Feld?
+        aliases: [Formularfehler, Eingabe ungültig, ungültige Eingabe, validation error, error message]
+      wait-progress:
+        category: Zustände
+        context: Datei
+        situation: Laden
+        section: loading-flow
+        question: Ab wann lässt sich der Fortschritt messen?
+      shadcn-auswahl-und-suche: {category: Auswählen, context: Liste, section: regeln}
+      shadcn-felder-und-fehlermeldungen: {category: Eingeben, context: Formular, situation: Fehler, section: regeln}
+      shadcn-gestaltungs-pilot: {category: Verstehen}
+      shadcn-komponenten-auswahl: {category: Auswählen}
+      shadcn-method: {category: Verstehen}
+      shadcn-systemzustaende: {category: Zustände}
+      shadcn-tabellen-und-listen: {category: Finden, context: Tabelle}
+      UX-001: {context: Liste}
+      UX-002: {context: Liste}
+      UX-004: {context: Formular, situation: Fehler}
+      UX-005: {context: Formular}
+      UX-006: {context: Datei, situation: Abbruch}
+      UX-009: {context: Liste}
+      UX-010: {context: Liste}
+      UX-013: {context: Tabelle}
+      UX-017: {context: Liste, situation: Keine Treffer}
+      UX-020: {context: Tabelle}
+      UX-021: {context: Formular, aliases: [Gesamtpreis, total cost]}
+      UX-023: {context: Formular, situation: Abbruch}
+      UX-026: {context: Liste, situation: Laden}
+      UX-029: {context: Liste}
   guidance:
     - why: Behalte die Suchanfrage im Feld. Zeige, welcher Filter die Auswahl einschränkt und wie alle Einträge
         wieder erscheinen.
@@ -26,8 +128,6 @@ searchMetadata:
         - kein Ergebnis
         - keine Ergebnisse
         - keine Suchergebnisse
-        - Filter zurücksetzen
-        - Filter entfernen
         - Trefferliste
         - Suchbegriff löschen
         - Ergebnisliste
@@ -37,21 +137,15 @@ searchMetadata:
       scope: task
       section: empty-or-failed
       synonyms:
-        - Nulltreffer
         - keine Treffer
         - ohne Treffer
         - 0 Treffer
         - nichts gefunden
         - kein Ergebnis
         - keine Ergebnisse
-        - Ladefehler
-        - Fehler beim Laden
-        - Abruf fehlgeschlagen
         - Zugriff
         - Berechtigung
         - Verbindung
-        - offline
-        - Netzwerkfehler
         - Serverfehler
         - erneut laden
         - noch keine Daten
@@ -146,16 +240,16 @@ presentation:
   key: arve.pattern-catalog
   version: 1.0.0
 sources:
-  - label: GOV.UK · Patterns
+  - label: "GOV.UK: Patterns"
     url: https://design-system.service.gov.uk/patterns/
     type: documentation
+  - label: "Cloudscape: Ungespeicherte Änderungen"
+    url: https://cloudscape.design/patterns/general/unsaved-changes/
+    type: documentation
+  - label: "Carbon: Patterns"
+    url: https://www.carbondesignsystem.com/building-blocks/core/patterns/overview
+    type: documentation
 ---
-
-<!-- text: catalog-intro -->
-
-## Aufgaben und beobachtete Abläufe
-
-Suche nach einer Aufgabe wie «Änderungen verwerfen». Die Leitfäden helfen bei der Entscheidung. Beobachtete Abläufe liefern weitere Ideen.
 
 <!-- block: exit-with-changes -->
 
@@ -225,34 +319,15 @@ Suche nach einer Aufgabe wie «Änderungen verwerfen». Die Leitfäden helfen be
 
 <!-- block: UX-030 -->
 
-<!-- text: registry-notes -->
-
-## Zwei weitere Kandidaten ohne aktuelle Beobachtung
-
-UX-007 · Dashboard anpassen · Kategorie: Bearbeiten · Kandidat ohne aktuelle Beobachtung. Kein Ablauf aus der aktuellen Aufnahme verfügbar.
-
-UX-015 · Karussell anhalten · Kategorie: Verstehen · Kandidat ohne aktuelle Beobachtung. Kein Ablauf aus der aktuellen Aufnahme verfügbar.
-
-<!-- text: pattern-guidance -->
-
-## Welcher Verlust droht?
-
-Bei [ungespeicherten Änderungen](../layout/beispiele/projektpilot.md) bleibt die gespeicherte Fassung erhalten. Wer ein [Projekt endgültig löscht](../komponenten/alert-dialog.md), verliert auch die gespeicherten Dateien.
-
-[Formulare prüfen](formulare-validierung.md) · [Suche erhalten](suchen-filtern.md) · [Fehler beheben](laden-leer-fehler.md) · [Fortschritt zeigen](laden-und-fortschritt.md)
-
-[Destruktive Aktionen](https://benjamindamm.github.io/arve/handbuch/wissen/destruktive-aktionen) · [Systemzustände und Wiederherstellung](https://benjamindamm.github.io/arve/handbuch/wissen/systemzustaende) · [Werte auswählen](https://benjamindamm.github.io/arve/handbuch/wissen/auswahl-und-suche) · [Tabellen und Listen](https://benjamindamm.github.io/arve/handbuch/wissen/tabellen-und-listen)
-
-Benenne, was nach dem Bestätigen passiert. [Aktionen verständlich formulieren](https://benjamindamm.github.io/arve/handbuch/wissen/content-design)
-
 <!-- text: catalog-sources -->
 
-## Quellen und Prüfgrenzen
+Die 28 beobachteten Abläufe stammen aus der Referenzaufnahme vom 20.11.2026. Bei einzelnen Ansichten beschreiben die Schritte die Lesereihenfolge.
 
-Grundlage ist eine begrenzte Referenzaufnahme vom 20.11.2026 mit 28 beobachteten Mustern. Zwei weitere Kandidaten sind verzeichnet, wurden in dieser Aufnahme aber nicht beobachtet. Die IDs bleiben bei weiteren Bearbeitungen erhalten. Kategorien und Tags helfen beim Finden; sie sagen nichts über die Qualität oder Umsetzbarkeit eines Patterns aus.
+<!-- text: registry-notes -->
 
-Die Vorschauen fassen Beobachtungen redaktionell zusammen. Bei einer einzelnen betrachteten Ansicht beschreiben die drei Schritte eine Lesereihenfolge, keine ausgeführten Aktionen. Beim Kandidaten stehen die tatsächlichen Beobachtungen, ergänzenden Prüfungen und offenen Fragen.
+Die Aufnahme belegt weder Barrierefreiheit noch die Eignung für alle Bildschirmgrössen. Prüfe für dein Produkt auch Fehler, Abbruch und Wiederaufnahme.
 
-Es liegt keine allgemeine fachliche, responsive oder barrierefreie Freigabe vor. Lokale Komponentenfähigkeiten sowie vollständige Erfolgs-, Fehler-, Abbruch- und Wiederaufnahmewege müssen für ein konkretes Produkt separat geprüft werden.
+<!-- text: next-steps -->
 
-[Cloudscape · Ungespeicherte Änderungen](https://cloudscape.design/patterns/general/unsaved-changes/) · [Carbon · Patterns](https://www.carbondesignsystem.com/building-blocks/core/patterns/overview)
+- [Komponenten finden](../komponenten/index.md)
+- [Layout wählen](../layout/index.md)

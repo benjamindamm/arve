@@ -40,7 +40,7 @@ Entferne «Wiese» auf der dritten Seite. Die letzte gültige Seite zeigt nun di
 
 <!-- text: decision-context -->
 
-[Tabs](tabs.md)  ·  [Suchen und Filtern](../patterns/suchen-filtern.md)
+[Tabs](tabs.md) ,  [Suchen und Filtern](../patterns/suchen-filtern.md)
 
 <!-- section: anatomy -->
 

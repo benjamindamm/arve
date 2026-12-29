@@ -132,24 +132,25 @@ async function testPilot() {
       await page.setViewportSize({ width: 1280, height: 860 })
       if (id === 'grundlagen') {
         const cards = frame.locator('.handbook > .fo-grid > a.fo-card')
-        assert.equal(await cards.count(), 8)
-        assert.equal(await cards.locator('.fo-preview[aria-hidden=true]').count(), 8)
+        assert.equal(await cards.count(), 9)
+        assert.equal(await cards.locator('.fo-preview[aria-hidden=true]').count(), 9)
         assert.equal(await cards.locator('a, button, input, [tabindex]').count(), 0)
         const titles = await cards
           .locator('h2')
           .evaluateAll((nodes) => nodes.map((n) => n.firstChild.textContent))
         assert.deepEqual(titles, [
           'Farbe',
+          'Themes und visuelle Zustände',
           'Typografie',
-          'Abstände',
+          'Abstände und Grössen',
           'Form und Ebenen',
           'Icons',
-          'Bewegung',
-          'Themes und Zustände',
+          'Animation',
           'Interaktion',
+          'Barrierefreiheit und inklusive Gestaltung',
         ])
-        assert.match(await cards.nth(5).getAttribute('href'), /animation--handbuch$/)
-        assert.equal(await frame.locator('.directory a').count(), 1)
+        assert.match(await cards.nth(6).getAttribute('href'), /animation--handbuch$/)
+        assert.equal(await frame.locator('.directory a').count(), 0)
         await frame.getByRole('link', { name: /^Farbe / }).press('Enter')
         await frame.locator('[data-page="shadcn-farben"]').waitFor()
       }

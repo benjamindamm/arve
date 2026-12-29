@@ -2,7 +2,7 @@ import assert from 'node:assert/strict'
 
 // Use the same labelled menus as someone working in Studio, including on touch.
 export async function viewMode(page, name) {
-  await page.getByRole('button', { name: /^Ansicht · / }).click()
+  await page.getByRole('button', { name: /^Ansicht: / }).click()
   await page.getByRole('menuitem', { name, exact: true }).click()
 }
 

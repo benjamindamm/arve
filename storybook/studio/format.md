@@ -45,7 +45,7 @@ Wer prüft die Rückmeldung nach dem Speichern?
 - `authoringSkillMode` erlaubt `inherit`, `override` mit `authoringSkill` oder `detached`. `skill` und `skillSource` müssen zur [ermittelten Bindung](../../src/docs/authoring-skill-binding.ts) passen. Bei Änderungen am Kapitel die erbenden Seiten prüfen. Eine Darstellung wird getrennt über `presentation.key` und `presentation.version` gebunden.
 - Relative interne Verweise sind beim Verschieben mitzuprüfen. Bisherige Systemadressen in `navigation.yaml` unter `aliases` auf die neue kanonische Adresse abbilden. Eine fehlende Weiterleitung bei geändertem Pfad blockiert das Ergebnis. Vor dem Entfernen einer Seite auch Quellen, Karten, Kapitelverweise und weiterführende Aufgaben prüfen.
 
-Ein minimaler Navigationskopf lautet wie folgt. Weitere unterstützte Einträge sind `guidance` für kuratierte Verweise und `nextSteps` für Folgeaufgaben. Kategorien und Schlüssel müssen mit den Katalogeinträgen übereinstimmen.
+Ein minimaler Navigationskopf lautet wie folgt. Weitere unterstützte Einträge sind `guidance` für kuratierte Verweise und `nextSteps` für Folgeaufgaben. Interne Ziele verwenden den Handbuchpfad ab `/handbuch/` ohne Domain. Kategorien und Schlüssel müssen mit den Katalogeinträgen übereinstimmen.
 
 ```yaml
 version: 1
@@ -69,9 +69,10 @@ Beide Startprofile binden die [feste Vorlage](../../docs/contracts/page-presenta
 presentation:
   key: arve.foundations-overview
   version: 1.0.0
+  order: navigation
 ```
 
-Nach Kopf und optionalem Einstieg zeigt die Vorlage immer acht Themen. Danach folgen Geltungsbereich, Aufgabe und Beispiel, Studien, weitere Kapitelziele und „Quelle und Stand“, soweit vorhanden. Leere Plätze brauchen keine Überschrift. Zusätzliche Unterseiten erscheinen als Textlinks.
+Nach Kopf und optionalem Einstieg zeigt die Vorlage acht Grundthemen. Die zusätzliche Vorschau `accessibility` erscheint bei expliziter Zuordnung. Mit `presentation.order: navigation` folgt das Raster der Reihenfolge der Zielseiten. Ohne diese Option bleibt die bisherige Reihenfolge erhalten. Danach folgen Geltungsbereich, Aufgabe und Beispiel, Studien, weitere Kapitelziele und „Quelle und Stand“, soweit vorhanden. Leere Plätze brauchen keine Überschrift. Zusätzliche Unterseiten erscheinen als Textlinks. Eine Grundlagen-Seite mit `navigation: contextual` ist über einen verpflichtenden Link auf einer anderen Themenseite und über die Suche erreichbar.
 
 Um ein Thema anzupassen, den Marker `<!-- block: card-motion -->` im Markdown setzen und den gleichnamigen Eintrag in der zugehörigen YAML-Datei ergänzen. Dieses Beispiel stammt aus der [shadcn-Referenz](../systems/shadcn/content/grundlagen/index.yaml).
 
@@ -79,12 +80,12 @@ Um ein Thema anzupassen, den Marker `<!-- block: card-motion -->` im Markdown se
 card-motion:
   type: presentationCard
   preview: motion
-  title: Bewegung
+  title: Animation
   summary: Dauer und Weg nach Bedeutung und Häufigkeit wählen. Ruhe bei reduzierter Bewegung prüfen.
   pageSlug: shadcn-bewegung
 ```
 
-`preview` wählt genau einen der [acht Plätze](../../docs/contracts/page-presentations.md#grundlagenübersicht). Jeder Platz darf einmal belegt werden. `title` und `summary` ersetzen die neutralen Texte. `pageSlug` ist die Seiten-ID des eigenen Systems. In diesem Beispiel öffnet die Karte „Animation“. Fehlt die Zielseite, `pageSlug` weglassen. Die Karte bleibt mit Vorschau und Text sichtbar und ist nicht bedienbar. Ohne eigenen Block gilt dasselbe.
+`preview` wählt genau einen der [Plätze](../../docs/contracts/page-presentations.md#grundlagenübersicht). Jeder Platz darf einmal belegt werden. `title` und `summary` ersetzen die neutralen Texte. `pageSlug` ist die Seiten-ID des eigenen Systems. In diesem Beispiel öffnet die Karte „Animation“. Fehlt die Zielseite, `pageSlug` weglassen. Die Karte bleibt mit Vorschau und Text sichtbar und ist nicht bedienbar. Ohne eigenen Block gilt dasselbe.
 
 Bei bestehenden Systemen zuerst `node studio/admin.mjs validate /pfad/arbeitskopie` ausführen. Die Prüfung meldet auch ohne Bibliothek eine fehlende oder unpassende Bindung sowie unbekannte Ziele. Bei einer alten Quelle ohne Bindung zeigt die Leseansicht die acht Vorschauen, ohne die Quelle umzuschreiben. Die Bindung in einer Arbeitskopie ergänzen, die Ziele prüfen und Original, Entwurf und Ergebnis in Studio vergleichen. Die Übernahme bleibt an den regulären Prüfweg gebunden.
 

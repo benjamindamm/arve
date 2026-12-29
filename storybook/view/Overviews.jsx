@@ -1,5 +1,5 @@
 import { Arrow, HandbookIcon } from './HandbookIcon'
-import { Link, StoryLink } from './Links'
+import { guidanceLink, Link, StoryLink } from './Links'
 import { useHandbook } from './Context'
 import { ContentSection } from './Section'
 import { Cards } from './Specimens'
@@ -84,11 +84,11 @@ export function SystemHome({ page, main, cards, entries }) {
       <Directory entries={entries} title="Alle Themen" topics />
       {guidance?.length > 0 && (
         <aside className="global-links">
-          <h2>Arbeitshilfen aus Arve</h2>
+          <h2>Hilfe zu Arve</h2>
           <ul className="directory">
             {guidance.map((g) => (
               <li key={g.id}>
-                <a href={g.url} target="_blank" rel="noopener noreferrer">
+                <a {...guidanceLink(g.url)}>
                   <HandbookIcon name="chapter" />
                   <span>{g.title}</span>
                   <Arrow />

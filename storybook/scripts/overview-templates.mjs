@@ -12,6 +12,8 @@ export const overviewTemplates = {
 }
 
 export const templateId = ({ key, version }) => key + '@' + version
+// Optional lists shared by home, chapters and subchapters.
+export const followUpSlots = ['next-steps', 'related-links']
 export const homeTasks = ['home-page', 'home-flow', 'home-components']
 export const homeReferences = ['home-foundations', 'home-collaboration']
 export const homeSlots = ['home-tasks', ...homeTasks, 'home-references', ...homeReferences, 'home-example']
@@ -23,7 +25,11 @@ export function overviewRole(page) {
 }
 
 export function showsCharts(page) {
-  return overviewRole(page) === 'guide' && page.sections.some((s) => s.name === 'data-viz-guide')
+  return (
+    overviewRole(page) === 'guide' &&
+    (Object.values(page.presentation?.sketches ?? {}).includes('comparison') ||
+      page.sections.some((s) => s.name === 'data-viz-guide'))
+  )
 }
 
 function bindingIssue(page) {
@@ -40,6 +46,15 @@ function bindingIssue(page) {
   // Keep legacy prose readable. Explicitly named slots must actually render
   // their heading, icon and links, even after a Markdown edit outside Studio.
   for (const { name, text } of page.sections) {
+    if (
+      followUpSlots.includes(name) &&
+      !text
+        ?.trim()
+        .split(/\r?\n/)
+        .filter((line) => line.trim())
+        .every((line) => /^- \[[^\]]+\]\([^)]+\)\s*$/.test(line))
+    )
+      return name + ' · Pro Zeile einen Link als Listeneintrag angeben.'
     if (role === 'home' && name?.startsWith('home-')) {
       if (!homeSlots.includes(name)) return 'Unbekannter Platz auf dem Systemstart · ' + name
       const prefix = name === 'home-tasks' || name === 'home-references' ? '## ' : '### '

@@ -41,7 +41,7 @@ export function ReviewExample() {
   return (
     <figure className="review-guide-example gd-demo">
       <figcaption ref={heading} tabIndex={-1}>
-        <strong>Häufige Fragen</strong> · Lokale Demo · Entwurf {fixed ? '2' : '1'}
+        <strong>Häufige Fragen</strong>, Lokale Demo, Entwurf {fixed ? '2' : '1'}
       </figcaption>
       <p className="guide-caption">
         Vereinfachter Arve-Vergleich mit erfundenen Daten. Hier bleibt alles bis zum Neuladen im Browser.
@@ -101,16 +101,16 @@ export function ReviewExample() {
         <>
           <h3>Feldvergleich</h3>
           <p>
-            <strong>Unverändert</strong> · {rule}
+            <strong>Unverändert</strong>, {rule}
           </p>
           <p>− Abbildung mit beiden Antworten</p>
-          <p>+ Bedienbares Beispiel · {fixed ? 'Mehrere Antworten möglich' : 'Nur eine Antwort möglich'}</p>
+          <p>+ Bedienbares Beispiel, {fixed ? 'Mehrere Antworten möglich' : 'Nur eine Antwort möglich'}</p>
         </>
       )}
       {view === 'Beispiele' && (
         <>
           <h3>Beispiele und sichtbare Ausgabe</h3>
-          <p>Häufige Fragen · Bereit</p>
+          <p>Häufige Fragen, Bereit</p>
           <p>
             Das Beispiel ist gestartet. Öffne im Entwurf beide Fragen und kontrolliere, welche Antworten
             sichtbar bleiben.
@@ -146,7 +146,7 @@ export function ReviewExample() {
       <div role="status">
         {decision && (
           <p>
-            <strong>{decision}</strong> ·{' '}
+            <strong>{decision}</strong>,{' '}
             {decision === 'Persönlich geprüft'
               ? 'Die fachliche Freigabe steht noch aus.'
               : decision === 'Erneut prüfen'

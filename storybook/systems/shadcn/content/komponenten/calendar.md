@@ -39,7 +39,7 @@ Der 30. November 2026 ist gewählt. Bewege den Fokus mit Pfeil rechts in den Dez
 
 <!-- text: related-topics -->
 
-[Date Picker](date-picker.md)  ·  [Tastatur und Fokus](#keyboard)
+[Date Picker](date-picker.md) ,  [Tastatur und Fokus](#keyboard)
 
 <!-- section: anatomy -->
 

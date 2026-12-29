@@ -39,7 +39,7 @@ Speichere den Monatsbericht und bereite anschliessend den Export vor. Jede Aktio
 
 <!-- text: related-topics -->
 
-[Button](button.md)  ·  [Radio Group](radio-group.md)  ·  [Toggle Group](toggle-group.md)
+[Button](button.md) ,  [Radio Group](radio-group.md) ,  [Toggle Group](toggle-group.md)
 
 <!-- section: anatomy -->
 

@@ -42,4 +42,4 @@ Die persönliche Markierung **Für mich geprüft** bleibt privat. Mit **Nur frei
 
 In einer reinen Dateiablage gibt es keine garantierte Versionsgeschichte. Falls dein Projekt frühere Fassungen aufbewahrt, öffne dort die Markdown-Datei und die zugehörige Story. Vergleiche beide mit der letzten akzeptierten Fassung. Soll eine frühere Regel wieder gelten, übernimm die betroffenen Änderungen in einen neuen Vorschlag. Prüfe, ob neue Beispiele und Quellen weiterhin passen.
 
-[Ein Review ausprobieren](aenderungen-pruefen.md) · [Einen Beitrag übergeben](wissen/mitwirken.md)
+[Ein Review ausprobieren](aenderungen-pruefen.md), [Einen Beitrag übergeben](wissen/mitwirken.md)

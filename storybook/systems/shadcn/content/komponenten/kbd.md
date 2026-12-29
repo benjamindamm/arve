@@ -39,7 +39,7 @@ Gib zuerst einen Berichtstitel ein. Drücke im Eingabefeld Strg und Enter gleich
 
 <!-- text: related-topics -->
 
-[Button](button.md)  ·  [Badge](badge.md)
+[Button](button.md) ,  [Badge](badge.md)
 
 <!-- section: anatomy -->
 

@@ -39,7 +39,7 @@ Wie weit ist das Portal vom Skalenende entfernt? Der äussere Ring zeigt 275 von
 
 <!-- text: related-topics -->
 
-[Chart Bar](chart-bar.md)  ·  [Progress](progress.md)  ·  [Chart Pie](chart-pie.md)
+[Chart Bar](chart-bar.md) ,  [Progress](progress.md) ,  [Chart Pie](chart-pie.md)
 
 <!-- section: anatomy -->
 

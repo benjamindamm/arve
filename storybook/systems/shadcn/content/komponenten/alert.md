@@ -39,7 +39,7 @@ Ein Speicherversuch ist nachweislich fehlgeschlagen. Übernimm «Sommerfest» er
 
 <!-- text: related-topics -->
 
-[Alert Dialog](alert-dialog.md)  ·  [Content Design](https://benjamindamm.github.io/arve/handbuch/wissen/content-design)  ·  [Toast](toast.md)
+[Alert Dialog](alert-dialog.md) ,  [Felder und Fehlermeldungen](../patterns/felder-und-fehlermeldungen.md) ,  [Toast](toast.md)
 
 <!-- section: anatomy -->
 

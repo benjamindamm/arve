@@ -39,7 +39,7 @@ Wechsle vom 15. auf den 16. Juli. In welcher Sportart gab es mehr Teilnahmen? De
 
 <!-- text: related-topics -->
 
-[Tooltip](tooltip.md)  ·  [Beschriftung, Achsen und Legenden](../datenvisualisierung/beschriftung-achsen-legenden.md)  ·  [Interaktion und kleine Ansichten](../datenvisualisierung/interaktion-und-kleine-ansichten.md)
+[Tooltip](tooltip.md) ,  [Beschriftung, Achsen und Legenden](../datenvisualisierung/beschriftung-achsen-legenden.md) ,  [Interaktion und kleine Ansichten](../datenvisualisierung/interaktion-und-kleine-ansichten.md)
 
 <!-- section: anatomy -->
 
@@ -65,7 +65,7 @@ Tippe auf den Balken des 16. Juli und hebe den Finger ab. Die Zahlen bleiben ste
 
 ## Beschriftung
 
-Schreibe «16. Juli · Teilnahmen» über beide Sportarten. Die Einheit gilt für jede Zeile. Bei unterschiedlichen Einheiten gehört sie direkt zum jeweiligen Wert. Nenne den Stand einmal an der Grafik.
+Schreibe «16. Juli, Teilnahmen» über beide Sportarten. Die Einheit gilt für jede Zeile. Bei unterschiedlichen Einheiten gehört sie direkt zum jeweiligen Wert. Nenne den Stand einmal an der Grafik.
 
 <!-- section: keyboard -->
 

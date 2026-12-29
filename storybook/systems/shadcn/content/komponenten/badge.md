@@ -39,7 +39,7 @@ Welches Dokument wartet auf eine Entscheidung? «In Prüfung» lenkt den Blick a
 
 <!-- text: related-topics -->
 
-[Button](button.md)  ·  [Checkbox](checkbox.md)  ·  [Alert](alert.md)
+[Button](button.md) ,  [Checkbox](checkbox.md) ,  [Alert](alert.md)
 
 <!-- section: anatomy -->
 

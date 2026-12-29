@@ -32,6 +32,8 @@ Zeige alle zu vergleichenden Ansichten direkt nebeneinander oder bei wenig Platz
 
 Die Abschnittsnamen sind die Datenfelder; die sichtbaren Titel dürfen redaktionell formuliert werden. Die Reihenfolge und die Feldbedeutung sind verbindlich.
 
+Für die shadcn-Referenz sind [Auswahlhinweise für Komponenten](component-selection.md) und [Beobachtungen und offene Kandidaten](pattern-observations.md) separat dokumentiert.
+
 Eine spezialisierte Pattern-Seite zu **Laden und Fortschritt** kann den mitgelieferten [`arve-loading-handbook`](../../../.agents/skills/arve-loading-handbook/SKILL.md) per Seiten-Override verwenden. Sie behält dieselben fünf Pattern-Felder; Fragen und Beispiele zu Ladeumfang, Inhaltsform und Sperren erzeugen keinen neuen Seitentyp. Bestandsabgleich und empfohlene Einordnung: [Ladezustände im Handbuch](loading-review.md).
 
 **Vererbung und Bindung:** Das Kapitel kann einen Standard-Skill hinterlegen. „Grundlagen > Farben“ erbt dann den Farb-Skill, „Komponenten“ den Komponenten-Skill, „Datenvisualisierung“ den Datenvisualisierungs-Skill. Die Seite zeigt im Admin, ob der Skill geerbt, überschrieben oder bewusst nicht gebunden ist. Ein Override ist nur für installierte Skills möglich; eine fehlende Bindung blockiert nichts.

@@ -27,4 +27,4 @@ Ein UI Contract kann Eigenschaften, Gestaltung, Verhalten und Anforderungen an d
 
 Im Referenzhandbuch enthält der Markdown-Kopf unter `contract` die Bibliothek, die Komponente und die Revision der Regel. Unter `implementations` steht, welche Umsetzung sich auf welchen Stand bezieht. Stimmen die Revisionen nicht überein, kläre die Abweichung vor der Freigabe.
 
-[Eine Referenz aktualisieren](wissen/referenz-pflegen.md) · [Plattformen vergleichen](wissen/frameworks.md)
+[Eine Referenz aktualisieren](wissen/referenz-pflegen.md), [Plattformen vergleichen](wissen/frameworks.md)

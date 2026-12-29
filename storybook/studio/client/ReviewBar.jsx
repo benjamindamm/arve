@@ -85,7 +85,7 @@ export function PageTools({
   return (
     <div className="actions">
       <Picker
-        name={'Ansicht · ' + names[mode]}
+        name={'Ansicht: ' + names[mode]}
         className={'view-trigger' + (mode === 'compare' ? ' comparing' : '')}
         trigger={
           <>
@@ -246,10 +246,10 @@ export function ReviewBar(props) {
             aria-live="polite"
             aria-atomic="true"
             aria-expanded={panel === 'fields'}
-            title={'Änderungen · ' + focus.label}
+            title={'Änderungen: ' + focus.label}
             onClick={() => openPanel('fields')}
           >
-            <span className="header-sr">Änderungen · </span>
+            <span className="header-sr">Änderungen: </span>
             <List />
             <span>{title}</span>
             <strong>{focus.label}</strong>

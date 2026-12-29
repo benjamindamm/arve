@@ -363,7 +363,7 @@ export function Home({ systems, notices, loading, pathUrl, finding, onSearch }) 
                           ]
                             .filter(([count]) => count)
                             .map(([count, one, many]) => count + ' ' + (count === 1 ? one : many))
-                            .join(' · ')}
+                            .join(', ')}
                         </small>
                       </span>
                       <span aria-hidden="true">→</span>
@@ -384,7 +384,7 @@ export function Home({ systems, notices, loading, pathUrl, finding, onSearch }) 
         </section>
       </main>
       <footer className="shell">
-        <span>{brand.name} · Design-Systeme</span>
+        <span>{brand.name}: Design-Systeme</span>
         {__WITH_LEGACY__ ? <a href="./sitemap/">Sitemap</a> : <a href="?path=/handbuch">{brand.guide}</a>}
         {__STUDIO__ ? (
           <a referrerPolicy="no-referrer" href={__STUDIO__}>

@@ -21,7 +21,7 @@ function InvoiceButton() {
 
   return (
     <>
-      <h2>Rechnung · Oktober</h2>
+      <h2>Rechnung, Oktober</h2>
       <div className="line">
         <U.Button aria-disabled={busy} aria-busy={busy} onClick={preparePdf}>
           {busy ? <U.Spinner /> : <Download />}
@@ -54,13 +54,13 @@ function Roles() {
           ghost: 'Bearbeiten',
           link: 'Mehr erfahren',
         }).map(([variant, t]) => (
-          <U.Button key={variant} variant={variant} onClick={() => say('Im Beispiel gewählt · ' + t)}>
+          <U.Button key={variant} variant={variant} onClick={() => say('Im Beispiel gewählt, ' + t)}>
             {t}
           </U.Button>
         ))}
       </div>
       <div className="between ruled">
-        <span>{removed ? 'Entwurf entfernt' : 'Entwurf · Jahresbericht'}</span>
+        <span>{removed ? 'Entwurf entfernt' : 'Entwurf, Jahresbericht'}</span>
         {removed ? (
           <U.Button
             variant="outline"
@@ -116,15 +116,15 @@ function Sizes() {
         {['xs', 'sm', 'default', 'lg'].map((size) => {
           const icon = size === 'default' ? 'icon' : 'icon-' + size
           return (
-            <Sample label={size + ' · ' + icon} key={size}>
+            <Sample label={size + ', ' + icon} key={size}>
               <div className="line">
-                <U.Button size={size} onClick={() => say('Speichern · ' + size)}>
+                <U.Button size={size} onClick={() => say('Speichern, ' + size)}>
                   Speichern
                 </U.Button>
                 <U.Button
                   size={icon}
-                  aria-label={'Speichern · ' + icon}
-                  onClick={() => say('Speichern · ' + icon)}
+                  aria-label={'Speichern, ' + icon}
+                  onClick={() => say('Speichern, ' + icon)}
                 >
                   <Save />
                 </U.Button>
@@ -179,7 +179,7 @@ function Validate({ project = false }) {
         e.preventDefault()
         touch(true)
         if (error) return document.getElementById(id).focus()
-        say('Übernommen · ' + value.trim())
+        say('Übernommen, ' + value.trim())
       }}
     >
       <U.Label htmlFor={id}>{project ? 'Projektname' : 'Postleitzahl'} (Pflichtfeld)</U.Label>
@@ -245,7 +245,7 @@ function ProjectName({ value }) {
       ? 'Dieser Name ist bereits vergeben.'
       : ''
   return (
-    <Sample label={'Ausgangswert · ' + value}>
+    <Sample label={'Ausgangswert, ' + value}>
       <U.Label htmlFor={id}>Projektname</U.Label>
       <U.Input
         id={id}
@@ -291,7 +291,7 @@ function Export() {
       </div>
       <Feedback>
         {!values.length ? 'Kein Inhalt gewählt. ' : ''}
-        {saved.length ? 'Zuletzt übernommen · ' + saved.join(', ') : 'Noch keine Übernahme'}
+        {saved.length ? 'Zuletzt übernommen, ' + saved.join(', ') : 'Noch keine Übernahme'}
       </Feedback>
     </>
   )
@@ -349,7 +349,7 @@ function Weekly() {
               wait(false)
               if (tried) {
                 set(v)
-                say(v ? 'Gespeichert · Ein' : 'Gespeichert · Aus')
+                say(v ? 'Gespeichert, Ein' : 'Gespeichert, Aus')
               } else {
                 attempt(true)
                 say('Speichern fehlgeschlagen. Bleibt aus. Erneut einschalten?')
@@ -369,7 +369,7 @@ function SwitchCases() {
   return (
     <Samples>
       {['default', 'sm'].map((size, i) => (
-        <Sample key={size} label={i ? 'Kompakt · 24 × 14 px' : 'Standard · 32 × 18 px'}>
+        <Sample key={size} label={i ? 'Kompakt, 24 × 14 px' : 'Standard, 32 × 18 px'}>
           <U.Label className="tap-row">
             <U.Switch defaultChecked size={size} />
             Nachrichten
@@ -380,7 +380,7 @@ function SwitchCases() {
               Tagesbericht
             </U.Label>
             <p className="hint">
-              <span aria-hidden="true">Aus · </span>
+              <span aria-hidden="true">Aus, </span>
               <span id={'locked-' + size}>Nur Admins können ihn ändern.</span>
             </p>
           </div>
@@ -619,13 +619,13 @@ function nameLocationDismissActions(popup) {
 
 function Location({ auto = false }) {
   const choices = [
-    'Bern · Altstadt',
-    'Bern · Bahnhof',
-    'Bern · Universität',
-    'Bern · Zentrum Paul Klee',
-    'Basel · Bahnhof',
-    'Basel · Messe',
-    'Zürich · Bahnhof',
+    'Bern, Altstadt',
+    'Bern, Bahnhof',
+    'Bern, Universität',
+    'Bern, Zentrum Paul Klee',
+    'Basel, Bahnhof',
+    'Basel, Messe',
+    'Zürich, Bahnhof',
   ]
   const [v, set] = useState(null)
   return (
@@ -664,7 +664,7 @@ function Location({ auto = false }) {
           </U.ComboboxList>
         </U.ComboboxContent>
       </U.Combobox>
-      <Feedback>{v ? 'Gewählt · ' + v : 'Noch kein Abholort gewählt'}</Feedback>
+      <Feedback>{v ? 'Gewählt, ' + v : 'Noch kein Abholort gewählt'}</Feedback>
     </>
   )
 }
@@ -706,7 +706,7 @@ function Region({ empty = false }) {
       <div>
         <B type="submit">Region prüfen</B>
       </div>
-      <Feedback>{seen && v ? 'Verfügbar · ' + v : ''}</Feedback>
+      <Feedback>{seen && v ? 'Verfügbar, ' + v : ''}</Feedback>
     </form>
   )
 }
@@ -731,7 +731,7 @@ function Delivery({ empty = false }) {
             <U.Label key={t} className="tap-row">
               <U.RadioGroupItem disabled={!empty && t === 'Abholung'} value={t} />
               {t}
-              {!empty && t === 'Abholung' ? ' · Schalter geschlossen' : ''}
+              {!empty && t === 'Abholung' ? ', Schalter geschlossen' : ''}
             </U.Label>
           ))}
         </U.RadioGroup>
@@ -750,7 +750,7 @@ function Delivery({ empty = false }) {
         </div>
       )}
       <Feedback>
-        {v ? (v.startsWith('Express') ? 'Zuschlag · CHF 12' : 'Kein Zuschlag') : 'Noch keine Auswahl'}
+        {v ? (v.startsWith('Express') ? 'Zuschlag, CHF 12' : 'Kein Zuschlag') : 'Noch keine Auswahl'}
       </Feedback>
     </>
   )
@@ -768,7 +768,7 @@ function SelectCases() {
               disabled={i === 4}
               readOnly={i === 3}
             >
-              <U.SelectTrigger size={i === 1 ? 'sm' : 'default'} aria-label={'Zustellung · ' + v}>
+              <U.SelectTrigger size={i === 1 ? 'sm' : 'default'} aria-label={'Zustellung, ' + v}>
                 <U.SelectValue placeholder="Auswählen">
                   {(x) => (Array.isArray(x) ? x.join(', ') || 'Auswählen' : x)}
                 </U.SelectValue>
@@ -788,7 +788,7 @@ function SelectCases() {
   )
 }
 function Lost() {
-  const [v, set] = useState('Bahnhof · Bern'),
+  const [v, set] = useState('Bahnhof, Bern'),
     [updated, refresh] = useState(false)
   return (
     <>
@@ -799,7 +799,7 @@ function Lost() {
             <U.SelectValue placeholder="Abholort wählen" />
           </U.SelectTrigger>
           <U.SelectContent>
-            {['Bahnhof · Bern', 'Bahnhof · Basel', 'Altstadt · Bern'].slice(updated ? 1 : 0).map((t) => (
+            {['Bahnhof, Bern', 'Bahnhof, Basel', 'Altstadt, Bern'].slice(updated ? 1 : 0).map((t) => (
               <U.SelectItem key={t} value={t}>
                 {t}
               </U.SelectItem>
@@ -810,7 +810,7 @@ function Lost() {
           disabled={updated}
           onClick={() => {
             refresh(true)
-            if (v === 'Bahnhof · Bern') set(null)
+            if (v === 'Bahnhof, Bern') set(null)
             requestAnimationFrame(() => document.getElementById('destination')?.focus())
           }}
         >
@@ -818,7 +818,7 @@ function Lost() {
         </B>
       </div>
       <div id="changed" role="status">
-        {v ? 'Gewählt · ' + v : 'Bahnhof Bern ist entfallen. Wähle einen anderen Ort.'}
+        {v ? 'Gewählt, ' + v : 'Bahnhof Bern ist entfallen. Wähle einen anderen Ort.'}
       </div>
     </>
   )
@@ -894,7 +894,7 @@ function Level() {
         ))}
       </div>
       <output id="level">
-        Stufe {v[0]} von 3 · {levels[v[0] - 1]}
+        Stufe {v[0]} von 3, {levels[v[0] - 1]}
       </output>
     </>
   )
@@ -1004,7 +1004,7 @@ function Send() {
         </>
       )}
       <output>
-        Vorschau · {include ? 'Mit Risiken' : 'Ohne Risiken'} ·{' '}
+        Vorschau, {include ? 'Mit Risiken' : 'Ohne Risiken'},{' '}
         {send ? (issue ? 'Adresse prüfen' : 'An ' + mail.trim()) : 'Kein Versand'}
       </output>
     </>
@@ -1056,7 +1056,7 @@ function Shipping() {
   const [v, set] = useState('Standard')
   const [notice, announce] = useState('')
   const last = useRef('')
-  const price = (value) => (value.startsWith('Express') ? 'Zuschlag · CHF 12' : 'Kein Zuschlag')
+  const price = (value) => (value.startsWith('Express') ? 'Zuschlag, CHF 12' : 'Kein Zuschlag')
   const report = (value) => {
     const label = value.split(' (')[0]
     const summary = 'Versandart. ' + label + '. ' + price(value)
@@ -1147,7 +1147,7 @@ function Multi() {
               form.get('report'),
               form.getAll('parts').join(', ') || 'Ohne Zusatzinhalte',
               form.get('email'),
-            ].join(' · '),
+            ].join(', '),
           )
         }}
       >

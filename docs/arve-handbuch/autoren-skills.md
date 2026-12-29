@@ -38,4 +38,4 @@ Für die Arbeit mit einem vorhandenen [UI Contract](ui-contracts.md) gibt es erg
 
 Kläre offene Regeln mit der zuständigen Person. Halte die Entscheidung und ihre Quelle im Markdown fest. Zeige Unterschiede direkt im Beispiel und prüfe die geänderten Zustände. Wenn ein Skill für diese Seite nicht passt, halte die abweichende Wahl und den Grund fest.
 
-[Mit Agenten arbeiten](agenten.md) · [Entwurf prüfen](aenderungen-pruefen.md)
+[Mit Agenten arbeiten](agenten.md), [Entwurf prüfen](aenderungen-pruefen.md)

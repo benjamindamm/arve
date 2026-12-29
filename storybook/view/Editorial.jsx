@@ -13,7 +13,7 @@ export function Status({ status, compact = false }) {
       className="dot"
       data-status={status}
       role="img"
-      aria-label={'Redaktion · ' + description}
+      aria-label={'Redaktion: ' + description}
       title={description}
     />
   ) : (

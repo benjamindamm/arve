@@ -39,7 +39,7 @@ Vergleiche die Steigung nach dem April mit der letzten Strecke. Bis Mai kommen 1
 
 <!-- text: decision-context -->
 
-[Chart Bar](chart-bar.md)  ·  [Chart Area](chart-area.md)  ·  [Beschriftung, Achsen und Legenden](../datenvisualisierung/beschriftung-achsen-legenden.md)
+[Chart Bar](chart-bar.md) ,  [Chart Area](chart-area.md) ,  [Beschriftung, Achsen und Legenden](../datenvisualisierung/beschriftung-achsen-legenden.md)
 
 <!-- section: anatomy -->
 

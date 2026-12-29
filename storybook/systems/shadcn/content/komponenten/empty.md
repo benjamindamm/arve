@@ -39,7 +39,7 @@ Füge im leeren Dokumentbereich die erste Beispieldatei hinzu. Entferne sie wied
 
 <!-- text: decision-context -->
 
-[Skeleton](skeleton.md)  ·  [Spinner](spinner.md)  ·  [Alert](alert.md)
+[Skeleton](skeleton.md) ,  [Spinner](spinner.md) ,  [Alert](alert.md)
 
 <!-- section: anatomy -->
 
@@ -71,7 +71,7 @@ Beim ersten Besuch hilft Anlegen. Bei null Treffern hilft das Entfernen eines Fi
 
 ## Tastatur und Fokus
 
-Nur die nächste Aktion braucht einen Tabstopp. Nach dem Hinzufügen führt der Fokus zu «Entfernen · Jahresbericht.pdf», nach dem Entfernen zum erneuten Hinzufügen. Auf Touchgeräten löst der beschriftete Button die Aktion aus. Ein Tipp auf die leere Fläche darf keine Datei hinzufügen.
+Nur die nächste Aktion braucht einen Tabstopp. Nach dem Hinzufügen führt der Fokus zu «Entfernen, Jahresbericht.pdf», nach dem Entfernen zum erneuten Hinzufügen. Auf Touchgeräten löst der beschriftete Button die Aktion aus. Ein Tipp auf die leere Fläche darf keine Datei hinzufügen.
 
 <!-- section: semantics -->
 

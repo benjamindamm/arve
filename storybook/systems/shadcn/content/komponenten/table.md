@@ -39,7 +39,7 @@ Welcher Raum wurde am längsten genutzt? Vergleiche die Stunden in einer Spalte.
 
 <!-- text: decision-context -->
 
-[Card](card.md)  ·  [Data Table](data-table.md)
+[Card](card.md) ,  [Data Table](data-table.md)
 
 <!-- section: anatomy -->
 

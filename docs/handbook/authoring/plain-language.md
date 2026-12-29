@@ -2,6 +2,7 @@
 
 Eine Seite hilft beim Gestalten: Was passt hier, worauf muss ich achten, und wie sieht das aus? Beantworte diese Fragen am konkreten Element oder Ablauf.
 
+- Verzichte in Titeln, Beschriftungen und Texten auf dekorative Mittelpunkte und Gedankenstriche. Verwende natürliche Formulierungen, bei zweiteiligen Titeln etwa „Arve: Grüntöne“.
 - Nenne die Handlung und ihre Folge: „Sperre den Speichern-Button, bis die Antwort vorliegt.“
 - Sage, was zusammengehört: „Die Fehlermeldung steht unter dem betroffenen Feld.“
 - Begründe eine Auswahl, wenn die Alternative sonst naheliegt: „Für bekannte Optionen eignet sich Select. Für freie Angaben brauchst du ein Eingabefeld.“

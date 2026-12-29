@@ -39,7 +39,7 @@ Kopiere Leas Nachricht. Der Text gehört zum Support-Beitrag von 10.24 Uhr. Die 
 
 <!-- text: related-topics -->
 
-[Bubble](bubble.md)  ·  [Message Scroller](message-scroller.md)  ·  [Toast](toast.md)
+[Bubble](bubble.md) ,  [Message Scroller](message-scroller.md) ,  [Toast](toast.md)
 
 <!-- section: anatomy -->
 

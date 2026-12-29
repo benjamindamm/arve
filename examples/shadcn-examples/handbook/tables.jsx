@@ -25,7 +25,7 @@ function Dates({ picker = false, optional = false, range = false }) {
   const label = range ? 'Lieferzeitraum' : 'Lieferdatum'
   const display = range
     ? chosen?.from
-      ? format(chosen.from) + (chosen.to ? ' bis ' + format(chosen.to) : ' · Ende wählen')
+      ? format(chosen.from) + (chosen.to ? ' bis ' + format(chosen.to) : ', Ende wählen')
       : 'Zeitraum wählen'
     : chosen
       ? format(chosen)
@@ -70,7 +70,7 @@ function Dates({ picker = false, optional = false, range = false }) {
           <U.Popover open={shown} onOpenChange={open}>
             <U.PopoverTrigger ref={current} render={<B />} aria-describedby="delivery-window">
               <CalendarDays aria-hidden />
-              {label} · {display}
+              {label}, {display}
             </U.PopoverTrigger>
             <U.PopoverContent
               className="date-panel"
@@ -104,18 +104,18 @@ function Dates({ picker = false, optional = false, range = false }) {
           {calendar}
           <output>
             {display}
-            {restarted ? ' · Neuer Beginn, weil der 2. Dezember gesperrt ist.' : ''}
+            {restarted ? '. Neuer Beginn, weil der 2. Dezember gesperrt ist.' : ''}
           </output>
         </>
       )}
-      <small id="delivery-window">Lieferort Zürich · Am 2. Dezember 2026 ist keine Lieferung möglich.</small>
+      <small id="delivery-window">Lieferort Zürich. Am 2. Dezember 2026 ist keine Lieferung möglich.</small>
     </>
   )
 }
 function Rooms() {
   return (
     <U.Table>
-      <U.TableCaption>Raumnutzung · Oktober 2026</U.TableCaption>
+      <U.TableCaption>Raumnutzung, Oktober 2026</U.TableCaption>
       <U.TableHeader>
         <U.TableRow>
           <U.TableHead scope="col">Raum</U.TableHead>
@@ -176,9 +176,9 @@ function ProjectCosts() {
   }, [])
   return (
     <>
-      <h2 id="project-title">Projektvergleich · November 2026</h2>
+      <h2 id="project-title">Projektvergleich, November 2026</h2>
       {over && (
-        <small>Kosten in CHF · Für die Leitung seitlich scrollen. Der Projektname bleibt stehen.</small>
+        <small>Kosten in CHF. Für die Leitung seitlich scrollen. Der Projektname bleibt stehen.</small>
       )}
       <U.Table ref={table} className="wide-projects" aria-labelledby="project-title">
         <U.TableHeader>
@@ -292,7 +292,7 @@ function Working({ single = false }) {
         }}
       />
       <U.Table>
-        <U.TableCaption>Projektzahlungen · November 2026</U.TableCaption>
+        <U.TableCaption>Projektzahlungen, November 2026</U.TableCaption>
         <U.TableHeader>
           <U.TableRow>
             <U.TableHead scope="col">
@@ -375,9 +375,9 @@ function Working({ single = false }) {
         </div>
       )}
       <output>
-        {filtered.length} Treffer · {selected.length} ausgewählt
-        {hidden.length ? ' · ' + hidden.length + ' ausserhalb des Filters' : ''}
-        {outside.length ? ' · ' + outside.length + ' auf anderer Seite' : ''}
+        {filtered.length} Treffer, {selected.length} ausgewählt
+        {hidden.length ? ', ' + hidden.length + ' ausserhalb des Filters' : ''}
+        {outside.length ? ', ' + outside.length + ' auf anderer Seite' : ''}
       </output>
       {many && (
         <div className="stack">
@@ -399,8 +399,8 @@ function Working({ single = false }) {
       )}
       {proposal && (
         <section aria-label="Exportvorschau" className="ruled">
-          <h3>Vorgemerkter Export · CHF {total(proposal)}</h3>
-          <p>{proposal.map((p) => p.project).join(' · ')}</p>
+          <h3>Vorgemerkter Export, CHF {total(proposal)}</h3>
+          <p>{proposal.map((p) => p.project).join(', ')}</p>
         </section>
       )}
     </>
@@ -429,7 +429,7 @@ function Row({ row, expanded, allowDetails, inspect, many, reset }) {
           <U.TableCell>
             <B
               size="sm"
-              aria-label={'Details · ' + project}
+              aria-label={'Details, ' + project}
               aria-expanded={expanded}
               onClick={() => inspect(expanded ? null : row.id)}
               disabled={many}
@@ -442,7 +442,7 @@ function Row({ row, expanded, allowDetails, inspect, many, reset }) {
       {expanded && (
         <U.TableRow>
           <U.TableCell colSpan={4}>
-            Beleg · {project} · Nr. {row.original.receipt} · {row.original.date}. November 2026
+            Beleg, {project}, Nr. {row.original.receipt}, {row.original.date}. November 2026
           </U.TableCell>
         </U.TableRow>
       )}

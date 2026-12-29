@@ -4,7 +4,7 @@ module.exports = async (p, { load, controls, settle, assert }) => {
   await show('finish')
   for (const tone of ['Hell', 'Dunkel']) {
     await key('Tab')
-    await focus(button('Bericht speichern · ' + tone))
+    await focus(button('Bericht speichern, ' + tone))
     await key('Enter')
   }
   assert.equal(await p.getByText('✓ Bericht gespeichert').count(), 2)
@@ -47,12 +47,12 @@ module.exports = async (p, { load, controls, settle, assert }) => {
   await focus(role('radio', 'Wöchentlich'))
   await key('ArrowDown')
   await focus(role('radio', 'Monatlich'))
-  await visible('Versand · Wöchentlich')
+  await visible('Versand, Wöchentlich')
   await key('Tab')
   await key('Enter')
   await focus(button('Übernehmen'))
-  await visible('Versand · Monatlich')
-  assert.equal(await role('status').textContent(), 'Gespeichert · Monatlich')
+  await visible('Versand, Monatlich')
+  assert.equal(await role('status').textContent(), 'Gespeichert, Monatlich')
   await show('theme')
   const first = role('textbox', /Hell/),
     second = role('textbox', /Dunkel/)
@@ -93,7 +93,7 @@ module.exports = async (p, { load, controls, settle, assert }) => {
   assert.equal(await paragraphs.first().evaluate((e) => getComputedStyle(e).lineHeight), '26px')
   await show('rings')
   for (const [i, t] of ['6 px', '10 px', 'Pille', 'Kreis'].entries()) {
-    const target = button('Export · ' + t)
+    const target = button('Export, ' + t)
     await key('Tab')
     await focus(target)
     assert.deepEqual(
@@ -110,7 +110,7 @@ module.exports = async (p, { load, controls, settle, assert }) => {
   await key('Tab')
   await focus(button('Eine Kopie mehr'))
   await key('Space')
-  await visible('Kopien · 2')
+  await visible('Kopien, 2')
   await show('export')
   const checkRow = async (loc) => {
     await focus(loc)
@@ -141,7 +141,7 @@ module.exports = async (p, { load, controls, settle, assert }) => {
   await role('combobox').tap()
   await role('option', 'CSV').tap()
   await click('Exportieren')
-  await visible('CSV gewählt · Probe ohne Download')
+  await visible('CSV gewählt, Probe ohne Download')
   await focus(button('Aktionen'))
   await show('contact')
   await click('Details öffnen')

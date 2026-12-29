@@ -39,7 +39,7 @@ Vergleiche Mai und Juni. An der Höhe allein ist der Abstand kaum zu erkennen. D
 
 <!-- text: related-topics -->
 
-[Chart Line](chart-line.md)  ·  [Chart-Typen](../datenvisualisierung/chart-typen.md)  ·  [Chart Tooltip](chart-tooltip.md)
+[Chart Line](chart-line.md) ,  [Chart-Typen](../datenvisualisierung/chart-typen.md) ,  [Chart Tooltip](chart-tooltip.md)
 
 <!-- section: anatomy -->
 

@@ -39,7 +39,7 @@ Wähle einen Kreis, wenn jede Anmeldung genau einem Kanal zugeordnet ist und all
 
 <!-- text: related-topics -->
 
-[Chart Bar](chart-bar.md)  ·  [Chart-Typen](../datenvisualisierung/chart-typen.md)
+[Chart Bar](chart-bar.md) ,  [Chart-Typen](../datenvisualisierung/chart-typen.md)
 
 <!-- section: anatomy -->
 

@@ -50,8 +50,10 @@ export async function testOverviewAccessibility(browser, portal) {
       for (const item of overview) {
         await page.goto(refs.shadcn.url + '/iframe.html?viewMode=docs&id=' + encodeURIComponent(item.docsId))
         await page.locator('article.handbook').waitFor()
-        await page.locator('.catalogue-group').evaluateAll((nodes) => nodes.forEach((el) => (el.open = true)))
-        if (item.chapterRole === 'pattern') await page.locator('#UX-021 summary').click()
+        if (item.chapterRole === 'pattern') {
+          await page.locator('.pattern-tools input').fill('Gesamtsumme')
+          await page.locator('#UX-021 summary').click()
+        }
         await inspect(item.file, 'article.handbook')
       }
     } finally {

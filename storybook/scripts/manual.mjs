@@ -10,7 +10,7 @@ function relative(file, target) {
   return posix.join(posix.dirname(file), target)
 }
 
-export function readManual(dir = manualDir) {
+export function readManual(dir = manualDir, redirects = new Map()) {
   const files = readdirSync(dir, { recursive: true })
     .filter((file) => file.endsWith('.md'))
     .map((file) => file.split(sep).join('/'))
@@ -21,6 +21,12 @@ export function readManual(dir = manualDir) {
       if (!match || !/^([a-z0-9]+(-[a-z0-9]+)*\/)*[a-z0-9]+(-[a-z0-9]+)*\.md$/.test(file))
         throw Error('Ungültige Handbuchdatei ' + file)
       const metadata = parse(match[1])
+      // Former manual addresses are retained without indexing the content twice.
+      if (metadata?.redirectTo && Object.keys(metadata).length === 1) {
+        if (!/^[a-z][a-z0-9-]*$/.test(metadata.redirectTo)) throw Error('Ungültige Weiterleitung ' + file)
+        redirects.set('/handbuch/' + file.slice(0, -3), metadata.redirectTo)
+        return null
+      }
       const fields = [
         'title',
         'icon',
@@ -85,6 +91,7 @@ export function readManual(dir = manualDir) {
         links: {},
       }
     })
+    .filter(Boolean)
     .sort((a, b) => a.order - b.order)
   const byFile = new Map(pages.map((p) => [p.file, p]))
   if (

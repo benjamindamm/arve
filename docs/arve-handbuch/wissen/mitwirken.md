@@ -25,4 +25,4 @@ Beim Speichern bleibt die Antwort aus. Wer jetzt erneut sendet, könnte ein Proj
 
 Gib der zuständigen Person das Beispiel, den beobachteten Stand, den Vorschlag und die offenen Fragen. Eine Entscheidung gilt nur für den dokumentierten Umfang.
 
-- [Meldungen vergleichen](systemzustaende.md)
+- [Die Änderung an einem Beispiel prüfen](../aenderungen-pruefen.md)

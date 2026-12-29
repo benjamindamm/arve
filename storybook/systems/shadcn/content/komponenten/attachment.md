@@ -39,7 +39,7 @@ Nutze Attachment für einen einzelnen Anhang innerhalb einer Aufgabe. Eine Ablag
 
 <!-- text: related-topics -->
 
-[Progress](progress.md)  ·  [Empty](empty.md)
+[Progress](progress.md) ,  [Empty](empty.md)
 
 <!-- section: anatomy -->
 

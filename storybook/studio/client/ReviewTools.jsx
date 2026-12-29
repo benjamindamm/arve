@@ -180,18 +180,18 @@ function Fields({
           Seite zur Prüfung aufnehmen
         </button>
       )}
-      {view.parallel.length > 0 && <Notice>Im Original geändert · {view.parallel.join(', ')}</Notice>}
+      {view.parallel.length > 0 && <Notice>Im Original geändert: {view.parallel.join(', ')}</Notice>}
       {page && !simulation && (
         <details>
           <summary>Seitendetails</summary>
           <dl>
             <dt>Darstellung</dt>
             <dd>
-              {page.presentation ? page.presentation.key + ' · ' + page.presentation.version : 'Standard'}
+              {page.presentation ? page.presentation.key + ': ' + page.presentation.version : 'Standard'}
             </dd>
             <dt>Autoren-Skill</dt>
             <dd>
-              {page.skill ?? 'Ohne Bindung'} ·{' '}
+              {page.skill ?? 'Ohne Bindung'},{' '}
               {
                 {
                   chapter: 'Vom Kapitel',
@@ -210,7 +210,7 @@ function Fields({
               <>
                 <dt>Geprüft</dt>
                 <dd>
-                  {who(view, selected.approval.user)} · {date(selected.approval.date)}
+                  {who(view, selected.approval.user)}, {date(selected.approval.date)}
                 </dd>
               </>
             )}
@@ -265,7 +265,7 @@ function Images({ view, canEdit, openPanel, navigate }) {
     )
   return (
     <>
-      {missing && <Notice bad>{missing} · Zuletzt vollständige Zuordnung</Notice>}
+      {missing && <Notice bad>{missing}: Zuletzt vollständige Zuordnung</Notice>}
       {keys.map((key) => {
         const a = before.get(key),
           b = after.get(key)
@@ -281,7 +281,7 @@ function Images({ view, canEdit, openPanel, navigate }) {
         return (
           <section key={key} className="media-compare">
             <strong>
-              {change} · {(a ?? b).section}
+              {change}: {(a ?? b).section}
             </strong>
             {['target', 'incoming'].map((side) => {
               const img = side === 'target' ? a : b
@@ -336,12 +336,12 @@ function Talk({ view, focus, active, ctxDirty, setDirty, act, busy, announce }) 
         <section key={c.id} className={'thread' + (c.parent ? ' reply' : '')}>
           <strong>
             {c.parent && <CornerDownRight />}
-            {who(view, c.user)} {c.agent && '· Agentenhinweis'}
+            {who(view, c.user)} {c.agent && '(Agentenhinweis)'}
           </strong>
           <small>
             {date(c.date)}
-            {c.stale && ' · Frühere Fassung'}
-            {c.section && ' · ' + c.section}
+            {c.stale && ': Frühere Fassung'}
+            {c.section && ': ' + c.section}
           </small>
           <p>{c.text}</p>
           {c.assignee && <p>Für {who(view, c.assignee)}</p>}
@@ -476,9 +476,9 @@ function Team({ view, sys, active, act, data, announce, busy }) {
     <>
       <h3>{draft.title}</h3>
       <p>
-        {draft.origin} · {date(draft.lastSync)}
+        {draft.origin}, {date(draft.lastSync)}
       </p>
-      {view.errors.length > 0 && <Notice bad>{view.errors.join(' · ')}</Notice>}
+      {view.errors.length > 0 && <Notice bad>{view.errors.join(', ')}</Notice>}
       {view.errors.length > 0 && (
         <button
           onClick={async () => {
@@ -584,7 +584,7 @@ function Stories({ view, act, active, busy }) {
   return (
     <>
       <small>
-        {library.title} · {library.version}
+        {library.title}: {library.version}
       </small>
       <input
         type="search"
@@ -716,7 +716,7 @@ function Versions({ view, act, active }) {
         <div className="thread" key={v.id}>
           <strong>{v.title}</strong>
           <small>
-            {v.author} · {date(v.date)}
+            {v.author}, {date(v.date)}
           </small>
           {active && view.access.write && (
             <button
@@ -804,7 +804,7 @@ export function Decision({
       {error && <Notice bad>{error}</Notice>}
       {!simulation && (
         <p className="kicker">
-          {sys.title} · {draft.title}
+          {sys.title}: {draft.title}
         </p>
       )}
       {activeReview || ask ? (
@@ -971,7 +971,7 @@ export function Actions({ view, sys, data, act, setModal, openPanel, close, acti
     <Dialog title={draft.title} close={close}>
       {error && <Notice bad>{error}</Notice>}
       <p>
-        {draft.status} · {view.approved} von {view.needed} Seiten geprüft
+        {draft.status}, {view.approved} von {view.needed} Seiten geprüft
       </p>
       {draft.external && <Notice>{draft.external}</Notice>}
       {draft.proposal && <Notice>{draft.proposal.message ?? 'Externe Prüfung erforderlich.'}</Notice>}
@@ -979,7 +979,7 @@ export function Actions({ view, sys, data, act, setModal, openPanel, close, acti
       {draft.delivery?.waiting && (
         <Notice>Die Auslieferung läuft. Der neue Stand ist noch nicht bestätigt.</Notice>
       )}
-      {draft.delivery?.previous && <small>Aktive Ausgabe · {draft.delivery.previous.slice(0, 12)}</small>}
+      {draft.delivery?.previous && <small>Aktive Ausgabe: {draft.delivery.previous.slice(0, 12)}</small>}
       <button className="option" onClick={() => tool('team')}>
         <Layers />
         Zusammenarbeit und Übergabe

@@ -29,4 +29,4 @@ Die Autorin aktualisiert den Text und verknüpft das Beispiel. Die fachlich zust
 
 Öffne anschliessend den öffentlichen Link. Ein neuer Commit kann bereits im Repository liegen, während das Portal noch eine frühere Ausgabe zeigt.
 
-[Die zwei Antworten selbst testen](aenderungen-pruefen.md) · [Stände vergleichen](wissen/release-stand.md)
+[Die zwei Antworten selbst testen](aenderungen-pruefen.md), [Stände vergleichen](wissen/release-stand.md)

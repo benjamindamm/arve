@@ -15,7 +15,7 @@ function ContrastField({ dark }) {
     <section className="fs-theme" data-dark={dark} aria-label={theme}>
       <h2>{theme}</h2>
       <U.Label htmlFor={id}>
-        E-Mail-Adresse<span className="sr-only"> · {theme}</span>
+        E-Mail-Adresse<span className="sr-only">, {theme}</span>
       </U.Label>
       <U.Input
         id={id}
@@ -66,7 +66,7 @@ function Measure() {
     <div className="stack fs-measure">
       {[34, 60].map((n) => (
         <figure key={n}>
-          <figcaption>Bis {n} ch · Inter Regular 16/26</figcaption>
+          <figcaption>Bis {n} ch, Inter Regular 16/26</figcaption>
           <p
             style={{
               maxWidth: n + 'ch',
@@ -92,8 +92,8 @@ function Rings() {
               className="fs-ring"
               size={i === 3 ? 'icon' : 'default'}
               style={{ borderRadius: [6, 10, 999, 999][i] }}
-              aria-label={'Export · ' + s}
-              onClick={() => tell('Export · ' + s + ' gewählt')}
+              aria-label={'Export, ' + s}
+              onClick={() => tell('Export, ' + s + ' gewählt')}
             >
               {i === 3 ? <Download aria-hidden size={16} /> : 'Export'}
             </B>
@@ -113,7 +113,7 @@ function Rings() {
             +
           </B>
         </U.ButtonGroup>
-        <span role="status">Kopien · {count}</span>
+        <span role="status">Kopien, {count}</span>
       </div>
       <Feedback>{note}</Feedback>
     </>
@@ -156,7 +156,7 @@ function ReturnPath() {
       >
         <U.DialogContent initialFocus={field} finalFocus={root} showCloseButton={false}>
           <U.DialogTitle>Projekt exportieren</U.DialogTitle>
-          <U.DialogDescription>Projekt Garten · Mai</U.DialogDescription>
+          <U.DialogDescription>Projekt Garten, Mai</U.DialogDescription>
           <U.Label htmlFor="format">Format</U.Label>
           <U.Select value={format} onValueChange={choose}>
             <U.SelectTrigger ref={field} id="format">
@@ -175,7 +175,7 @@ function ReturnPath() {
             <B
               primary
               onClick={() => {
-                tell(format + ' gewählt · Probe ohne Download')
+                tell(format + ' gewählt, Probe ohne Download')
                 close()
               }}
             >
@@ -204,7 +204,7 @@ function Travel() {
           [80, 0],
         ].map(([width, duration], i) => (
           <figure key={i}>
-            <figcaption>{duration ? width + ' px · ' + duration + ' ms' : 'Ohne Bewegung'}</figcaption>
+            <figcaption>{duration ? width + ' px, ' + duration + ' ms' : 'Ohne Bewegung'}</figcaption>
             <div aria-hidden="true" style={{ width: width + 14 }}>
               <span style={{ transitionDuration: duration + 'ms' }} />
             </div>
@@ -212,7 +212,7 @@ function Travel() {
         ))}
       </div>
       <div id="route" hidden={!moved}>
-        Mai · 3 Dokumente
+        Mai, 3 Dokumente
       </div>
     </>
   )
@@ -320,7 +320,7 @@ function Access() {
             primary
             onClick={() => {
               send(value)
-              tell('Gespeichert · ' + value)
+              tell('Gespeichert, ' + value)
             }}
           >
             Übernehmen
@@ -332,7 +332,7 @@ function Access() {
         <h2 id="summary" tabIndex={-1}>
           Übersicht
         </h2>
-        <p>Versand · {saved}</p>
+        <p>Versand, {saved}</p>
         <a href="#delivery" onClick={jump('delivery')}>
           Rhythmus ändern
         </a>
@@ -378,7 +378,7 @@ function SaveAction({ dark }) {
     <article className="fs-theme fs-save" aria-label={mode} data-dark={dark}>
       <h2>{mode}</h2>
       <div>
-        <B primary onClick={() => mark(true)} aria-label={'Bericht speichern · ' + mode}>
+        <B primary onClick={() => mark(true)} aria-label={'Bericht speichern, ' + mode}>
           Bericht speichern
         </B>
       </div>
@@ -397,7 +397,7 @@ function Finish() {
 function Headlines() {
   return (
     <div className="stack fs-headings">
-      {['Verfügbare Breite · 32/40', 'Enger · 32/40', 'Enger · 24/32'].map((label, i) => (
+      {['Verfügbare Breite, 32/40', 'Enger, 32/40', 'Enger, 24/32'].map((label, i) => (
         <section key={label} aria-label={label}>
           <small>{label}</small>
           <article data-narrow={i > 0} data-small={i === 2}>

@@ -33,4 +33,4 @@ Bei Lesezugriff genügen die Werte. Wenn die Aufgabe darin besteht, eine Angabe 
 
 Die Angaben sind Beispieldaten. Die Probe zeigt eine Leseansicht ohne Kopier- oder Bearbeitungsaktionen.
 
-[GOV.UK · Summary list](https://design-system.service.gov.uk/components/summary-list/)
+[GOV.UK: Summary list](https://design-system.service.gov.uk/components/summary-list/)

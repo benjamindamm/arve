@@ -59,7 +59,7 @@ function MediaForm({ view, section, act, busy, setDirty, reset, initial }) {
         Datei hochladen
         <input type="file" accept="image/png,image/jpeg,image/webp" onChange={load} />
       </label>
-      <small>PNG, JPEG oder WebP · maximal 5 MB</small>
+      <small>PNG, JPEG oder WebP, maximal 5 MB</small>
       {view.assets.length > 0 && (
         <label>
           Oder aus dem Handbuch auswählen
@@ -285,7 +285,7 @@ export default function Editor({
                   >
                     {blocks.map((b, i) => (
                       <option key={i} value={i}>
-                        {i + 1} · {b.raw.replace(/^#+\s*/, '').slice(0, 70)}
+                        {i + 1}: {b.raw.replace(/^#+\s*/, '').slice(0, 70)}
                       </option>
                     ))}
                   </select>

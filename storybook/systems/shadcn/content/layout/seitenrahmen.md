@@ -42,7 +42,7 @@ Die Probe wechselt den Bereich im selben Dokument. Ein neuer Tab startet deshalb
 
 ## Weiter im Entwurf
 
-[Seitenanordnungen](page-layouts/index.md) · [Suchen und Filtern](../patterns/suchen-filtern.md)
+[Seitenanordnungen](page-layouts/index.md), [Suchen und Filtern](../patterns/suchen-filtern.md)
 
 <!-- text: guide-evidence -->
 
@@ -50,4 +50,4 @@ Die Probe wechselt den Bereich im selben Dokument. Ein neuer Tab startet deshalb
 
 Die Anordnung und das Platzbudget gelten für diese Skizze. Beide Proben wechseln den Bereich nur im Beispiel.
 
-[Carbon · Seitenkopf](https://www.carbondesignsystem.com/building-blocks/core/patterns/global-header) · [WAI · Seitenbereiche](https://www.w3.org/WAI/tutorials/page-structure/regions/)
+[Carbon: Seitenkopf](https://www.carbondesignsystem.com/building-blocks/core/patterns/global-header), [WAI: Seitenbereiche](https://www.w3.org/WAI/tutorials/page-structure/regions/)

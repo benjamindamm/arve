@@ -115,7 +115,7 @@ test('children alone never pick cards or targets, including an extra page', () =
 test('both new profiles bind the same template without manufacturing targets', () => {
   for (const profile of ['empty', 'starter']) {
     const book = createBook(scaffold('atlas', 'Atlas', profile), { id: 'atlas' })
-    assert.deepEqual(book.byId.get('atlas-foundation').presentation, binding)
+    assert.deepEqual(book.byId.get('atlas-foundation').presentation, { ...binding, order: 'navigation' })
     assert.equal(book.issues.size, 0)
     const html = render(book)
     checkTopics(html, 0)
@@ -212,7 +212,7 @@ test('the source contract examples resolve to the documented slot and the Animat
   assert.deepEqual(motion, page.sections.find((s) => s.name === 'card-motion').data)
   assert.equal(pages.find((p) => p.id === motion.pageSlug).title, 'Animation')
   const docs = readFileSync(join(repo, 'docs/contracts/page-presentations.md'), 'utf8')
-  const slots = [...docs.matchAll(/^\| \d \| (.+?) \| `(\w+)` \|$/gm)].map((m) => m.slice(1))
+  const slots = [...docs.matchAll(/^\| \d+ \| (.+?) \| `(\w+)` \|$/gm)].map((m) => m.slice(1))
   assert.deepEqual(
     slots,
     page.sections

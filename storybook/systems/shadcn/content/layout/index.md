@@ -7,7 +7,7 @@ parent: shadcn-uebersicht
 order: 0
 chapterRole: layout
 pathMode: flat
-summary: Von der Aufgabe zur Anordnung. An einer Terminliste siehst du, welche Angaben beim Umbruch zusammenbleiben.
+summary: Entscheide, was eine Seite leisten soll, wie sie sich aufteilt und welche Inhalte zusammengehören.
 authoringSkillMode: inherit
 authoringSkill: arve-page-layouts-handbook
 skill: arve-page-layouts-handbook
@@ -16,40 +16,27 @@ path: /systems/shadcn/layout
 presentation:
   key: arve.layout-overview
   version: 1.0.0
+  sketches:
+    shadcn-page-types: task
+    shadcn-page-layouts: reflow
+    shadcn-content-layouts: field
+    shadcn-seitenrahmen: frame
+    shadcn-beispiele: appointment
 sources:
-  - label: shadcn/ui · Blocks
+  - label: "shadcn/ui: Blocks"
     url: https://ui.shadcn.com/blocks
     type: documentation
 ---
 
 <!-- text: guide-links -->
 
-## Welche Frage möchtest du klären?
+- [Seitenaufgaben · Soll ich Anträge vergleichen, einen Antrag bearbeiten oder ihn freigeben?](page-types/index.md)
+- [Seitenanordnungen · Was muss nebeneinander sichtbar bleiben, was darf auf dem Handy darunterrücken?](page-layouts/index.md)
+- [Inhalte anordnen · Welche Felder, Hinweise und Aktionen gehören zusammen?](content-layouts/index.md)
+- [Seitenrahmen und Navigation · Wie erreiche ich den Inhalt und wohin kehrt der Fokus nach dem Schliessen des Menüs zurück?](seitenrahmen.md)
+- [Beispiele · Wie sehen Terminwahl, Projektstatus und Aktivitätsverlauf auf breiten und schmalen Seiten aus?](beispiele/index.md)
 
-- [Was will die Person erreichen? · Seitenaufgaben](page-types/index.md)
-- [Was muss gemeinsam sichtbar sein? · Seitenanordnungen](page-layouts/index.md)
-- [Was gehört eng zusammen? · Inhalte anordnen](content-layouts/index.md)
-- [Was bleibt beim Wechsel? · Seitenrahmen](seitenrahmen.md)
-- [Wie sieht das Ergebnis aus? · Beispiele](beispiele/index.md)
+<!-- text: next-steps -->
 
-<!-- text: guide-appointment -->
-
-## Drei Entscheidungen für einen Termin
-
-Wähle zuerst die Aufgabe, dann die Seitenbereiche. Ordne zum Schluss die Angaben im einzelnen Treffer.
-
-<!-- block: layout-trefferliste -->
-
-<!-- text: guide-rules -->
-
-## Was passiert, wenn ein Bereich fehlt?
-
-Ist der Treffpunkt nur für angemeldete Personen sichtbar, lasse keine leere Spalte stehen. Zeige bei der Anmeldung, wann der Ort bekannt wird. Die [Detailansicht](page-types/detail.md) behandelt den Zugriff über einen alten Link.
-
-<!-- text: guide-evidence -->
-
-## Geltung und Quellen
-
-Die Masse gelten für diese Terminliste. Bestimme die Untergrenze im eigenen Entwurf mit langen Inhalten und vergrösserter Schrift.
-
-[Cloudscape · Layout](https://cloudscape.design/foundation/visual-foundation/layout/)
+- [Ablauf gestalten](../patterns/index.md)
+- [Komponenten finden](../komponenten/index.md)

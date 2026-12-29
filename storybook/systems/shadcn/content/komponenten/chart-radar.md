@@ -39,7 +39,7 @@ Bei welchem Kriterium besteht der grösste Abstand zu fünf Punkten? Lies vom Ze
 
 <!-- text: related-topics -->
 
-[Chart Line](chart-line.md)  ·  [Chart Bar](chart-bar.md)  ·  [Zugänglichkeit](../datenvisualisierung/zugaenglichkeit.md)
+[Chart Line](chart-line.md) ,  [Chart Bar](chart-bar.md) ,  [Zugänglichkeit](../datenvisualisierung/zugaenglichkeit.md)
 
 <!-- section: anatomy -->
 

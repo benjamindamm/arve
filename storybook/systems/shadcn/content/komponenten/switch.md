@@ -39,7 +39,7 @@ Schalte den Wochenbericht ein. Der erste Versuch scheitert, der Bericht bleibt a
 
 <!-- text: decision-context -->
 
-[Checkbox](checkbox.md)  ·  [Radio Group](radio-group.md)  ·  [Button](button.md)
+[Checkbox](checkbox.md) ,  [Radio Group](radio-group.md) ,  [Button](button.md)
 
 <!-- section: anatomy -->
 

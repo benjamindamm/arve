@@ -39,7 +39,7 @@ Eine Card lohnt sich, wenn ein Projekt als Einheit verstanden und unabhängig ge
 
 <!-- text: decision-context -->
 
-[Table](table.md)  ·  [Kartenraster](../layout/page-layouts/card-grid.md)
+[Table](table.md) ,  [Kartenraster](../layout/page-layouts/card-grid.md)
 
 <!-- section: anatomy -->
 
@@ -65,7 +65,7 @@ Eine ganze Karte kann ein einziges Ziel verlinken. Bei mehreren Aktionen brauche
 
 ## Beschriftung
 
-Der Titel benennt das Projekt. «Details» ist im Kontext verständlich. Im zugänglichen Namen ergänzt «Details · Kursraum» das konkrete Ziel.
+Der Titel benennt das Projekt. «Details» ist im Kontext verständlich. Im zugänglichen Namen ergänzt «Details, Kursraum» das konkrete Ziel.
 
 <!-- section: keyboard -->
 

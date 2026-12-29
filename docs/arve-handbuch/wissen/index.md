@@ -1,7 +1,7 @@
 ---
-title: Leitfäden für die Gestaltung
+title: Betrieb und Zusammenarbeit
 icon: design
-summary: Wähle eine Aufgabe oder öffne direkt den passenden Leitfaden.
+summary: Storybook anbinden, Versionen vergleichen und Beiträge prüfen.
 pageScope: global
 pageType: overview
 parent: ../index.md
@@ -10,25 +10,6 @@ authoringSkillMode: detached
 ---
 
 Die Beispiele helfen dir, Fragen für dein Team zu formulieren. Welche Regeln für euer Produkt gelten, steht im jeweiligen Design-System.
-
-## [Methoden und Auswahl](method.md)
-
-Aufgaben klären, Darstellungen wählen und Abläufe gestalten.
-
-- [Auswahl und Suche](auswahl-und-suche.md)
-- [Destruktive Aktionen bestätigen](destruktive-aktionen.md)
-- [Komponenten auswählen](komponenten-auswahl.md)
-- [Mit dem Handbuch gestalten](gestaltungs-pilot.md)
-- [Systemzustände gestalten](systemzustaende.md)
-- [Tabellen und Listen](tabellen-und-listen.md)
-
-## [Barrierefreiheit und Inhalte](accessibility.md)
-
-Verständliche Texte, Felder und inklusive Gestaltung.
-
-- [Barrierefreiheit und inklusive Gestaltung](barrierefreiheit.md)
-- [Content Design](content-design.md)
-- [Felder und Fehlermeldungen](felder-und-fehlermeldungen.md)
 
 ## [Betrieb und Technik](operations.md)
 

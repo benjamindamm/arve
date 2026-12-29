@@ -45,4 +45,4 @@ Lasse die Frage unmittelbar vor den Optionen stehen. Die Beschriftung ist Teil d
 
 Die beiden Ansichten zeigen denselben Ausgangsstand. Änderungen gelten nur in der rechten oder unteren Probe.
 
-[WAI · Felder gruppieren](https://www.w3.org/WAI/tutorials/forms/grouping/) · [Cloudscape · Eigenschaften](https://cloudscape.design/components/key-value-pairs/)
+[WAI: Felder gruppieren](https://www.w3.org/WAI/tutorials/forms/grouping/), [Cloudscape: Eigenschaften](https://cloudscape.design/components/key-value-pairs/)

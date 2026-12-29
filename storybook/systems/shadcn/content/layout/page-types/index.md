@@ -45,4 +45,4 @@ Liste und Vorschau auf der Seite platzieren? [Eine Seitenanordnung wählen](../p
 
 Die Beispiele trennen das Ziel der Person von der räumlichen Anordnung der Seite.
 
-[Cloudscape · Sammlungen und Detailansichten](https://cloudscape.design/patterns/resource-management/view/)
+[Cloudscape: Sammlungen und Detailansichten](https://cloudscape.design/patterns/resource-management/view/)

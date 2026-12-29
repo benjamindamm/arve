@@ -74,7 +74,7 @@ export function EmptyExample() {
 }
 
 export function ItemExample() {
-  return <ItemGroup className="max-w-md"><Item><ItemMedia><FileTextIcon className="size-4" /></ItemMedia><ItemContent><ItemTitle>contract.json</ItemTitle><ItemDescription>12 KB · gestern geändert</ItemDescription></ItemContent><ItemActions><Button variant="ghost" size="sm">Öffnen</Button></ItemActions></Item><Separator /><Item><ItemMedia><FileTextIcon className="size-4" /></ItemMedia><ItemContent><ItemTitle>README.md</ItemTitle><ItemDescription>4 KB · vor 3 Tagen</ItemDescription></ItemContent><ItemActions><Button variant="ghost" size="sm">Öffnen</Button></ItemActions></Item></ItemGroup>
+  return <ItemGroup className="max-w-md"><Item><ItemMedia><FileTextIcon className="size-4" /></ItemMedia><ItemContent><ItemTitle>contract.json</ItemTitle><ItemDescription>12 KB, gestern geändert</ItemDescription></ItemContent><ItemActions><Button variant="ghost" size="sm">Öffnen</Button></ItemActions></Item><Separator /><Item><ItemMedia><FileTextIcon className="size-4" /></ItemMedia><ItemContent><ItemTitle>README.md</ItemTitle><ItemDescription>4 KB, vor 3 Tagen</ItemDescription></ItemContent><ItemActions><Button variant="ghost" size="sm">Öffnen</Button></ItemActions></Item></ItemGroup>
 }
 
 export function KbdExample() {

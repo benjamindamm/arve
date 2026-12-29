@@ -39,7 +39,7 @@ Fokussiere Nora Keller oder halte den Zeiger auf dem Namen. Die Vorschau zeigt i
 
 <!-- text: related-topics -->
 
-[Tooltip](tooltip.md)  ·  [Popover](popover.md)
+[Tooltip](tooltip.md) ,  [Popover](popover.md)
 
 <!-- section: anatomy -->
 

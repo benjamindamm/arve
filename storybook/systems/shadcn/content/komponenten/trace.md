@@ -39,7 +39,7 @@ Die Daten sind bereits eingelesen. Wiederhole nur die Berechnung. Der erste Fehl
 
 <!-- text: related-topics -->
 
-[Progress](progress.md)  ·  [Laden und Fortschritt](../patterns/laden-und-fortschritt.md)
+[Progress](progress.md) ,  [Laden und Fortschritt](../patterns/laden-und-fortschritt.md)
 
 <!-- section: anatomy -->
 

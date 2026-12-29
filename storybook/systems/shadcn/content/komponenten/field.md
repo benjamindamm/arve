@@ -39,7 +39,7 @@ Ergänze «lea@» zu einer gültigen Adresse. Der Grund für die Angabe bleibt s
 
 <!-- text: decision-context -->
 
-[Input](input.md)  ·  [Label](label.md)  ·  [Textarea](textarea.md)
+[Input](input.md) ,  [Label](label.md) ,  [Textarea](textarea.md)
 
 <!-- section: anatomy -->
 

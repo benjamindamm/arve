@@ -71,3 +71,5 @@ Die Zeiten und Kurven sind Vergleichswerte aus der Arve-Gestaltungsstudie für s
 Öffne die Kontaktdetails. Beide Fassungen erscheinen unter dem Namen. Die Probe verwendet 240 ms und eine halbe rem Weg nach unten. Bei reduzierter Bewegung sind die Angaben sofort da. Prüfe mit Tab und Touch, dass die Taste auch bei langen Inhalten erreichbar bleibt.
 
 <!-- block: sample-foundations-contact -->
+
+<!-- block: study-motion -->

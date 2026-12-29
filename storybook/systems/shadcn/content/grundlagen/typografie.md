@@ -99,3 +99,5 @@ Lokaler shadcn-Export 30c4964806cd, package/library/fonts.css und tokens.css, so
 ## Barrierefreiheit und Prüfkriterien
 
 Vergrössere die Schrift und ändere den Zeilenabstand. Bleiben Titel, Text und Zahlen vollständig? Wiederhole die Prüfung mit der Ersatzschrift. Die Überschriftenfolge muss auch dann stimmen, wenn sich die Grössen ändern.
+
+<!-- block: study-typography -->

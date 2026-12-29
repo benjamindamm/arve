@@ -34,7 +34,7 @@ Begrenze längere Absätze unabhängig von der Rahmenbreite. In der Probe endet 
 
 ## Weiter im Entwurf
 
-[Detailansicht](../page-types/detail.md) · [Abschnittskopf und Aktionen](../content-layouts/section-header.md) · [Form und Ebenen](../../grundlagen/form-und-ebenen.md)
+[Detailansicht](../page-types/detail.md), [Abschnittskopf und Aktionen](../content-layouts/section-header.md), [Form und Ebenen](../../grundlagen/form-und-ebenen.md)
 
 <!-- text: guide-evidence -->
 
@@ -42,4 +42,4 @@ Begrenze längere Absätze unabhängig von der Rahmenbreite. In der Probe endet 
 
 Die Beispielwerte beziehen sich auf 16 px pro rem. Der markierte Freiraum gehört zur Fläche unter der Gruppe.
 
-[Atlassian · Stack](https://atlassian.design/components/primitives/stack/examples) · [WAI · Überschriften](https://www.w3.org/WAI/tutorials/page-structure/headings/)
+[Atlassian: Stack](https://atlassian.design/components/primitives/stack/examples), [WAI: Überschriften](https://www.w3.org/WAI/tutorials/page-structure/headings/)

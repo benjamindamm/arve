@@ -39,7 +39,7 @@ Die Kontaktabfrage läuft. Mit «Laden abschliessen» erscheint die Liste. Für 
 
 <!-- text: related-topics -->
 
-[Progress](progress.md)  ·  [Skeleton](skeleton.md)  ·  [Laden und Fortschritt](../patterns/laden-und-fortschritt.md)
+[Progress](progress.md) ,  [Skeleton](skeleton.md) ,  [Laden und Fortschritt](../patterns/laden-und-fortschritt.md)
 
 <!-- section: anatomy -->
 

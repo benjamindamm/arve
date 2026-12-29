@@ -39,7 +39,7 @@ Schliesse das Laden ab. Die Kreise werden zu Profilen, die Balken zu Namen. Verg
 
 <!-- text: related-topics -->
 
-[Spinner](spinner.md)  ·  [Laden und Fortschritt](../patterns/laden-und-fortschritt.md)
+[Spinner](spinner.md) ,  [Laden und Fortschritt](../patterns/laden-und-fortschritt.md)
 
 <!-- section: anatomy -->
 

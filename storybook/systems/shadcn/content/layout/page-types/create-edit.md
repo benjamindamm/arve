@@ -22,7 +22,7 @@ Beim Erstellen sind die Felder leer oder sinnvoll vorbelegt. Beim Bearbeiten sie
 
 Unter [Formularfelder und Gruppen](../content-layouts/form-layout.md) siehst du, wo die Pflichtangabe steht. Die Fehlerübersicht unten zeigt den Weg zum Feld.
 
-Nenne bei mehreren Schritten die aktuelle Position und das nächste Ziel, etwa «2 von 3 · Kontakt» und danach «Angaben prüfen». Bei offenen Folgefragen benenne die verbleibenden Themen, bis die Schrittzahl sicher ist.
+Nenne bei mehreren Schritten die aktuelle Position und das nächste Ziel, etwa «2 von 3, Kontakt» und danach «Angaben prüfen». Bei offenen Folgefragen benenne die verbleibenden Themen, bis die Schrittzahl sicher ist.
 
 <!-- block: field-errors -->
 
@@ -68,7 +68,7 @@ Lass mehrzeilige Hinweise mit dem Feld wachsen. Gliedere lange Formulare nach Ar
 
 ## Weiter im Entwurf
 
-[Formularfelder und Gruppen](../content-layouts/form-layout.md) · [Formulare und Validierung](../../patterns/formulare-validierung.md) · [Projektpilot](../beispiele/projektpilot.md)
+[Formularfelder und Gruppen](../content-layouts/form-layout.md), [Formulare und Validierung](../../patterns/formulare-validierung.md), [Projektpilot](../beispiele/projektpilot.md)
 
 <!-- text: guide-evidence -->
 
@@ -76,4 +76,4 @@ Lass mehrzeilige Hinweise mit dem Feld wachsen. Gliedere lange Formulare nach Ar
 
 Die Fehlerübersicht veranschaulicht die Fokusziele an schreibgeschützten Feldern. Die Titelprobe speichert nur lokal und simuliert einen konkurrierenden Stand.
 
-[W3C · Formularrückmeldungen](https://www.w3.org/WAI/tutorials/forms/notifications/) · [Cloudscape · Änderungen](https://cloudscape.design/patterns/resource-management/edit/page-edit/) · [W3C · Mehrstufige Formulare](https://www.w3.org/WAI/tutorials/forms/multi-page/)
+[W3C: Formularrückmeldungen](https://www.w3.org/WAI/tutorials/forms/notifications/), [Cloudscape: Änderungen](https://cloudscape.design/patterns/resource-management/edit/page-edit/), [W3C: Mehrstufige Formulare](https://www.w3.org/WAI/tutorials/forms/multi-page/)

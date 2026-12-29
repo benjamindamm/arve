@@ -400,40 +400,6 @@ aside nav a:has(.lucide-bookmark) {
   margin-left: 14px;
   font-size: 13px;
 }
-.quick-group {
-  border-top: 1px solid var(--line);
-}
-.quick-group summary {
-  cursor: pointer;
-  list-style: none;
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  min-height: 50px;
-  padding: 9px 4px 9px 10px;
-  font-size: 13.5px;
-  font-weight: 600;
-  color: var(--accent);
-}
-.quick-group summary::-webkit-details-marker {
-  display: none;
-}
-.quick-group summary:hover {
-  background: var(--wash);
-}
-.quick-group small {
-  margin-left: auto;
-  font-variant-numeric: tabular-nums;
-}
-.quick-group[open] summary svg {
-  transform: rotate(90deg);
-}
-.quick-group[open] {
-  padding-bottom: 12px;
-}
-.quick-group a {
-  padding-left: 20px;
-}
 @media (max-width: 800px), (any-pointer: coarse) {
   .hits nav .row button,
   .hits nav a {
@@ -617,11 +583,11 @@ aside nav a:has(.lucide-bookmark) {
   min-width: 0;
   flex: 1;
   text-overflow: ellipsis;
-  background: #f4f7f6;
+  background-color: #f4f7f6;
   border: 1px solid var(--line);
   border-radius: 7px;
   font-size: 13px;
-  padding: 8px;
+  padding: 8px 36px 8px 12px;
   cursor: pointer;
   min-height: 44px;
   color: var(--accent);
@@ -691,7 +657,6 @@ aside nav a:has(.lucide-bookmark) {
   }
   .search-filters select {
     width: 100%;
-    padding-inline: 10px;
     font-size: 16px;
   }
   .finder-meta {

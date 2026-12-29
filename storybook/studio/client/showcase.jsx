@@ -7,6 +7,7 @@ import { Workspace } from './Workspace'
 import { Dialog } from './shared'
 import './style.css'
 import './showcase.css'
+import '../../view/native-select.css'
 
 const sys = { title: 'Fjord', kind: 'git', capabilities: { integrate: true } }
 const initial = ['reset', 'reset']
@@ -96,7 +97,7 @@ function Review() {
   return (
     <div className="app showcase">
       <header className="top">
-        <a className="brand" href="../" aria-label={studioName + ' · Zurück zur Startseite'}>
+        <a className="brand" href="../" aria-label={studioName + ': Zurück zur Startseite'}>
           {brand.logo && <img src={brand.logo} alt="" width="28" height="28" />}
           {brand.showName && <span>{studioName}</span>}
         </a>
@@ -106,7 +107,7 @@ function Review() {
         <button
           onClick={() => setModal('help')}
           className="demo-help"
-          aria-label="So geht’s · Hilfe zur Demo"
+          aria-label="So geht’s: Hilfe zur Demo"
           title="So geht’s"
         >
           <CircleHelp />

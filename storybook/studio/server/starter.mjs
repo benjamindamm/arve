@@ -7,12 +7,19 @@ export const navigationSource = `version: 1
 ${Object.entries(overviewTemplates)
   .map(([role, binding]) => '# ' + role + ' → ' + templateId(binding))
   .join('\n')}
+# Der Systemstart listet die eigenen Kapitel automatisch auf. Optionale ältere Abschnitte:
 # Systemstart: <!-- text: home-tasks --> und <!-- text: home-references --> mit ## beginnen.
 # Die folgenden Plätze beginnen mit ### und verwenden relative Markdown-Links.
 # Aufgaben im Systemstart über home-page, home-flow und home-components pflegen.
 # Für Linkgruppen home-foundations und home-collaboration, für ein Beispiel home-example nutzen.
 # Unterkapitel gehören unter layout. Links in guide-links und Ziele der Vorschauen prüfen.
 # Zum Vergleichen: guide-sketch-single, guide-sketch-main-sidebar, guide-sketch-grid, guide-sketch-sections.
+# Komponenten: categories mit key, title und hint anlegen. Auf den Seiten catalogue.category,
+# description, keywords und shape pflegen. Die Navigation sortiert Komponentennamen alphabetisch.
+# Patterns: searchMetadata.catalogue.categories und items im Kapitel pflegen.
+# Auf jeder Übersicht optional: <!-- text: next-steps --> und <!-- text: related-links -->.
+# Pro Zeile nur einen kurzen Link wie - [Layout wählen](../layout/index.md) eintragen.
+# Quellen gehören in catalog-sources. Keine zweite Liste im Markdown anlegen.
 # Nur eigene Inhalte eintragen. Icons, Vorschauen, Katalogsuche und Rückwege im Browser prüfen.
 categories: []
 aliases: {}
@@ -104,68 +111,35 @@ export const starterQuestions = {
     'Woran ist erkennbar, ob eine Antwort geöffnet ist? Wie lässt sie sich mit Tastatur und Touch schliessen?',
 }
 
-export const starterHome = `Wähle eine Aufgabe oder öffne ein Kapitel.
-
-<!-- text: home-tasks -->
-
-## Womit möchtest du beginnen?
-
-<!-- text: home-page -->
-
-### Eine Seite planen
-
-Bestimme die Aufgabe und die dafür nötigen Bereiche.
-
-- [Seitenaufgaben](layout/page-types/index.md)
-- [Seitenanordnungen](layout/page-layouts/index.md)
-
-<!-- text: home-flow -->
-
-### Einen Ablauf gestalten
-
-Lege fest, wie die Person ihr Ziel erreicht.
-
-- [Patterns](pattern/index.md)
-
-<!-- text: home-components -->
-
-### Einen Baustein wählen
-
-Prüfe, welche Komponente zur Aufgabe passt.
-
-- [Komponenten](component/index.md)
-
-<!-- text: home-references -->
-
-## Weiter nachschlagen
-
-<!-- text: home-foundations -->
-
-### Gestaltung
-
-- [Grundlagen](foundation/index.md)
-
-<!-- text: home-collaboration -->
-
-### Zusammenarbeit
-
-- [Leitfäden](guide/index.md)
-
-<!-- text: home-example -->
-
-### Zwei Antworten vergleichen
-
-Prüfe in einem Entwurf für einen Hilfebereich, ob sich zwei Fristen gleichzeitig nachlesen lassen.
-
-- [Beispiele](layout/examples/index.md)`
+export function chapterPresentation(id, role, profile) {
+  const template = overviewTemplates[role]
+  if (role === 'foundation') return { ...template, order: 'navigation' }
+  if (role !== 'layout' || profile !== 'starter') return template
+  return {
+    ...template,
+    sketches: {
+      [id + '-layout-page-types']: 'task',
+      [id + '-layout-page-layouts']: 'reflow',
+      [id + '-layout-content-layouts']: 'field',
+      [id + '-layout-examples']: 'appointment',
+      [id + '-layout-start']: 'frame',
+    },
+  }
+}
 
 export function chapterBody(role, profile) {
   if (role === 'foundation')
     return '<!-- section: purpose -->\n\n## Zweck und Einstieg\n\nDie Vorschauen zeigen, worauf du beim Gestalten und Prüfen achten kannst.'
+  if (role === 'component' || role === 'pattern') {
+    if (profile === 'empty') return ''
+    return role === 'component'
+      ? '<!-- text: next-steps -->\n\n- [Ablauf prüfen](../pattern/start.md)'
+      : '<!-- text: next-steps -->\n\n- [Baustein wählen](../component/index.md)'
+  }
   if (profile === 'empty' || role !== 'layout') return chapterIntros[role]
   return [
-    '<!-- text: guide-links -->\n\n## Welche Frage möchtest du klären?\n',
-    ...layoutSections.map(([key, title, question]) => `- [${question} · ${title}](${key}/index.md)`),
-    '- [Erste Schritte](start.md)',
+    '<!-- text: guide-links -->\n',
+    '- [Erste Schritte · Wie lassen sich zwei Antworten auf einem schmalen Bildschirm vergleichen?](start.md)',
+    ...layoutSections.map(([key, title, question]) => `- [${title} · ${question}](${key}/index.md)`),
   ].join('\n')
 }

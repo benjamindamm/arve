@@ -39,7 +39,7 @@ Garten und Ufer sind gewählt. Filtere nach «Garten». Sichtbar ist nur noch ei
 
 <!-- text: decision-context -->
 
-[Table](table.md)  ·  [Item](item.md)  ·  [Suchen und Filtern](../patterns/suchen-filtern.md)
+[Table](table.md) ,  [Item](item.md) ,  [Suchen und Filtern](../patterns/suchen-filtern.md)
 
 <!-- section: anatomy -->
 

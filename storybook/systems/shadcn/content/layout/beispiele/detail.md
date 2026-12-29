@@ -31,7 +31,7 @@ Passt die Ergänzung nicht vollständig in die verfügbare Höhe, scrollt sie mi
 
 ## Weiter im Entwurf
 
-[Hauptinhalt mit Zusatzbereich](../page-layouts/main-sidebar.md) · [Detailansicht](../page-types/detail.md)
+[Hauptinhalt mit Zusatzbereich](../page-layouts/main-sidebar.md), [Detailansicht](../page-types/detail.md)
 
 <!-- text: guide-evidence -->
 
@@ -39,4 +39,4 @@ Passt die Ergänzung nicht vollständig in die verfügbare Höhe, scrollt sie mi
 
 Höhe und Reserve simulieren den sichtbaren Bereich dieser Projektansicht. Ermittle den Platz für die tatsächlichen Inhalte neu.
 
-[Cloudscape · Zusatzbereiche](https://cloudscape.design/patterns/general/secondary-panels/) · [WAI · Seitenbereiche](https://www.w3.org/WAI/tutorials/page-structure/regions/)
+[Cloudscape: Zusatzbereiche](https://cloudscape.design/patterns/general/secondary-panels/), [WAI: Seitenbereiche](https://www.w3.org/WAI/tutorials/page-structure/regions/)

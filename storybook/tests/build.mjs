@@ -1,3 +1,4 @@
+import { readManual } from '../scripts/manual.mjs'
 import assert from 'node:assert/strict'
 import { createHash } from 'node:crypto'
 import { existsSync, readFileSync, readdirSync, writeFileSync, statSync } from 'node:fs'
@@ -15,7 +16,8 @@ const index = json(join(dir, 'index.json')).entries
 const hostEntries = Object.values(json(join(host, 'index.json')).entries)
 const hostConfig = text(join(host, 'index.html'))
 const version = json(join(root, 'package.json')).devDependencies.storybook
-const external = new Set(guidance.map((g) => g.url))
+const manualPaths = new Set(readManual().map((page) => page.path))
+const external = new Set(guidance.map((g) => g.url).filter((url) => !url.startsWith('/handbuch/')))
 const docs = []
 const stories = new Set()
 const packages = new Map()
@@ -48,6 +50,7 @@ for (const page of pages) {
     if (s.text)
       for (const [, href] of s.text.matchAll(/\]\(([^)]+)\)/g)) {
         if (href.startsWith('/handbook/icons/')) asset(href.slice(1))
+        else if (href.startsWith('/handbuch/')) assert(manualPaths.has(href.split('#')[0]), href)
         else if (/^https?:\/\//.test(href)) external.add(href)
         else assert(Object.hasOwn(page.links, href), page.id + ' → ' + href)
       }
@@ -101,7 +104,7 @@ for (const page of pages) {
   })
 }
 
-assert.equal(docs.length, 116)
+assert.equal(docs.length, 126)
 assert.equal(stories.size, 144)
 await renderExamples(stories.size)
 assert.equal(Object.keys(index).length, docs.length + stories.size)
@@ -119,7 +122,7 @@ for (const [path, id] of targets) {
   assert.equal(url.searchParams.get('path'), '/docs/' + id)
   routes++
 }
-assert.equal(routes, 136)
+assert.equal(routes, 148)
 const hash = (file) => createHash('sha256').update(readFileSync(file)).digest('hex')
 const icons = json(asset('handbook/icons/lucide/provenance.json'))
 asset('handbook/icons/lucide/' + icons.license)

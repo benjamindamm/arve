@@ -69,7 +69,7 @@ export function ChartFrame({
   useEffect(() => {
     const label = () => {
       const surface = box.current?.querySelector('svg[role=application]')
-      if (surface) surface.setAttribute('aria-label', title + ' · ' + period)
+      if (surface) surface.setAttribute('aria-label', title + ', ' + period)
     }
     const observer = new MutationObserver(label)
     observer.observe(box.current, { subtree: true, childList: true })
@@ -81,7 +81,7 @@ export function ChartFrame({
       <figcaption>
         <h2 id="visual-title">{title}</h2>
         <p>{period}</p>
-        <small>{stamp} · Beispieldaten</small>
+        <small>{stamp}, Beispieldaten</small>
       </figcaption>
       {aux}
       <div ref={box} className="plot" onKeyDownCapture={onPlotKeyDown}>

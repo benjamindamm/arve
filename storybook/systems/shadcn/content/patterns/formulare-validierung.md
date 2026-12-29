@@ -70,7 +70,7 @@ Nach einem vollständigen Neuladen lässt sich eine Ablehnung nur wieder anzeige
 
 ## Passende Bausteine
 
-[Input](../komponenten/input.md) · [Textarea](../komponenten/textarea.md) · [Field](../komponenten/field.md) · [Prüfen und Entscheiden](../layout/page-types/review-decision.md) · [Fehler nach dem Speichern](laden-leer-fehler.md)
+[Input](../komponenten/input.md), [Textarea](../komponenten/textarea.md), [Field](../komponenten/field.md), [Prüfen und Entscheiden](../layout/page-types/review-decision.md), [Fehler nach dem Speichern](laden-leer-fehler.md)
 
 <!-- text: guide-evidence -->
 
@@ -78,4 +78,4 @@ Nach einem vollständigen Neuladen lässt sich eine Ablehnung nur wieder anzeige
 
 Die Kontaktanfrage prüft das Format lokal. Sie verschickt keine Nachricht und belegt weder Zustellung noch dauerhafte Speicherung. Die Antwortfrist und der Prüfzeitpunkt sind Entscheidungen für diese Probe.
 
-[WAI · Hinweise am Feld](https://www.w3.org/WAI/tutorials/forms/instructions/) · [WAI · Eingaben prüfen](https://www.w3.org/WAI/tutorials/forms/validation/) · [WAI · Rückmeldungen](https://www.w3.org/WAI/tutorials/forms/notifications/) · [GOV.UK · Fehler beheben](https://design-system.service.gov.uk/patterns/validation/)
+[WAI: Hinweise am Feld](https://www.w3.org/WAI/tutorials/forms/instructions/), [WAI: Eingaben prüfen](https://www.w3.org/WAI/tutorials/forms/validation/), [WAI: Rückmeldungen](https://www.w3.org/WAI/tutorials/forms/notifications/), [GOV.UK: Fehler beheben](https://design-system.service.gov.uk/patterns/validation/)

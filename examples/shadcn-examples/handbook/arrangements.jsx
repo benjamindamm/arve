@@ -102,8 +102,8 @@ function Garden() {
       <div className="stack">
         <h2>Projekt Garten</h2>
         <ul className="ly-lines">
-          <li>Nordtor · Weg zum Hochbeet verbreitern</li>
-          <li>Südtor · Bank am Teich versetzen</li>
+          <li>Nordtor, Weg zum Hochbeet verbreitern</li>
+          <li>Südtor, Bank am Teich versetzen</li>
         </ul>
         <div>
           <B
@@ -204,7 +204,7 @@ function Contact() {
           <div>
             <B
               primary
-              onClick={() => tell('Übernommen · ' + (name.trim() || 'Ohne Namen') + ' · ' + channel)}
+              onClick={() => tell('Übernommen, ' + (name.trim() || 'Ohne Namen') + ', ' + channel)}
             >
               Kontakt übernehmen
             </B>
@@ -264,7 +264,7 @@ const actions = ['Link kopieren', 'Drucken']
 function LocalActions({ narrow, locked }) {
   const [feedback, tell] = useState('')
   function useAction(a) {
-    tell('Gewählt · ' + a)
+    tell('Gewählt, ' + a)
   }
   return (
     <Sample label={locked ? 'Nur lesen' : narrow ? 'Nebenaktionen im Menü' : 'Alle Befehle sichtbar'}>
@@ -295,7 +295,7 @@ function LocalActions({ narrow, locked }) {
             )}
           </div>
         )}
-        <span className="ly-list-subject">Garten · Markt · Ufer</span>
+        <span className="ly-list-subject">Garten, Markt, Ufer</span>
         {!locked && (
           <div className="ly-result" role="status">
             {feedback}
@@ -360,7 +360,7 @@ function JumpNav({ compact = false }) {
               <B id="area-menu" aria-expanded={open} aria-controls="compact-list" onClick={() => show(!open)}>
                 {open ? 'Menü schliessen' : 'Menü öffnen'}
               </B>
-              <span>Bereich · {labels[active]}</span>
+              <span>Bereich, {labels[active]}</span>
             </div>
             <div id="compact-list" hidden={!open}>
               {nav}
@@ -373,7 +373,7 @@ function JumpNav({ compact = false }) {
           <h2 id={title} tabIndex={-1}>
             {labels[active]}
           </h2>
-          <p>{['Garten · Markt · Ufer', '2 offene Rechnungen', 'Sam · Projektleitung'][active]}</p>
+          <p>{['Garten, Markt, Ufer', '2 offene Rechnungen', 'Sam, Projektleitung'][active]}</p>
         </div>
       </section>
     </Sample>
@@ -400,7 +400,7 @@ function Status() {
   }, [])
   return (
     <>
-      <small>Projektansicht · Ausschnitt von 16 rem Höhe</small>
+      <small>Projektansicht, Ausschnitt von 16 rem Höhe</small>
       <section ref={box} tabIndex={0} className="ly-scope" aria-label="Projektansicht" data-fits={fits}>
         <article className="stack">
           <h2>Projekt&shy;über&shy;sicht</h2>
@@ -441,9 +441,9 @@ function Status() {
   )
 }
 const entries = [
-  ['Projekte', 'Aktive Vorhaben und nächste Schritte.', 'Garten · Rückmeldung klären'],
+  ['Projekte', 'Aktive Vorhaben und nächste Schritte.', 'Garten, Rückmeldung klären'],
   ['Rechnungen', 'Zahlungsstatus und Belege.', '2 offene Rechnungen'],
-  ['Kontakte', 'Ansprechpersonen und Zuständigkeiten.', 'Sam · Projektleitung'],
+  ['Kontakte', 'Ansprechpersonen und Zuständigkeiten.', 'Sam, Projektleitung'],
   ['Support', 'Offene Anfragen und Hilfe.', '1 Anfrage zum Liefertermin'],
 ]
 function Entries() {
@@ -548,7 +548,7 @@ function Activity() {
         </small>
       )}
       <U.Table ref={table} className="ly-table ly-activity">
-        <U.TableCaption>Änderungen im Kundenportal · Mai 2026 · neueste zuerst</U.TableCaption>
+        <U.TableCaption>Änderungen im Kundenportal, Mai 2026, neueste zuerst</U.TableCaption>
         <U.TableHeader>
           <U.TableRow>
             {['Zeitpunkt', 'Aktivität', 'Von'].map((t) => (
@@ -568,7 +568,7 @@ function Activity() {
               </U.TableHead>
               <U.TableCell>
                 {what}
-                <span className="ly-actor"> · {who}</span>
+                <span className="ly-actor">, {who}</span>
               </U.TableCell>
               <U.TableCell>{who}</U.TableCell>
             </U.TableRow>

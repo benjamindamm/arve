@@ -35,7 +35,7 @@ Die Füllstandsskala zeigt den Ausschnitt von 70 bis 100 Litern. Balken, deren L
 
 ## Was ist bedienbar?
 
-Der blaue Punkt neben «Füllstand» erklärt die Messung. Das beschriftete Kontrollkästchen schaltet die gestrichelte Zielmarke ein und aus. Die Messwerte bleiben dabei unverändert. Beschrifte kurze Reihen direkt. Nutze für vergleichbare Ansichten denselben Massstab. Behalte Einheit, Anfang, Ende, Jahreswechsel und Ränder von Lücken. Dünne zuerst die übrigen Zwischenwerte aus. Ein Tooltip liefert Zusatzwerte. [Einen Messwert aufrufen](interaktion-und-kleine-ansichten.md) · [Chart Tooltip](../komponenten/chart-tooltip.md)
+Der blaue Punkt neben «Füllstand» erklärt die Messung. Das beschriftete Kontrollkästchen schaltet die gestrichelte Zielmarke ein und aus. Die Messwerte bleiben dabei unverändert. Beschrifte kurze Reihen direkt. Nutze für vergleichbare Ansichten denselben Massstab. Behalte Einheit, Anfang, Ende, Jahreswechsel und Ränder von Lücken. Dünne zuerst die übrigen Zwischenwerte aus. Ein Tooltip liefert Zusatzwerte. [Einen Messwert aufrufen](interaktion-und-kleine-ansichten.md), [Chart Tooltip](../komponenten/chart-tooltip.md)
 
 <!-- text: dv-percentage -->
 
@@ -49,4 +49,4 @@ Steigt der Anteil pünktlicher Lieferungen von 40 auf 45 Prozent, beträgt der A
 
 Die beiden Messpausen sind unabhängige Beispiele. Die Füllstandsdaten sind auf Zehntelliter gerundet. Die Zielmarke dient der Orientierung.
 
-[Carbon · Achsen und Beschriftungen](https://www.carbondesignsystem.com/building-blocks/data-visualization/axes-and-labels)
+[Carbon: Achsen und Beschriftungen](https://www.carbondesignsystem.com/building-blocks/data-visualization/axes-and-labels)

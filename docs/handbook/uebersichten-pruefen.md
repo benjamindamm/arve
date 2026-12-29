@@ -12,11 +12,11 @@ Für den neuen Stand wurden Systemstart, fünf Kapitel und vier Layout-Unterkapi
 
 | Aufgabe in der Referenz | Erwartung |
 | --- | --- |
-| Eine Seite planen | Am Systemstart drei Einstiege mit Icons, zwei Linkgruppen und eine Liste der fünf Kapitel erkennen. Direkt zum passenden Layout springen und über den Seitenpfad zurückkehren. |
-| Grundlagen vergleichen | Die acht Themen an ihren Vorschauen erkennen. Ohne Ziel bleibt ein Thema lesbar und bietet keinen wirkungslosen Link an. |
+| Eine Seite planen | Am Systemstart die fünf Kapitel mit Icons erkennen. Direkt zum passenden Layout springen und über den Seitenpfad zurückkehren. |
+| Grundlagen vergleichen | Die Themen in Navigationsreihenfolge an ihren Vorschauen erkennen. Ohne Ziel bleibt ein Thema lesbar und bietet keinen wirkungslosen Link an. |
 | Ein Raster auswählen | Unter „Layouts“ die vier Unterkapitel erreichen. Bei den Seitenlayouts die vier Skizzen und ihre Ziele vergleichen. Eine bereits zugeordnete Seite erscheint im gleichen Verzeichnis nur einmal. |
-| Eine Komponente finden | 69 Vorschauen in sechs Gruppen prüfen. Nach einer Aufgabe suchen, einen Treffer öffnen, zurückgehen und mit derselben Auswahl und demselben Tastaturfokus weitermachen. |
-| Ein Verhalten klären | Unter „UX-Patterns“ sechs Fachseiten und 28 Abläufe erreichen. Nach „Gesamtsumme“ suchen, den Treffer öffnen und zur zugehörigen Regel wechseln. Auch ein zuvor gesetzter Filter darf das Ziel nicht verdecken. |
+| Eine Komponente finden | 69 alphabetisch sortierte Ziele in der Seitenleiste und 69 Vorschauen in sechs Gruppen auf der Übersicht prüfen. Nach einer Aufgabe suchen, einen Treffer öffnen, zurückgehen und mit derselben Auswahl und demselben Tastaturfokus weitermachen. |
+| Ein Verhalten klären | Unter „UX-Patterns“ die acht Kategorien und 28 Abläufe erreichen. Nach „Gesamtsumme“ suchen, den Treffer öffnen und zur zugehörigen Regel wechseln. Auch ein zuvor gesetzter Filter darf das Ziel nicht verdecken. |
 | Eine Anleitung lesen | Vom Arve-Portal ins Produkthandbuch wechseln, einen Abschnitt suchen und zum System zurückkehren. Studio bleibt in der öffentlichen Ausgabe eine Anleitung. |
 | Ein eigenes System anlegen | Ein leeres System und eines mit Beispielseiten anlegen. Namen und Ziele ändern. Beide Bibliotheken ohne die Referenz bauen. Die Vorlagen bleiben erhalten, Texte und Ziele gehören zum eigenen System. |
 

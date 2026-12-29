@@ -36,7 +36,7 @@ function WidthView({ wide, children }: { wide: boolean; children: ReactNode }) {
       <div className="sc-frame-note">
         {wide
           ? sizes
-            ? 'Freiraum je Seite · ' + margin
+            ? 'Freiraum je Seite, ' + margin
             : 'Freiraum auf beiden Seiten'
           : 'Formular füllt die Breite'}
       </div>

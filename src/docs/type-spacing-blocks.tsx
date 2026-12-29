@@ -1,6 +1,6 @@
 import type {CSSProperties} from 'react'
 import {fontStackPattern,metric,within,validTypeSample,validSpacingExample,type TypographyData,type TypeSample,type SpacingScaleData,type SpacingExampleData} from './type-spacing-data'
-function recipe(row:TypeSample){return `${metric(row.sizeRem)} rem · ${row.weight}${row.italic?' kursiv':''} · Zeilenhöhe ${metric(row.lineHeight)} · Laufweite ${metric(row.letterSpacingEm)} em${row.maxWidthCh!=null?` · bis ${row.maxWidthCh} ch`:''}`}
+function recipe(row:TypeSample){return `${metric(row.sizeRem)} rem, ${row.weight}${row.italic?' kursiv':''}, Zeilenhöhe ${metric(row.lineHeight)}, Laufweite ${metric(row.letterSpacingEm)} em${row.maxWidthCh!=null?`, bis ${row.maxWidthCh} ch`:''}`}
 function sampleStyle(row:TypeSample):CSSProperties{return {fontSize:row.sizeRem+'rem',fontWeight:row.weight,lineHeight:row.lineHeight,letterSpacing:row.letterSpacingEm+'em',fontStyle:row.italic?'italic':'normal',maxWidth:row.maxWidthCh?row.maxWidthCh+'ch':undefined,fontSynthesis:'none'}}
 export function TypographySpecimen(block:TypographyData){
   const valid=fontStackPattern.test(block.fontFamily)&&block.samples.every(validTypeSample)&&(block.gapRem==null||within(block.gapRem,0,6))
@@ -38,6 +38,6 @@ export function SpacingExample(block:SpacingExampleData){
         <p className="spacing-neighbor">Nächster Bereich</p>
       </div>
     </div>}
-    <p className="specimen-note">Statische Feldskizze · Miss den markierten Innenabstand oben und unten. Seitlich rückt der Text bei wenig Platz nach aussen.{block.source&&<> {block.source}</>}</p>
+    <p className="specimen-note">Statische Feldskizze, Miss den markierten Innenabstand oben und unten. Seitlich rückt der Text bei wenig Platz nach aussen.{block.source&&<> {block.source}</>}</p>
   </section>
 }

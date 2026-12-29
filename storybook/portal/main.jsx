@@ -22,7 +22,6 @@ import {
 import { Brand, brand, HeaderMenu } from '../view/Header'
 import { HandbookIcon } from '../view/HandbookIcon'
 import {
-  catalogueGroups,
   documentItem,
   loadSystem,
   manualEntries,
@@ -34,6 +33,7 @@ import {
 } from './index.js'
 import { Editorial, Marker, StudioLink, ReviewIndicator, useEditorial } from './editorial'
 import './style.css'
+import '../view/native-select.css'
 import { Home, SearchButton } from './Home'
 import { ManualDirectory } from './ManualDirectory'
 
@@ -83,7 +83,6 @@ function Entry({ item, selected, go, children }) {
 }
 
 function QuickAccess({ links, selected, go }) {
-  const groups = catalogueGroups(links)
   const link = ({ item, label, back, variant }) => (
     <Entry key={item.path} item={item} selected={selected} go={go}>
       {back && <ChevronRight className="back" />}
@@ -92,26 +91,7 @@ function QuickAccess({ links, selected, go }) {
       {label}
     </Entry>
   )
-  if (!groups.length) return links.map(link)
-  return (
-    <>
-      {links.filter((entry) => entry.back).map(link)}
-      {groups.map(({ key, title, count, entries }) => (
-        <details
-          key={key}
-          className="quick-group"
-          open={entries.some(({ item }) => item.path === selected.path)}
-        >
-          <summary>
-            <span>{title}</span>
-            <small>{count}</small>
-            <ChevronRight aria-hidden="true" />
-          </summary>
-          {entries.map(link)}
-        </details>
-      ))}
-    </>
-  )
+  return links.map(link)
 }
 
 function Branch({ node, depth = 0, selected, go }) {
@@ -204,7 +184,7 @@ function Finder({ system, items, go, selected, close }) {
   const related = hits.findIndex((item) => item.partial)
   const total =
     related > 0
-      ? related + ' Treffer · ' + (hits.length - related) + ' weitere'
+      ? related + ' Treffer: ' + (hits.length - related) + ' weitere'
       : hits.length + ' Treffer' + (related === 0 ? ' zu einzelnen Begriffen' : '')
   const scopes = [...new Map(items.map((i) => [scope(i), i.system]))]
   const chapters = [
@@ -328,12 +308,12 @@ function Finder({ system, items, go, selected, close }) {
             : !selected
               ? 'Design-Systeme und Anleitungen'
               : system
-                ? 'Kapitel im Handbuch · ' + system.title
+                ? 'Kapitel im Handbuch: ' + system.title
                 : brand.guide}
           {hits[cursor] && (
             <span className="header-sr">
               {' '}
-              · {cursor + 1} · {hits[cursor].label} · {hits[cursor].system}
+             , {cursor + 1}: {hits[cursor].label}, {hits[cursor].system}
             </span>
           )}
         </div>
@@ -502,7 +482,7 @@ function Manual({ page, previous }) {
         {previous && (
           <a className="eyebrow" href={pathUrl(previous)}>
             <ChevronRight className="back" />
-            Zurück zu {previous.system} · {previous.label}
+            Zurück zu {previous.system}: {previous.label}
           </a>
         )}
         <h1 id="manual-title">{page.title}</h1>
@@ -604,7 +584,7 @@ function App({ systems, items, initial, notices }) {
   const reading = selected.viewMode === 'manual'
   const system = systems.find((s) => s.ref === selected.ref)
   const review = useEditorial(system)
-  const startSection = new URLSearchParams(location.search).get('section')
+  const startSection = new URLSearchParams(location.search).get('section') || (formerGuide ? location.hash.slice(1) : null)
   const [position, track] = useState({ path: initial.path, section: startSection })
   const pending = useRef(startSection ? { path: initial.path, section: startSection } : null)
   // Storybook retains a preview frame per reference, including its loaded document.
@@ -757,7 +737,7 @@ function App({ systems, items, initial, notices }) {
         (review.active ? '&redaktion=1' : '') +
         (reading ? location.hash : ''),
     )
-    document.title = [selected.label, system?.title, brand.name].filter(Boolean).join(' · ')
+    document.title = [selected.label, system?.title, brand.name].filter(Boolean).join(', ')
   }, [selected, review.active, position])
   const previousPath = reading ? preference('arve.previous') : null
   const previous = items.find((item) => item.ref && item.path === previousPath)
@@ -781,10 +761,10 @@ function App({ systems, items, initial, notices }) {
           onOpen={() => mobile.matches && show(false)}
           indicator={<ReviewIndicator item={selected} review={review} />}
         >
-          {reading && (previous || systems.length === 1) && (
-            <Menu.LinkItem closeOnClick href={pathUrl(previous ?? systems[0].items[0])}>
+          {reading && previous && (
+            <Menu.LinkItem closeOnClick href={pathUrl(previous)}>
               <ChevronRight className="back" />
-              <span>Zurück zu {previous?.system ?? systems[0].title}</span>
+              <span>Zurück zu {previous.system}</span>
             </Menu.LinkItem>
           )}
           <Menu.LinkItem closeOnClick href={pathUrl(manual[0])} aria-current={reading ? 'true' : undefined}>
@@ -822,7 +802,7 @@ function App({ systems, items, initial, notices }) {
             section={position.path === selected.path ? position.section : null}
             review={review}
           />
-          {systems.length > 1 && (
+          {!reading && systems.length > 1 && (
             <>
               <Menu.Separator />
               <Menu.Group>
@@ -876,6 +856,7 @@ function App({ systems, items, initial, notices }) {
 }
 const root = createRoot(document.getElementById('root'))
 const path = new URLSearchParams(location.search).get('path')
+const formerGuide = __FORMER_GUIDES__?.[path]
 const requestedRef = path?.match(/^\/(?:docs|story)\/([a-z][a-z0-9-]*)_/)?.[1]
 const refs = Object.entries(__REFS__)
 const results = new Map()
@@ -886,7 +867,8 @@ function render() {
   const systems = resolved.filter((result) => result.items)
   const notices = resolved.filter((result) => result.problem)
   const items = [...systems.flatMap((s) => s.items), ...manual]
-  const initial = items.find((i) => i.path === path)
+  const former = formerGuide
+  const initial = items.find((i) => i.path === path || (former && i.content?.id === former))
   const loading = results.size < refs.length
   const target = results.get(requestedRef)
   root.render(
@@ -894,7 +876,7 @@ function render() {
       <Landing {...{ systems, items, notices, loading }} />
     ) : initial ? (
       <App {...{ systems, items, initial, notices }} />
-    ) : loading && !target && refs.some(([id]) => id === requestedRef) ? (
+    ) : loading && (former || (!target && refs.some(([id]) => id === requestedRef))) ? (
       <p>Handbücher werden geladen …</p>
     ) : (
       <p>

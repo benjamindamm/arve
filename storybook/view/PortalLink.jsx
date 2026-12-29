@@ -5,8 +5,10 @@ import { focusSection, visibleSections } from './Links'
 // anchor IDs and the Composition reference with the embedding host.
 export function PortalLink({ page }) {
   useEffect(() => {
-    if (window.parent === window.top || !document.referrer) return
-    const origin = new URL(document.referrer).origin
+    if (window.parent === window.top) return
+    // Same-origin previews can still register under Referrer-Policy: no-referrer.
+    // Never broaden the target origin for a cross-origin embed.
+    const origin = document.referrer ? new URL(document.referrer).origin : location.origin
     if (!/^https?:/.test(origin)) return
     const ref = new URLSearchParams(location.search).get('refId')
     const send = (type, props = {}) =>

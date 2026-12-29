@@ -39,7 +39,7 @@ Verwende Dropdown Menu für Befehle zu einem Objekt. Die wichtigste Aktion darf 
 
 <!-- text: related-topics -->
 
-[Button](button.md)  ·  [Select](select.md)  ·  [Navigation Menu](navigation-menu.md)
+[Button](button.md) ,  [Select](select.md) ,  [Navigation Menu](navigation-menu.md)
 
 <!-- section: anatomy -->
 

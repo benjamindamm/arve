@@ -1,15 +1,7 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
 import { portalReferences, references } from '../host/references.mjs'
-import {
-  catalogueGroups,
-  documentItem,
-  loadSystem,
-  quickLinks,
-  scope,
-  search,
-  systemFromIndex,
-} from '../portal/index.js'
+import { documentItem, loadSystem, quickLinks, scope, search, systemFromIndex } from '../portal/index.js'
 
 const docs = { id: 'aktionen-freigabe--docs', type: 'docs', title: 'Aktionen/Freigabe', name: 'Docs' }
 const ready = { ...docs, id: 'aktionen-freigabe--bereit', type: 'story', name: 'Bereit' }
@@ -41,21 +33,28 @@ test('A story-only library stays usable and reports a stale configured start', (
   assert.match(stale.problem, /Startseite fehlt/)
 })
 
-test('quick access groups only complete catalogues and keeps variants with the component', () => {
-  const link = (id, title, order) => ({ item: { id, content: { group: { key: title, title, order } } } })
-  const primary = link('anzeigen', 'Ergebnisse', 1)
-  const variant = { item: ready, variant: true }
-  const extra = { item: { ...docs, extraDoc: true } }
-  const second = link('absenden', 'Senden', 0)
-  assert.deepEqual(catalogueGroups([primary, variant]), [])
-  assert.deepEqual(catalogueGroups([primary, variant, second, { item: intro }]), [])
-  const groups = catalogueGroups([{ item: intro, back: true }, primary, variant, extra, second])
-  assert.deepEqual(
-    groups.map((g) => g.title),
-    ['Senden', 'Ergebnisse'],
+test('component quick access sorts names and keeps the selected stories and MDX together', () => {
+  const extra = { ...docs, id: 'aktionen-freigabe--hilfe', name: 'Hilfe' }
+  const first = { ...docs, id: 'aktionen-aktion--docs', title: 'Aktionen/Aktion' }
+  const meta = { [docs.id]: { type: 'component', order: 1 }, [first.id]: { type: 'component', order: 2 } }
+  const library = index(intro, docs, ready, extra, first)
+  const system = systemFromIndex('west', { ...config, start: intro.id }, library, meta)
+  const rows = quickLinks(
+    system,
+    system.items.find((i) => i.id === docs.id),
   )
-  assert.deepEqual(groups[1].entries, [primary, variant, extra])
-  assert.equal(groups[1].count, 1)
+  assert.deepEqual(
+    rows.map((row) => row.item.id),
+    [intro.id, first.id, docs.id, ready.id, extra.id],
+  )
+  const plain = systemFromIndex('west', { ...config, start: intro.id }, library)
+  assert.deepEqual(
+    quickLinks(
+      plain,
+      plain.items.find((i) => i.id === docs.id),
+    ).map((row) => row.item.id),
+    [intro.id, docs.id, ready.id, extra.id, first.id],
+  )
 })
 
 test('Named MDX beside Autodocs retains its own name, search result and start link', () => {

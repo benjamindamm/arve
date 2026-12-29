@@ -1,3 +1,4 @@
+import { patternIndex } from './pattern-index.mjs'
 import assert from 'node:assert/strict'
 import { readdirSync, readFileSync } from 'node:fs'
 import { join, posix } from 'node:path'
@@ -51,6 +52,7 @@ const permittedMetadata = new Set([
   'parent',
   'order',
   'chapterRole',
+  'navigation',
   'pathMode',
   'summary',
   'component',
@@ -99,6 +101,8 @@ export function parsePage(source, blocks, file) {
       file + ': ungültiger Redaktionskopf',
     )
   }
+  if (page.navigation !== undefined)
+    assert(page.navigation === 'contextual' && page.role === 'page' && page.type === 'foundation', file + ': Navigation')
   assert(Number.isFinite(page.order), file + ': Reihenfolge fehlt')
   assert(
     !page.authoringSkillMode || ['inherit', 'override', 'detached'].includes(page.authoringSkillMode),
@@ -113,8 +117,12 @@ export function parsePage(source, blocks, file) {
   assert(canonical.length, file + ': unbekannter Seitentyp ' + page.type)
   let previous = -1
   const body = source.slice(header[0].length).trim()
+  // These templates derive the entire catalogue from children, even before
+  // the first entry is added. Do not require placeholder copy.
+  const catalogue = page.role === 'chapter' && ['component', 'pattern'].includes(page.chapterRole)
+
   assert(
-    (body || isFoundationOverview(page)) && !/<!--\s*(block|section|text)\b/.test(body.replace(marker, '')),
+    (body || isFoundationOverview(page) || catalogue) && !/<!--\s*(block|section|text)\b/.test(body.replace(marker, '')),
     file + ': fehlender Text oder ungültige Markierung',
   )
   const parts = body.split(marker)
@@ -294,7 +302,7 @@ export function parseHandbook(input, { systemId, privateView = false } = {}) {
       if (data?.pageSlug && !(privateView && isFoundationOverview(p) && data.type === 'presentationCard'))
         assert(byId.has(data.pageSlug), p.file + ': ungültige Karte ' + data.pageSlug)
       for (const [, href] of (text ?? '').matchAll(/(?<!!)\[[^\]\n]*\]\(([^)]+)\)/g)) {
-        if (/^https?:\/\//.test(href) || href.startsWith('/handbook/icons/')) continue
+        if (/^https?:\/\//.test(href) || href.startsWith('/handbuch/') || href.startsWith('/handbook/icons/')) continue
         const [path, fragment] = href.split('#')
         const target = path ? byFile.get(posix.join(posix.dirname(p.file), path)) : p
         assert(target, p.file + ': unbekannter Link ' + href)
@@ -307,6 +315,10 @@ export function parseHandbook(input, { systemId, privateView = false } = {}) {
       }
     }
   }
+  for (const p of pages.filter((p) => p.navigation === 'contextual')) {
+    assert(pages.some((other) => other.parent === p.parent && !other.navigation &&
+      Object.values(other.links).some((link) => link.page === p.id)), p.file + ': Verweis von einer Themenseite fehlt')
+  }
   assert.equal(new Set(targets.values()).size, pages.length, 'Kollision der Storybook-IDs')
   for (const [path, target] of Object.entries(aliases)) {
     assert(pathPattern.test(path) && path.startsWith(prefix + '/'), 'Fremde Weiterleitung')
@@ -314,5 +326,7 @@ export function parseHandbook(input, { systemId, privateView = false } = {}) {
     assert(!targets.has(path) || targets.get(path) === targets.get(target))
     targets.set(path, targets.get(target))
   }
+  const patterns = chapters.find(p => p.chapterRole === "pattern")
+  patterns.patternIndex = patternIndex(patterns, byId)
   return { pages, targets, categories, guidance }
 }

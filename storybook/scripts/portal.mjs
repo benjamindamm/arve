@@ -20,6 +20,8 @@ export async function buildPortal(
 ) {
   const refs = portable ? {} : portalReferences(mode)
   const metadata = {}
+  const redirects = new Map()
+  const manual = readManual(undefined, redirects)
   const directories = []
   const studio = portable ? '' : process.env.ARVE_STUDIO_ORIGIN || ''
   if (
@@ -66,7 +68,8 @@ export async function buildPortal(
       __STUDIO_SHOWCASE__: JSON.stringify(showcase),
       __STUDIO__: portable && connected ? 'globalThis.__ARVE__.studio' : JSON.stringify(studio),
       __SEARCH__: portable ? 'globalThis.__ARVE__.search' : JSON.stringify(metadata),
-      __MANUAL__: JSON.stringify(readManual()),
+      __MANUAL__: JSON.stringify(manual),
+      __FORMER_GUIDES__: JSON.stringify(Object.fromEntries(redirects)),
     },
     build: {
       outDir: output,

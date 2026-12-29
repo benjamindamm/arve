@@ -39,7 +39,7 @@ Beim Einstieg über die [Suche](overview-search.md) führt der Rückweg zum zule
 
 ## Weiter im Entwurf
 
-[Hauptinhalt mit Zusatzbereich](../page-layouts/main-sidebar.md) · [Eigenschaften und Werte](../content-layouts/label-value.md) · [Projektpilot](../beispiele/projektpilot.md)
+[Hauptinhalt mit Zusatzbereich](../page-layouts/main-sidebar.md), [Eigenschaften und Werte](../content-layouts/label-value.md), [Projektpilot](../beispiele/projektpilot.md)
 
 <!-- text: guide-evidence -->
 
@@ -47,4 +47,4 @@ Beim Einstieg über die [Suche](overview-search.md) führt der Rückweg zum zule
 
 Die ersten beiden Ansichten zeigen dasselbe Projekt mit unterschiedlichen Rechten. Änderungen in der Probe erscheinen in beiden Ansichten. Welche Informationen sichtbar sein dürfen, entscheidet die jeweilige Anwendung.
 
-[Cloudscape · Detailseite](https://cloudscape.design/patterns/resource-management/details/details-page/) · [GOV.UK · Zusammenfassung](https://design-system.service.gov.uk/components/summary-list/)
+[Cloudscape: Detailseite](https://cloudscape.design/patterns/resource-management/details/details-page/), [GOV.UK: Zusammenfassung](https://design-system.service.gov.uk/components/summary-list/)

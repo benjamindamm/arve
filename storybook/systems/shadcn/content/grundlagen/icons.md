@@ -119,7 +119,7 @@ Unterstützt das Produkt eine zweite Leserichtung, folge ihr bei «Weiter» und 
 
 ### Weiter gestalten
 
-[Abstände](abstaende.md) · [Typografie](typografie.md) · [Farbe](farben.md) · [Interaktion](interaktion.md)
+[Abstände](abstaende.md), [Typografie](typografie.md), [Farbe](farben.md), [Interaktion](interaktion.md)
 
 <!-- section: source -->
 
@@ -133,9 +133,9 @@ Die sieben Zeichen der SVG-Studien stammen aus Lucide, Stand c26ce5515667. Plus 
 
 Das Warndreieck heisst in Figma «lucide/triangle-alert» und im SVG-Bestand «triangle-exclamation-point». Die Namen sind zugeordnet. Die Geometrie beider Quellen wurde nicht miteinander verglichen.
 
-[Suche](/handbook/icons/lucide/search.svg) · [Download](/handbook/icons/lucide/download.svg) · [Weiter](/handbook/icons/lucide/arrow-right.svg) · [Hinweis](/handbook/icons/lucide/info.svg) · [Erfolg](/handbook/icons/lucide/circle-check.svg) · [Warnung](/handbook/icons/lucide/triangle-exclamation-point.svg) · [Dekoration](/handbook/icons/lucide/sparkles.svg)
+[Suche](/handbook/icons/lucide/search.svg), [Download](/handbook/icons/lucide/download.svg), [Weiter](/handbook/icons/lucide/arrow-right.svg), [Hinweis](/handbook/icons/lucide/info.svg), [Erfolg](/handbook/icons/lucide/circle-check.svg), [Warnung](/handbook/icons/lucide/triangle-exclamation-point.svg), [Dekoration](/handbook/icons/lucide/sparkles.svg)
 
-[Lizenztext](/handbook/icons/lucide/LICENSE.txt) · [Herkunft und Prüfsummen](/handbook/icons/lucide/provenance.json) · [Figma-Kennungen](/handbook/icons/lucide/figma-references.json)
+[Lizenztext](/handbook/icons/lucide/LICENSE.txt), [Herkunft und Prüfsummen](/handbook/icons/lucide/provenance.json), [Figma-Kennungen](/handbook/icons/lucide/figma-references.json)
 
 <!-- section: accessibility -->
 
@@ -150,3 +150,11 @@ Benenne eine Aktion am Bedienelement, etwa «Suche öffnen». Blende Dekoration 
 Tabbe von Minus zu Plus. Der Fokusrahmen soll die ganze Taste umfassen. Prüfe, ob der Screenreader «Anzahl verringern» und «Anzahl erhöhen» jeweils einmal ansagt. Teste auf dem Touchgerät, ob du beide Tasten sicher triffst.
 
 Tippe auch gezielt zwischen die Tasten. Wenn du leicht die falsche Aktion triffst, vergrössere die Lücke oder trenne schwer umkehrbare Aktionen räumlich.
+
+<!-- block: study-icons -->
+
+<!-- text: filter-context -->
+
+## Wie bleibt ein aktiver Filter erkennbar?
+
+[Icons, Bewegung und Ebenen](icons-bewegung.md) zeigt, wie das Filterzeichen, die geöffnete Auswahl und die Trefferliste zusammenspielen.

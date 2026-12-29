@@ -39,7 +39,7 @@ Nutze eine Menüleiste für wiederkehrende Arbeit im selben Dokument. Ein Wechse
 
 <!-- text: related-topics -->
 
-[Navigation Menu](navigation-menu.md)  ·  [Dropdown Menu](dropdown-menu.md)
+[Navigation Menu](navigation-menu.md) ,  [Dropdown Menu](dropdown-menu.md)
 
 <!-- section: anatomy -->
 

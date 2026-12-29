@@ -39,7 +39,7 @@ Nutze den Drawer für eine kurze, zusammenhängende Aufgabe am Bildschirmrand. E
 
 <!-- text: related-topics -->
 
-[Sheet](sheet.md)  ·  [Dialog](dialog.md)
+[Sheet](sheet.md) ,  [Dialog](dialog.md)
 
 <!-- section: anatomy -->
 

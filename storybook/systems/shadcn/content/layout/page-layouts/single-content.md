@@ -38,7 +38,7 @@ Lasse den Text umbrechen und die Seite in der Höhe wachsen. Wenn der Vergleich 
 
 ## Weiter im Entwurf
 
-[Erstellen und Bearbeiten](../page-types/create-edit.md) · [Hauptinhalt mit Zusatzbereich](main-sidebar.md) · [Abstände und Grössen](../../grundlagen/abstaende.md)
+[Erstellen und Bearbeiten](../page-types/create-edit.md), [Hauptinhalt mit Zusatzbereich](main-sidebar.md), [Abstände und Grössen](../../grundlagen/abstaende.md)
 
 <!-- text: guide-evidence -->
 
@@ -46,4 +46,4 @@ Lasse den Text umbrechen und die Seite in der Höhe wachsen. Wenn der Vergleich 
 
 38 ch markieren die Grenze im Beispiel. Schrift, Wortlänge und Schriftvergrösserung beeinflussen den tatsächlichen Umbruch.
 
-[Cloudscape · Zusammenhängende Aufgabe](https://cloudscape.design/patterns/resource-management/create/single-page-create/) · [WAI · Überschriften](https://www.w3.org/WAI/tutorials/page-structure/headings/)
+[Cloudscape: Zusammenhängende Aufgabe](https://cloudscape.design/patterns/resource-management/create/single-page-create/), [WAI: Überschriften](https://www.w3.org/WAI/tutorials/page-structure/headings/)

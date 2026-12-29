@@ -34,7 +34,7 @@ Grundpalette: blue.70 (#21618C).
 
 Blau, Violett und Dunkelgrau als Ausgangspunkt. Jede Kategorie behält ihre Farbe; bereits belegte Bedeutungen aussparen.
 
-Grundpalette: blue.70 (#21618C) · purple.70 (#633974) · neutral.70 (#525252).
+Grundpalette: blue.70 (#21618C), purple.70 (#633974), neutral.70 (#525252).
 
 <!-- block: legend-order -->
 
@@ -44,7 +44,7 @@ Grundpalette: blue.70 (#21618C) · purple.70 (#633974) · neutral.70 (#525252).
 
 Helligkeitsstufen zeigen eine geordnete Grösse. Sie sind keine Palette für beliebige Kategorien.
 
-Grundpalette: blue.20 (#DCEDF9) · blue.40 (#85C1E9) · blue.50 (#3498DB) · blue.70 (#21618C) · blue.90 (#0F2B3D).
+Grundpalette: blue.20 (#DCEDF9), blue.40 (#85C1E9), blue.50 (#3498DB), blue.70 (#21618C), blue.90 (#0F2B3D).
 
 <!-- block: sample-dataviz-light -->
 
@@ -62,7 +62,7 @@ Die dunkle Zuordnung ist eine Prüfvariante. Sie gilt nur für die geordnete Ska
 
 Bezugspunkt null: −20 liegt darunter, +30 darüber. Violett/Blau bedeuten hier unterhalb/oberhalb, nicht schlecht/gut.
 
-Grundpalette: purple.70 (#633974) · purple.40 (#C39BD3) · neutral.20 (#F5F5F5) · blue.40 (#85C1E9) · blue.70 (#21618C).
+Grundpalette: purple.70 (#633974), purple.40 (#C39BD3), neutral.20 (#F5F5F5), blue.40 (#85C1E9), blue.70 (#21618C).
 
 <!-- text: dv-palette-semantic -->
 
@@ -70,7 +70,7 @@ Grundpalette: purple.70 (#633974) · purple.40 (#C39BD3) · neutral.20 (#F5F5F5)
 
 Grenze 60: Der Wert 35 liegt innerhalb, 75 darüber. Text und Zeichen ergänzen die Farbe.
 
-Grundpalette: green.70 (#196F3D) · red.70 (#943126).
+Grundpalette: green.70 (#196F3D), red.70 (#943126).
 
 <!-- text: dv-palette-reference -->
 
@@ -78,7 +78,7 @@ Grundpalette: green.70 (#196F3D) · red.70 (#943126).
 
 Die Hauptreihe steht vorn; Ziel oder Vorperiode bleiben als beschriftete, gestrichelte Referenz sichtbar.
 
-Grundpalette: blue.70 (#21618C) · neutral.70 (#525252).
+Grundpalette: blue.70 (#21618C), neutral.70 (#525252).
 
 <!-- block: sample-dataviz-conflict -->
 
@@ -100,7 +100,7 @@ Teste dünne Linien und kleine Punkte in ihrer tatsächlichen Grösse. Helle Fü
 
 ## Im Einsatz prüfen
 
-[Monatsrechnung mit Budget](charts-einordnen.md#abschnitt-welche-werte-gehoren-zusammen) · [Farbwerte und Kontraste](../grundlagen/farben.md) · [Datenalternative](zugaenglichkeit.md)
+[Monatsrechnung mit Budget](charts-einordnen.md#abschnitt-welche-werte-gehoren-zusammen), [Farbwerte und Kontraste](../grundlagen/farben.md), [Datenalternative](zugaenglichkeit.md)
 
 <!-- text: dv-evidence -->
 
@@ -108,4 +108,4 @@ Teste dünne Linien und kleine Punkte in ihrer tatsächlichen Grösse. Helle Fü
 
 Berechnet wurden die ungemischten Farbwerte der Grundpalette gegen Weiss und Neutral 100 (#171717). Die vier Verhältnisse betreffen die beiden Endstufen. Sie belegen keine allgemeine Eignung für feine Linien, angrenzende Flächen oder ein dunkles Theme.
 
-[Carbon · Farbskalen](https://www.carbondesignsystem.com/building-blocks/data-visualization/color-palettes) · [Cloudscape · Zuordnung über Ansichten](https://cloudscape.design/foundation/visual-foundation/data-vis-colors/) · [Atlassian · Datenfarben](https://atlassian.design/foundations/color/data-visualization-color/)
+[Carbon: Farbskalen](https://www.carbondesignsystem.com/building-blocks/data-visualization/color-palettes), [Cloudscape: Zuordnung über Ansichten](https://cloudscape.design/foundation/visual-foundation/data-vis-colors/), [Atlassian: Datenfarben](https://atlassian.design/foundations/color/data-visualization-color/)

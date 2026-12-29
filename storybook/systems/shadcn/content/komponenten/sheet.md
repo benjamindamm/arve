@@ -39,7 +39,7 @@ Nutze ein Sheet, wenn eine Aufgabe zu einem Listeneintrag gehört und die Liste 
 
 <!-- text: decision-context -->
 
-[Dialog](dialog.md)  ·  [Drawer](drawer.md)
+[Dialog](dialog.md) ,  [Drawer](drawer.md)
 
 <!-- section: anatomy -->
 

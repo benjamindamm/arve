@@ -2,7 +2,7 @@ import { stringify } from 'yaml'
 import { isDeepStrictEqual } from 'node:util'
 import { parseHandbook, chapterRoles } from '../../scripts/content.mjs'
 import { overviewRole, overviewSourceIssue, overviewTemplates } from '../../scripts/overview-templates.mjs'
-import { chapterBody, layoutSections, navigationSource, starterHome, starterQuestions } from './starter.mjs'
+import { chapterBody, layoutSections, navigationSource, chapterPresentation, starterQuestions } from './starter.mjs'
 import { bindStory, navigation, exampleKey, contractKey, templates } from '../../scripts/view-model.mjs'
 import { validateSize, check, digest, hash, revision, safeKey, StudioError } from './files.mjs'
 import { resolvePageAuthoringSkill } from '../../../src/docs/authoring-skill-binding.ts'
@@ -18,7 +18,7 @@ export function scaffold(id, title, profile = 'empty') {
     const binding = resolvePageAuthoringSkill({ ...metadata, pageType: metadata.type }, [])
     const head = {
       ...metadata,
-      presentation: overviewTemplates[overviewRole(metadata)],
+      presentation: metadata.role === 'chapter' ? chapterPresentation(id, metadata.chapterRole, profile) : overviewTemplates[overviewRole(metadata)],
       authoringSkillMode: 'inherit',
       skill: binding.skill,
       skillSource: binding.source,
@@ -28,7 +28,7 @@ export function scaffold(id, title, profile = 'empty') {
   page(
     'index.md',
     { id: id + '-home', title, type: 'overview', role: 'home', order: 0, path: '/systems/' + id },
-    profile === 'starter' ? starterHome : 'Wähle ein Kapitel.',
+    'Wähle ein Kapitel.',
   )
   chapterRoles.forEach((role, i) => {
     const key = id + '-' + role
@@ -41,7 +41,7 @@ export function scaffold(id, title, profile = 'empty') {
         role: 'chapter',
         parent: id + '-home',
         chapterRole: role,
-        ...(role === 'foundation' ? { summary: 'Acht Themen für die Gestaltung einer Oberfläche.' } : {}),
+        ...(role === 'foundation' ? { summary: 'Grundlagen der Gestaltung.' } : {}),
         order: (i + 1) * 10,
         path: '/systems/' + id + '/' + role,
       },

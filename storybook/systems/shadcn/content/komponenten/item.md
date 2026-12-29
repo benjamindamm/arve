@@ -39,7 +39,7 @@ Verwende Item für eine Zeile mit einem Hauptmerkmal und wenigen Zusätzen. Für
 
 <!-- text: related-topics -->
 
-[Card](card.md)  ·  [Table](table.md)
+[Card](card.md) ,  [Table](table.md)
 
 <!-- section: anatomy -->
 

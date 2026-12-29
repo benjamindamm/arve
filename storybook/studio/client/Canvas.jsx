@@ -177,7 +177,7 @@ export function Canvas({
                 <>
                   <img src={picture(view, side, img.path)} alt={img.alt} />
                   <p>
-                    {img.alt || 'Dekorativ'} · {img.path}
+                    {img.alt || 'Dekorativ'}: {img.path}
                   </p>
                 </>
               ) : (
@@ -188,7 +188,7 @@ export function Canvas({
           <iframe
             ref={frame}
             hidden={highlight?.kind === 'image'}
-            title={name + ' · ' + view.selected.title}
+            title={name + ': ' + view.selected.title}
             src={'./preview.html#' + nonce}
           />
         </>

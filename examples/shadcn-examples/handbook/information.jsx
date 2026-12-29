@@ -28,7 +28,7 @@ function Workshop() {
       <h2>Vor dem Kursbesuch</h2>
       <p>Der Vormittagskurs fällt aus. Der Kurs um 14 Uhr findet statt.</p>
       <Questions locked />
-      <small>Abmeldung geschlossen · Kursbüro · Eingang, Raum 2.</small>
+      <small>Abmeldung geschlossen, Kursbüro, Eingang, Raum 2.</small>
     </>
   )
 }
@@ -88,7 +88,7 @@ function SaveAlert({ uncertain = false }) {
         </U.Alert>
       ) : (
         <div className="between">
-          <Feedback>{status === 'dirty' ? 'Ungespeichert' : 'Gespeichert · ' + saved}</Feedback>
+          <Feedback>{status === 'dirty' ? 'Ungespeichert' : 'Gespeichert, ' + saved}</Feedback>
           {status === 'dirty' && (
             <B
               disabled={!v.trim()}
@@ -142,7 +142,7 @@ function Files() {
                 tabIndex={-1}
                 id={'receipt-' + i}
               >
-                PDF · {i ? 315 : 240} KB · {failed ? 'Übertragung fehlgeschlagen' : 'Gespeichert'}
+                PDF, {i ? 315 : 240} KB, {failed ? 'Übertragung fehlgeschlagen' : 'Gespeichert'}
               </U.AttachmentDescription>
             </U.AttachmentContent>
             {failed && (
@@ -152,7 +152,7 @@ function Files() {
                     set(true)
                     focusNext('receipt-1')
                   }}
-                  aria-label="Erneut übertragen · Hotelrechnung.pdf"
+                  aria-label="Erneut übertragen, Hotelrechnung.pdf"
                 >
                   Erneut übertragen
                 </B>
@@ -189,7 +189,7 @@ function ExpiredFile() {
             <U.AttachmentTitle style={{ whiteSpace: 'normal', overflowWrap: 'anywhere' }}>
               {file}
             </U.AttachmentTitle>
-            <U.AttachmentDescription>PDF · 315 KB · Zugriff abgelaufen</U.AttachmentDescription>
+            <U.AttachmentDescription>PDF, 315 KB, Zugriff abgelaufen</U.AttachmentDescription>
           </U.AttachmentContent>
           <div className="line">
             <B id="access" onClick={() => set('sent')} aria-disabled={state === 'sent'}>
@@ -197,7 +197,7 @@ function ExpiredFile() {
             </B>
             <B
               variant="ghost"
-              aria-label={'Entfernen · ' + file}
+              aria-label={'Entfernen, ' + file}
               onClick={() => {
                 keep(state)
                 set('removed')
@@ -254,7 +254,7 @@ function Preview({ small = false }) {
             </svg>
           </U.AspectRatio>
           <figcaption className="hint">
-            {small ? (i ? '4∶3 · beschnitten' : '4∶3 · eingepasst') : i ? '4∶3 · Beitrag' : '16∶9 · Beitrag'}
+            {small ? (i ? '4∶3, beschnitten' : '4∶3, eingepasst') : i ? '4∶3, Beitrag' : '16∶9, Beitrag'}
           </figcaption>
         </figure>
       ))}
@@ -293,13 +293,13 @@ function Owners() {
       <div className="line">
         <Initials available />
         <div>
-          Nora Keller<p className="hint">Projektleitung · Heute erreichbar</p>
+          Nora Keller<p className="hint">Projektleitung, Heute erreichbar</p>
         </div>
       </div>
       <div className="line">
         <Initials />
         <div>
-          Noah Kunz<p className="hint">Redaktion · Morgen erreichbar</p>
+          Noah Kunz<p className="hint">Redaktion, Morgen erreichbar</p>
         </div>
       </div>
       <div className="line">
@@ -320,7 +320,7 @@ function AvatarSizes() {
         <strong id="owner-name">Nora Keller</strong>
         <div className="line">
           {['sm', 'default', 'lg'].map((size) => (
-            <Sample label={size + ' · ' + { sm: 24, default: 32, lg: 40 }[size] + ' px'} key={size}>
+            <Sample label={size + ', ' + { sm: 24, default: 32, lg: 40 }[size] + ' px'} key={size}>
               <Initials size={size} />
             </Sample>
           ))}
@@ -392,7 +392,7 @@ function Projects({ single = false }) {
           <U.CardFooter style={{ marginTop: 'auto' }}>
             <B
               aria-expanded={open.includes(i)}
-              aria-label={(open.includes(i) ? 'Schliessen' : 'Details') + ' · ' + title}
+              aria-label={(open.includes(i) ? 'Schliessen' : 'Details') + ', ' + title}
               onClick={() => set(open.includes(i) ? open.filter((x) => x !== i) : [...open, i])}
             >
               {open.includes(i) ? 'Schliessen' : 'Details'}
@@ -451,13 +451,13 @@ function ReportCode({ compact = false }) {
           )}
         </U.CodeBlockContent>
         {compact && (
-          <U.CodeBlockFooter>− entfernt · + ergänzt · Kopie als PDF-Konfiguration</U.CodeBlockFooter>
+          <U.CodeBlockFooter>− entfernt, + ergänzt, Kopie als PDF-Konfiguration</U.CodeBlockFooter>
         )}
       </U.CodeBlock>
       <Feedback>{status}</Feedback>
       {failed && (
         <div className="stack">
-          <U.Label htmlFor="current-code">Aktueller Stand · bericht.json</U.Label>
+          <U.Label htmlFor="current-code">Aktueller Stand, bericht.json</U.Label>
           <U.Textarea
             id="current-code"
             ref={manual}
@@ -484,7 +484,7 @@ function Details() {
         </U.CollapsibleTrigger>
         <U.CollapsibleContent>
           <div className="stack py-2">
-            <p>Nordhof · Kontakt Mia Keller</p>
+            <p>Nordhof, Kontakt Mia Keller</p>
             <div>
               <B
                 onClick={() => {
@@ -506,10 +506,10 @@ function First() {
   return saved ? (
     <div className="line">
       <FileText aria-hidden />
-      Jahresbericht.pdf · Beispieldatei hinzugefügt
+      Jahresbericht.pdf, Beispieldatei hinzugefügt
       <B
         id="remove"
-        aria-label="Entfernen · Jahresbericht.pdf"
+        aria-label="Entfernen, Jahresbericht.pdf"
         onClick={() => {
           save(false)
           focusNext('add')
@@ -555,7 +555,7 @@ function EmptyCases() {
           'Im Oktober gibt es keine Belege.',
           'Zeitraum zurücksetzen',
           () => filter(false),
-          'September · Bahnbeleg.pdf',
+          'September, Bahnbeleg.pdf',
         ],
         [
           !access,
@@ -613,11 +613,11 @@ function Reports({ single = false }) {
             </U.ItemMedia>
             <U.ItemContent>
               <U.ItemTitle>Jahresbericht {year}</U.ItemTitle>
-              <U.ItemDescription>PDF · {year === 2025 ? 24 : 32} Seiten</U.ItemDescription>
+              <U.ItemDescription>PDF, {year === 2025 ? 24 : 32} Seiten</U.ItemDescription>
             </U.ItemContent>
             <U.ItemActions>
               <B
-                aria-label={(id === year ? 'Schliessen' : 'Öffnen') + ' · Jahresbericht ' + year}
+                aria-label={(id === year ? 'Schliessen' : 'Öffnen') + ', Jahresbericht ' + year}
                 aria-expanded={id === year}
                 onClick={() => pick(id === year ? null : year)}
               >
@@ -627,7 +627,7 @@ function Reports({ single = false }) {
                 <B
                   variant="ghost"
                   aria-pressed={marked.includes(year)}
-                  aria-label={'Merken · Jahresbericht ' + year}
+                  aria-label={'Merken, Jahresbericht ' + year}
                   onClick={() =>
                     save(marked.includes(year) ? marked.filter((x) => x !== year) : [...marked, year])
                   }
@@ -639,7 +639,7 @@ function Reports({ single = false }) {
           </U.Item>
           {id === year && (
             <p>
-              Rückblick {year} · {year === 2025 ? 'Umbau der Bibliothek' : 'Planung des Umbaus'}
+              Rückblick {year}, {year === 2025 ? 'Umbau der Bibliothek' : 'Planung des Umbaus'}
             </p>
           )}
         </li>
@@ -656,7 +656,7 @@ function Amount() {
         <U.ProgressValue>{() => amount * 5 + ' %'}</U.ProgressValue>
       </U.Progress>
       <div className="between">
-        <small>Jahresbericht.pdf · {amount} von 20 MB übertragen</small>
+        <small>Jahresbericht.pdf, {amount} von 20 MB übertragen</small>
         <B onClick={() => change(amount === 20 ? 8 : amount + 4)}>
           {amount === 20 ? 'Zurücksetzen' : 'Weitere 4 MB'}
         </B>
@@ -676,8 +676,8 @@ function SmallDetails() {
         <U.Collapsible>
           <U.CollapsibleTrigger render={<B />}>Projektdetails</U.CollapsibleTrigger>
           <U.CollapsibleContent>
-            <p>Standort · Nordhof</p>
-            <p>Ansprechperson · Mia Keller</p>
+            <p>Standort, Nordhof</p>
+            <p>Ansprechperson, Mia Keller</p>
           </U.CollapsibleContent>
         </U.Collapsible>
       </U.CardContent>
@@ -851,7 +851,7 @@ function Loading({ name, partial = false }) {
       </div>
       {person && (
         <p>
-          {person} · {person === 'Nora Keller' ? 'Projektleitung' : 'Redaktion'}
+          {person}, {person === 'Nora Keller' ? 'Projektleitung' : 'Redaktion'}
         </p>
       )}
     </>
@@ -864,12 +864,12 @@ function Timeline() {
       <h2>Bericht erstellen</h2>
       <U.Trace>
         <U.TraceLine>
-          <U.TraceTitle>09.15 · Daten eingelesen</U.TraceTitle>
+          <U.TraceTitle>09.15, Daten eingelesen</U.TraceTitle>
         </U.TraceLine>
         <U.TraceCollapsible defaultOpen>
           <U.TraceCollapsibleTrigger>
             <U.TraceLine status="error">
-              <U.TraceTitle>09.16 · Berechnung fehlgeschlagen</U.TraceTitle>
+              <U.TraceTitle>09.16, Berechnung fehlgeschlagen</U.TraceTitle>
             </U.TraceLine>
           </U.TraceCollapsibleTrigger>
           <U.TraceCollapsibleContent>
@@ -878,11 +878,11 @@ function Timeline() {
         </U.TraceCollapsible>
         {done && (
           <U.TraceLine>
-            <U.TraceTitle>09.18 · Berechnung wiederholt</U.TraceTitle>
+            <U.TraceTitle>09.18, Berechnung wiederholt</U.TraceTitle>
           </U.TraceLine>
         )}
         <U.TraceLine status={done ? undefined : 'pending'}>
-          <U.TraceTitle>{done ? '09.19 · Bericht erstellt' : 'Export wartet auf Berechnung'}</U.TraceTitle>
+          <U.TraceTitle>{done ? '09.19, Bericht erstellt' : 'Export wartet auf Berechnung'}</U.TraceTitle>
         </U.TraceLine>
       </U.Trace>
       <div>
@@ -899,10 +899,10 @@ function Customer() {
     <>
       <h2>Bestellübersicht</h2>
       <h3>Kontakt</h3>
-      <p>Lea Meier · lea.meier@example.ch</p>
+      <p>Lea Meier, lea.meier@example.ch</p>
       <U.Separator aria-hidden="true" />
       <h3>Versand</h3>
-      <p>Standardversand · Lieferung in 2–3 Werktagen</p>
+      <p>Standardversand, Lieferung in 2–3 Werktagen</p>
     </>
   )
 }
@@ -934,12 +934,12 @@ function History() {
             'Projekt angelegt',
           ].map((v, i) => (
             <p key={v} className="ruled">
-              {v} · {12 - i}. November
+              {v}, {12 - i}. November
             </p>
           ))}
         </div>
       </U.ScrollArea>
-      <small>7 Einträge · bis zum 6. November</small>
+      <small>7 Einträge, bis zum 6. November</small>
     </>
   )
 }
@@ -949,21 +949,21 @@ function OtherJobs() {
       <h2>Bericht erstellen</h2>
       <U.Trace>
         <U.TraceLine>
-          <U.TraceTitle>09.15 · Daten eingelesen</U.TraceTitle>
+          <U.TraceTitle>09.15, Daten eingelesen</U.TraceTitle>
         </U.TraceLine>
         <U.TraceCollapsible defaultOpen>
           <U.TraceCollapsibleTrigger>
             <U.TraceLine>
-              <U.TraceTitle>Start 09.16 · Belegprüfung seit 09.18 unterbrochen</U.TraceTitle>
+              <U.TraceTitle>Start 09.16, Belegprüfung seit 09.18 unterbrochen</U.TraceTitle>
             </U.TraceLine>
           </U.TraceCollapsibleTrigger>
           <U.TraceCollapsibleContent>
             <U.Trace>
               <U.TraceLine>
-                <U.TraceTitle>09.17 · Beträge geprüft</U.TraceTitle>
+                <U.TraceTitle>09.17, Beträge geprüft</U.TraceTitle>
               </U.TraceLine>
               <U.TraceLine status="error">
-                <U.TraceTitle>09.18 · Belegprüfung unterbrochen</U.TraceTitle>
+                <U.TraceTitle>09.18, Belegprüfung unterbrochen</U.TraceTitle>
               </U.TraceLine>
             </U.Trace>
           </U.TraceCollapsibleContent>
@@ -979,7 +979,7 @@ function Horizon() {
   return (
     <>
       <h2>Schulhaus West</h2>
-      <small>Projektphasen · Seitlich bis zur Abnahme scrollen</small>
+      <small>Projektphasen, Seitlich bis zur Abnahme scrollen</small>
       <U.ScrollArea
         className="horizontal-plan"
         role="region"

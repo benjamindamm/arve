@@ -66,7 +66,7 @@ Ein neuer Filter beginnt auf der ersten Ergebnisseite. Hier passen noch zwei Auf
 
 Ordne jede Antwort ihrer Anfrage zu. Kommt «A» nach «ALP» an, darf die ältere Antwort weder die Treffer noch die Ansage ändern. Kennzeichne einen unvollständigen Stand. Lass bei einem Fehler die Kriterien für den neuen Versuch stehen.
 
-[Übersicht und Suche](../layout/page-types/overview-search.md) · [Projektpilot](../layout/beispiele/projektpilot.md) · [Pagination](../komponenten/pagination.md) · [Breite Aktivitätsliste](../layout/beispiele/arbeitsflaeche.md)
+[Übersicht und Suche](../layout/page-types/overview-search.md), [Projektpilot](../layout/beispiele/projektpilot.md), [Pagination](../komponenten/pagination.md), [Breite Aktivitätsliste](../layout/beispiele/arbeitsflaeche.md)
 
 <!-- text: guide-evidence -->
 
@@ -74,4 +74,4 @@ Ordne jede Antwort ihrer Anfrage zu. Kommt «A» nach «ALP» an, darf die älte
 
 Die lokale Projektliste bildet die Rückkehr innerhalb des Beispiels ab. Adresszeile, dauerhafte Speicherung und entfernte Abfragen sind Vorgaben für die Anwendung. Die elf Aufgaben sind ein eigener Bestand.
 
-[Cloudscape · Filter erhalten](https://cloudscape.design/patterns/general/filter-patterns/filter-persistence-in-collection-views/) · [WAI · Rückmeldungen](https://www.w3.org/WAI/tutorials/forms/notifications/)
+[Cloudscape: Filter erhalten](https://cloudscape.design/patterns/general/filter-patterns/filter-persistence-in-collection-views/), [WAI: Rückmeldungen](https://www.w3.org/WAI/tutorials/forms/notifications/)

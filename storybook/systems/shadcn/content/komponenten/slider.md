@@ -39,7 +39,7 @@ Verändere die Lautstärke von 40 auf 45 Prozent. Ziehen, die Plus-Taste und die
 
 <!-- text: related-topics -->
 
-[Input](input.md)  ·  [Progress](progress.md)
+[Input](input.md) ,  [Progress](progress.md)
 
 <!-- section: anatomy -->
 

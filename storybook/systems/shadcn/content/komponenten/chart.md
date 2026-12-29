@@ -39,7 +39,7 @@ In welchem Monat kamen die meisten Besuche vom Desktop? Suche den höchsten Balk
 
 <!-- text: decision-context -->
 
-[Chart Bar](chart-bar.md)  ·  [Chart Line](chart-line.md)  ·  [Table](table.md)  ·  [Datenvisualisierung](../datenvisualisierung/index.md)  ·  [Chart-Paletten](../datenvisualisierung/chart-paletten.md)  ·  [Chart-Typen](../datenvisualisierung/chart-typen.md)  ·  [Zugänglichkeit](../datenvisualisierung/zugaenglichkeit.md)
+[Chart Bar](chart-bar.md) ,  [Chart Line](chart-line.md) ,  [Table](table.md) ,  [Datenvisualisierung](../datenvisualisierung/index.md) ,  [Chart-Paletten](../datenvisualisierung/chart-paletten.md) ,  [Chart-Typen](../datenvisualisierung/chart-typen.md) ,  [Zugänglichkeit](../datenvisualisierung/zugaenglichkeit.md)
 
 <!-- section: anatomy -->
 
@@ -65,7 +65,7 @@ Fordere den Lagerbestand neu an. Während des Abrufs und nach dem ersten Fehler 
 
 ## Beschriftung
 
-«1. bis 3. April» benennt die Messung. «Abruf 4. April · 09.30 Uhr» bezeichnet die Aktualität. Nenne eine abweichende Zeitzone ausdrücklich. Auf schmalen Flächen dürfen Achsentexte kürzer werden, sofern Einheit und Datum in der Tabelle erhalten bleiben.
+«1. bis 3. April» benennt die Messung. «Abruf 4. April, 09.30 Uhr» bezeichnet die Aktualität. Nenne eine abweichende Zeitzone ausdrücklich. Auf schmalen Flächen dürfen Achsentexte kürzer werden, sofern Einheit und Datum in der Tabelle erhalten bleiben.
 
 <!-- section: keyboard -->
 

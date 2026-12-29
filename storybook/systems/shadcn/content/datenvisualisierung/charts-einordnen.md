@@ -14,6 +14,20 @@ skillSource: none
 path: /systems/shadcn/datenvisualisierung/charts-einordnen
 ---
 
+<!-- text: dv-visits -->
+
+## Reicht die Zahl?
+
+Für die Gesamtmenge genügen «48 Anfragen» und der Zeitraum. Vergleiche die Tage, um Spitzen zu erkennen. Wie viele Anfragen kamen am Donnerstag? Die Tabelle gibt den genauen Wert.
+
+<!-- block: sample-dataviz-visits -->
+
+<!-- text: dv-boundary -->
+
+## Was muss ohne Grafik erkennbar sein?
+
+«Am Freitag gingen die meisten Anfragen ein» nennt das Ergebnis. Die Tabelle liefert die Zahlen, mit denen sich die Aussage prüfen lässt. [Aussage und Zahlen auch ohne Grafik aktualisieren](zugaenglichkeit.md). Für die Umsetzung findest du [Chart](../komponenten/chart.md) und [Table](../komponenten/table.md) im Katalog.
+
 <!-- text: data-viz-guide -->
 
 ## Darf ich die Punkte verbinden?
@@ -76,6 +90,16 @@ Benenne zuerst die Mitte. Bei einem Ziel von 60 Minuten liegt ein Wert von 55 f�
 
 Zeige die Messung neutral und die Grenze grau gestrichelt. Erst eine vereinbarte Schwelle erlaubt «überschritten». Gib die Folge als Text an und reserviere Warnfarben für diesen Zustand.
 
+<!-- text: dv-start -->
+
+## Welche Entscheidung steht an?
+
+Zeitfolge oder Zusammenhang? Prüfe, ob eine Verbindung zwischen den Punkten sinnvoll ist. Wähle dann den [Diagrammtyp](chart-typen.md).
+
+[Mehrere Kategorien oder ein Grenzwert?](chart-paletten.md) Lege die Bedeutung der Farben fest. Viele Punkte einer Reihe brauchen nur eine Farbe.
+
+[Eine Messung fehlt?](beschriftung-achsen-legenden.md) Benenne den Zeitraum ohne Beobachtung. Lege fest, wie sich ein Wert auch [ohne Maus abrufen](interaktion-und-kleine-ansichten.md) lässt.
+
 <!-- text: dv-next -->
 
 ## Vom Vergleich zum Entwurf
@@ -86,6 +110,8 @@ Lege [Farbe und Kennzeichen](chart-paletten.md) für alle zugehörigen Ansichten
 
 ## Geltung und Quellen
 
+Lokale Beispieldaten der shadcn-Webreferenz. Die beiden Darstellungen ordnen dieselben 48 Anfragen nach Tag und Kontaktweg.
+
 Die Rollen sind eine lokale Ordnung der shadcn-Referenz. Monatsrechnung und Bestellungen sind voneinander unabhängige Beispieldaten.
 
-[Carbon · Diagrammformen](https://www.carbondesignsystem.com/building-blocks/data-visualization/simple-charts) · [Carbon · Farbpaletten](https://www.carbondesignsystem.com/building-blocks/data-visualization/color-palettes)
+[Carbon: Diagrammformen](https://www.carbondesignsystem.com/building-blocks/data-visualization/simple-charts), [Carbon: Farbpaletten](https://www.carbondesignsystem.com/building-blocks/data-visualization/color-palettes)

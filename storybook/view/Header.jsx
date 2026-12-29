@@ -10,9 +10,9 @@ export function Brand({ studio, onClick }) {
   const Tag = studio ? 'button' : 'a'
   const href = studio ? undefined : location.pathname.endsWith('/index.html') ? './index.html' : './'
   const action = studio ? 'Alle Entwürfe' : 'Startseite'
-  const label = (studio ? studioName : brand.name) + ' · ' + action
+  const label = (studio ? studioName : brand.name) + ': ' + action
   return (
-    <Tag className="brand" href={href} onClick={onClick} title={label}>
+    <Tag className="brand" href={href} onClick={onClick} aria-label={label} title={label}>
       {brand.logo && <img src={brand.logo} alt={brand.showName ? '' : brand.name} />}
       {brand.showName && (
         <span className="brand-name">
@@ -27,7 +27,7 @@ export function Brand({ studio, onClick }) {
         </span>
       )}
       {studio && <span className="brand-studio"> Studio</span>}
-      <span className="header-sr"> · {action}</span>
+      <span className="header-sr">: {action}</span>
     </Tag>
   )
 }

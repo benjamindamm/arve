@@ -3,6 +3,7 @@ import test from 'node:test'
 import { mkdtempSync, writeFileSync, rmSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
+import { readHandbook } from '../scripts/content.mjs'
 import { readManual } from '../scripts/manual.mjs'
 import { manualEntries, search } from '../portal/index.js'
 import { references } from '../host/references.mjs'
@@ -34,12 +35,18 @@ test('Invalid metadata or missing chapters fail the portal build', () => {
   }
 })
 
-test('The four knowledge chapters retain the fourteen guide paths and seven interactive exercises', () => {
-  const pages = readManual()
+test('Product help and system guides retain their paths and seven interactive exercises', () => {
+  const redirects = new Map()
+  const pages = readManual(undefined, redirects)
+  const system = readHandbook()
+  const moved = system.pages.filter((p) => [...redirects.values()].includes(p.id))
+  assert.equal(moved.length, 9)
   const guides = pages.filter((p) => p.file.startsWith('wissen/') && p.pageType === 'guide')
-  assert.equal(guides.length, 14)
-  assert.equal(pages.filter((p) => p.parentFile === 'wissen/index.md').length, 4)
+  assert.equal(guides.length, 5)
+  assert.equal(pages.filter((p) => p.parentFile === 'wissen/index.md').length, 2)
   const exercises = pages.flatMap((p) => [...p.body.matchAll(/^```arve-demo\n([a-z]+)/gm)].map((m) => m[1]))
+  for (const page of moved) for (const s of page.sections)
+    for (const match of s.text.matchAll(/^```arve-demo\n([a-z]+)/gm)) exercises.push(match[1])
   assert.deepEqual(exercises.sort(), [
     'colors',
     'form',
@@ -57,8 +64,6 @@ test('The four knowledge chapters retain the fourteen guide paths and seven inte
         p.file,
       )
   }
-  assert.equal(
-    search(manualEntries(pages), 'Systemzustände gestalten')[0].path,
-    '/handbuch/wissen/systemzustaende',
-  )
+  assert.equal(redirects.get('/handbuch/wissen/systemzustaende'), 'shadcn-systemzustaende')
+  assert(!pages.some((p) => redirects.has(p.path)))
 })

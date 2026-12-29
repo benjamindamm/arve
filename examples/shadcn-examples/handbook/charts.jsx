@@ -127,7 +127,7 @@ function Reload() {
     <ChartFrame
       title="Lagerbestand in Stück"
       period="1. bis 3. April 2026"
-      stamp={state === 'done' ? 'Abruf 4. April · 10.00 Uhr' : 'Abruf 4. April · 09.30 Uhr'}
+      stamp={state === 'done' ? 'Abruf 4. April, 10.00 Uhr' : 'Abruf 4. April, 09.30 Uhr'}
       config={{ value: { label: 'Bestand', color: ink.blue } }}
       aux={
         <>
@@ -145,7 +145,7 @@ function Reload() {
               {
                 busy: 'Abruf läuft. Der bisherige Stand bleibt sichtbar.',
                 error: 'Abruf fehlgeschlagen. Der bisherige Stand gilt weiter.',
-                done: 'Korrektur eingetroffen. 3. April · 31 Stück.',
+                done: 'Korrektur eingetroffen. 3. April, 31 Stück.',
               }[state]
             }
           </Feedback>
@@ -374,8 +374,8 @@ function Profile({ missing = false }) {
   const color = ink.blue
   return (
     <ChartFrame
-      title="Kursportal · Beurteilung"
-      period="November 2026 · 0 bis 5 Punkte"
+      title="Kursportal, Beurteilung"
+      period="November 2026, 0 bis 5 Punkte"
       stamp="Stand 2. Dezember 2026"
       note={
         missing
@@ -456,8 +456,8 @@ function Radial({ missing = false }) {
   const plotted = values.filter((d) => d.value != null)
   return (
     <ChartFrame
-      title={missing ? 'Anfragen nach Kanal · Alternativfall' : 'Anfragen nach Kanal'}
-      period="Oktober 2026 · Vollkreis 300"
+      title={missing ? 'Anfragen nach Kanal, Alternativfall' : 'Anfragen nach Kanal'}
+      period="Oktober 2026, Vollkreis 300"
       stamp="Stand 1. November 2026"
       config={{ value: { label: 'Anfragen' } }}
       note={
@@ -511,7 +511,7 @@ function Sports({ compact = false }) {
   return (
     <ChartFrame
       height={compact ? 248 : 178}
-      title={'Sportwoche · ' + unit}
+      title={'Sportwoche, ' + unit}
       period="15. bis 20. Juli 2024"
       stamp="Stand 21. Juli 2024"
       config={config}
@@ -542,7 +542,7 @@ function Sports({ compact = false }) {
             content={
               <U.ChartTooltipContent
                 indicator={compact ? 'line' : 'dot'}
-                labelFormatter={(v) => v + ' · Teilnahmen'}
+                labelFormatter={(v) => v + ', Teilnahmen'}
               />
             }
           />

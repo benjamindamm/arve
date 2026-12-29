@@ -96,7 +96,7 @@ function Tree({ view, navigate, setModal, list, showNav, openPanel, data, mode }
               <Status compact status={r.status} />
               <span>
                 {r.title}
-                {r.deleted ? ' · entfernt' : ''}
+                {r.deleted ? ', entfernt' : ''}
               </span>
               <span className="grow" />
               {r.status === 'checked' ? (
@@ -104,7 +104,7 @@ function Tree({ view, navigate, setModal, list, showNav, openPanel, data, mode }
               ) : r.questions ? (
                 <CircleHelp />
               ) : (
-                <small>{r.changes || '·'}</small>
+                <small>{r.changes || 'Keine Änderungen'}</small>
               )}
             </button>
           ))}
@@ -347,11 +347,11 @@ export function Workspace(ctx) {
           <div className="banner">
             {draft.status}
             {draft.followUp &&
-              ' · Der aktuelle Stand ist nicht bestätigt. Bitte die neueste Fassung in einem neuen Entwurf prüfen.'}{' '}
+              '. Der aktuelle Stand ist nicht bestätigt. Bitte die neueste Fassung in einem neuen Entwurf prüfen.'}{' '}
             {draft.delivery?.error
-              ? ' · Auslieferung prüfen'
+              ? ': Auslieferung prüfen'
               : draft.delivery?.waiting
-                ? ' · Auslieferung läuft'
+                ? ': Auslieferung läuft'
                 : ''}
             <button onClick={() => setModal('actions')}>Details</button>
           </div>
@@ -368,7 +368,7 @@ export function Workspace(ctx) {
           <div
             className={'panes mode-' + mode}
             role={choice ? 'group' : undefined}
-            aria-label={choice ? 'Fassung wählen · ' + focus.label : undefined}
+            aria-label={choice ? 'Fassung wählen: ' + focus.label : undefined}
           >
             {sides.map((side) => (
               <Canvas

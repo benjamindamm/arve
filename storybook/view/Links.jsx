@@ -80,6 +80,29 @@ export function StoryLink({ id, elementId, mode = 'docs', fragment, ...props }) 
   )
 }
 
+export function guidanceLink(url) {
+  if (!url.startsWith('/handbuch/')) return { href: url, target: '_blank', rel: 'noopener noreferrer' }
+  // Composed docs run in an iframe. Resolve the route against the hosting
+  // portal, preserving the installation prefix even on GitHub Pages.
+  if (typeof window !== 'undefined' && window.parent !== window.top) {
+    const route = '?path=' + url
+    try {
+      if (window.parent.name === 'arve-manager') {
+        return { href: window.top.location.pathname + route, target: '_top' }
+      }
+    } catch {
+      // A separately hosted library cannot read the manager window.
+      if (document.referrer) {
+        const manager = new URL(document.referrer)
+        if (manager.searchParams.has('arveManager')) {
+          return { href: new URL('./arve/' + route, manager).href, target: '_top' }
+        }
+      }
+    }
+  }
+  return { href: url, target: '_top' }
+}
+
 export function Link({ page, href, children }) {
   const { pages, url: root } = useHandbook()
   if (href?.startsWith('#'))
@@ -99,6 +122,7 @@ export function Link({ page, href, children }) {
         {children}
       </a>
     )
+  if (href?.startsWith('/handbuch/')) return <a {...guidanceLink(href)}>{children}</a>
   const target = page.links[href]
   if (target)
     return (

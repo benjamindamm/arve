@@ -64,7 +64,7 @@ Ist die Ursache offen, genügt «Dieses Projekt ist nicht verfügbar» mit Rück
 
 Eine laufende Aktualisierung darf die Zeile unter dem Finger nicht verschieben. Ermögliche bei häufigen Änderungen «Aktualisierung pausieren» und «Fortsetzen». Zeige in der Pause den Stand und kennzeichne danach die neuen Einträge.
 
-[Empty](../komponenten/empty.md) · [Ergebnisliste](suchen-filtern.md) · [Offene Anfrage im Projektpilot](../layout/beispiele/projektpilot.md)
+[Empty](../komponenten/empty.md), [Ergebnisliste](suchen-filtern.md), [Offene Anfrage im Projektpilot](../layout/beispiele/projektpilot.md)
 
 <!-- text: guide-evidence -->
 
@@ -72,4 +72,4 @@ Eine laufende Aktualisierung darf die Zeile unter dem Finger nicht verschieben. 
 
 Die Uhrzeiten, der erfolgreiche Folgeabruf und das Projektbüro sind Beispieldaten. Die Proben arbeiten ohne Netzwerk, Rechtevergabe oder automatische Aktualisierung.
 
-[Cloudscape · Daten aktualisieren](https://cloudscape.design/patterns/general/loading-and-refreshing/) · [Carbon · Leere Zustände](https://www.carbondesignsystem.com/building-blocks/core/patterns/empty-states)
+[Cloudscape: Daten aktualisieren](https://cloudscape.design/patterns/general/loading-and-refreshing/), [Carbon: Leere Zustände](https://www.carbondesignsystem.com/building-blocks/core/patterns/empty-states)

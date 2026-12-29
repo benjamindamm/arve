@@ -1,101 +1,36 @@
-contrast-gradient:
-  type: contrastComparison
-  title: Ein Titel auf wechselndem Grund
-  description: Der gleiche Text läuft von Blau 10 zu Blau 90. Die Messung links allein würde den unlesbaren
-    rechten Bereich übersehen. Eine feste Fläche schützt die Beschriftung auch vor einem wechselnden Foto.
-  initiallyVisible: 3
-  pairs:
-    - label: Links · hell
-      preview: text
-      foregroundName: Neutral 100
-      foreground: "#171717"
-      backgroundName: Blau 10
-      background: "#F3F9FD"
-      sample: Mai
-      target: 4.5
-    - label: Rechts · dunkel
-      preview: text
-      foregroundName: Neutral 100
-      foreground: "#171717"
-      backgroundName: Blau 90
-      background: "#0F2B3D"
-      sample: Mai
-      target: 4.5
-    - label: Korrektur · feste Fläche
-      preview: text
-      foregroundName: Weiss
-      foreground: "#FFFFFF"
-      backgroundName: Blau 90
-      background: "#0F2B3D"
-      sample: Mai
-      target: 4.5
-      context: Prüfe bei Bildern auch den Ausschnitt auf dem kleinsten Gerät. Bei Transparenz zählt die gemischte
-        Farbe an jeder Stelle unter den Buchstaben.
-status-pairs:
-  type: workflowStudy
-  title: Bleibt der Zustand ohne Farbe klar?
-  summary: Woran erkennst du Erfolg, Warnung und Fehler in den Graustufen? Vergleiche die Zeichen und Texte mit
-    der farbigen Fassung.
-  steps:
-    - key: row-0
-      title: ✓
-      description: Gespeichert
-      next: "#196F3D"
-      tone: normal
-    - key: row-1
-      title: "!"
-      description: Änderungen gehen verloren
-      next: "#9C640C"
-      tone: normal
-    - key: row-2
-      title: ×
-      description: Adresse ungültig
-      next: "#943126"
-      tone: normal
-  caption: Die Graustufen nehmen den Farbton weg. Sie simulieren keine bestimmte Farbsehschwäche und ersetzen
-    keine Kontrastmessung.
-  source: Gestaltungsbeispiel · Beispieldaten
-contrast-pairs-check:
-  type: contrastComparison
-  title: Welches Paar wird geprüft?
-  description: Miss für Text den Strich gegen seine Fläche, für eine nötige Feldgrenze und den Fokus die Kontur
-    gegen die angrenzende Fläche. Vergleiche den ungerundeten Wert mit dem Ziel.
-  initiallyVisible: 4
-  pairs:
-    - label: Text der Hauptaktion
-      preview: action
-      foregroundName: Weiss
-      foreground: "#FFFFFF"
-      backgroundName: Blau 70
-      background: "#21618C"
-      sample: Speichern
-      target: 4.5
-    - label: Ergänzender Text
-      preview: text
-      foregroundName: Neutral 70
-      foreground: "#525252"
-      backgroundName: Weiss
-      background: "#FFFFFF"
-      sample: Heute aktualisiert
-      target: 4.5
-    - label: Erkennbare Feldgrenze
-      preview: boundary
-      foregroundName: Neutral 60
-      foreground: "#737373"
-      backgroundName: Weiss
-      background: "#FFFFFF"
-      target: 3
-    - label: Sichtbarer Fokus
-      preview: focus
-      foregroundName: Blau 70
-      foreground: "#21618C"
-      backgroundName: Weiss
-      background: "#FFFFFF"
-      target: 3
+color-roles:
+  type: colorPalette
+  title: Farbrollen von Arve
+  colors:
+    - name: Primär
+      value: "#23483C"
+      usage: Hauptaktion in Studio
+    - name: Sekundär
+      value: "#E7F0EC"
+      usage: Fläche ausgewählter Werkzeuge
+    - name: Akzent
+      value: "#377D73"
+      usage: Symbole der Portalnavigation
+
+tone-scale-brand:
+  type: colorPalette
+  title: "Arve: Grüntöne"
+  colors:
+    - { name: "10", value: "#F6F8F7" }
+    - { name: "20", value: "#EFF3F1" }
+    - { name: "30", value: "#EDF3F0" }
+    - { name: "40", value: "#E7F0EC" }
+    - { name: "50", value: "#DFE5E2" }
+    - { name: "60", value: "#63706C" }
+    - { name: "70", value: "#377D73" }
+    - { name: "80", value: "#23483C" }
+    - { name: "90", value: "#193A30" }
+    - { name: "100", value: "#15392C" }
+
 tone-scale-blue:
   type: colorPalette
   title: Blau
-  description: Ausgangston · Peter River
+  description: "Ausgangston: Peter River"
   colors:
     - name: "10"
       value: "#F3F9FD"
@@ -120,7 +55,7 @@ tone-scale-blue:
 tone-scale-purple:
   type: colorPalette
   title: Violett
-  description: Ausgangston · Amethyst
+  description: "Ausgangston: Amethyst"
   colors:
     - name: "10"
       value: "#F9F5FB"
@@ -145,7 +80,7 @@ tone-scale-purple:
 tone-scale-green:
   type: colorPalette
   title: Grün
-  description: Ausgangston · Nephritis
+  description: "Ausgangston: Nephritis"
   colors:
     - name: "10"
       value: "#F2FAF5"
@@ -170,7 +105,7 @@ tone-scale-green:
 tone-scale-amber:
   type: colorPalette
   title: Gelb / Amber
-  description: Ausgangston · Orange
+  description: "Ausgangston: Orange"
   colors:
     - name: "10"
       value: "#FEF9F1"
@@ -195,7 +130,7 @@ tone-scale-amber:
 tone-scale-red:
   type: colorPalette
   title: Rot
-  description: Ausgangston · Alizarin
+  description: "Ausgangston: Alizarin"
   colors:
     - name: "10"
       value: "#FEF4F3"

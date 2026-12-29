@@ -82,7 +82,7 @@ export function StudioLink({ item, section, review }) {
         <Menu.Item onClick={review.disable}>
           <EyeOff />
           <span>
-            Redaktionsstatus ausblenden<small>Original · {status}</small>
+            Redaktionsstatus ausblenden<small>Original: {status}</small>
           </span>
         </Menu.Item>
       )}

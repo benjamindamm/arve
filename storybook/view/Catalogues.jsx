@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { CatalogueMiniature } from '@arve/docs/component-catalogue-miniature'
-import { normal, searchTerms, sectionTerms } from '../scripts/search-terms.mjs'
+import { searchComponents } from '../scripts/component-search.mjs'
+import { searchPatterns } from '../scripts/pattern-index.mjs'
 import { useHandbook } from './Context'
 import { revealSection, StoryLink } from './Links'
 import { Arrow } from './HandbookIcon'
@@ -15,24 +16,18 @@ function useCatalogue(page) {
   const saved = returning.get(nav)
   const resume = saved?.page === page.id ? saved : null
   const [query, search] = useState(resume?.query || '')
-  const [category, select] = useState(resume?.category || '')
+  const [facets, setFacets] = useState(resume?.facets ?? {})
   const field = useRef(null)
   const root = useRef(null)
-  const q = normal(query)
-  const terms = searchTerms(q)
-  const active = Boolean(query.trim() || category)
-  const matches = (...parts) => {
-    const text = normal(parts.flat().join(' '))
-    return text.includes(q) || (terms.length > 0 && terms.every((term) => text.includes(term)))
-  }
+  const active = Boolean(query.trim())
   function reset() {
     search('')
-    select('')
+    setFacets({})
   }
   function remember(event) {
     const link = event.target.closest('a[data-result]')
     if (!link || event.metaKey || event.ctrlKey || event.altKey || event.shiftKey) return
-    returning.set(nav, { page: page.id, query, category, target: link.dataset.result })
+    returning.set(nav, { page: page.id, query, facets, target: link.dataset.result })
   }
   useEffect(() => {
     const el = root.current
@@ -46,59 +41,71 @@ function useCatalogue(page) {
         link.focus()
       }
     }
-    el.addEventListener('arve-reveal', reset)
-    return () => el.removeEventListener('arve-reveal', reset)
+    function reveal(event) {
+      const key = event.target.closest('[data-section]')?.dataset.section
+      const record = page.patternIndex?.records.find((r) => r.key === key)
+      reset()
+      if (record) setFacets({ category: [record.category] })
+    }
+    el.addEventListener('arve-reveal', reveal)
+    return () => el.removeEventListener('arve-reveal', reveal)
   }, [nav, page.id])
-  return { root, field, query, category, search, select, active, matches, remember, reset }
+  return { root, field, query, facets, setFacets, search, active, remember, reset }
 }
 
-function Filters({ filter, label, groups, groupLabel }) {
+function CatalogueSearch({ filter, label, placeholder }) {
+  const { field, query } = filter
   return (
-    <div className="catalogue-filters">
-      <label>
-        {label}
-        <input
-          type="search"
-          ref={filter.field}
-          placeholder="Aufgabe oder Name"
-          value={filter.query}
-          onChange={(e) => filter.search(e.target.value)}
-        />
-      </label>
-      {groups?.length > 1 && (
-        <label>
-          {groupLabel}
-          <select value={filter.category} onChange={(e) => filter.select(e.target.value)}>
-            <option value="">Alle</option>
-            {groups.map(({ key, title }) => (
-              <option key={key} value={key}>
-                {title}
-              </option>
-            ))}
-          </select>
-        </label>
-      )}
-    </div>
+    <label>
+      <svg
+        aria-hidden="true"
+        width="20"
+        height="20"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="2"
+      >
+        <circle cx="10" cy="10" r="7" />
+        <path d="m15 15 6 6" />
+      </svg>
+      <input
+        type="search"
+        ref={field}
+        aria-label={label}
+        placeholder={placeholder}
+        value={query}
+        onChange={(e) => filter.search(e.target.value)}
+      />
+    </label>
   )
 }
 
-function Results({ filter, children, empty }) {
+function Topics({ groups, choose, root }) {
   return (
-    <div className="catalogue-results">
-      <p role="status">
-        {empty ? 'Keine Treffer. Prüfe den Suchbegriff oder setze die Auswahl zurück.' : children}
-      </p>
-      {filter.active && (
+    <div className="pattern-topics">
+      {groups.map((group) => (
         <button
           type="button"
+          key={group.key}
           onClick={() => {
-            filter.reset()
-            filter.field.current.focus()
+            choose(group.key)
+            const el = root.current
+            requestAnimationFrame(() => {
+              if (!el.isConnected) return
+              el.scrollIntoView({ block: 'start' })
+              el.querySelector('[role=status]')?.focus({ preventScroll: true })
+            })
           }}
         >
-          Zurücksetzen
+          <span>
+            <strong>{group.title}</strong>
+            {group.hint && <small>{group.hint}</small>}
+          </span>
+          <span>{group.items.length}</span>
+          <Arrow />
         </button>
-      )}
+      ))}
     </div>
   )
 }
@@ -107,11 +114,14 @@ function sections(page, items) {
   return items.map((s) => <ContentSection key={s.name ?? 'intro'} page={page} section={s} />)
 }
 
-function ComponentList({ items, found }) {
+function ComponentList({ entries, found = entries }) {
+  // Studio verifies every destination even when the user has narrowed the list.
+  const visible = new Set(found)
+  const items = [...found, ...entries.filter((entry) => !visible.has(entry))]
   return (
-    <ul className="component-entries directory">
+    <ul className="component-entries directory" hidden={!found.length}>
       {items.map((entry) => (
-        <li key={entry.id} hidden={!found.has(entry)}>
+        <li key={entry.id} hidden={!visible.has(entry)}>
           <StoryLink id={entry.docsId} data-result={entry.id}>
             {entry.catalogue && <CatalogueMiniature shape={entry.catalogue.shape} />}
             <span>
@@ -138,23 +148,7 @@ export function ComponentCatalogue({ page, main, cards, entries }) {
       items: entries.filter((p) => p.catalogue?.category === group.key),
     }))
     .filter((group) => group.items.length)
-  const found = new Set(
-    groups.flatMap(({ key, title, hint, items }) =>
-      items.filter(
-        (p) =>
-          (!filter.category || filter.category === key) &&
-          filter.matches(
-            p.title,
-            p.summary,
-            p.component,
-            p.catalogue?.description,
-            p.catalogue?.keywords,
-            title,
-            hint,
-          ),
-      ),
-    ),
-  )
+  const found = searchComponents(entries, filter.query, page.searchMetadata?.componentNames)
   return (
     <>
       {intro.map((s) => (
@@ -169,40 +163,46 @@ export function ComponentCatalogue({ page, main, cards, entries }) {
       {entries.length > 0 && (
         <section
           aria-label="Komponentenkatalog"
-          className="catalogue"
+          className="catalogue pattern-browser"
           ref={filter.root}
           onClickCapture={filter.remember}
         >
           {entries.length > 1 && (
-            <>
-              <Filters filter={filter} label="Komponenten suchen" groupLabel="Aufgabe" groups={groups} />
-              <Results filter={filter} empty={!found.size}>
-                {filter.active && found.size + ' von '}
-                {entries.length} Komponenten
-              </Results>
-            </>
+            <div className="pattern-tools">
+              <CatalogueSearch
+                filter={filter}
+                label="Komponenten suchen"
+                placeholder="Komponente oder Aufgabe"
+              />
+            </div>
           )}
-          {groups.length === 1 ? (
-            <ComponentList items={entries} found={found} />
+          {filter.active && (
+            <div className="catalogue-results">
+              <p role="status" tabIndex={-1}>
+                {found.length ? found.length + ' Treffer' : 'Keine Treffer.'}
+              </p>
+              <button
+                type="button"
+                onClick={() => {
+                  filter.reset()
+                  filter.field.current.focus()
+                }}
+              >
+                Zurücksetzen
+              </button>
+            </div>
+          )}
+          {filter.active || (groups.length === 1 && groups[0].key === '@other') ? (
+            <ComponentList entries={entries} found={found} />
           ) : (
-            groups.map(({ key, title, hint, items }, i) => {
-              const count = items.filter((p) => found.has(p)).length
-              return (
-                <details
-                  className="catalogue-group"
-                  key={key}
-                  hidden={!count}
-                  open={filter.active || i === 0}
-                >
-                  <summary>
-                    <strong>{title}</strong>
-                    {hint && <small>{hint}</small>}
-                    <span>{count}</span>
-                  </summary>
-                  <ComponentList items={items} found={found} />
-                </details>
-              )
-            })
+            groups.map((group) => (
+              <section className="component-group" key={group.key}>
+                <h2>
+                  {group.title} <small>{group.items.length}</small>
+                </h2>
+                <ComponentList entries={group.items} />
+              </section>
+            ))
           )}
         </section>
       )}
@@ -223,8 +223,8 @@ function Observation({ section: { name, data, anchor }, hidden, relations }) {
         <span>
           {data.title}
           <small>{data.summary}</small>
+          <small>Beobachtung: {name}</small>
         </span>
-        <small>{name}</small>
       </summary>
       <ol>
         {data.steps.map((s, i) => (
@@ -253,137 +253,174 @@ function Observation({ section: { name, data, anchor }, hidden, relations }) {
   )
 }
 
-export function PatternCatalogue({ page, main, cards, entries, observations }) {
+const dimensions = { category: 'Aufgabe', situation: 'Situation', context: 'Kontext' }
+
+export function PatternCatalogue({ page, main, observations }) {
   const filter = useCatalogue(page)
+  const { query, facets, setFacets, field } = filter
   const { pages } = useHandbook()
-  const intro = main.filter((s) => !s.name || ['purpose', 'catalog-intro'].includes(s.name))
-  const guides = [
-    ...cards.map(({ name, anchor, data }) => ({
-      name,
-      anchor,
-      title: data.title,
-      summary: data.summary,
-      target: pages.get(data.pageSlug),
-    })),
-    ...entries
-      .filter((p) => !cards.some((c) => c.data.pageSlug === p.id))
-      .map((p) => ({
-        title: p.title,
-        summary: p.summary,
-        target: p,
-      })),
-  ]
-  const grouped = Object.groupBy(
-    observations,
-    (s) => s.data.caption?.match(/^Kategorie: ([^·]+)/)?.[1].trim() || 'Weitere Abläufe',
+  const [expanded, expand] = useState(false)
+  const { categories, records } = page.patternIndex
+  if (!records.length) return sections(page, main)
+  const searchable = records.length > 1
+  const selected = Object.entries(facets).flatMap(([key, values]) => values.map((value) => ({ key, value })))
+  const active = !!(query.trim() || selected.length)
+  const groups = Object.groupBy(records, (r) => r.category)
+  const order = [...new Set([...Object.keys(categories), ...Object.keys(groups)])].filter(
+    (key) => groups[key],
   )
-  const groups = Object.entries(grouped)
-  const matches = (item) =>
-    filter.matches(item.title, item.summary, item.target?.title, sectionTerms(page.searchMetadata, item.name))
-  const found = new Set(
-    observations.filter(({ name, data }) =>
-      filter.matches(
-        name,
-        data.title,
-        data.summary,
-        data.caption,
-        data.steps.map((s) => s.title),
-        sectionTerms(page.searchMetadata, name),
-      ),
-    ),
-  )
-  const count = (filter.category ? (grouped[filter.category] ?? []) : observations).filter((s) =>
-    found.has(s),
-  ).length
-  const guideCount = guides.filter(matches).length
-  const searchable = guides.length + observations.length > 1
-  const notes = main.filter((s) => !intro.includes(s))
+  const found = active
+    ? searchPatterns(records, query, facets).map((hit) => hit.record)
+    : searchable
+      ? []
+      : records
+  const visible = new Set(found)
+  const other = active && !found.length && selected.length ? searchPatterns(records, query).length : 0
+  const studies = new Map(observations.map((s) => [s.name, s]))
+  function toggle(key, value) {
+    const old = facets[key] ?? []
+    setFacets({ ...facets, [key]: old.includes(value) ? old.filter((v) => v !== value) : [...old, value] })
+  }
+  function reset() {
+    filter.reset()
+    expand(false)
+    field.current.focus()
+  }
   return (
-    <>
-      {sections(page, intro)}
-      <div className="catalogue" ref={filter.root} onClickCapture={filter.remember}>
-        {searchable && (
-          <>
-            <Filters
-              filter={filter}
-              label="Patterns suchen"
-              groupLabel="Kategorie der Abläufe"
-              groups={groups.map(([title]) => ({ key: title, title }))}
-            />
-            <Results filter={filter} empty={!count && !guideCount}>
-              {guides.length > 0 &&
-                (filter.active
-                  ? `${guideCount} von ${guides.length} Einstiegen`
-                  : `${guides.length} Einstiege`)}
-              {guides.length > 0 && observations.length > 0 && ' · '}
-              {observations.length > 0 &&
-                (filter.active
-                  ? `${count} von ${observations.length} Abläufen`
-                  : `${observations.length} Abläufe`)}
-            </Results>
-          </>
-        )}
-        {guides.length > 0 && (
-          <section className="pattern-guides" hidden={!guideCount}>
-            <h2>Aufgaben und Leitfäden</h2>
-            <ul className="directory">
-              {guides.map((g) => (
-                <li key={g.name ?? g.target.id} hidden={!matches(g)}>
-                  <StoryLink
-                    id={g.target?.docsId}
-                    elementId={g.name}
-                    data-section={g.name}
-                    data-result={g.name ?? g.target.id}
-                  >
-                    <span id={g.anchor}>
-                      <strong>{g.title}</strong>
-                      <small>{g.summary}</small>
-                    </span>
-                    {g.target && <Arrow />}
-                  </StoryLink>
-                </li>
-              ))}
-            </ul>
-          </section>
-        )}
-        <div hidden={filter.active}>
-          {sections(
-            page,
-            notes.filter((s) => s.name === 'pattern-guidance'),
-          )}
-        </div>
-        {observations.length > 0 && (
-          <section className="observations" hidden={!count}>
-            <h2>Beobachtete Abläufe</h2>
-            <p>Öffne eine Gruppe, um die Schritte und die Quelle einer Beobachtung zu prüfen.</p>
-            {groups.map(([title, items]) => (
-              <details
-                className="catalogue-group"
-                key={title}
-                open={filter.active}
-                hidden={(filter.category && filter.category !== title) || !items.some((s) => found.has(s))}
+    <div className="catalogue pattern-browser" ref={filter.root} onClickCapture={filter.remember}>
+      {searchable && (
+        <>
+          <div
+            className="pattern-tools"
+            id={main.some((s) => s.name === 'catalog-intro') ? undefined : 'catalog-intro'}
+          >
+            <CatalogueSearch filter={filter} label="Patterns suchen" placeholder="Aufgabe oder Problem" />
+            <button
+              type="button"
+              aria-expanded={expanded}
+              aria-controls="pattern-options"
+              onClick={() => expand(!expanded)}
+            >
+              <svg
+                aria-hidden="true"
+                width="18"
+                height="18"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2"
               >
-                <summary>
-                  <strong>{title}</strong>
-                  <span>{items.filter((s) => found.has(s)).length}</span>
-                </summary>
-                {items.map((s) => (
-                  <Observation
-                    key={s.name}
-                    section={s}
-                    hidden={!found.has(s)}
-                    relations={page.searchMetadata?.patterns?.find((p) => p.patternId === s.name)?.relations}
-                  />
-                ))}
-              </details>
+                <path d="M2 7h5m4 0h11M2 17h11m4 0h5" />
+                <circle cx="9" cy="7" r="2" />
+                <circle cx="15" cy="17" r="2" />
+              </svg>
+              Filter
+            </button>
+          </div>
+          <div id="pattern-options" hidden={!expanded}>
+            {Object.entries(dimensions).map(([key, title]) => {
+              const values =
+                key === 'category' ? order : [...new Set(records.map((r) => r[key]).filter(Boolean))].sort()
+              return (
+                values.length > 0 && (
+                  <fieldset key={key}>
+                    <legend>{title}</legend>
+                    {values.map((value) => (
+                      <button
+                        type="button"
+                        key={value}
+                        aria-pressed={!!facets[key]?.includes(value)}
+                        onClick={() => toggle(key, value)}
+                      >
+                        {value}
+                      </button>
+                    ))}
+                  </fieldset>
+                )
+              )
+            })}
+          </div>
+          {!expanded && selected.length > 0 && (
+            <div className="pattern-selected">
+              {selected.map(({ key, value }) => (
+                <button
+                  type="button"
+                  key={key + value}
+                  aria-label={value + ' entfernen'}
+                  onClick={() => {
+                    toggle(key, value)
+                    field.current.focus()
+                  }}
+                >
+                  {value} ×
+                </button>
+              ))}
+            </div>
+          )}
+          {!active && (
+            <Topics
+              root={filter.root}
+              groups={order.map((key) => ({
+                key,
+                title: key,
+                hint: categories[key] || groups[key][0].title,
+                items: groups[key],
+              }))}
+              choose={(key) => {
+                toggle('category', key)
+                expand(false)
+              }}
+            />
+          )}
+          <div className="catalogue-results" hidden={!active}>
+            <p role="status" tabIndex={-1}>
+              {found.length ? found.length + ' Treffer' : 'Keine Treffer.'}
+            </p>
+            <button type="button" onClick={reset}>
+              Zurücksetzen
+            </button>
+          </div>
+          {active &&
+            !found.length &&
+            (other ? (
+              <button className="pattern-retry" type="button" onClick={() => setFacets({})}>
+                {other} Treffer ohne Filter anzeigen
+              </button>
+            ) : (
+              <p>Versuche einen kürzeren Begriff oder wähle nach dem Zurücksetzen eine Aufgabe.</p>
             ))}
-          </section>
+        </>
+      )}
+      <div className="pattern-hits observations">
+        {[...found, ...records.filter((r) => !visible.has(r))].map((r) =>
+          r.kind === 'observation' ? (
+            <Observation
+              key={r.key}
+              section={studies.get(r.key)}
+              hidden={!visible.has(r)}
+              relations={r.relations}
+            />
+          ) : (
+            <div key={r.key} hidden={!visible.has(r)}>
+              <StoryLink
+                id={pages.get(r.target)?.docsId}
+                elementId={r.key}
+                fragment={r.section}
+                data-section={r.key}
+                data-result={r.key}
+              >
+                <span id={r.anchor}>
+                  <strong>{r.title}</strong>
+                  <small>{r.summary}</small>
+                  <small>{['Leitfaden', r.situation || r.context].filter(Boolean).join(', ')}</small>
+                </span>
+                <Arrow />
+              </StoryLink>
+            </div>
+          ),
         )}
       </div>
-      {sections(
-        page,
-        notes.filter((s) => s.name !== 'pattern-guidance'),
-      )}
-    </>
+      {sections(page, main)}
+    </div>
   )
 }

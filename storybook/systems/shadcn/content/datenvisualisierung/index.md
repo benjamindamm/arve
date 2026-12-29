@@ -15,36 +15,35 @@ path: /systems/shadcn/datenvisualisierung
 presentation:
   key: arve.guide-overview
   version: 1.0.0
+  sketches:
+    shadcn-datenvisualisierung-charts-einordnen: comparison
+    shadcn-datenvisualisierung-chart-paletten: series
+    shadcn-datenvisualisierung-chart-typen: forms
+    shadcn-datenvisualisierung-beschriftung-achsen-legenden: gap
+    shadcn-datenvisualisierung-interaktion-und-kleine-ansichten: point
+    shadcn-datenvisualisierung-zugaenglichkeit: table
+sources:
+  - label: "USWDS: Datenvisualisierung"
+    url: https://designsystem.digital.gov/components/data-visualizations/
+    type: documentation
+  - label: "Carbon: Übersicht"
+    url: https://www.carbondesignsystem.com/building-blocks/data-visualization/overview
+    type: documentation
 ---
 
-<!-- text: data-viz-guide -->
+<!-- text: guide-links -->
 
-## Reicht die Zahl?
+- [Charts einordnen · Reicht eine Zahl oder möchte ich mehrere Werte vergleichen?](charts-einordnen.md)
+- [Chart-Paletten · Wie unterscheide ich Kategorien, Abstufungen und Warnungen?](chart-paletten.md)
+- [Chart-Typen · Wann passen Balken, Linien oder Punkte?](chart-typen.md)
+- [Beschriftung, Achsen und Legenden · Woran erkenne ich Einheit, Zeitraum und Messlücken?](beschriftung-achsen-legenden.md)
+- [Interaktion und kleine Ansichten · Wie lese ich einen Wert per Touch oder Tastatur ab?](interaktion-und-kleine-ansichten.md)
+- [Zugänglichkeit · Wie erfahre ich das Ergebnis auch ohne die Grafik?](zugaenglichkeit.md)
 
-Für die Gesamtmenge genügen «48 Anfragen» und der Zeitraum. Vergleiche die Tage, um Spitzen zu erkennen. Wie viele Anfragen kamen am Donnerstag? Die Tabelle gibt den genauen Wert.
+<!-- text: next-steps -->
 
-<!-- block: sample-dataviz-visits -->
+- [Chart ausprobieren](../komponenten/chart.md)
 
-<!-- text: dv-start -->
+<!-- text: related-links -->
 
-## Welche Entscheidung steht an?
-
-[Zeitfolge oder Zusammenhang?](charts-einordnen.md) Prüfe, ob eine Verbindung zwischen den Punkten sinnvoll ist. Wähle dann den [Diagrammtyp](chart-typen.md).
-
-[Mehrere Kategorien oder ein Grenzwert?](chart-paletten.md) Lege die Bedeutung der Farben fest. Viele Punkte einer Reihe brauchen nur eine Farbe.
-
-[Eine Messung fehlt?](beschriftung-achsen-legenden.md) Benenne den Zeitraum ohne Beobachtung. Lege fest, wie sich ein Wert auch [ohne Maus abrufen](interaktion-und-kleine-ansichten.md) lässt.
-
-<!-- text: dv-boundary -->
-
-## Was muss ohne Grafik erkennbar sein?
-
-«Am Freitag gingen die meisten Anfragen ein» nennt das Ergebnis. Die Tabelle liefert die Zahlen, mit denen sich die Aussage prüfen lässt. [Aussage und Zahlen auch ohne Grafik aktualisieren](zugaenglichkeit.md). Für die Umsetzung findest du [Chart](../komponenten/chart.md) und [Table](../komponenten/table.md) im Katalog.
-
-<!-- text: dv-evidence -->
-
-## Geltung und Quellen
-
-Lokale Beispieldaten der shadcn-Webreferenz. Die beiden Darstellungen ordnen dieselben 48 Anfragen nach Tag und Kontaktweg.
-
-[USWDS · Datenvisualisierung](https://designsystem.digital.gov/components/data-visualizations/) · [Carbon · Übersicht](https://www.carbondesignsystem.com/building-blocks/data-visualization/overview)
+- [Farbrollen](../grundlagen/farben.md)

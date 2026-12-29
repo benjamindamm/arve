@@ -39,7 +39,7 @@ Welche Angaben gehören allein anhand der Titel zusammen? «Kontakt» und «Vers
 
 <!-- text: related-topics -->
 
-[Marker](marker.md)  ·  [Abstände und Grössen](../grundlagen/abstaende.md)
+[Marker](marker.md) ,  [Abstände und Grössen](../grundlagen/abstaende.md)
 
 <!-- section: anatomy -->
 

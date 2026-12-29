@@ -52,6 +52,8 @@ export function publicReference(dir = source) {
 }
 
 export function routes({ pages, targets } = publicReference()) {
+  const redirects = new Map()
+  const manual = readManual(undefined, redirects)
   const sections = new Map(
     pages.map((page) => [
       page.docsId,
@@ -69,7 +71,12 @@ export function routes({ pages, targets } = publicReference()) {
       path: '/docs/shadcn_' + encodeURIComponent(id),
       sections: sections.get(id),
     })),
-    ...readManual().map(({ path }) => ({ from: path, path })),
+    ...manual.map(({ path }) => ({ from: path, path })),
+    ...[...redirects].map(([from, id]) => {
+      const target = pages.find((page) => page.id === id)
+      assert(target, 'Fehlendes Ziel für ' + from)
+      return { from, path: '/docs/' + target.systemId + '_' + encodeURIComponent(target.docsId), sections: sections.get(target.docsId) }
+    }),
   ]
 }
 

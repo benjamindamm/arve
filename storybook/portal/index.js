@@ -128,6 +128,15 @@ export function search(items, query, { system = '', chapter = '', type = '' } = 
     query,
   )
   const results = new Map(sections.map((hit) => [hit.system + '/' + hit.id, hit]))
+  // Redirect catalogue decisions only within the selected system and filter scope.
+  for (const hit of sections) {
+    if (!hit.destination) continue
+    const key = hit.system + '/' + hit.destination.id
+    const target = items.find(i => i.ref === hit.system && i.content?.id === hit.destination.id)
+    if (!target || results.get(key)?.rank >= hit.rank) continue
+    results.delete(hit.system + '/' + hit.id)
+    results.set(key, { ...hit, section: hit.destination.section })
+  }
   return items
     .map((item) => {
       const hit = item.content && results.get(item.ref + '/' + item.content.id)
@@ -183,7 +192,12 @@ export function quickLinks(system, selected) {
   const leaf = parent.children.get(selected.parts.at(-1))
   if (selected === home && !home.story && leaf.entries.length === 1)
     return links(root).filter((x) => x.item !== home)
-  const siblings = links(parent).filter((x) => x.item !== overview(parent))
+  const siblings = links(parent).filter((x) =>
+    x.item !== overview(parent) && (x.item === selected || x.item.content?.navigation !== 'contextual'))
+  // Arrange only complete component directories. Expand the active stories
+  // afterwards so each stays immediately below its own documentation.
+  if (siblings.every(({item}) => item.content?.type === 'component'))
+    siblings.sort((a,b) => a.label.localeCompare(b.label, 'de', { numeric: true, sensitivity: 'base' }))
   const directParent =
     selected.content?.parent && items.find((item) => item.content?.id === selected.content.parent)
   const back = directParent || (overview(parent) === selected || !overview(parent) ? home : overview(parent))
@@ -204,25 +218,6 @@ export function quickLinks(system, selected) {
       back: true,
     })
   return entries
-}
-
-// Use only a complete catalogue supplied by this reference. Preserve every
-// native story and additional MDX page next to its parent. Mixed or generic
-// Storybook trees keep the flat list in the original order.
-export function catalogueGroups(links) {
-  const groups = new Map()
-  let current
-  for (const link of links) {
-    if (link.back) continue
-    const group = link.item.content?.group
-    if (group) {
-      if (!groups.has(group.key)) groups.set(group.key, { ...group, entries: [], count: 0 })
-      current = groups.get(group.key)
-      current.count++
-    } else if (!current || !(link.variant || link.item.extraDoc)) return []
-    current.entries.push(link)
-  }
-  return groups.size > 1 ? [...groups.values()].sort((a, b) => a.order - b.order) : []
 }
 
 export function manualEntries(pages, guide = pages[0].title) {

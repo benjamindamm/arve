@@ -12,7 +12,7 @@ function Pair({ title, shape, busy, children }) {
       <figcaption>{title}</figcaption>
       <div className="pt-compare">
         <div>
-          <small>Beim Abruf · {shape}</small>
+          <small>Beim Abruf, {shape}</small>
           <div aria-hidden="true">{busy}</div>
         </div>
         <div>
@@ -105,7 +105,7 @@ export function Upload() {
     function send(step) {
       set('sending')
       progress(step)
-      if (step === 0) tell('Übertragung begonnen · 20 MB insgesamt.')
+      if (step === 0) tell('Übertragung begonnen, 20 MB insgesamt.')
       if (step === 10) tell('Die Hälfte ist übertragen.')
       if (step === 20) {
         if (document.activeElement?.id === 'stop-transfer') afterRender('transfer')
@@ -140,15 +140,15 @@ export function Upload() {
               {state === 'checking' ? 'Dateigrösse wird ermittelt' : 'Übertragung'}
             </U.ProgressLabel>
             {state !== 'checking' && (
-              <U.ProgressValue>{() => value + ' von 20 MB · ' + value * 5 + ' %'}</U.ProgressValue>
+              <U.ProgressValue>{() => value + ' von 20 MB, ' + value * 5 + ' %'}</U.ProgressValue>
             )}
           </U.Progress>
         ) : (
           <p>
             {state === 'done'
-              ? '20 von 20 MB · 100 %'
+              ? '20 von 20 MB, 100 %'
               : state === 'cancelled'
-                ? 'Abgebrochen · keine Datei gespeichert'
+                ? 'Abgebrochen, keine Datei gespeichert'
                 : 'Bereit zur Übertragung'}
           </p>
         )}
@@ -225,12 +225,12 @@ export function ServiceDay() {
         } else {
           fail(false)
           save(title)
-          notify('Notiz gespeichert · ' + title)
+          notify('Notiz gespeichert, ' + title)
         }
       }
       if (kind === 'refresh') {
         set(24)
-        notify('24 Anfragen · Stand 10.15 Uhr')
+        notify('24 Anfragen, Stand 10.15 Uhr')
       }
       if (kind === 'more') {
         append(true)

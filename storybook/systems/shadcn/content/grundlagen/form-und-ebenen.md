@@ -13,16 +13,16 @@ skill: arve-shape-layers-handbook
 skillSource: override
 path: /systems/shadcn/grundlagen/form-und-ebenen
 sources:
-  - label: shadcn/ui · Card
+  - label: "shadcn/ui: Card"
     url: https://ui.shadcn.com/docs/components/base/card
     type: documentation
-  - label: Base UI · Dialog und Fokus
+  - label: "Base UI: Dialog und Fokus"
     url: https://base-ui.com/react/components/dialog
     type: documentation
-  - label: Base UI · Popover
+  - label: "Base UI: Popover"
     url: https://base-ui.com/react/components/popover
     type: documentation
-  - label: Base UI · Select
+  - label: "Base UI: Select"
     url: https://base-ui.com/react/components/select
     type: documentation
 ---
@@ -112,3 +112,5 @@ Die Radien für Button, Input, Card, Dialog und Sheet stammen aus package/librar
 ## Barrierefreiheit und Prüfkriterien
 
 Prüfe mit Tab und Umschalt + Tab, ob der Fokus im offenen Dialog bleibt. Durchlaufe die Reihenfolge mit einer langen Beschriftung und in einem schmalen Fenster. Die Flächenstudien zeigen den räumlichen Bezug. Den Rückweg kannst du im Exportdialog selbst prüfen.
+
+<!-- block: study-shape -->

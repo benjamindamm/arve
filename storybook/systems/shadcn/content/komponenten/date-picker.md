@@ -33,13 +33,13 @@ Nutze Date Picker für eine gelegentliche Datumswahl im Formular. Wer Termine od
 
 ## Beispiel
 
-Öffne «Lieferdatum · 30. November 2026». Gehe mit den Pfeilen in den Dezember und brich mit Escape ab. Der Novembertermin bleibt erhalten. Wiederhole den Weg und bestätige den 3. Dezember.
+Öffne «Lieferdatum, 30. November 2026». Gehe mit den Pfeilen in den Dezember und brich mit Escape ab. Der Novembertermin bleibt erhalten. Wiederhole den Weg und bestätige den 3. Dezember.
 
 <!-- block: sample-date-picker-example -->
 
 <!-- text: related-topics -->
 
-[Calendar](calendar.md)  ·  [Tastatur und Fokus](#keyboard)
+[Calendar](calendar.md) ,  [Tastatur und Fokus](#keyboard)
 
 <!-- section: anatomy -->
 

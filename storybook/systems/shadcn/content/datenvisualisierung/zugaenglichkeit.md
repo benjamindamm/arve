@@ -42,7 +42,7 @@ Zeige beim ersten Laden, worauf man wartet, auch ohne Animation. Melde einen feh
 
 Rufe bei den [Lieferungen zum Jahreswechsel](interaktion-und-kleine-ansichten.md) einen Messwert mit Tastatur und per Tipp auf. Bleiben Name, Fokus und Auswahl erkennbar? Prüfe bei grosser Schrift, in Graustufen und bei Farbsehschwächen, ob sich Nachbarflächen und Linien noch unterscheiden. Textkontrast allein genügt dafür nicht.
 
-Lies Titel, Zeitraum, Einheit und entscheidende Werte ohne Farbe und nach jeder Filteränderung. Prüfe die [Palette](chart-paletten.md) auf der tatsächlichen Fläche. Halte fest, welche Daten, Ansichten und Eingabemöglichkeiten du geprüft hast. [Prüfplan für Barrierefreiheit](https://benjamindamm.github.io/arve/handbuch/wissen/barrierefreiheit).
+Lies Titel, Zeitraum, Einheit und entscheidende Werte ohne Farbe und nach jeder Filteränderung. Prüfe die [Palette](chart-paletten.md) auf der tatsächlichen Fläche. Halte fest, welche Daten, Ansichten und Eingabemöglichkeiten du geprüft hast. [Prüfplan für Barrierefreiheit](../grundlagen/barrierefreiheit.md).
 
 <!-- text: dv-evidence -->
 
@@ -50,4 +50,4 @@ Lies Titel, Zeitraum, Einheit und entscheidende Werte ohne Farbe und nach jeder 
 
 Die Probe berechnet Titel, Zusammenfassung und Zeilen aus der gewählten Monatsauswahl. Sie ist kein allgemeiner Nachweis für Diagramme oder Hilfsmittel.
 
-[WAI · Komplexe Grafiken](https://www.w3.org/WAI/tutorials/images/complex/) · [USWDS · Datenvisualisierung](https://designsystem.digital.gov/components/data-visualizations/) · [Cloudscape · Neue Daten laden](https://cloudscape.design/patterns/general/loading-and-refreshing/)
+[WAI: Komplexe Grafiken](https://www.w3.org/WAI/tutorials/images/complex/), [USWDS: Datenvisualisierung](https://designsystem.digital.gov/components/data-visualizations/), [Cloudscape: Neue Daten laden](https://cloudscape.design/patterns/general/loading-and-refreshing/)

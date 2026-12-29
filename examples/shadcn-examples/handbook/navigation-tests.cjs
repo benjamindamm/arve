@@ -151,7 +151,7 @@ module.exports = async function navigation(p, { load, controls, settle, assert }
       await focus(button('Titel übernehmen'))
       await key('Enter')
     } else await key('Control+Enter')
-    await visible('Zuletzt übernommen · Bilanz')
+    await visible('Zuletzt übernommen, Bilanz')
     await search.fill('')
     await visible('Gib zuerst einen Titel ein.')
     await load(p, 'navigation-menu', part)
@@ -195,12 +195,12 @@ module.exports = async function navigation(p, { load, controls, settle, assert }
   }
   await load(p, 'pagination')
   await click('Entfernen')
-  await focus(role('heading', 'Bern · 3–4 von 4 Projekten'))
+  await focus(role('heading', 'Bern, 3–4 von 4 Projekten'))
   assert.equal(await button('Seite 2').getAttribute('aria-current'), 'page')
   await button('Seite 1').click()
   await visible('Garten')
   await link('Alter Link zur Seite 3').click()
-  await focus(role('heading', 'Bern · 3–4 von 4 Projekten'))
+  await focus(role('heading', 'Bern, 3–4 von 4 Projekten'))
   await load(p, 'pagination', 'compare')
   for (const width of [260, 320, 580, 980]) {
     await p.setViewportSize({ width, height: 740 })
@@ -218,7 +218,7 @@ module.exports = async function navigation(p, { load, controls, settle, assert }
   }
   await p.setViewportSize({ width: 320, height: 640 })
   await p.getByRole('navigation').nth(1).getByRole('button', { name: 'Nächste Seite', exact: true }).click()
-  await focus(role('heading', 'Bern · 29–30 von 54 Projekten'))
+  await focus(role('heading', 'Bern, 29–30 von 54 Projekten'))
   async function assertInsetFocus(target) {
     await focus(target)
     const visible = await target.evaluate((el) => {

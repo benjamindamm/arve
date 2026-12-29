@@ -1,8 +1,10 @@
+import { PaletteContrast } from "./PaletteContrast"
 import { useEffect, useRef } from 'react'
+import { ColorText } from '@arve/docs/color-value'
 import { ContentSection } from './Section'
 import { Directory, GuideOverview, SystemHome } from './Overviews'
 import { ComponentCatalogue, PatternCatalogue } from './Catalogues'
-import { overviewRole, overviewTemplates, templateId } from '../scripts/overview-templates.mjs'
+import { followUpSlots, overviewRole, overviewTemplates, templateId } from '../scripts/overview-templates.mjs'
 import {
   foundationBindingIssue,
   foundationCards,
@@ -13,6 +15,7 @@ import { focusSection, Link, sectionTarget, StoryLink } from './Links'
 import { Cards, Specimen } from './Specimens'
 import './page.css'
 import './overviews.css'
+import './native-select.css'
 
 function Jumps({ page, sections }) {
   const outline = useRef(null)
@@ -58,7 +61,7 @@ function NextSteps({ page }) {
         {fig && (
           <li>
             <a href={(url || '.') + '/' + fig} download={page.component + '.fig'}>
-              Quellenentwurf herunterladen · FIG
+              Quellenentwurf herunterladen (FIG)
             </a>
             <p>Prüfe den Entwurf im Designwerkzeug. Die Datei ist keine freigegebene Figma-Bibliothek.</p>
           </li>
@@ -94,14 +97,15 @@ function Ancestors({ parent }) {
   )
 }
 
-function Evidence({ page }) {
+function Evidence({ page, notes = [], labelled = false }) {
   const { url, title } = useHandbook()
   const { evidence, implementations, sources } = page
   const contract = evidence && page.contract
   const files = evidence?.files
   return (
     <footer className="references" id="nachweise" tabIndex={-1}>
-      <h2>{contract ? 'Referenz und Nachweise' : 'Quelle und Stand'}</h2>
+      {!labelled && <h2>{contract ? 'Referenz und Nachweise' : 'Quelle und Stand'}</h2>}
+      {notes.map((section) => <ContentSection key={section.name} page={page} section={section} />)}
       {sources?.length > 0 && (
         <ul>
           {sources.map((link) => (
@@ -115,9 +119,9 @@ function Evidence({ page }) {
       )}
       {contract && (
         <details id="contract">
-          <summary>Technischer Contract · {contract.component}</summary>
+          <summary>Technischer Contract: {contract.component}</summary>
           <p>
-            {contract.library} · {evidence.status} · Revision <code>{contract.revision}</code>
+            {contract.library}: {evidence.status}, Revision <code>{contract.revision}</code>
           </p>
           <ul>
             {Object.entries(files).map(([name, file]) => (
@@ -153,10 +157,10 @@ function Evidence({ page }) {
           {implementations?.map((i) => (
             <div key={i.name}>
               <h3>
-                {i.name} · {i.platform} · {i.releaseStatus}
+                {i.name}: {i.platform}: {i.releaseStatus}
               </h3>
               <p>
-                {i.packageName} · {i.contexts.join(', ')}
+                {i.packageName}: {i.contexts.join(', ')}
               </p>
               <p>{i.verification.scope}</p>
               <p>
@@ -173,7 +177,7 @@ function Evidence({ page }) {
         </details>
       )}
       <p>
-        {title || page.systemId} ·{' '}
+        {title || page.systemId},{' '}
         {page.presentation ? page.presentation.key + ' ' + page.presentation.version : 'Referenzhandbuch'}
       </p>
     </footer>
@@ -188,7 +192,7 @@ export function Handbook({ data, model, ...options }) {
     </HandbookContext.Provider>
   )
 }
-function FoundationOverview({ page, main, cards }) {
+function FoundationOverview({ page, main, cards, entries }) {
   const intro = main.filter((s) => !s.name || s.name === 'purpose')
   const body = main.filter((s) => !intro.includes(s))
   const order = ['scope', 'overview-task', 'overview-example']
@@ -196,7 +200,7 @@ function FoundationOverview({ page, main, cards }) {
   return (
     <>
       {intro.map(section)}
-      <Cards cards={foundationCards(cards)} previews />
+      <Cards cards={foundationCards(cards, page, entries)} previews />
       {order
         .map((name) => body.find((s) => s.name === name))
         .filter(Boolean)
@@ -214,12 +218,18 @@ function Page({ data: page }) {
   const cards = page.sections.filter((s) => s.data?.type === 'presentationCard')
   const studies = page.sections.filter((s) => s.data?.type === 'study')
   const observations = page.sections.filter((s) => kind === 'pattern' && s.data?.type === 'workflowStudy')
+  const followUps = kind ? followUpSlots.map(name => page.sections.find(s => s.name === name)).filter(Boolean) : []
   const main = page.sections.filter(
-    (s) => !cards.includes(s) && !studies.includes(s) && !observations.includes(s),
+    (s) => !cards.includes(s) && !studies.includes(s) && !observations.includes(s) && !followUps.includes(s),
   )
   const foundations =
     isFoundationOverview(page) && (page.presentation == null || !foundationBindingIssue(page))
-  const props = { page, main, cards, entries }
+  const colorPage = page.presentation?.key === 'arve.color-page'
+  if (colorPage) main.sort((a, b) => Number(b.name === 'color-roles') - Number(a.name === 'color-roles'))
+  const catalogue = kind === 'component' || kind === 'pattern'
+  const notes = catalogue ? main.filter((s) =>
+    ['catalog-sources', 'registry-notes', 'complete-catalogue-scope'].includes(s.name)) : []
+  const props = { page, main: main.filter((s) => !notes.includes(s)), cards, entries }
   function content() {
     if (foundations) return <FoundationOverview {...props} />
     if (kind === 'home') return <SystemHome {...props} />
@@ -232,6 +242,7 @@ function Page({ data: page }) {
         {main.map((section, i) => (
           <ContentSection key={section.name ?? i} page={page} section={section}>
             {i === 0 && cards.length > 0 && <Cards cards={cards} />}
+            {colorPage && section.name === "palette-contrast" && <PaletteContrast sections={main} slot={i} />}
           </ContentSection>
         ))}
       </>
@@ -251,15 +262,16 @@ function Page({ data: page }) {
       lang="de"
       data-page={page.id}
       data-overview={kind}
-      data-template={kind && templateId(overviewTemplates[kind])}
+      data-template={colorPage ? templateId(page.presentation) : kind && templateId(overviewTemplates[kind])}
     >
       {parent && <Ancestors parent={parent} />}
-      {kind === 'home' && <p className="home-eyebrow">Design-System · Handbuch</p>}
+      {kind === 'home' && <p className="home-eyebrow">Designsystem-Handbuch</p>}
       <h1>{page.title}</h1>
-      {kind !== 'home' &&
+      {kind !== 'home' && !(kind === 'pattern' && page.patternIndex?.records.length) &&
+        !(kind === 'component' && notes.length && entries.length) &&
         page.summary &&
         !main.some((s) => s.name === 'catalog-intro' && s.text?.includes(page.summary)) && (
-          <p className="lead">{page.summary}</p>
+          <p className="lead"><ColorText text={page.summary}/></p>
         )}
       {page.component && <Jumps page={page} sections={main} />}
       {content()}
@@ -272,7 +284,7 @@ function Page({ data: page }) {
         )}
       {studies.length > 0 && (
         <details>
-          <summary>Ausführliche Studien</summary>
+          <summary>{studies.length === 1 ? 'Studie: ' + studies[0].data.title : 'Ausführliche Studien'}</summary>
           {studies.map((s) => (
             <section id={s.name} key={s.name}>
               <span id={s.anchor} />
@@ -282,10 +294,22 @@ function Page({ data: page }) {
         </details>
       )}
       {kind === 'foundation' && (
-        <Directory entries={entries.filter((p) => !cards.some((c) => c.data.pageSlug === p.id))} />
+        <Directory entries={entries.filter((p) => p.navigation !== 'contextual' && !cards.some((c) => c.data.pageSlug === p.id))} />
+      )}
+      {followUps.length > 0 && (
+        <div className="overview-followups">
+          {followUps.map(section => <ContentSection key={section.name} page={page} section={section} followUp />)}
+        </div>
       )}
       {page.task && <NextSteps page={page} />}
-      <Evidence page={page} />
+      {catalogue ? (
+        <details>
+          <summary>Quelle und Stand</summary>
+          <Evidence page={page} notes={notes} labelled />
+        </details>
+      ) : foundations && page.presentation?.order === 'navigation' ? (
+        <details><summary>Quelle und Stand</summary><Evidence page={page} /></details>
+      ) : <Evidence page={page} />}
     </article>
   )
 }

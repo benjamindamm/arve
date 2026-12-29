@@ -57,7 +57,7 @@ try {
   await docs.locator('#anatomy:focus').waitFor()
   const brand = page.locator('header .brand')
   assert.equal(await brand.locator('.brand-name').innerText(), 'Design & Technik')
-  assert.match(await page.title(), / · Design & Technik$/)
+  assert.match(await page.title(), /, Design & Technik$/)
   assert(await brand.locator('img').evaluate((img) => img.naturalWidth === 1 && img.src.endsWith('.png')))
   assert.equal(access.length, 0)
   assert.equal(await page.locator('.dot').count(), 0)

@@ -12,7 +12,7 @@ export function WorkflowDecision({blockName,title,summary,steps,caption,source}:
       <div className="workflow-problems">
         <strong>{steps.length===1?'Ein Feld korrigieren':`${steps.length} Felder korrigieren`}</strong>
         <ul>{steps.map((step,index)=><li key={step.id??index}>
-          <a href={`#${id}-field-${index}`}>{step.title} · {step.description}</a>
+          <a href={`#${id}-field-${index}`}>{step.title}, {step.description}</a>
         </li>)}</ul>
       </div>
       <div className="workflow-fields">

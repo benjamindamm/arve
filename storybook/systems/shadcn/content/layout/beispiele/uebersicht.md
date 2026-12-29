@@ -34,7 +34,7 @@ Die Tasten in der Probe tauschen den Inhalt am selben Ort aus. Hat das Ziel eine
 
 ## Weiter im Entwurf
 
-[Kartenraster](../page-layouts/card-grid.md) · [Seitenrahmen und Navigation](../seitenrahmen.md)
+[Kartenraster](../page-layouts/card-grid.md), [Seitenrahmen und Navigation](../seitenrahmen.md)
 
 <!-- text: guide-evidence -->
 
@@ -42,4 +42,4 @@ Die Tasten in der Probe tauschen den Inhalt am selben Ort aus. Hat das Ziel eine
 
 Die vier Ziele und die verkürzten Zielansichten sind lokale Beispiele. Leite die Anzahl aus dem Angebot ab.
 
-[Cloudscape · Kartenansicht](https://cloudscape.design/patterns/resource-management/view/card-view/) · [GOV.UK · Serviceeinstieg](https://design-system.service.gov.uk/patterns/start-using-a-service/)
+[Cloudscape: Kartenansicht](https://cloudscape.design/patterns/resource-management/view/card-view/), [GOV.UK: Serviceeinstieg](https://design-system.service.gov.uk/patterns/start-using-a-service/)

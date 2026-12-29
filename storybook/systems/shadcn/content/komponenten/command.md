@@ -39,7 +39,7 @@ Suche nach «export». Die Markierung grenzt das Ziel ein. Erst Enter oder ein T
 
 <!-- text: related-topics -->
 
-[Combobox](combobox.md)  ·  [Dropdown Menu](dropdown-menu.md)
+[Combobox](combobox.md) ,  [Dropdown Menu](dropdown-menu.md)
 
 <!-- section: anatomy -->
 

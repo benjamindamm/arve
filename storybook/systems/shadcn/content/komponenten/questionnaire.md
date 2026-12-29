@@ -39,7 +39,7 @@ Wähle den Monatsbericht. Gehe von der zweiten Frage zurück, ändere auf Quarta
 
 <!-- text: related-topics -->
 
-[Radio Group](radio-group.md)  ·  [Field](field.md)  ·  [Input](input.md)
+[Radio Group](radio-group.md) ,  [Field](field.md) ,  [Input](input.md)
 
 <!-- section: anatomy -->
 

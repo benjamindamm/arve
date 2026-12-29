@@ -24,10 +24,10 @@ skill: arve-loading-handbook
 skillSource: override
 path: /systems/shadcn/patterns/laden-und-fortschritt
 sources:
-  - label: shadcn · Skeleton
+  - label: "shadcn: Skeleton"
     url: https://ui.shadcn.com/docs/components/skeleton
     type: documentation
-  - label: WAI · Statusmeldungen
+  - label: "WAI: Statusmeldungen"
     url: https://www.w3.org/WAI/WCAG22/Understanding/status-messages.html
     type: documentation
   - label: Layoutstabilität
@@ -77,7 +77,7 @@ Halte Status und Abbruch auch ohne Animation, mit Tastatur und per Tipp erreichb
 
 <!-- text: scope -->
 
-[Skeleton](../komponenten/skeleton.md) · [Spinner](../komponenten/spinner.md) · [Progress](../komponenten/progress.md) · [Ergebnisse und Auswege](laden-leer-fehler.md)
+[Skeleton](../komponenten/skeleton.md), [Spinner](../komponenten/spinner.md), [Progress](../komponenten/progress.md), [Ergebnisse und Auswege](laden-leer-fehler.md)
 
 <!-- text: guide-evidence -->
 
@@ -85,4 +85,4 @@ Halte Status und Abbruch auch ohne Animation, mit Tastatur und per Tipp erreichb
 
 Alle Abläufe laufen lokal. Dauer, Dateigrösse und Zwischenmeldung dienen der Anschauung. Es gibt keine allgemeine Wartezeit für einen Spinner.
 
-[Carbon · Laden](https://www.carbondesignsystem.com/building-blocks/core/patterns/loading) · [Carbon · Fortschritt](https://www.carbondesignsystem.com/building-blocks/core/components/progress-bar/guidelines) · [WAI · Rückmeldungen](https://www.w3.org/WAI/tutorials/forms/notifications/)
+[Carbon: Laden](https://www.carbondesignsystem.com/building-blocks/core/patterns/loading), [Carbon: Fortschritt](https://www.carbondesignsystem.com/building-blocks/core/components/progress-bar/guidelines), [WAI: Rückmeldungen](https://www.w3.org/WAI/tutorials/forms/notifications/)

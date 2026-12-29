@@ -6,9 +6,9 @@ function Talk({ group = false }) {
   const [said, like] = useState(false)
   return (
     <>
-      <h2>Besprechung · Bericht</h2>
+      <h2>Besprechung, Bericht</h2>
       <article aria-label="Lea, 10.20 Uhr">
-        <small>Lea · 10.20 Uhr</small>
+        <small>Lea, 10.20 Uhr</small>
         <U.BubbleGroup>
           <U.Bubble variant="muted">
             <U.BubbleContent>Der Bericht ist bereit.</U.BubbleContent>
@@ -34,7 +34,7 @@ function Talk({ group = false }) {
         </U.BubbleGroup>
       </article>
       <article className="justify-self-end" aria-label="Noah, 10.22 Uhr">
-        <small>Noah · 10.22 Uhr</small>
+        <small>Noah, 10.22 Uhr</small>
         <U.Bubble align="end">
           <U.BubbleContent>Ich prüfe ihn heute.</U.BubbleContent>
         </U.Bubble>
@@ -46,8 +46,8 @@ function MarkerCase({ added = false }) {
   const [read, mark] = useState(false)
   return (
     <>
-      <h2>Schulung · {added ? '09.12 Uhr' : '09.10 Uhr'}</h2>
-      <small>Lina · Gestern, 16.20 Uhr</small>
+      <h2>Schulung, {added ? '09.12 Uhr' : '09.10 Uhr'}</h2>
+      <small>Lina, Gestern, 16.20 Uhr</small>
       <p>Der Ablauf ist im Entwurf ergänzt.</p>
       {!read && (
         <U.Marker variant="separator">
@@ -55,12 +55,12 @@ function MarkerCase({ added = false }) {
         </U.Marker>
       )}
       <article aria-label="Noah, 09.10 Uhr">
-        <small>Noah · 09.10 Uhr</small>
+        <small>Noah, 09.10 Uhr</small>
         <p>Die Unterlagen sind vollständig.</p>
       </article>
       {added && (
         <article aria-label="Lina, 09.12 Uhr">
-          <small>Lina · 09.12 Uhr</small>
+          <small>Lina, 09.12 Uhr</small>
           <p>Danke, ich drucke sie.</p>
         </article>
       )}
@@ -81,19 +81,19 @@ function Support() {
   const [note, say] = useState('')
   const text = 'Ich habe deine Abrechnung geprüft. Die aktualisierte Fassung findest du im Anhang.'
   return (
-    <U.Message align="start" role="article" aria-label="Lea · Support · 10.24 Uhr">
+    <U.Message align="start" role="article" aria-label="Lea, Support, 10.24 Uhr">
       <U.MessageContent>
-        <U.MessageHeader>Lea · Support · 10.24 Uhr</U.MessageHeader>
+        <U.MessageHeader>Lea, Support, 10.24 Uhr</U.MessageHeader>
         <p>{text}</p>
         <U.Attachment state="done">
           <U.AttachmentContent>
             <U.AttachmentTitle>Abrechnung.pdf</U.AttachmentTitle>
-            <U.AttachmentDescription>PDF · 240 KB · Gespeichert</U.AttachmentDescription>
+            <U.AttachmentDescription>PDF, 240 KB, Gespeichert</U.AttachmentDescription>
           </U.AttachmentContent>
         </U.Attachment>
         <U.MessageFooter>
           <B
-            aria-label="Kopieren · Leas Nachricht"
+            aria-label="Kopieren, Leas Nachricht"
             onClick={async () => {
               try {
                 await navigator.clipboard.writeText(text)
@@ -119,9 +119,9 @@ function Reply() {
     failed = state === 'failed'
   return (
     <>
-      <U.Message align="end" role="article" aria-label="Meine Antwort · 10.26 Uhr">
+      <U.Message align="end" role="article" aria-label="Meine Antwort, 10.26 Uhr">
         <U.MessageContent>
-          <U.MessageHeader>Ich · 10.26 Uhr</U.MessageHeader>
+          <U.MessageHeader>Ich, 10.26 Uhr</U.MessageHeader>
           <p>Danke, ich habe die Abrechnung erhalten.</p>
           <U.MessageFooter>
             <Feedback>
@@ -199,7 +199,7 @@ function Conversation() {
                     tabIndex={-1}
                     ref={i === items.length - 1 ? last : null}
                     className="ruled"
-                    aria-label={'Beitrag ' + (i + 1) + ' · ' + (i % 2 ? 'Nino' : 'Lea')}
+                    aria-label={'Beitrag ' + (i + 1) + ', ' + (i % 2 ? 'Nino' : 'Lea')}
                   >
                     <small>{i % 2 ? 'Nino' : 'Lea'}</small>
                     <p>{text}</p>
@@ -261,10 +261,10 @@ function Latest() {
                         go(i + (e.key === 'ArrowDown' ? 1 : -1))
                       }
                     }}
-                    aria-label={(i % 2 ? 'Nino' : 'Lea') + ' · 09.0' + i + ' Uhr'}
+                    aria-label={(i % 2 ? 'Nino' : 'Lea') + ', 09.0' + i + ' Uhr'}
                   >
                     <small>
-                      {i % 2 ? 'Nino' : 'Lea'} · 09.0{i} Uhr
+                      {i % 2 ? 'Nino' : 'Lea'}, 09.0{i} Uhr
                     </small>
                     <p>{s}</p>
                   </article>

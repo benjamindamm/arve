@@ -12,6 +12,8 @@ keywords: Autoren-Skills Review Quellen Freigabe
 
 Nenne das Design-System, die Seite, die Story und die Frage. Ein Agent mit Zugriff auf das Repository kann die Markdown-Dateien und den zugehörigen Autoren-Skill direkt lesen.
 
+Eine Vorgabe gilt für dein Team, wenn sie im gewählten System für diesen Anwendungsfall freigegeben ist. Bitte den Agenten, die Seite und den Stand zu nennen. Eine Übung aus dem Arve-Handbuch oder eine Regel aus einem anderen System kann eine Idee liefern. Fehlt die Entscheidung im eigenen System, soll der Agent die Frage offenlassen und einen Vorschlag als solchen kennzeichnen.
+
 > Prüfe für unser System die Regel zum wiederholten Speichern. Vergleiche die Handbuchseite mit der Story, die ich verlinkt habe. Nenne die Quelle für jede Beobachtung und kennzeichne offene Fragen. Schlage zunächst nur einen Text vor.
 
 ## Den Vorschlag prüfen
@@ -30,4 +32,4 @@ Bitte den Agenten, die Regel für den Hilfebereich aus einer bestimmten Git-Fass
 
 Öffne die genannte Fassung und wiederhole die Probe. Fehlt der Beleg, bitte den Agenten, die Lücke und die zuständige Person für die Entscheidung zu nennen. Prüfe vor einer Aussage über das veröffentlichte Produkt, ob diese Fassung bereits ausgeliefert wurde.
 
-[Autoren-Skills auswählen](autoren-skills.md) · [Varianten besprechen](interaktion-mit-agenten.md) · [Korrektur anfordern](aenderungen-pruefen.md)
+[Autoren-Skills auswählen](autoren-skills.md), [Varianten besprechen](interaktion-mit-agenten.md), [Korrektur anfordern](aenderungen-pruefen.md)

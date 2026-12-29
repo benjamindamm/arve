@@ -39,7 +39,7 @@ Gib «30» ein und verlasse das Feld. Erst jetzt ist erkennbar, dass die Postlei
 
 <!-- text: decision-context -->
 
-[Textarea](textarea.md)  ·  [Select](select.md)  ·  [Field](field.md)
+[Textarea](textarea.md) ,  [Select](select.md) ,  [Field](field.md)
 
 <!-- section: anatomy -->
 

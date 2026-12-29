@@ -16,7 +16,7 @@ module.exports = async function charts(p, { load, controls, settle, assert }) {
     'chart-pie': 'Telefon 60',
     'chart-radar': 'Suche Punkte 5',
     'chart-radial': 'E-Mail 200',
-    'chart-tooltip': '16. Juli · Teilnahmen Laufen 380 Schwimmen 420',
+    'chart-tooltip': '16. Juli, Teilnahmen Laufen 380 Schwimmen 420',
   }
   for (const [name, expect] of Object.entries(examples)) {
     await p.mouse.move(1, 1)
@@ -34,7 +34,7 @@ module.exports = async function charts(p, { load, controls, settle, assert }) {
     await key('ArrowRight')
     await p.locator('.recharts-tooltip-wrapper:visible').first().waitFor()
     assert(await tip(), name)
-    if (name === 'chart-tooltip') assert.equal(await tip(), '17. Juli · Teilnahmen Laufen 520 Schwimmen 120')
+    if (name === 'chart-tooltip') assert.equal(await tip(), '17. Juli, Teilnahmen Laufen 520 Schwimmen 120')
     if (name === 'chart-radial') assert.equal(await tip(), 'Telefon 187')
     if (name === 'chart-pie') await role('row', /Brief 6 3/).waitFor()
     assert(await p.getByRole('table').locator('caption').isVisible())

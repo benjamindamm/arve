@@ -39,7 +39,7 @@ Wähle Progress für einen Vorgang, dessen Fortgang wichtig ist. Bei kurzer Wart
 
 <!-- text: related-topics -->
 
-[Spinner](spinner.md)  ·  [Slider](slider.md)  ·  [Laden und Fortschritt](../patterns/laden-und-fortschritt.md)
+[Spinner](spinner.md) ,  [Slider](slider.md) ,  [Laden und Fortschritt](../patterns/laden-und-fortschritt.md)
 
 <!-- section: anatomy -->
 

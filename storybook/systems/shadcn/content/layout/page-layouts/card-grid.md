@@ -36,7 +36,7 @@ Auch auf einer Spalte beginnt die Folge beim Markt. Lasse den letzten Platz eine
 
 ## Weiter im Entwurf
 
-[Übersicht und Suche](../page-types/overview-search.md) · [Katalog und Serviceeinstieg](../page-types/catalog-service.md) · [Abschnittskopf und Aktionen](../content-layouts/section-header.md)
+[Übersicht und Suche](../page-types/overview-search.md), [Katalog und Serviceeinstieg](../page-types/catalog-service.md), [Abschnittskopf und Aktionen](../content-layouts/section-header.md)
 
 <!-- text: guide-evidence -->
 
@@ -44,4 +44,4 @@ Auch auf einer Spalte beginnt die Folge beim Markt. Lasse den letzten Platz eine
 
 Die Anzahl der Projekte und ihre Gewichtung sind lokale Entscheidungen. Die Skizze vergleicht die Anordnung. Aufrufe lassen sich beim Beispiel mit vier Einstiegen erproben.
 
-[Cloudscape · Kartenansicht](https://cloudscape.design/patterns/resource-management/view/card-view/) · [USWDS · Card](https://designsystem.digital.gov/components/card/) · [Vier Einstiege](../beispiele/uebersicht.md)
+[Cloudscape: Kartenansicht](https://cloudscape.design/patterns/resource-management/view/card-view/), [USWDS: Card](https://designsystem.digital.gov/components/card/), [Vier Einstiege](../beispiele/uebersicht.md)

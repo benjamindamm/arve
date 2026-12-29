@@ -71,7 +71,7 @@ function Path({ short = false }) {
           {sections[page]}
         </h2>
         {page === 4 ? (
-          <p>Neubau für zwölf Schulklassen · Bezug 2028</p>
+          <p>Neubau für zwölf Schulklassen, Bezug 2028</p>
         ) : (
           <a href={'#ebene-' + (page + 1)} className="underline" onClick={(e) => visit(e, page + 1)}>
             {sections[page + 1]}
@@ -121,7 +121,7 @@ function Reports({ start = 0 }) {
             inert={i !== j}
             aria-hidden={i !== j}
             aria-roledescription="Folie"
-            aria-label={name + ' · ' + (j + 1) + ' von 3'}
+            aria-label={name + ', ' + (j + 1) + ' von 3'}
           >
             <U.Card size="sm">
               <U.CardHeader>
@@ -137,7 +137,7 @@ function Reports({ start = 0 }) {
                 </div>
                 {detail === j && (
                   <p>
-                    {label} · {amount}
+                    {label}, {amount}
                   </p>
                 )}
               </U.CardContent>
@@ -345,7 +345,7 @@ function Keys({ sequence = false }) {
           Titel übernehmen
         </B>
       </div>
-      <Feedback>{saved ? 'Zuletzt übernommen · ' + saved : ''}</Feedback>
+      <Feedback>{saved ? 'Zuletzt übernommen, ' + saved : ''}</Feedback>
     </div>
   )
 }
@@ -394,7 +394,7 @@ function Pages({ start = 3, many = false }) {
         id={'bern-' + start + '-' + page}
         aria-describedby={returned ? 'notice' : undefined}
       >
-        Bern · {first === count ? first : first + '–' + (first + 1)} von {count} Projekten
+        Bern, {first === count ? first : first + '–' + (first + 1)} von {count} Projekten
       </h2>
       {returned && <p id="notice">{returned}</p>}
       {!many &&
@@ -413,7 +413,7 @@ function Pages({ start = 3, many = false }) {
             )}
           </div>
         ))}
-      <U.Pagination aria-label={many ? 'Projektseiten · Start bei ' + start : 'Projektseiten'}>
+      <U.Pagination aria-label={many ? 'Projektseiten, Start bei ' + start : 'Projektseiten'}>
         <U.PaginationContent className="steady-pages">
           {link(page - 1, 'prev')}
           {nums.map((n, i) => (
@@ -458,21 +458,21 @@ function PagerCases() {
 function ReportTabs({ auto = false, line = false }) {
   return (
     <>
-      <h2>Monatsbericht · Aufträge</h2>
+      <h2>Monatsbericht, Aufträge</h2>
       <small>
-        {auto ? 'Direkt mit dem Fokus' : 'Auswahl bestätigen'} · {line ? 'Linie' : 'Fläche'}
+        {auto ? 'Direkt mit dem Fokus' : 'Auswahl bestätigen'}, {line ? 'Linie' : 'Fläche'}
       </small>
       <U.Tabs defaultValue={0}>
         <U.TabsList
           activateOnFocus={auto}
           variant={line ? 'line' : 'default'}
-          aria-label={line ? 'Aufträge · Linie' : 'Aufträge'}
+          aria-label={line ? 'Aufträge, Linie' : 'Aufträge'}
         >
           <U.TabsTrigger value={0}>Übersicht</U.TabsTrigger>
           <U.TabsTrigger value={1}>Einzelheiten</U.TabsTrigger>
         </U.TabsList>
         <U.TabsContent value={0} tabIndex={0}>
-          24 abgeschlossen · 3 offen
+          24 abgeschlossen, 3 offen
         </U.TabsContent>
         <U.TabsContent value={1} tabIndex={0}>
           <p>18 abgeschlossen im Inland</p>

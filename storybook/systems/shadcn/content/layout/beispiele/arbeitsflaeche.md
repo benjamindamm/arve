@@ -32,7 +32,7 @@ Auf schmalen Flächen wandert die Person ans Ende der Aktivität. Zeitpunkt und 
 
 ## Weiter im Entwurf
 
-[Ein Inhaltsbereich](../page-layouts/single-content.md) · [Data Table](../../komponenten/data-table.md)
+[Ein Inhaltsbereich](../page-layouts/single-content.md), [Data Table](../../komponenten/data-table.md)
 
 <!-- text: guide-evidence -->
 
@@ -40,4 +40,4 @@ Auf schmalen Flächen wandert die Person ans Ende der Aktivität. Zeitpunkt und 
 
 Die acht Einträge sind Beispieldaten. Die feste Kopfzeile gilt für den begrenzten Ausschnitt.
 
-[Cloudscape · Tabellen](https://cloudscape.design/patterns/resource-management/view/table-view/) · [WAI · Tabellentitel](https://www.w3.org/WAI/tutorials/tables/caption-summary/) · [Carbon · Datentabelle](https://carbondesignsystem.com/components/data-table/usage/)
+[Cloudscape: Tabellen](https://cloudscape.design/patterns/resource-management/view/table-view/), [WAI: Tabellentitel](https://www.w3.org/WAI/tutorials/tables/caption-summary/), [Carbon: Datentabelle](https://carbondesignsystem.com/components/data-table/usage/)

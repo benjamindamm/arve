@@ -39,7 +39,7 @@ Merke dir Noahs Beitrag um 09.10 Uhr. Er steht unmittelbar nach der Grenze. Erst
 
 <!-- text: related-topics -->
 
-[Separator](separator.md)  ·  [Button](button.md)  ·  [Message Scroller](message-scroller.md)
+[Separator](separator.md) ,  [Button](button.md) ,  [Message Scroller](message-scroller.md)
 
 <!-- section: anatomy -->
 

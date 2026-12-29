@@ -4,20 +4,18 @@ async function destinations(links) {
   return links.evaluateAll((nodes) => nodes.map((a) => new URL(a.href).searchParams.get('path')))
 }
 
-async function checkHome(frame, narrow = false) {
+async function checkHome(frame) {
   const article = frame.locator('[data-template="arve.system-home@1.0.0"]')
   await article.waitFor()
-  const tasks = article.locator('.home-tasks .home-columns > section')
-  assert.equal(await tasks.count(), 3)
-  assert.equal(await article.locator('.home-references h3 svg').count(), 2)
-  assert.equal(await article.locator('.home-columns a').count(), 9)
+  assert.equal(await article.locator('.home-tasks,.home-references,#home-example,.home-shortcuts').count(), 0)
+  assert.equal(await article.locator('h2').first().innerText(), 'Alle Themen')
+  assert.equal(await article.locator('.global-links h2').innerText(), 'Hilfe zu Arve')
+  assert.equal(await article.locator('.global-links a:visible').count(), 3)
   assert.equal(await article.locator('.home-topics a svg[aria-hidden=true]').count(), 5)
-  assert.equal(await article.locator('.global-links a').count(), 14)
+  assert.equal(await article.locator('.global-links h2 a').count(), 0)
+  assert.equal(await article.locator('.global-links li a[target="_top"]').count(), 3)
   assert.equal(await article.locator('.home-topics .fo-card').count(), 0)
-  assert.match(await article.locator('#home-example').innerText(), /Projektpilot/)
-  const tops = await tasks.evaluateAll((nodes) => nodes.map((n) => n.getBoundingClientRect().top))
-  assert.equal(new Set(tops).size, narrow ? 3 : 1)
-  const bad = await article.locator('.home-columns a,.directory a,#home-example a').evaluateAll((nodes) =>
+  const bad = await article.locator('.directory a').evaluateAll((nodes) =>
     nodes
       .filter((n) => {
         const rect = n.getBoundingClientRect()
@@ -37,18 +35,22 @@ async function checkHome(frame, narrow = false) {
 
 async function followResult(frame, page, query, category, target, detail, touch) {
   const input = frame.locator('.catalogue input[type=search]')
-  const select = frame.locator('.catalogue select')
   const link = frame.locator('a[data-result="' + target + '"]')
   const activate = (element) => (touch ? element.tap() : element.press('Enter'))
+  const patterns = target === 'search-empty'
   await input.fill(query)
-  await select.selectOption(category)
+  if (patterns) {
+    await activate(frame.locator('.pattern-tools button'))
+    await activate(frame.getByRole('button', { name: category, exact: true }))
+    await activate(frame.locator('.pattern-tools button'))
+  }
   await link.waitFor()
   await activate(link)
   await frame.locator('[data-page="shadcn-' + detail + '"]').waitFor()
   await page.goBack()
   await frame.locator('a[data-result="' + target + '"]:focus').waitFor()
   assert.equal(await input.inputValue(), query)
-  assert.equal(await select.inputValue(), category)
+  if (patterns) await frame.getByRole('button', { name: category + ' entfernen' }).waitFor()
   assert.equal(page.url().includes(encodeURIComponent(query)), false)
   await input.fill('UnbekanntZzx987')
   await frame.locator('.catalogue [role=status]').filter({ hasText: 'Keine Treffer' }).waitFor()
@@ -56,7 +58,10 @@ async function followResult(frame, page, query, category, target, detail, touch)
   await activate(frame.getByRole('button', { name: 'Zurücksetzen', exact: true }))
   await frame.locator('.catalogue input:focus').waitFor()
   assert.equal(await input.inputValue(), '')
-  assert.equal(await select.inputValue(), '')
+  await frame
+    .locator(patterns ? '.pattern-topics:visible' : '.component-group:visible')
+    .first()
+    .waitFor()
 }
 
 export async function testOverviews({ base, host, open, openPage, pages }) {
@@ -77,12 +82,9 @@ export async function testOverviews({ base, host, open, openPage, pages }) {
       children('shadcn-uebersicht'),
     )
     await page.setViewportSize({ width: 320, height: 790 })
-    await checkHome(home, true)
-    await home.locator('.home-intro a[href="#arve:topics"]').tap()
-    await home.locator('.home-topics h2:focus').waitFor()
-    await home.locator('.home-intro a[href="#start-work"]').tap()
-    await home.locator('#start-work:focus').waitFor()
-    await home.locator('#home-page a').last().tap()
+    await checkHome(home)
+    await home.locator('.home-topics a[href*="layouts-"]').tap()
+    await home.locator('#guide-links a[href*="layouts-seitenanordnungen-"]').tap()
     await home.locator('[data-page="shadcn-page-layouts"]').waitFor()
     await home.locator('.handbook-trail').getByRole('link', { name: 'Layouts' }).tap()
     await home.locator('[data-page="shadcn-layout"]').waitFor()
@@ -101,42 +103,32 @@ export async function testOverviews({ base, host, open, openPage, pages }) {
       }
     }
     const catalog = await open(page, base, 'komponenten')
-    const groups = catalog.locator('.catalogue > .catalogue-group')
+    const groups = catalog.locator('.component-group:visible')
     assert.equal(await groups.count(), 6)
-    const entries = catalog.locator('.component-entries a')
-    assert.deepEqual((await destinations(entries)).sort(), children('shadcn-komponenten'))
-    const shapes = catalog.locator('.catalogue-miniature')
-    assert.equal(await shapes.count(), 69)
-    const drawings = await shapes.evaluateAll((nodes) => nodes.map((n) => n.getAttribute('data-shape')))
-    assert.equal(new Set(drawings).size, 69)
-    for (const group of await groups.all()) {
-      if (!(await group.evaluate((n) => n.open))) await group.locator('summary').press('Space')
-    }
-    assert.deepEqual(
-      await shapes.evaluateAll((nodes) =>
-        nodes
-          .filter((n) => {
-            const b = n.getBBox()
-            return (
-              !n.matches('[aria-hidden=true]') ||
-              b.width < 20 ||
-              b.height < 5 ||
-              b.x < 0 ||
-              b.y < 0 ||
-              b.x + b.width > 104 ||
-              b.y + b.height > 64 ||
-              [...n.querySelectorAll('path')].some((p) => p.getTotalLength() <= 0)
-            )
-          })
-          .map((n) => n.dataset.shape),
-      ),
-      [],
+    const targets = await destinations(catalog.locator('.component-entries a:visible'))
+    const drawings = await catalog.locator('.catalogue-miniature:visible').evaluateAll((nodes) =>
+      nodes.map((n) => {
+        const b = n.getBBox()
+        return n.matches('[aria-hidden=true]') &&
+          b.width >= 20 &&
+          b.height >= 5 &&
+          b.x >= 0 &&
+          b.y >= 0 &&
+          b.x + b.width <= 104 &&
+          b.y + b.height <= 64 &&
+          [...n.querySelectorAll('path')].every((p) => p.getTotalLength() > 0)
+          ? n.dataset.shape
+          : null
+      }),
     )
+    assert.deepEqual(targets.sort(), children('shadcn-komponenten'))
+    assert.equal(drawings.includes(null), false)
+    assert.equal(new Set(drawings).size, 69)
     if (touch) await page.setViewportSize({ width: 320, height: 790 })
-    await followResult(catalog, page, 'Schaltfläche', 'write', 'shadcn-button', 'button', touch)
+    await followResult(catalog, page, 'Schaltfläche', 'Eingaben & Aktionen', 'shadcn-button', 'button', touch)
     const patterns = await open(page, base, 'patterns')
-    assert.equal(await patterns.locator('.pattern-guides a').count(), 6)
-    assert.equal(await patterns.locator('.observations .catalogue-group').count(), 8)
+    assert.equal(await patterns.locator('.pattern-hits > div > a').count(), 16)
+    assert.equal(await patterns.locator('.pattern-topics button').count(), 8)
     assert.equal(await patterns.locator('.observations details[data-section]').count(), 28)
     await followResult(patterns, page, 'Nulltreffer', 'Finden', 'search-empty', 'suchen-filtern', touch)
     await patterns.locator('.catalogue input').fill('Gesamtsumme')

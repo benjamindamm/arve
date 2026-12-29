@@ -18,7 +18,7 @@ Das [Arve-Portal](docs/arve-storybook-portal.md) ordnet die Seiten nach Aufgaben
 
 ![Die Suche findet den Abschnitt „Ein ganzes Projekt löschen“ und zeigt weitere Treffer mit Textauszügen.](docs/screenshots/arve-suche.png)
 
-Über **shadcn öffnen** kommst du zur [Referenz](https://benjamindamm.github.io/arve/?path=/docs/shadcn_handbuch-start--handbuch) mit fünf Kapiteln, 116 Dokumentationsseiten und 144 Stories. Wähle eine Seitenaufgabe, vergleiche Anordnungen oder suche im [Komponentenkatalog](https://benjamindamm.github.io/arve/?path=/docs/shadcn_komponenten-%C3%BCbersicht--handbuch) nach „Schaltfläche“. Bei mehreren Systemen führt die Startseite zum [Verzeichnis](https://benjamindamm.github.io/arve/#systeme).
+Über **shadcn öffnen** kommst du zur [Referenz](https://benjamindamm.github.io/arve/?path=/docs/shadcn_handbuch-start--handbuch) mit fünf Kapiteln, 126 Dokumentationsseiten und 144 Stories. Wähle eine Seitenaufgabe, vergleiche Anordnungen oder suche im [Komponentenkatalog](https://benjamindamm.github.io/arve/?path=/docs/shadcn_komponenten-%C3%BCbersicht--handbuch) nach „Schaltfläche“. Bei mehreren Systemen führt die Startseite zum [Verzeichnis](https://benjamindamm.github.io/arve/#systeme).
 
 Für ein [eigenes System](docs/arve-handbuch/eigenes-system.md) gibt es sechs feste [Übersichtsvorlagen](docs/contracts/overview-templates.md). In Studio kannst du mit leeren Kapiteln oder mit einem durchgehenden Beispiel beginnen. Aufgaben, Ziele und Kategorien liegen in Markdown und YAML. [Seitentypen und Autoren-Skills](.agents/skills/README.md) helfen beim Schreiben eigener Regeln. Die 33 [Produktanleitungen](docs/arve-handbuch/index.md) liegen separat in Markdown.
 

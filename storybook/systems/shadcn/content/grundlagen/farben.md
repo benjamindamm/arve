@@ -6,7 +6,17 @@ role: page
 parent: shadcn-grundlagen
 order: 10
 pathMode: ancestry
-summary: Ein Farbpaar nach seiner Aufgabe wählen, die schwächste Stelle prüfen und die passenden Stufen nachschlagen.
+summary: Die shadcn-Beispiele verwenden ein neutrales Theme. Arve zeigt als Referenzsystem, wie Farben im Produkt konkrete Aufgaben übernehmen.
+sources:
+  - label: "W3C: Kontrast für Text"
+    url: https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html
+    type: documentation
+  - label: "Flat UI Colors: Übungspalette"
+    url: https://flatuicolors.com/palette/defo
+    type: documentation
+  - label: "Carbon: Farbrollen"
+    url: https://www.carbondesignsystem.com/building-blocks/foundations/color/overview
+    type: documentation
 authoringSkillMode: inherit
 skill: null
 skillSource: none
@@ -16,31 +26,21 @@ presentation:
   version: 1.0.0
 ---
 
-<!-- text: col-intro -->
+<!-- block: color-roles -->
 
-## Von der Aufgabe zum Farbwert
+<!-- block: tone-scale-brand -->
 
-Die Farbskalen sind eine lokale Erweiterung für dieses Handbuch. Wähle zuerst die Rolle. Im hellen Theme erhält die wichtigste Aktion das Paar Weiss auf Blau 70. Im dunklen Theme bleibt die Rolle erhalten und das Paar wechselt. Vergleiche die [Themes und Zustände](themes-und-zustaende.md) vor der Übergabe.
+<!-- text: palette-contrast -->
 
-<!-- block: contrast-gradient -->
+## Welche Farben passen übereinander?
 
-<!-- text: col-feedback -->
-
-## Handlung oder Rückmeldung?
-
-«Entwurf löschen» kündigt einen Verlust an. «Adresse ungültig» beschreibt ein Problem. Rot allein unterscheidet beides nicht. Benenne die Folge auf der Aktion und die Korrektur am Feld.
-
-Ersetze testweise alle Farbtöne durch Grau. Vergleiche danach mit einer Simulation für Rot-Grün- und Blau-Gelb-Sehschwächen. Bleiben Zeichen, Text und Ort eindeutig? Prüfe ausserdem die schwächste Stelle hinter dem Text.
-
-<!-- block: status-pairs -->
-
-<!-- block: contrast-pairs-check -->
+Normaler Text braucht mindestens 4,5:1 Kontrast. Wähle einen Hintergrund und vergleiche die Textfarben darauf.
 
 <!-- text: col-scales -->
 
-## Sechs Skalen mit je zehn Stufen
+## Übungspalette
 
-10 ist die hellste Stufe, 100 die dunkelste. Eine gleiche Stufendifferenz garantiert keinen gleichen Kontrast. Nur in den fünf farbigen Skalen ist 50 der Ausgangston. Hinzu kommen Weiss #FFFFFF und Schwarz #000000.
+10 ist die hellste Stufe, 100 die dunkelste. Gleiche Stufen können je nach Farbton unterschiedlich hell sein.
 
 <!-- block: tone-scale-blue -->
 
@@ -54,18 +54,9 @@ Ersetze testweise alle Farbtöne durch Grau. Vergleiche danach mit einer Simulat
 
 <!-- block: tone-scale-neutral -->
 
-<!-- text: col-charts -->
+<!-- text: col-links -->
 
-## Farben in Charts
+## Weiterführende Links
 
-Lege fest, ob der Ton eine Kategorie, eine Reihenfolge oder die Abweichung von einem Bezug bezeichnet. Prüfe die [Chart-Paletten](../datenvisualisierung/chart-paletten.md) mit und ohne Farbe.
-
-<!-- text: col-evidence -->
-
-## Herkunft der Skalen
-
-Die fünf Ausgangstöne stammen aus [Flat UI Colors](https://flatuicolors.com/palette/defo). Die lokale Erweiterung mischt sie in sRGB für 10–40 mit 94, 83, 65 und 40 % Weiss, für 60–100 mit 18, 36, 54, 72 und 86 % Schwarz. Die neutrale Skala wurde separat festgelegt.
-
-Das Rollenprinzip orientiert sich an [Carbon](https://www.carbondesignsystem.com/building-blocks/foundations/color/overview). Die Farbwerte gelten für diese Handbuchstudie. Gleiche sie mit den tatsächlich eingebundenen Komponenten ab.
-
-Prüfziele nach WCAG 2.2 AA gelten hier für [normalen Text](https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html) und [notwendige grafische Unterscheidungen](https://www.w3.org/WAI/WCAG22/Understanding/non-text-contrast.html). Die Beispiele prüfen nur die genannten Paare.
+- [Themes und visuelle Zustände](themes-und-zustaende.md)
+- [Chart-Paletten](../datenvisualisierung/chart-paletten.md)

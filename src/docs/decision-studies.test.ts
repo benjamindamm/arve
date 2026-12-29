@@ -50,7 +50,7 @@ test('colour remains attached to each item after filtering and reordering', () =
     rows.slice(1).map((s, i) => ({ ...s, next: ['#112233', '#abcdef', 'bogus'][i] })),
   )
   assert.equal(html.match(/#112233/g)?.length, 2)
-  assert.equal(html.match(/Fr · 33/g)?.length, 1)
+  assert.equal(html.match(/Fr: 33/g)?.length, 1)
   assert.doesNotMatch(html, /bogus/)
   assert.ok(html.lastIndexOf('#abcdef') < html.lastIndexOf('#112233'))
 })

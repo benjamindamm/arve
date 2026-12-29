@@ -39,7 +39,7 @@ Nutze Navigation Menu für die Hauptwege einer Website. Ein Dropdown Menu enthä
 
 <!-- text: decision-context -->
 
-[Dropdown Menu](dropdown-menu.md)  ·  [Menubar](menubar.md)  ·  [Tabs](tabs.md)
+[Dropdown Menu](dropdown-menu.md) ,  [Menubar](menubar.md) ,  [Tabs](tabs.md)
 
 <!-- section: anatomy -->
 

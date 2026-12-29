@@ -65,7 +65,7 @@ Aktiviere beim Fokussieren nur, wenn der neue Inhalt sofort bereitsteht. Bei Lad
 
 ## Beschriftung
 
-«Übersicht» und «Einzelheiten» benennen den Inhalt. Der Titel «Monatsbericht · Aufträge» gibt beiden den gemeinsamen Bezug. Benenne die Leiste auch für die Vorlesefunktion.
+«Übersicht» und «Einzelheiten» benennen den Inhalt. Der Titel «Monatsbericht, Aufträge» gibt beiden den gemeinsamen Bezug. Benenne die Leiste auch für die Vorlesefunktion.
 
 <!-- section: keyboard -->
 

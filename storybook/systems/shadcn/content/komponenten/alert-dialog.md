@@ -39,7 +39,7 @@ Lösche im Beispiel das Projekt «Sommerfest» oder brich ab. Die Frage bezieht 
 
 <!-- text: decision-context -->
 
-[Alert](alert.md)  ·  [Dialog](dialog.md)
+[Alert](alert.md) ,  [Dialog](dialog.md)
 
 <!-- section: anatomy -->
 

@@ -46,4 +46,4 @@ Ein Filter verändert die Auswahl der Daten. Nenne die aktiven Filter, ausgeblen
 
 Tastenfolge und Tippflächen sind lokale Entscheidungen für zwei Reihen. Die Aprilgrafik und die Lieferung über den Jahreswechsel verwenden getrennte Beispieldaten.
 
-[WAI APG · Tastatur](https://www.w3.org/WAI/ARIA/apg/practices/keyboard-interface/) · [Cloudscape · Diagramme](https://cloudscape.design/patterns/general/data-vis/) · [Carbon · Achsen](https://www.carbondesignsystem.com/building-blocks/data-visualization/axes-and-labels)
+[WAI APG: Tastatur](https://www.w3.org/WAI/ARIA/apg/practices/keyboard-interface/), [Cloudscape: Diagramme](https://cloudscape.design/patterns/general/data-vis/), [Carbon: Achsen](https://www.carbondesignsystem.com/building-blocks/data-visualization/axes-and-labels)

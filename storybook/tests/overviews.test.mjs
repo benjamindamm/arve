@@ -41,7 +41,8 @@ test('the reference and both new profiles explicitly bind the same six templates
     assert.deepEqual(new Set(overviews.map(overviewRole)), new Set(Object.keys(keys)))
     for (const p of overviews) {
       const role = overviewRole(p)
-      assert.deepEqual(p.presentation, { key: keys[role], version: '1.0.0' }, p.file)
+      assert.equal(p.presentation.key, keys[role], p.file)
+      assert.equal(p.presentation.version, '1.0.0', p.file)
       assert(renderHandbook(book, p).includes('data-template="' + templateId(p.presentation) + '"'), p.file)
     }
   }
@@ -56,11 +57,11 @@ test('two new systems have neutral, complete starts, with and without sample con
     const book = createBook(files, { id })
     assert.equal(book.issues.size, 0)
     const html = render(book)
-    assert.equal(html.match(/data-icon=/g)?.length, profile === 'starter' ? 11 : 5)
+    assert.equal(html.match(/data-icon=/g)?.length, 5)
     assert.equal(html.match(/class="home-topics"/g)?.length, 1)
     assert.doesNotMatch(html, /shadcn|Projektpilot|Datenvisualisierung/i)
     assert.match(files.get('navigation.yaml').toString(), /Agenten.*Vorlage/i)
-    assert.equal(html.includes('class="home-tasks"'), profile === 'starter')
+    assert.doesNotMatch(html, /home-tasks|home-references|home-shortcuts/)
     for (const file of ['component/index.md', 'pattern/index.md']) {
       const chapter = render(book, file)
       assert.doesNotMatch(chapter, /type="search"|0 von 0|Zurücksetzen/)
@@ -90,8 +91,69 @@ test('the authoring contract and the instructions travelling with each profile n
   }
 })
 
-test('renamed chapters, file paths, labels and reordered slots keep the semantic links and icons', () => {
+const legacyHome = `Wähle eine Aufgabe oder öffne ein Kapitel.
+
+<!-- text: home-tasks -->
+
+## Womit möchtest du beginnen?
+
+<!-- text: home-page -->
+
+### Eine Seite planen
+
+Bestimme die Aufgabe und die dafür nötigen Bereiche.
+
+- [Seitenaufgaben](layout/page-types/index.md)
+- [Seitenanordnungen](layout/page-layouts/index.md)
+
+<!-- text: home-flow -->
+
+### Einen Ablauf gestalten
+
+Lege fest, wie die Person ihr Ziel erreicht.
+
+- [Patterns](pattern/index.md)
+
+<!-- text: home-components -->
+
+### Einen Baustein wählen
+
+Prüfe, welche Komponente zur Aufgabe passt.
+
+- [Komponenten](component/index.md)
+
+<!-- text: home-references -->
+
+## Weiter nachschlagen
+
+<!-- text: home-foundations -->
+
+### Gestaltung
+
+- [Grundlagen](foundation/index.md)
+
+<!-- text: home-collaboration -->
+
+### Zusammenarbeit
+
+- [Leitfäden](guide/index.md)
+
+<!-- text: home-example -->
+
+### Zwei Antworten vergleichen
+
+Prüfe in einem Entwurf für einen Hilfebereich, ob sich zwei Fristen gleichzeitig nachlesen lassen.
+
+- [Beispiele](layout/examples/index.md)`
+
+function legacyStarter() {
   const files = scaffold('fluss', 'Fluss', 'starter')
+  change(files, 'index.md', {}, () => '\n' + legacyHome)
+  return files
+}
+
+test('renamed chapters, file paths, labels and reordered slots keep the semantic links and icons', () => {
+  const files = legacyStarter()
   change(files, 'guide/index.md', { title: 'Werkzeuge', order: 1, path: '/systems/fluss/hilfe' })
   files.set('hilfe/index.md', files.get('guide/index.md'))
   files.delete('guide/index.md')
@@ -170,13 +232,13 @@ test('reserved slot errors are actionable before the next review', () => {
     ['index.md', (s) => s.replace('### Einen Ablauf', '## Einen Ablauf'), /home-flow.*###/],
     ['layout/examples/index.md', () => '\n<!-- text: guide-sketch-unknown -->\n\n## Entwurf', /Layoutskizze/],
   ]) {
-    const files = scaffold('fluss', 'Fluss', 'starter')
+    const files = legacyStarter()
     change(files, file, {}, changeBody)
     assert.throws(() => parseHandbook(files), expected)
     const book = createBook(files, { id: 'fluss' })
     assert.match(book.issues.get(byFile(book, file).id).join(), expected)
   }
-  const files = scaffold('fluss', 'Fluss', 'starter')
+  const files = legacyStarter()
   change(files, 'index.md', { presentation: undefined }, (s) => s.replace('home-example', 'home-exmaple'))
   assert.throws(() => parseHandbook(files), /home-exmaple/)
 })
@@ -198,4 +260,105 @@ test('the agent can distinguish explicit bindings from legacy defaults using the
     result.overviews.filter((p) => !p.explicit),
     [{ file: 'guide/index.md', template: 'arve.guide-overview@1.0.0', explicit: false }],
   )
+})
+
+test('pattern overview keeps decisions and editorial notes out of the source footer', () => {
+  const book = readHandbook()
+  const html = render(book, 'patterns/index.md')
+  assert.doesNotMatch(html, /Zum Katalog und seinen Quellen|Welcher Verlust droht|UX-007|UX-015/)
+  assert.match(html, /<summary>Quelle und Stand<\/summary>.*20\.11\.2026.*GOV.UK.*Cloudscape.*Carbon/s)
+  assert.match(render(book, 'patterns/destruktive-aktionen.md'), /Welcher Verlust droht/)
+})
+
+test('component search ranks exact names above related tasks without matching whole category hints', async () => {
+  const { searchComponents } = await import('../scripts/component-search.mjs')
+  const book = readHandbook()
+  const page = byFile(book, 'komponenten/index.md')
+  const entries = book.pages.filter((p) => p.parent === page.id)
+  const find = (query) =>
+    searchComponents(entries, query, page.searchMetadata.componentNames).map((p) => p.title)
+  for (const [q, name] of [
+    ['Button', 'Button'],
+    ['Schaltfläche', 'Button'],
+    ['Select', 'Select'],
+    ['Tabelle', 'Table'],
+  ])
+    assert.equal(find(q)[0], name)
+  assert.deepEqual(find('Tabelle'), ['Table', 'Data Table'])
+  const html = renderHandbook(book, page)
+  assert.doesNotMatch(
+    html,
+    /Welche Auswahl passt|Handlung oder Einstellung|Was der Katalog belegt|Nach der Wahl|<select/,
+  )
+  assert.match(html, /Nächste Schritte.*Weiterführende Links.*Quelle und Stand/s)
+  assert.equal(html.match(/class="component-group"/g)?.length, 6)
+  assert.equal(html.match(/class="catalogue-miniature"/g)?.length,69)
+  assert.doesNotMatch(html, /pattern-topics|<li hidden|<ul [^>]*hidden/)
+})
+
+test('independent catalogues use the same layout for custom categories, counts and follow-ups', () => {
+  const files = scaffold('bach', 'Bach', 'starter')
+  const nav = parse(files.get('navigation.yaml').toString())
+  nav.categories = [
+    { key: 'records', title: 'Erfassen', hint: 'Adresse' },
+    { key: 'read', title: 'Nachschlagen' },
+  ]
+  files.set('navigation.yaml', Buffer.from(stringify(nav)))
+  for (const role of ['component', 'pattern']) {
+    const start = role + '/start.md'
+    const key = 'bach-' + role
+    change(
+      files,
+      role + '/index.md',
+      role === 'pattern'
+        ? {
+            searchMetadata: {
+              catalogue: {
+                categories: { Reisen: 'Bus', Wohnen: 'Haus' },
+                items: {
+                  [key + '-start']: { category: 'Reisen' },
+                  [key + '-more']: { category: 'Wohnen' },
+                },
+              },
+            },
+          }
+        : { title: 'Bausteine' },
+    )
+    if (role === 'component') change(files, start, { catalogue: { category: 'records', shape: 'check' } })
+    files.set(role + '/more.md', files.get(start))
+    change(files, role + '/more.md', {
+      id: key + '-more',
+      title: 'Zusatz',
+      path: '/systems/bach/' + role + '/more',
+      ...(role === 'component' ? { component: 'more', catalogue: { category: 'read', shape: 'table' } } : {}),
+    })
+  }
+  for (const book of [parseHandbook(files), createBook(files, { id: 'bach' })]) {
+    for (const role of ['pattern', 'component']) {
+      const html = render(book, role + '/index.md')
+      assert.match(html, /type="search".*Nächste Schritte.*Quelle und Stand/s)
+      assert.match(html, role === 'component' ? /component-group/ : /pattern-topics/)
+      assert.match(html, role === 'component' ? /Erfassen.*Nachschlagen/s : /Reisen.*Wohnen/s)
+      assert.doesNotMatch(html, /shadcn|Werte auswählen|69 Komponenten|Weitere Themen/)
+    }
+    assert.equal(render(book, 'layout/index.md').match(/class="layout-sketch"/g)?.length, 5)
+  }
+})
+
+test('a second system supplies its own color roles, scale and inline swatches', () => {
+  const files = scaffold('bach', 'Bach', 'starter')
+  change(files, 'foundation/start.md', {
+    presentation: { key: 'arve.color-page', version: '1.0.0' },
+  }, () => '\n<!-- text: palette-contrast -->\n\nText #123456 auf `#fff`.\n\n```css\n/* #DEADBEEF */\n```\n\n<!-- block: tone-scale-sea -->\n\n<!-- block: color-roles -->\n')
+  files.set('foundation/start.yaml', Buffer.from(stringify({
+    'color-roles': { type: 'colorPalette', title: 'Bachfarben', colors: [{ name: 'Wasser', value: '#123456', usage: 'Markierung' }] },
+    'tone-scale-sea': { type: 'colorPalette', title: 'Meer', colors: [{ name: '10', value: '#EEF4FF' }] },
+  })))
+  const html = render(parseHandbook(files), 'foundation/start.md')
+  assert.match(html, /data-template="arve.color-page@1.0.0"/)
+  assert.match(html, /data-roles=.*Wasser.*Markierung.*Text .*data-compact=.*Meer/s)
+  assert.equal(html.match(/class="hex-value"/g)?.length, 2)
+  assert.match(html, /class="pc-sample"/)
+  assert.match(html, /1,00:1/)
+  assert.doesNotMatch(html, /#23483C|shadcn/i)
 })

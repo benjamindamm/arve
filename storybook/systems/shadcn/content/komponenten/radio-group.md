@@ -39,7 +39,7 @@ Prüfe zunächst ohne Wahl. Du gelangst zur Frage zurück. Wähle Express. Die e
 
 <!-- text: related-topics -->
 
-[Checkboxen](checkbox.md)  ·  [Select](select.md)
+[Checkboxen](checkbox.md) ,  [Select](select.md)
 
 <!-- section: anatomy -->
 

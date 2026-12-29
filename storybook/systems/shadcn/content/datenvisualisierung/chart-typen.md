@@ -60,4 +60,4 @@ Zeige Einzahlungen als Säulen oberhalb und Auszahlungen unterhalb derselben Nul
 
 Histogramm, Punktwolke und Verteilungsvergleich sind lokale Studien im Diagrammrahmen. Der Katalog weist sie nicht als eigenständige Komponenten aus. Die verlinkten Formen sind dokumentierte Komponenten.
 
-[Carbon · Diagrammformen](https://www.carbondesignsystem.com/building-blocks/data-visualization/simple-charts) · [Chart im Katalog](../komponenten/chart.md)
+[Carbon: Diagrammformen](https://www.carbondesignsystem.com/building-blocks/data-visualization/simple-charts), [Chart im Katalog](../komponenten/chart.md)

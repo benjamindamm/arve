@@ -22,7 +22,7 @@ assert(host.includes(managerRevision), 'Die Arve-Erweiterung muss eine versionie
 assert.doesNotMatch(host, /127\.0\.0\.1:|localhost:|Prüfbibliothek/)
 assert.deepEqual(Object.keys(data('storybook/index.json').entries), ['arve-start--docs'])
 assert.equal(Object.values(stories).filter((s) => s.type === 'story').length, 144)
-assert.equal(Object.values(stories).filter((s) => s.type === 'docs').length, 116)
+assert.equal(Object.values(stories).filter((s) => s.type === 'docs').length, 126)
 for (const { from, path } of entries) {
   assert(bytes(from + '/index.html').includes('?path=' + path), from)
   if (path.startsWith('/docs/'))
@@ -119,7 +119,7 @@ try {
       demo,
     )
     await page.keyboard.press('Escape')
-    const brand = page.getByRole('link', { name: 'Arve · Startseite' })
+    const brand = page.getByRole('link', { name: 'Arve: Startseite' })
     assert.equal(await brand.locator('.brand-name').innerText(), 'Arve')
     assert(
       await brand.locator('img').evaluate(async (el) => {
@@ -133,10 +133,10 @@ try {
     await direct.waitFor()
     const directoryEntry = page
       .locator('#systeme')
-      .getByRole('link', { name: /shadcn 116 Seiten · 144 Stories/ })
+      .getByRole('link', { name: /shadcn 126 Seiten, 144 Stories/ })
     assert.equal(await direct.getAttribute('href'), await directoryEntry.getAttribute('href'))
     await direct.click()
-    await docs.locator('[data-page="shadcn-uebersicht"] .home-tasks').waitFor()
+    await docs.locator('[data-page="shadcn-uebersicht"] .home-topics').waitFor()
     await brand.click()
     await direct.waitFor()
     await more.click()
@@ -222,6 +222,13 @@ try {
     assert(await article.evaluate((el) => el.scrollWidth <= el.clientWidth + 1))
     await open('handbuch/studio/')
     await article.getByRole('heading', { name: 'Änderungen in Arve Studio prüfen' }).waitFor()
+    await open('?path=/docs/shadcn_grundlagen-farbe--handbuch')
+    const contrast = docs.locator('#palette-contrast')
+    await contrast.getByRole('status').filter({ hasText: '70, 80, 90, 100' }).waitFor()
+    await contrast.getByLabel('Hintergrund').selectOption({ label: 'Grün' })
+    await contrast.getByLabel('Textfarbe').selectOption({ label: 'Violett' })
+    await contrast.getByText('6,01:1', { exact: true }).waitFor()
+    assert(await contrast.evaluate(el => el.scrollWidth <= el.clientWidth + 1))
     await open('#mcp')
     await page.locator('#mcp').waitFor()
     await page.waitForFunction(

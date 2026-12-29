@@ -52,7 +52,7 @@ async function checkStatus(page, state, name, color) {
     )
   } else {
     assert.deepEqual(frame.slice(1), ['4px', color, 'none'])
-    assert.equal(await dot.getAttribute('aria-label'), 'Redaktion · ' + name)
+    assert.equal(await dot.getAttribute('aria-label'), 'Redaktion: ' + name)
     assert.equal(await dot.evaluate((el) => getComputedStyle(el).backgroundColor), color)
   }
 }
@@ -121,17 +121,12 @@ try {
     for (const side of ['target', 'incoming']) {
       const home = frame(side).locator('[data-template="arve.system-home@1.0.0"]')
       await home.waitFor()
-      assert.equal(await home.locator('.home-tasks h3 svg').count(), 3)
+      assert.equal(await home.locator('.home-tasks,.home-references').count(), 0)
       assert.equal(await home.locator('.home-topics a').count(), 5)
       assert(await home.evaluate((el) => el.scrollWidth <= el.clientWidth + 1))
     }
     await viewMode(page, 'Ergebnis')
     const start = frame('result').locator('.home-topics')
-    const symbol = frame('result').locator('#home-flow h3 svg')
-    await symbol.evaluate((el) => el.removeAttribute('data-icon'))
-    await page.getByText(/Prüfe das Icon für „Einen Ablauf prüfen“/).waitFor()
-    await symbol.evaluate((el) => el.setAttribute('data-icon', 'flow'))
-    await page.getByText(/Übersicht unvollständig/).waitFor({ state: 'detached' })
     const icon = start.locator('svg').first()
     await icon.waitFor()
     const iconName = await icon.getAttribute('data-icon')
@@ -150,8 +145,8 @@ try {
     for (const side of ['target', 'incoming']) {
       const article = frame(side).locator('[data-page="shadcn-grundlagen"]')
       await article.waitFor()
-      assert.equal(await article.locator('a.fo-card > .fo-preview').count(), 8)
-      assert.match(await article.locator('a.fo-card').nth(5).getAttribute('href'), /animation--handbuch$/)
+      assert.equal(await article.locator('a.fo-card > .fo-preview').count(), 9)
+      assert.match(await article.locator('a.fo-card').nth(6).getAttribute('href'), /animation--handbuch$/)
     }
     await viewMode(page, 'Ergebnis')
     const cards = frame('result').locator('.handbook > .fo-grid > .fo-card')
@@ -167,7 +162,7 @@ try {
     await first.locator('.fo-preview').evaluate((el) => el.remove())
     await page.getByText(/Prüfe die Vorschau für „Farbe“/).waitFor()
     await cards.first().evaluate((el) => el.remove())
-    await page.getByText(/7 von 8 Themen sichtbar/).waitFor()
+    await page.getByText(/8 von 9 Themen sichtbar/).waitFor()
   })
   await phase(false, async ({ page, click, buttonByName, wait, go, frame, draft, sys, studio }) => {
     const target = sys.adapter.target()
@@ -238,7 +233,7 @@ try {
       if (width === 320) {
         await buttonByName('Nächste Änderung').tap()
         assert.deepEqual(await reviewLayout(page), anchors)
-        await buttonByName(/^Änderungen · /).tap()
+        await buttonByName(/^Änderungen: /).tap()
         const control = await buttonByName('Klären').boundingBox()
         assert(control.width >= 40 && control.height >= 40)
         await click('Bereich schliessen')
@@ -262,7 +257,7 @@ try {
     await page.setViewportSize({ width: 1440, height: 880 })
     await page.locator('#tree').waitFor()
     const ax = await cdp.send('Accessibility.getFullAXTree')
-    assert(ax.nodes.some((n) => n.name?.value === 'Redaktion · Im Review'))
+    assert(ax.nodes.some((n) => n.name?.value === 'Redaktion: Im Review'))
     await viewMode(page, 'Ergebnis')
     await frame('result').locator('article').waitFor()
     assert.equal(await original.count(), 0)

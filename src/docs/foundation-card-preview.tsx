@@ -9,6 +9,7 @@ export function FoundationCardPreview({ kind }: { kind: string }) {
     {mapped === 'motion' && <><span>A</span><i>→</i><span>A</span></>}
     {mapped === 'themes' && <><div><span>✓ Ausgewählt</span><i/></div><div><span>✓ Ausgewählt</span><i/></div></>}
     {mapped === 'interaction' && <><span className="fo-interaction-action">Weiter</span><span className="fo-interaction-focus">Tab ↹</span></>}
+    {mapped === 'accessibility' && <div><span>✓</span> Benachrichtigungen</div>}
     {mapped === 'layout' && <div className="fo-layout"><span/><span/><span/></div>}
   </div>
 }

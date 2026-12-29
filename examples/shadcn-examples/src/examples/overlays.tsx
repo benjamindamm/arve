@@ -30,7 +30,7 @@ export function DialogExample({label}: DemoProps) {
 }
 
 export function DrawerExample() {
-  return <Drawer><DrawerTrigger asChild><Button variant="outline">Drawer öffnen</Button></DrawerTrigger><DrawerContent><DrawerHeader><DrawerTitle>Filter</DrawerTitle><DrawerDescription>Wähle die anzuzeigenden Komponenten.</DrawerDescription></DrawerHeader><div className="p-4 text-sm text-muted-foreground">Formulare · Anzeige · Navigation</div><DrawerFooter><Button>Anwenden</Button></DrawerFooter></DrawerContent></Drawer>
+  return <Drawer><DrawerTrigger asChild><Button variant="outline">Drawer öffnen</Button></DrawerTrigger><DrawerContent><DrawerHeader><DrawerTitle>Filter</DrawerTitle><DrawerDescription>Wähle die anzuzeigenden Komponenten.</DrawerDescription></DrawerHeader><div className="p-4 text-sm text-muted-foreground">Formulare, Anzeige, Navigation</div><DrawerFooter><Button>Anwenden</Button></DrawerFooter></DrawerContent></Drawer>
 }
 
 export function DropdownMenuExample() {

@@ -110,9 +110,9 @@ function Conflict() {
   return (
     <div className="dv-panels">
       <Panel title="Alle Kanäle" unit="Anfragen nach Kanal" graph={ChannelPlot({})}>
-        <p>Portal 24 · Telefon 16 · Post 8</p>
+        <p>Portal 24, Telefon 16, Post 8</p>
       </Panel>
-      <Panel title="Auswahl · Portal" unit="Anfragen nach Kanal" graph={ChannelPlot({ selected: true })}>
+      <Panel title="Auswahl, Portal" unit="Anfragen nach Kanal" graph={ChannelPlot({ selected: true })}>
         <p>24 Anfragen über das Portal. Der dunkle Rahmen zeigt die Auswahl.</p>
       </Panel>
     </div>
@@ -122,7 +122,7 @@ function Visits() {
   return (
     <>
       <p>
-        <strong className="dv-total">48 Anfragen</strong> · 4. bis 9. Mai 2026
+        <strong className="dv-total">48 Anfragen</strong>, 4. bis 9. Mai 2026
       </p>
       <div className="dv-panels">
         <Panel
@@ -141,7 +141,7 @@ function Visits() {
       </div>
       <div className="chart-case">
         <U.Table className="values dv-compact">
-          <U.TableCaption>Anfragen je Tag · 4. bis 9. Mai 2026</U.TableCaption>
+          <U.TableCaption>Anfragen je Tag, 4. bis 9. Mai 2026</U.TableCaption>
           <U.TableHeader>
             <U.TableRow>
               {volume.map((d) => (
@@ -199,7 +199,7 @@ function Orders() {
         <Panel
           title="Betrag je Tag"
           height={190}
-          unit="Betrag in CHF · Datum im Mai"
+          unit="Betrag in CHF, Datum im Mai"
           graph={LinePlot({ data: orders })}
         >
           <p>Am 4. Mai stieg der Betrag von 40 auf 80 CHF und fiel danach zweimal.</p>
@@ -207,7 +207,7 @@ function Orders() {
         <Panel
           title="Artikelzahl und Betrag"
           height={190}
-          unit="Betrag in CHF · Artikel pro Bestellung"
+          unit="Betrag in CHF, Artikel pro Bestellung"
           graph={Dots({ data: orders, maxX: 5, maxY: 100, yTicks: [0, 50, 100] })}
         >
           <p>Zwei Artikel kosteten einmal 54 und einmal 60 CHF. Beide Punkte liegen über der 2.</p>
@@ -239,7 +239,7 @@ function Light() {
           >
             <figcaption>
               <h2>{dark ? 'Dunkle Prüfvariante' : 'Helle Referenz'}</h2>
-              <p>Belegung · Plätze pro Raum</p>
+              <p>Belegung, Plätze pro Raum</p>
             </figcaption>
             <ol>
               {order.map((step, i) => (
@@ -256,7 +256,7 @@ function Light() {
               ))}
             </ol>
             <p>
-              Oben Plätze · unten Blaustufe {order[0]} bis {order.at(-1)}
+              Oben Plätze, unten Blaustufe {order[0]} bis {order.at(-1)}
             </p>
           </figure>
         )
@@ -298,12 +298,12 @@ function Deliveries() {
     <>
       <h2>Sechs Lieferungen am Montag</h2>
       <div className="dv-panels">
-        <Panel title="Lieferungen nach Gebiet" unit="Anzahl · Gebiet" graph={Frequency({ data: locations })}>
+        <Panel title="Lieferungen nach Gebiet" unit="Anzahl, Gebiet" graph={Frequency({ data: locations })}>
           <p>Vier Lieferungen gingen in den Norden, zwei in den Süden.</p>
         </Panel>
         <Panel
           title="Lieferungen nach Dauer"
-          unit="Anzahl · Dauer in ganzen Minuten"
+          unit="Anzahl, Dauer in ganzen Minuten"
           graph={Frequency({ data: bins, continuous: true })}
         >
           <p>
@@ -319,14 +319,14 @@ function Distance() {
   return (
     <Panel
       title="Strecke und Dauer"
-      unit="Dauer in Minuten · Strecke in km"
+      unit="Dauer in Minuten, Strecke in km"
       graph={Dots({ data: deliveries, maxX: 7, maxY: 30, yTicks: [0, 10, 20, 30] })}
     >
       <p>Die Fahrt über 4 km war mit 14 Minuten kürzer als die über 2.5 km.</p>
       <Data
         title="Strecke und Dauer pro Lieferung"
-        heads={['Tour · Gebiet', 'km', 'Min.']}
-        rows={deliveries.map((o, i) => [i + 1 + ' · ' + o.area, o.x.toLocaleString('de-CH'), o.value])}
+        heads={['Tour, Gebiet', 'km', 'Min.']}
+        rows={deliveries.map((o, i) => [i + 1 + ', ' + o.area, o.x.toLocaleString('de-CH'), o.value])}
       />
     </Panel>
   )
@@ -362,9 +362,9 @@ function Spread() {
               </ScatterChart>
             }
           >
-            <p>{row.join(' · ')} Min.</p>
+            <p>{row.join(', ')} Min.</p>
             <p>
-              Mittelwert 16 · Median {median}
+              Mittelwert 16, Median {median}
               <br />
               Spannweite {row[5] - row[0]} Minuten
             </p>
@@ -393,7 +393,7 @@ function NewYear() {
       </div>
       <Panel
         title="Füllstand am Jahreswechsel"
-        unit="Liter · Dezember 2026 bis Januar 2027"
+        unit="Liter, Dezember 2026 bis Januar 2027"
         graph={
           <LineChart {...base} margin={{ left: 0, right: 8, top: 14, bottom: 0 }} data={readings}>
             {grid}
@@ -422,7 +422,7 @@ function NewYear() {
         }
       >
         <p>Vom 18. Dezember bis zum 13. Januar gab es keine Messung.</p>
-        <div role="status">{target ? 'Gestrichelte Ziellinie · 90 Liter' : 'Ziel ausgeblendet'}</div>
+        <div role="status">{target ? 'Gestrichelte Ziellinie, 90 Liter' : 'Ziel ausgeblendet'}</div>
         <Data
           title="Messwerte in Litern"
           heads={['Messtag', 'Liter']}
@@ -446,7 +446,7 @@ const values = days.flatMap((day) =>
 )
 function seriesName(i) {
   const v = values[i]
-  return v.date + ' · ' + v.label + ' · ' + v.value + ' Stück'
+  return v.date + ', ' + v.label + ', ' + v.value + ' Stück'
 }
 function Inspect() {
   const [cursor, move] = useState(0),
@@ -490,11 +490,11 @@ function Inspect() {
       <p className="dv-key">
         <span>
           <i style={{ background: ink.blue }} />
-          Links · Nord
+          Links, Nord
         </span>
         <span>
           <i style={{ background: ink.violet }} />
-          Rechts · Süd
+          Rechts, Süd
         </span>
       </p>
       <div className="dv-interactive">
@@ -564,7 +564,7 @@ const revenue = [
 function Amounts() {
   const [short, set] = useState(false)
   const data = short ? revenue.slice(1) : revenue
-  const title = 'Umsatz · ' + data[0].month + ' bis Mai 2026'
+  const title = 'Umsatz, ' + data[0].month + ' bis Mai 2026'
   return (
     <div className="stack chart-case">
       <Check checked={short} set={set}>

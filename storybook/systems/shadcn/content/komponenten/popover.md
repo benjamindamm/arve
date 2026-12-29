@@ -39,7 +39,7 @@ Wähle ein Popover für ergänzende Angaben, die jemand gezielt öffnet. Die Per
 
 <!-- text: decision-context -->
 
-[Tooltip](tooltip.md)  ·  [Hover Card](hover-card.md)  ·  [Dialog](dialog.md)
+[Tooltip](tooltip.md) ,  [Hover Card](hover-card.md) ,  [Dialog](dialog.md)
 
 <!-- section: anatomy -->
 

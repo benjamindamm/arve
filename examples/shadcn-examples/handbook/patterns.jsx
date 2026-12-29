@@ -57,8 +57,8 @@ function Inquiry() {
         <h2 id="received" tabIndex={-1}>
           Deine Anfrage ist eingegangen.
         </h2>
-        <p>{entry.person} · Anfrage 42</p>
-        <p>Beispiel für die Bestätigung · Antwort an {entry.email} innerhalb von zwei Arbeitstagen.</p>
+        <p>{entry.person}, Anfrage 42</p>
+        <p>Beispiel für die Bestätigung, Antwort an {entry.email} innerhalb von zwei Arbeitstagen.</p>
         <small>Lokale Probe. Es wurde keine E-Mail verschickt.</small>
         <div>
           <B
@@ -183,14 +183,14 @@ function Paged() {
       </Check>
       <div role="status">
         <h3 id="results" tabIndex={-1}>
-          Seite {page} von {last} · {start + 1}–{end} von {count}
+          Seite {page} von {last}, {start + 1}–{end} von {count}
         </h3>
       </div>
       <ul className="ly-lines">
         {data.map((r) => (
           <li key={r.label}>
             {r.label}
-            {r.late ? ' · überfällig' : ''}
+            {r.late ? ', überfällig' : ''}
           </li>
         ))}
       </ul>
@@ -224,7 +224,7 @@ function Paged() {
               remember(null)
             }}
           >
-            Zurück zu allen · Seite {previous}
+            Zurück zu allen, Seite {previous}
           </B>
         </div>
       )}
@@ -275,7 +275,7 @@ function Refresh() {
         )}
       </div>
       <p id="records" hidden={!read}>
-        {stale ? 8 : 9} aktiv · 4 archiviert
+        {stale ? 8 : 9} aktiv, 4 archiviert
       </p>
       <div>
         <B
@@ -403,7 +403,7 @@ function Missing() {
             <Feedback>
               {['Alpen', 'Berg']
                 .filter((n) => n.toLocaleLowerCase('de-CH').includes(term.toLocaleLowerCase('de-CH')))
-                .join(' · ') || 'Keine Projekte für diese Suche.'}
+                .join(', ') || 'Keine Projekte für diese Suche.'}
             </Feedback>
             <div>
               <B
@@ -424,7 +424,7 @@ function Missing() {
           <p>Die Projektleitung kann dir Zugriff geben.</p>
           {ask ? (
             <p tabIndex={-1} id="office">
-              Anlaufstelle · Projektbüro, Zimmer 12, 9 bis 12 Uhr
+              Anlaufstelle, Projektbüro, Zimmer 12, 9 bis 12 Uhr
             </p>
           ) : (
             <B

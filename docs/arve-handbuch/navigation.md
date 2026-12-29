@@ -12,13 +12,15 @@ keywords: Navigation Schnellzugriff Suche Tastenkürzel Menü drei Punkte
 
 Auf der Startseite kannst du ein einzelnes Design-System direkt öffnen. Bei mehreren Systemen führt **Design-Systeme öffnen** zur Auswahl. Dort siehst du, wie viele Seiten und Stories zu jedem System gehören. Über das Logo links oben kommst du zur Startseite zurück.
 
-Wenn mehrere Systeme verfügbar sind, kannst du im Handbuch über die drei Punkte oben rechts wechseln. Ein Häkchen zeigt das aktuelle System. Diese Auswahl ist auf dem Smartphone und am grossen Bildschirm an derselben Stelle.
+Wenn mehrere Systeme verfügbar sind, kannst du im Design-System über die drei Punkte oben rechts wechseln. Ein Häkchen zeigt das aktuelle System. Diese Auswahl ist auf dem Smartphone und am grossen Bildschirm an derselben Stelle.
 
 ## Im Kapitel bleiben
 
 Auf der Übersichtsseite eines Systems findest du links die Kapitel. Öffnest du eine Seite, zeigt der Schnellzugriff die benachbarten Seiten und die Beispiele der aktuellen Seite. Der Pfeil führt zurück zur Übersicht.
 
 Über **Kapitel öffnen** erreichst du auch andere Bereiche des gewählten Systems. Mit dem Schalter links oben blendest du die Seitenleiste aus und wieder ein.
+
+Unter **Hilfe zu Arve** auf der Systemübersicht findest du Anleitungen zur Suche, zu Storybook und zu Studio. Nach dem Öffnen bringt dich der Rücklink über dem Seitentitel wieder zur zuletzt besuchten Systemseite.
 
 Auf dem Systemstart führt **Alle Themen** direkt zu den Kapiteln. Im Komponentenkatalog kannst du nach der Aufgabe suchen, etwa „Schaltfläche“. Bei mehreren vollständig zugeordneten Gruppen stehen dieselben Aufgaben auch links im Schnellzugriff. Öffnest du eine Komponente, siehst du dort ihre Stories. Mit **Zurück** im Browser findest du deine Auswahl im Katalog wieder.
 

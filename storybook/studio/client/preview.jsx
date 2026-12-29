@@ -13,7 +13,8 @@ let current
 let ignore = false
 function topicIssue({ data, nav }) {
   if (!isFoundationOverview(data)) return
-  const topics = foundationCards(data.sections.filter((s) => s.data?.type === 'presentationCard'))
+  const children = nav.nav.filter((item) => item.parent === data.id)
+  const topics = foundationCards(data.sections.filter((s) => s.data?.type === 'presentationCard'), data, children)
   const cards = document.querySelectorAll('.handbook > .fo-grid > .fo-card')
   if (cards.length !== topics.length) return `${cards.length} von ${topics.length} Themen sichtbar.`
   for (const [i, { data: topic }] of topics.entries()) {
@@ -46,7 +47,7 @@ function overviewIssue({ data, nav }) {
     for (const { name } of data.sections) {
       if (!homeSlots.includes(name)) continue
       const slot = article.querySelector(`[data-section="${name}"]`)
-      if (!slot) return 'Einstieg fehlt · ' + name
+      if (!slot) return 'Einstieg fehlt: ' + name
       if (
         name !== 'home-tasks' &&
         name !== 'home-references' &&
@@ -55,12 +56,12 @@ function overviewIssue({ data, nav }) {
         return 'Prüfe das Icon für „' + (slot.querySelector('h3')?.textContent?.trim() || name) + '“.'
     }
   }
-  const items = nav.nav.filter((item) => item.parent === data.id)
+  const items = nav.nav.filter((item) => item.parent === data.id && item.navigation !== 'contextual')
   // Filtered entries remain mounted. Check their targets, too.
   const selectors = {
     home: '.home-topics a[href]',
     component: '.component-entries a[href]',
-    pattern: '.pattern-guides a[href]',
+    pattern: '.pattern-hits a[data-result][href]',
   }
   const links = new Map(
     [...article.querySelectorAll(selectors[role] ?? 'a[href]')].map((el) => [

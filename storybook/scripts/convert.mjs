@@ -248,7 +248,7 @@ function document(page, pages, aliases, implementations) {
     }))
 
   const links = (url) => {
-    if (url.startsWith('/handbuch/')) return 'https://benjamindamm.github.io/arve' + url
+    if (url.startsWith('/handbuch/')) return url
     if (url.startsWith('/handbook/icons/lucide/')) return url
     if (url.startsWith('#') || /^https?:\/\//.test(url)) return url
     const [route, hash] = url.split('#')
@@ -370,7 +370,7 @@ export function convert(snapshot) {
         return {
           id,
           title: entry.title,
-          url: 'https://benjamindamm.github.io/arve/handbuch/wissen/' + entry.slug,
+          url: '/handbuch/wissen/' + entry.slug,
         }
       }),
       categories: snapshot.catalogueCategories
