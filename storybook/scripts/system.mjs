@@ -41,7 +41,7 @@ export function buildSystem(source, library, dist = join(root, 'dist', 'systems'
         "stories:['../docs/**/*.mdx'], staticDirs:[{from:'../public',to:'/'}],",
         'typescript:{reactDocgen:false},viteFinal(config){',
         'config.css={...config.css,postcss:{plugins:[]}}',
-        "return mergeConfig(config,{resolve:{dedupe:['react','react-dom'],alias:{'@arve':" +
+        "return mergeConfig(config,{resolve:{dedupe: ['react', 'react-dom', 'clsx', 'tailwind-merge', 'class-variance-authority', '@base-ui/react'],alias:{'@arve':" +
           JSON.stringify(join(repo, 'src')) +
           '}}})}}',
       ].join('\n'),

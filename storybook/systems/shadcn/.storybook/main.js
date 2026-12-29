@@ -25,7 +25,7 @@ export default {
   typescript: { reactDocgen: false },
   viteFinal(config) {
     config.css = { ...config.css, postcss: { plugins: [] } }
-    config.resolve = { ...config.resolve, dedupe: ['react', 'react-dom'] }
+    config.resolve = { ...config.resolve, dedupe: ['react', 'react-dom', 'clsx', 'tailwind-merge', 'class-variance-authority', '@base-ui/react'] }
     config.build = {
       ...config.build,
       rolldownOptions: {

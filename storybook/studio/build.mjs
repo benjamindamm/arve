@@ -36,7 +36,7 @@ await build({
   css: { postcss: { plugins: [] } },
   resolve: {
     alias: { '@arve': join(repo, 'src') },
-    dedupe: ['react', 'react-dom', 'clsx', 'tailwind-merge', '@base-ui/react'],
+    dedupe: ['react', 'react-dom', 'clsx', 'tailwind-merge', '@base-ui/react', 'class-variance-authority'],
   },
   oxc: { jsx: { runtime: 'automatic' } },
   define: { __EDITOR__: JSON.stringify(editor) },

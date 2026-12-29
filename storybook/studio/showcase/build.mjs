@@ -37,7 +37,7 @@ export async function buildShowcase(outDir) {
       },
     ],
     css: { postcss: { plugins: [] } },
-    resolve: { alias: { '@arve': join(repo, 'src') }, dedupe: ['react', 'react-dom', 'zod', 'lucide-react'] },
+    resolve: { alias: { '@arve': join(repo, 'src') }, dedupe: ['react', 'react-dom', 'zod', 'lucide-react', 'clsx', 'tailwind-merge', 'class-variance-authority', '@base-ui/react'] },
     oxc: { jsx: { runtime: 'automatic' } },
     define: { __EDITOR__: 'false' },
     build: {

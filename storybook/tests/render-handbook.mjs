@@ -12,7 +12,7 @@ const server = await createServer({
   server: { middlewareMode: true, hmr: false, watch: null },
   optimizeDeps: { noDiscovery: true },
   css: { postcss: { plugins: [] } },
-  resolve: { alias: { '@arve': join(repo, 'src') }, dedupe: ['react'] },
+  resolve: { alias: { '@arve': join(repo, 'src') }, dedupe: ['react', 'react-dom', 'clsx', 'tailwind-merge', 'class-variance-authority', '@base-ui/react'] },
   oxc: { jsx: { runtime: 'automatic' } },
 })
 after(() => server.close())
