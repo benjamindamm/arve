@@ -105,9 +105,9 @@ export async function testLinks({ base, host, openPage, open, targets }) {
     await inViewport(frame, 'keyboard')
   }
   const frame = await open(page, base, 'themes-und-zustaende')
-  await frame.getByRole('link', { name: 'schwächste Stelle hinter dem Text' }).click()
+  await frame.getByRole('link', { name: 'Farbskalen', exact: true }).click()
   await frame.locator('[data-page=shadcn-farben]').waitFor()
-  await inViewport(frame, 'abschnitt-ein-titel-auf-wechselndem-grund')
+  await inViewport(frame, 'col-scales')
   await open(page, base, 'button')
   const jump = frame.getByRole('link', { name: 'Tastatur und Fokus', exact: true })
   await jump.focus()

@@ -101,6 +101,7 @@ test('deletion against edit, concurrent ordering, invalid targets and filename c
   left.delete(file)
   right.set('shared.md', right.get('pattern/start.md'))
   right.delete('pattern/start.md')
+  edit(right, 'component/index.md', '../pattern/start.md', '../shared.md')
   assert.match(merge([base, book(left), book(right)]).errors.join(), /Dateinamen/)
 })
 test('strict headers, sections, duplicate keys and conflict markers block approval without destroying the last complete copy', async (t) => {

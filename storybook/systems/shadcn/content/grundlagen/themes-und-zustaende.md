@@ -70,6 +70,6 @@ Ersetze testweise alle Farbtöne durch Grau. Vergleiche danach mit einer Simulat
 
 ## Welche Werte gelten?
 
-Die [Farbskalen](farben.md) und die Zuordnung der Rollen sind lokale Gestaltungsentscheidungen. Einmalige Flächen, etwa eine Medienvorschau, brauchen eine eigene Messung. Prüfe auch die tatsächlichen Ringstärken, Mischfarben und Zustände in der verwendeten Version.
+Die [Farbskalen](farben.md#col-scales) und die Zuordnung der Rollen sind lokale Gestaltungsentscheidungen. Einmalige Flächen, etwa eine Medienvorschau, brauchen eine eigene Messung. Prüfe auch die tatsächlichen Ringstärken, Mischfarben und Zustände in der verwendeten Version.
 
 <!-- block: study-themes -->

@@ -236,6 +236,7 @@ try {
   await dialog.getByRole('searchbox').press('Enter')
   await article.getByRole('heading', { name: 'Mit Agenten arbeiten' }).waitFor()
   await more.tap()
+  await menu.waitFor()
   assert.equal(await menu.getByRole('menuitem', { name: 'shadcn', exact: true }).count(), 0)
   await page.keyboard.press('Escape')
   await home.tap()
