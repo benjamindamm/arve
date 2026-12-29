@@ -37,6 +37,22 @@ async function extract(page, path) {
   }))
 }
 
+// Preserve the archived example verbatim. Only its former separators differ
+// from the current German labels. Compare all other text and controls exactly.
+function currentLabels(snapshot) {
+  const update = text => text
+    .replaceAll('Lieferort Zürich · Am 2.', 'Lieferort Zürich. Am 2.')
+    .replaceAll('Kosten in CHF · Für die Leitung', 'Kosten in CHF. Für die Leitung')
+    .replaceAll(' · ', ', ')
+  return {
+    ...snapshot,
+    text: update(snapshot.text),
+    controls: snapshot.controls.map(([tag, role, label, disabled]) => [
+      tag, role, label == null ? null : update(label), disabled,
+    ]),
+  }
+}
+
 async function worker() {
   const opts = { viewport: { width: 620, height: 640 }, reducedMotion: 'reduce', locale: 'de-CH' }
   const original = await browser.newPage(opts)
@@ -48,7 +64,7 @@ async function worker() {
         extract(original, data.asset + '&part=' + data.props.part),
         extract(native, 'iframe.html?viewMode=story&id=' + data.story),
       ])
-      assert.deepEqual(after, before)
+      assert.deepEqual(after, currentLabels(before))
     } catch (error) {
       console.error(data.story, error.message.slice(0, 1500))
       differences.push(data.story)
