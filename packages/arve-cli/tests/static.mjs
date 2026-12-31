@@ -191,7 +191,7 @@ try {
           if (process.env.ARVE_EVIDENCE)
             await page.screenshot({ path: join(process.env.ARVE_EVIDENCE, 'git-conflict.png') })
           assert.equal(await page.getByRole('button', { name: 'Ergebnis prüfen' }).count(), 0)
-          await click('Ansicht · Vergleich')
+          await click('Ansicht: Vergleich')
           await page.getByRole('menuitem', { name: 'Basis', exact: true }).click()
           await frame('base')
             .getByText(/Welche Aufgabe unterstützt diese Seite/)
