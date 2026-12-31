@@ -36,32 +36,8 @@ body:has(.platform-page) {
   }
 }
 .platform-page header {
-  padding: 0;
-  height: auto;
-  border-color: var(--border);
-}
-.platform-page header .shell {
-  display: flex;
-  min-height: 74px;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-}
-.platform-page header .brand {
-  display: inline-flex;
-  min-width: 0;
-  max-width: calc(100% - 112px);
-  min-height: 44px;
-  padding: 0;
-  gap: 10px;
-  font-size: 26px;
-}
-.platform-page .brand img {
-  height: 30px;
-  max-width: 100%;
-}
-.platform-page header .brand:has(.brand-name) img {
-  max-width: 30px;
+  font: 14px/1.45 Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif;
+  color: #1d2927;
 }
 .platform-systems li {
   margin: 0;
@@ -108,12 +84,12 @@ body:has(.platform-page) {
   outline: 3px solid #23483c;
   outline-offset: 4px;
 }
-:where(.platform-page) a {
+:where(.platform-page) a:where(:not(.brand)) {
   display: inline;
   padding: 0;
   border-radius: 0;
 }
-:where(.platform-page) a:hover {
+:where(.platform-page) a:where(:not(.brand)):hover {
   background: none;
 }
 :where(.platform-page) strong {

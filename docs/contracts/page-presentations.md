@@ -66,3 +66,47 @@ tone-scale-sea:
 Die Rollen stehen zuerst. Die kompakten Farbkarten zeigen die Stufen in der Reihenfolge der Daten. Namen, Anzahl und Nummerierung bestimmt das System. Hexwerte im Fliesstext und in Kontrastpaaren erhalten eine Farbprobe. Codeblöcke bleiben unverändert.
 
 Füge für den interaktiven Textvergleich einen Markdown-Abschnitt mit `<!-- text: palette-contrast -->` und einer eigenen Überschrift vor der gewünschten Startpalette ein. Der Vergleich verwendet die erste Farbe dieser Palette als Hintergrund. Alle Farbpaletten derselben Seite stehen zur Auswahl. Verwende je Palette eindeutige Stufennamen und deckende sechsstellige Hexwerte. Die Prüfung für normalen Text vergleicht das ungerundete Kontrastverhältnis mit 4,5:1. Nur die Anzeige ist gerundet. Die Auswahl bleibt lokal im Browser.
+
+## Themes und visuelle Zustände
+
+Binde den Block mit `<!-- block: theme-comparison -->` in eine Grundlagen-Seite ein. Die gleichnamige YAML-Datei liefert die Themes und Beispieltexte. Für ein einzelnes Theme genügt dieser Eintrag mit fiktiven Farben.
+
+```yaml
+theme-comparison:
+  type: themeComparison
+  title: Farbrollen
+  themes:
+    - name: Tag
+      surface: "#FFFFFF"
+      text: "#172B34"
+```
+
+Die [vollständige Referenz](../../storybook/systems/shadcn/content/grundlagen/themes-und-zustaende.yaml) zeigt alle optionalen Felder. Sie ist ein Gestaltungsentwurf. Die dunklen Farben sind Vorschläge für die Dokumentation. Sie belegen kein ausgeliefertes dunkles Theme von Portal oder Studio.
+
+- Pro Theme eindeutiger Name und deckende sechsstellige Hexwerte. Die Darstellung vergleicht jeweils zwei Themes in der angegebenen Reihenfolge.
+- `item` und `toggle` ergeben eine bedienbare Auswahl. `selectedHover` zeigt die Kombination aus Auswahl und Hover. Die übrigen Zeilen sind statische Anschauungsbeispiele.
+- `action` und `remove` zeigen Hauptaktion und destruktive Aktion. Das Beispiel löscht keine Daten.
+- `field`, `value`, `invalid` und `hint` zeigen Feldgrenze, Fokus und Fehler separat. `messages` ordnet Rückmeldungen Text und Symbol zu.
+- Der Vergleich berechnet die Kontraste aus den jeweiligen Farbwerten. Die Messung gilt für die gezeigten Paare. Hinweise zu Teamvorgaben und Belegen stehen in den Systemquellen.
+
+## Typografie als Schriftprobe
+
+Die [Referenz für Typografie](../../storybook/systems/shadcn/content/grundlagen/typografie.yaml) ersetzt sechs getrennte Beispiele und die Studie durch einen Block. Ein anderes System kann mit einer einzigen Schrift beginnen.
+
+```yaml
+schrift:
+  type: typeSpecimen
+  title: Hausschrift
+  families:
+    - name: serif
+      usage: Lesetext
+      sample: Ein Morgen am See
+      faces:
+        - {weight: 400, label: Regular}
+```
+
+- In Markdown mit `<!-- block: schrift -->` einbinden. Ohne Schriftdateien gilt die lokal verfügbare Familie. Für eingebundene Schriften unter `fontRoot` einen bereits ausgelieferten relativen Asset-Ordner und bei jedem Schnitt dessen `file` angeben. Der Block selbst kopiert keine Dateien.
+- `faces` nennt Gewichte und optional `style: italic`. Nur vorhandene Schnitte verwenden. Mit `contrast` kann eine alternative Titelschrift als lokaler Vergleich gekennzeichnet werden.
+- `scale` führt pro Textrolle Beispiel, Gewicht, Grösse und Zeilenhöhe bei 16 px Grundschrift. Die Ausgabe skaliert in rem. Mit `scaleNote` eigene Empfehlungen von beobachteten Werten trennen.
+- `reading` zeigt die Wirkung individueller Textabstände. `numbers` vergleicht identische Werte. Nur bei Unterstützung beider Ziffernvarianten durch die Schrift einsetzen. Ohne `family` gilt jeweils die erste Familie.
+- Referenz und unabhängige Schriftprobe in `tests/foundations.test.mjs` prüfen. Im Browser geladene Dateien, unterschiedliche Ziffernbreiten, Umbruch und die Regler mit Tastatur und Touch kontrollieren.

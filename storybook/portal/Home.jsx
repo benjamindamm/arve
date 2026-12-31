@@ -104,53 +104,51 @@ function HomeHeader({ finding, onSearch }) {
         Zum Inhalt
       </a>
       <header>
-        <div className="shell">
-          <Brand />
-          <SearchButton onClick={onSearch} />
-          <HeaderMenu dialog={finding}>
-            <Menu.Item onClick={onSearch}>
-              <Search />
-              Suchen
-            </Menu.Item>
-            <Menu.Separator />
-            <Menu.LinkItem closeOnClick href="#inhalt">
-              Startseite
+        <Brand />
+        <SearchButton onClick={onSearch} />
+        <HeaderMenu dialog={finding}>
+          <Menu.Item onClick={onSearch}>
+            <Search />
+            Suchen
+          </Menu.Item>
+          <Menu.Separator />
+          <Menu.LinkItem closeOnClick href="#inhalt">
+            Startseite
+          </Menu.LinkItem>
+          <Menu.LinkItem closeOnClick href="#workflows">
+            Zusammenarbeit
+          </Menu.LinkItem>
+          <Menu.LinkItem closeOnClick href="#mcp">
+            Mit KI arbeiten
+          </Menu.LinkItem>
+          <Menu.LinkItem closeOnClick href="#systeme">
+            Design-Systeme
+          </Menu.LinkItem>
+          <Menu.LinkItem closeOnClick href="?path=/handbuch">
+            {brand.guide}
+          </Menu.LinkItem>
+          {__STUDIO__ && (
+            <Menu.LinkItem closeOnClick referrerPolicy="no-referrer" href={__STUDIO__}>
+              Handbuch pflegen <span aria-hidden="true">↗</span>
             </Menu.LinkItem>
-            <Menu.LinkItem closeOnClick href="#workflows">
-              Zusammenarbeit
-            </Menu.LinkItem>
-            <Menu.LinkItem closeOnClick href="#mcp">
-              Mit KI arbeiten
-            </Menu.LinkItem>
-            <Menu.LinkItem closeOnClick href="#systeme">
-              Design-Systeme
-            </Menu.LinkItem>
-            <Menu.LinkItem closeOnClick href="?path=/handbuch">
-              {brand.guide}
-            </Menu.LinkItem>
-            {__STUDIO__ && (
-              <Menu.LinkItem closeOnClick referrerPolicy="no-referrer" href={__STUDIO__}>
-                Handbuch pflegen <span aria-hidden="true">↗</span>
+          )}
+          {__STUDIO_SHOWCASE__ && (
+            <Menu.LinkItem closeOnClick href="./studio-demo/">Studio ausprobieren</Menu.LinkItem>
+          )}
+          {__WITH_LEGACY__ && (
+            <>
+              <Menu.Separator />
+              <Menu.LinkItem
+                closeOnClick
+                target="_blank"
+                rel="noopener noreferrer"
+                href="https://github.com/benjamindamm/arve/blob/main/CHANGELOG.md"
+              >
+                {brand.name} {version} <small>Änderungen ↗</small>
               </Menu.LinkItem>
-            )}
-            {__STUDIO_SHOWCASE__ && (
-              <Menu.LinkItem closeOnClick href="./studio-demo/">Studio ausprobieren</Menu.LinkItem>
-            )}
-            {__WITH_LEGACY__ && (
-              <>
-                <Menu.Separator />
-                <Menu.LinkItem
-                  closeOnClick
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  href="https://github.com/benjamindamm/arve/blob/main/CHANGELOG.md"
-                >
-                  {brand.name} {version} <small>Änderungen ↗</small>
-                </Menu.LinkItem>
-              </>
-            )}
-          </HeaderMenu>
-        </div>
+            </>
+          )}
+        </HeaderMenu>
       </header>
     </>
   )

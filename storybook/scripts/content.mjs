@@ -1,3 +1,5 @@
+import { validateTypeSpecimen } from './type-specimen.mjs'
+import { themeIssue } from './theme-comparison.mjs'
 import { patternIndex } from './pattern-index.mjs'
 import assert from 'node:assert/strict'
 import { readdirSync, readFileSync } from 'node:fs'
@@ -36,6 +38,8 @@ const knownBlocks = new Set([
   'spacingInset',
   'layoutSpecimen',
   'colorPalette',
+  'themeComparison',
+  'typeSpecimen',
   'contrastComparison',
   'motionRoles',
   'motionDuration',
@@ -153,6 +157,11 @@ export function parsePage(source, blocks, file) {
     if (kind === 'block') {
       assert(Object.hasOwn(blocks, name), file + ': Daten fehlen für ' + name)
       assert(knownBlocks.has(blocks[name]?.type), file + ': unbekannter Block ' + name)
+      if (blocks[name].type === 'typeSpecimen') validateTypeSpecimen(blocks[name], file)
+      if (blocks[name].type === 'themeComparison') {
+        const issue = themeIssue(blocks[name])
+        assert(!issue, file + ': ' + issue)
+      }
       push({ name, data: blocks[name] })
       assert(!text, file + ' · Text nach einem Block benötigt eine eigene Markierung.')
     } else {

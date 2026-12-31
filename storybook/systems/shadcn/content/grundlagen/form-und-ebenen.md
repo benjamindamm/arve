@@ -77,6 +77,8 @@ Im dunklen Theme verliert der Schatten an Wirkung. Nutze dort auch eine Kontur o
 
 <!-- block: grenzen -->
 
+<!-- block: sample-foundations-layers -->
+
 <!-- text: ueberlagerungen-waehlen -->
 
 ### Die passende Überlagerung wählen

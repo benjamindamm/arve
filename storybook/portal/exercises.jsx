@@ -3,6 +3,9 @@ import { GuidanceDemo } from '../../src/docs/guidance-demos'
 import { ReviewExample } from '../../src/docs/review-demo'
 import { ColorReviewCard } from '../../src/agent-ui/color-review'
 import { exampleDiscussion, readableComparison } from '../../src/agent-ui/color-discussion'
+import { Architecture } from './Architecture'
+import { Builder } from './Builder'
+import { Discovery } from './Discovery'
 import './exercises.css'
 
 function Colors() {
@@ -29,6 +32,9 @@ function Colors() {
 }
 
 export default function Exercise({ name }) {
+  if (name === 'architecture') return <Architecture />
+  if (name === 'builder') return <Builder />
+  if (name === 'discovery') return <Discovery />
   if (name === 'review') return <ReviewExample />
   if (name === 'colors') return <Colors />
   return <GuidanceDemo kind={name} />

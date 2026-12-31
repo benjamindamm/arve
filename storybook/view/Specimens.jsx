@@ -1,3 +1,5 @@
+import { TypeSpecimen } from './TypeSpecimen'
+import { ThemeComparison } from './ThemeComparison'
 import { FoundationCardPreview } from '@arve/docs/foundation-card-preview'
 import { LayoutVisual } from '@arve/docs/layout-visuals'
 import '@arve/docs/layout-guide.css'
@@ -23,6 +25,8 @@ import { sketchParts } from '../scripts/overview-templates.mjs'
 
 const components = {
   colorPalette: ColorPalette,
+  themeComparison: ThemeComparison,
+  typeSpecimen: TypeSpecimen,
   contrastComparison: ContrastComparison,
   spacingRelations: SpacingComparison,
   spacingInset: SpacingComparison,

@@ -54,6 +54,18 @@ export function searchPage(page, system, categories = []) {
         heading: s.text?.match(/^#{2,3} (.+)$/m)?.[1] ?? s.data?.title ?? s.data?.alternativeTitle,
         terms: [
           ...sectionTerms(page.searchMetadata, s.name),
+          ...(s.data?.type === 'typeSpecimen' ? [
+            ...s.data.families.flatMap(f => [f.name, f.usage, ...f.faces.map(face => face.label)]),
+            ...(s.data.scale ?? []).map(r => r.role),
+            ...(s.data.reading ? ['Zeilenhöhe', 'Buchstabenabstand', 'Wortabstand'] : []),
+            ...(s.data.numbers ? ['Ziffern', 'Tabellenziffern'] : []),
+          ].filter(Boolean) : []),
+          ...(s.data?.type === 'themeComparison' ? [
+            ...s.data.themes.map(t => t.name),
+            ...(s.data.toggle ? ['Hover', 'Auswahl', 'ausgewählt', 'gedrückt', 'Tastaturfokus', s.data.toggle] : []),
+            ...(s.data.field ? ['Feldgrenze', 'Fokus', 'Fehler'] : []),
+            ...Object.values(s.data.messages ?? {}),
+          ] : []),
           ...(s.data?.type === 'workflowStudy' ? [s.name, ...s.data.steps.map((step) => step.title)] : []),
         ],
         text: clean(

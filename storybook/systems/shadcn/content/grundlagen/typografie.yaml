@@ -1,65 +1,50 @@
 schriftprobe-schriften:
-  type: extensionExample
-  packageId: dev.arve.shadcn-typography
-  packageVersion: 1.0.4
-  entryId: schriften
-  propsSchemaVersion: 1
-  alternativeTitle: Fünf Schriftschnitte
-  alternativeText: Inter 400, 500, 600 und 700 im selben Text. Die technische Kennung PROJEKT-2048 steht in Geist Mono Medium.
-schriftprobe-skala:
-  type: extensionExample
-  packageId: dev.arve.shadcn-typography
-  packageVersion: 1.0.4
-  entryId: skala
-  propsSchemaVersion: 1
-  alternativeTitle: Acht Grössenstufen in Inter
-  alternativeText: Derselbe Schriftzug in Inter bei 12, 12,8, 14, 16, 18, 20, 24 und 32 px.
-schriftprobe-hierarchie:
-  type: extensionExample
-  packageId: dev.arve.shadcn-typography
-  packageVersion: 1.0.4
-  entryId: hierarchie
-  propsSchemaVersion: 1
-  alternativeTitle: Kleine Texthierarchie
-  alternativeText: Die Textfolge zeigt einen Haupttitel, eine Einleitung, einen Abschnittstitel, Lesetext mit
-    einer fetten Bedingung und eine kleine Detailzeile mit der Kennung PROJEKT-2048.
-sample-foundations-titles:
-  type: extensionExample
-  packageId: dev.arve.shadcn-examples
-  packageVersion: 3.0.11
-  entryId: foundations
-  propsSchemaVersion: 1
-  props:
-    part: titles
-  alternativeTitle: Haupttitel und Abschnitt bei zwei Breiten
-  alternativeText: Derselbe Haupttitel mit 32/40 px steht zunächst über dem 24/32 px grossen Abschnittstitel.
-    Die schmale Fassung setzt beide eine Stufe kleiner. Ihre Überschriftenebenen bleiben gleich.
-sample-foundations-measure:
-  type: extensionExample
-  packageId: dev.arve.shadcn-examples
-  packageVersion: 3.0.11
-  entryId: foundations
-  propsSchemaVersion: 1
-  props:
-    part: measure
-  alternativeTitle: Ein Absatz in zwei Satzbreiten
-  alternativeText: Derselbe Absatz in Inter Regular mit 16 px Schrift und 26 px Zeilenhöhe. Die erste Spalte
-    misst höchstens 34 ch, die zweite höchstens 60 ch. Auf schmalen Flächen sind beide kürzer.
-schriftprobe-zahlen:
-  type: extensionExample
-  packageId: dev.arve.shadcn-typography
-  packageVersion: 1.0.4
-  entryId: zahlen
-  propsSchemaVersion: 1
-  alternativeTitle: Zahlenspalten in Inter vergleichen
-  alternativeText: Zwei gleich lange Beträge haben mit proportionalen Ziffern unterschiedliche Breiten. Mit
-    tabular-nums sind beide Beträge gleich breit. Die Probe setzt beide Gruppen in Inter 400.
-
-study-typography:
-  type: study
-  kind: typography
-  title: Typografie
-  explanation: Der grösste Text nennt die Aufgabe «Angaben prüfen und Änderungen bestätigen». Darunter folgen
-    Abschnittstitel, Erklärung und ein kurzer Hinweis an der Adresse. Mehr Wort- und Zeilenabstand lässt den
-    Absatz höher werden. In der Rechnung stehen Grundbetrag 1’240.00, Zusatz 28.50 und Total 1’268.50
-    rechtsbündig untereinander.
+  type: typeSpecimen
+  title: Schriften im shadcn-Export
+  fontRoot: contracts/30c4964806cddb026155c6d3126dbe8251b34c34f81640b07b0d59b916343c90/assets/fonts
+  families:
+    - name: Inter
+      usage: Titel, Lesetext und Zahlen
+      sample: Der Stadtgarten
+      specimen: Frühling im Park
+      faces:
+        - {weight: 400, label: Regular, file: Inter-Regular.ttf}
+        - {weight: 500, label: Medium, file: Inter-Medium.ttf}
+        - {weight: 600, label: Semibold, file: Inter-SemiBold.ttf}
+        - {weight: 700, label: Bold, file: Inter-Bold.ttf}
+    - name: Geist Mono
+      usage: Code und Kennungen
+      sample: "SG-2026-0815"
+      faces:
+        - {weight: 500, label: Medium, file: GeistMono-Medium.woff2}
+  contrast:
+    title: Eine andere Schrift für den Titel
+    note: "Stilprobe mit einer Systemschrift. Der Export enthält weder Schmuckschrift noch Kursivschnitt."
+    sample: Der Stadtgarten
+    body: Im Mai öffnen die Gewächshäuser schon um acht Uhr.
+    family: Inter
+    alternative: Georgia, "Times New Roman", serif
+  scaleTitle: Grössen und Textrollen in Inter
+  scaleNote: "Vorschlag fürs Arve-Handbuch. Die Oberfläche nutzt 14 px, kleine Hinweise 12 px."
+  scale:
+    - {role: Seitentitel, size: 32, height: 40, weight: 600, sample: Der Stadtgarten}
+    - {role: Abschnitt, size: 24, height: 32, weight: 600, sample: Besuch planen}
+    - {role: Unterabschnitt, size: 20, height: 28, weight: 600, sample: Öffnungszeiten}
+    - {role: Kartentitel, size: 18, height: 24, weight: 600, sample: Gewächshaus}
+    - {role: Lesetext, size: 16, height: 26, weight: 400, sample: Der Eintritt ist im Mai frei.}
+    - {role: Oberfläche, size: 14, height: 20, weight: 400, sample: Führung buchen}
+    - {role: Beschriftung, size: 12.8, height: 16, weight: 500, sample: Verfügbare Plätze}
+    - {role: Zusatzangabe, size: 12, height: 16, weight: 400, sample: Stand vom 1. Mai}
+  reading:
+    family: Inter
+    title: Ein Morgen im Stadtgarten
+    paragraphs:
+      - Früh am Morgen liegt noch Tau auf den Blättern. Vom Eingang führt ein schmaler Weg am Teich entlang bis zu den alten Obstbäumen.
+      - Hinter dem Gewächshaus beginnt der Kräutergarten. Wer die Blätter der Zitronenmelisse zwischen den Fingern reibt, riecht den Sommer.
+  numbers:
+    family: Inter
+    title: Eintrittspreise in CHF
+    rows:
+      - [Einzelkarte, "11.00"]
+      - [Tageskarte, "28.50"]
+      - [Jahreskarte, "88.00"]

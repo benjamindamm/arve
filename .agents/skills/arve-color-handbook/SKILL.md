@@ -1,6 +1,6 @@
 ---
 name: arve-color-handbook
-description: Erarbeite oder prüfe das Farbkapitel eines Design-System-Handbuchs aus vorhandenen Quellen und gezielten Rückfragen. Verwende den Skill für fachliche Farbdokumentation, auch für ausdrücklich beauftragte Showcase-Entwürfe. Nicht für die Implementierung von UI.
+description: Erarbeite oder prüfe Farbpaletten, Themes und visuelle Zustände eines Design-System-Handbuchs aus vorhandenen Quellen und gezielten Rückfragen. Verwende den Skill für fachliche Farbdokumentation, auch für ausdrücklich beauftragte Showcase-Entwürfe. Nicht für die Implementierung von UI.
 ---
 
 # Farbkapitel gemeinsam erarbeiten
@@ -9,7 +9,12 @@ Das Ergebnis beantwortet relevante Farbfragen für ein ausdrücklich gewähltes 
 
 ## Seitenaufbau in Arve
 
-Lege eine Farbseite als `foundation` direkt unter dem Kapitel „Grundlagen“ an. Verwende `arve.color-page@1.0.0` mit den Abschnitten Zweck, Rollen, Quelle und Barrierefreiheit. Soll das Kapitel ein Kartenraster zeigen, wähle an der Kapitelübersicht (`overview`) die Darstellung „Grundlagenübersicht“ und ergänze eine Darstellungskarte mit der URL-Kennung der Themenseite. Die Karte wird öffentlich sichtbar, sobald Übersicht und Zielseite veröffentlicht sind. [Felder und Darstellungsversion](../../../docs/contracts/canonical-page-structure.md#grundlagenübersicht-und-themenseiten)
+Farbe und „Themes und visuelle Zustände“ sind zwei eigenständige Grundlagenseiten (`foundation`). Prüfe die wirksame Bindung beider Seiten. Wenn das Kapitel keinen passenden Skill vererbt, binde bei beauftragter Zuordnung `arve-color-handbook` direkt über `authoringSkillMode: override` und `authoringSkill: arve-color-handbook`. Andere Grundlagen behalten ihre eigene Zuordnung.
+
+- **Farbe** verwendet `arve.color-page@1.0.0`. Zeige Farbrollen und Skalen des Systems als Proben. Setze den interaktiven Textkontrast über `palette-contrast` ein. Trenne Übungsfarben und Systemwerte.
+- **Themes und visuelle Zustände** verwendet den Baustein `themeComparison`. Zeige denselben Inhalt je Theme. Trenne Hover, Auswahl, kombinierte Auswahl mit Hover, Tastaturfokus und Eingabefehler. Zeige bei Rückmeldungen Symbol und Text. Verweise für die Paletten auf Farbe, für das Bedienverhalten auf Interaktion und für Überlagerungen auf Form und Ebenen, sofern vorhanden.
+- Zeige die Beispiele zuerst. Beschränke Begleittext auf kurze Entscheidungshilfen. Schliesse mit passenden weiterführenden Links und belegten Quellen ab. Keine Studienakkordeons, langen Tokenlisten oder wiederholten Messkarten.
+- Lies die [Bausteine und Prüfungen](references/cms-color-blocks.md) für die konkrete Aufgabe. Prüfe auch den Rückweg zwischen beiden Seiten.
 
 ## Auftragsmodus
 
@@ -41,7 +46,7 @@ Unterscheide bei offenen Punkten aktuelle ungeregelte Anwendungen, unzureichende
 
 Wenn Kontraste zum Auftrag gehören, lies die [Darstellungsregeln für Kontraste](references/color-contrast.md). Zeige die relevanten Anwendungen mit ihren Ergebnissen direkt im Kapitel. Eine allgemeine Erklärung oder ein geschlossenes Accordion allein beantwortet die Kontrastfrage nicht. Anforderung, Messwert und Geltung gehören zum jeweiligen Beispiel; Rechenweg, Quellen und vollständige Paarlisten dürfen in eine Vertiefung. Form, Anzahl der Fälle und Seitenaufteilung bleiben frei.
 
-Wenn das Ergebnis in Arve gepflegt wird, nutze die allgemeinen [CMS-Bausteine für Farbproben und Kontrastvergleiche](references/cms-color-blocks.md). Befülle sie mit den Werten des Zielsystems. Beschreibe Farben und Messwerte nicht noch einmal in langen Textlisten; die Bausteine zeigen und berechnen diese Angaben. Allgemeine Vorlagenfelder und Kapiteltext sollen unterschiedliche Aufgaben erfüllen, statt denselben Inhalt zweimal einzuleiten. Andere Zielwerkzeuge bleiben möglich.
+Wenn das Ergebnis in Arve gepflegt wird, nutze die allgemeinen [Bausteine für Farbproben und Kontrastvergleiche](references/cms-color-blocks.md). Befülle sie mit den Werten des Zielsystems. Beschreibe Farben und Messwerte nicht noch einmal in langen Textlisten; die Bausteine zeigen und berechnen diese Angaben. Allgemeine Vorlagenfelder und Kapiteltext sollen unterschiedliche Aufgaben erfüllen, statt denselben Inhalt zweimal einzuleiten. Andere Zielwerkzeuge bleiben möglich.
 
 ## Palette und Anwendung auseinanderhalten
 
@@ -72,10 +77,12 @@ Halte für jede relevante Frage ID, Antwort bzw. offene Entscheidung, System-/Pl
 
 Prüfe vor Übergabe: Sind alle aktiven Fragen beantwortet oder offen? Ist jede behauptete Farbe/Rolle/Paarung belegt oder ein sichtbarer Vorschlag? Wurde Unbekanntes versehentlich ausgeschlossen? Gibt es widersprüchliche Zuordnungen? Belegen berechnete Kontraste die tatsächlich genannten Bedingungen? Keine pauschale Zugänglichkeitsfreigabe aus einem Zahlenwert ableiten.
 
-Der Skill setzt weder Payload noch MCP voraus. Nutze vorhandene Zugänge für Quellen, nicht als Ersatz für Fachentscheidungen. Ein Textentwurf ist kein Auftrag zur Veröffentlichung. Für eine Übernahme in ein CMS gelten der gewählte Umfang und die vorhandene Autorisierung; keine Datenbankstruktur oder Contracts nebenbei ändern.
+Arbeite mit den Markdown- und YAML-Dateien des gewählten Systems. Ein Textentwurf ist kein Auftrag zur Veröffentlichung.
 
 ## Visuell gemeinsam klären
 
 Wenn eine Textfrage die Farbwirkung nicht verständlich macht, zeige zwei bis drei Varianten derselben Situation. Nutze belegte Werte oder ausdrücklich bezeichnete Vorschläge. Frage nach einer Arbeitsrichtung, einer gewünschten Änderung oder „noch offen“. Keine Variante vorwählen. Geltungsbereich, Grundlage und verbleibenden Konflikt angeben; eine Markenfarbe ist nicht automatisch eine Handlungs- oder Statusfarbe. Bei UI-gestützter Klärung die [Interaktionsfragen](../arve-pattern-handbook/references/agent-interaction.md) nutzen.
 
-In Arve kann `compare_color_roles` primäre Handlung und Fehlermeldung vergleichen. Das ist ein begrenzter Einstieg, kein allgemeiner Paletten- oder Charteditor. Das Werkzeug erwartet ein ausdrücklich benanntes Zielsystem, Scope, Frage, Grundlage und Varianten. Ohne UI dieselben Optionen als Text anbieten. Die Nutzerantwort bleibt Gesprächsergebnis; vor einer CMS-Übernahme fachlich einordnen und offene Fragen bewahren. Karten-Hash und Quellenstand nicht gleichsetzen. Kein erforderlicher MCP-Zugang für die übrige Anwendung dieses Skills.
+Nutze für die gemeinsame Prüfung die Vorschau des Zielsystems. Ohne Vorschau die Optionen als Text anbieten und die visuelle Prüfung offenlassen. Halte fachliche Entscheidungen und offene Fragen getrennt fest.
+
+Falls verfügbar, kann `compare_color_roles` ergänzend Varianten für eine primäre Handlung und eine Fehlermeldung gegenüberstellen. Benenne Zielsystem, Geltungsbereich, Frage, Grundlage und Varianten. Der Vergleich ist kein Paletteneditor. Der Karten-Hash belegt keinen Quellenstand. Für die Seitenpflege ist kein MCP-Zugang erforderlich.

@@ -71,7 +71,10 @@ export function routes({ pages, targets } = publicReference()) {
       path: '/docs/shadcn_' + encodeURIComponent(id),
       sections: sections.get(id),
     })),
-    ...manual.map(({ path }) => ({ from: path, path })),
+    ...manual.flatMap(({ path, aliases = [] }) => [
+      { from: path, path },
+      ...aliases.map(({path: from}) => ({from, path: from})),
+    ]),
     ...[...redirects].map(([from, id]) => {
       const target = pages.find((page) => page.id === id)
       assert(target, 'Fehlendes Ziel für ' + from)

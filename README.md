@@ -20,11 +20,13 @@ Das [Arve-Portal](docs/arve-storybook-portal.md) ordnet die Seiten nach Aufgaben
 
 Über **shadcn öffnen** kommst du zur [Referenz](https://benjamindamm.github.io/arve/?path=/docs/shadcn_handbuch-start--handbuch) mit fünf Kapiteln, 126 Dokumentationsseiten und 144 Stories. Wähle eine Seitenaufgabe, vergleiche Anordnungen oder suche im [Komponentenkatalog](https://benjamindamm.github.io/arve/?path=/docs/shadcn_komponenten-%C3%BCbersicht--handbuch) nach „Schaltfläche“. Bei mehreren Systemen führt die Startseite zum [Verzeichnis](https://benjamindamm.github.io/arve/#systeme).
 
-Für ein [eigenes System](docs/arve-handbuch/eigenes-system.md) gibt es sechs feste [Übersichtsvorlagen](docs/contracts/overview-templates.md). In Studio kannst du mit leeren Kapiteln oder mit einem durchgehenden Beispiel beginnen. Aufgaben, Ziele und Kategorien liegen in Markdown und YAML. [Seitentypen und Autoren-Skills](.agents/skills/README.md) helfen beim Schreiben eigener Regeln. Die 33 [Produktanleitungen](docs/arve-handbuch/index.md) liegen separat in Markdown.
+Für ein [eigenes System](docs/arve-handbuch/einstieg.md) gibt es sechs feste [Übersichtsvorlagen](docs/contracts/overview-templates.md). In Studio kannst du mit leeren Kapiteln oder mit einem durchgehenden Beispiel beginnen. Aufgaben, Ziele und Kategorien liegen in Markdown und YAML.
+
+Die fünf Kapitel im [Arve-Handbuch](docs/arve-handbuch/index.md) zeigen den Weg von der Bestandsaufnahme bis zur Freigabe. Mit dem [Discovery-Skill](.agents/skills/arve-design-system-discovery/SKILL.md) vergleichst du Entwürfe, Beschlüsse und Code. Der [Builder](.agents/skills/arve-design-system-builder/SKILL.md) erstellt daraus einen Seitenplan und wählt passende [Autoren-Skills](.agents/skills/README.md) für die Entwürfe.
 
 ## Was Arve Studio leistet
 
-[Arve Studio](docs/arve-handbuch/studio.md) ist die Redaktion im Browser. Ein Entwurf kann aus einem externen Editor oder von einem Agenten kommen. Vergleiche ihn mit dem Original, übernimm einzelne Änderungen und prüfe das Ergebnis am Beispiel. Wenn zwei Personen dieselbe Stelle ändern, zeigt Studio den gemeinsamen Ausgangspunkt. Rückfragen, Status und Freigaben gehören zur jeweiligen Seite.
+[Arve Studio](docs/arve-handbuch/freigabe.md) ist die Redaktion im Browser. Ein Entwurf kann aus einem externen Editor oder von einem Agenten kommen. Vergleiche ihn mit dem Original, übernimm einzelne Änderungen und prüfe das Ergebnis am Beispiel. Wenn zwei Personen dieselbe Stelle ändern, zeigt Studio den gemeinsamen Ausgangspunkt. Rückfragen, Status und Freigaben gehören zur jeweiligen Seite.
 
 [![Arve Studio vergleicht die Button-Regel im Original und im Entwurf. Die Auswahl steht direkt über der jeweiligen Vorschau.](docs/screenshots/arve-studio.png)](https://benjamindamm.github.io/arve/studio-demo/)
 
@@ -45,7 +47,7 @@ npm ci --prefix studio/editor
 npm run studio
 ```
 
-Öffne [Arve Studio](http://127.0.0.1:6406/). Im Entwurf **Button und Touch-Bedienung** kannst du den Touch-Hinweis übernehmen, das ursprüngliche Bild behalten und beide betroffenen Seiten einzeln freigeben. [Schritt für Schritt zur ersten Prüfung](docs/arve-handbuch/studio.md)
+Öffne [Arve Studio](http://127.0.0.1:6406/). Im Entwurf **Button und Touch-Bedienung** kannst du den Touch-Hinweis übernehmen, das ursprüngliche Bild behalten und beide betroffenen Seiten einzeln freigeben. [Schritt für Schritt zur ersten Prüfung](docs/arve-handbuch/freigabe.md)
 
 Die Demo meldet ein lokales Testkonto an. Sie arbeitet in einer eigenen Kopie unter `~/.local/share/arve-studio/demo`. Verwende dafür nur Beispieldaten. Für den Vergleich ohne Editor genügen `npm ci` und `npm run studio:core` im Ordner `storybook/`. Beide Varianten verwenden dieselben Demo-Daten und Ports.
 
@@ -75,9 +77,9 @@ npx arve dev
 
 Wähle im Assistenten das Handbuch, ein laufendes oder gebautes Storybook oder beides. Bei Nx bleiben die vorhandenen Targets für App und Storybook zuständig. [Beispiele für Nx mit Angular, weitere Systeme und die Freigabe einer Website](docs/cli.md).
 
-Für eine feste Startversion verwende `npx arve-cli@0.9.1 init`. Heisst das Projekt selbst `arve-cli`, verwende `npx arve-cli@latest init`. Die [Teaminstallation](docs/cli.md#paketarchiv) beschreibt auch den Weg über das Paketarchiv.
+Für eine feste Startversion verwende `npx arve-cli@0.10.0 init`. Heisst das Projekt selbst `arve-cli`, verwende `npx arve-cli@latest init`. Die [Teaminstallation](docs/cli.md#paketarchiv) beschreibt auch den Weg über das Paketarchiv.
 
-**Arve ist bereits eingerichtet?** [Aktualisiere die lokale CLI](docs/cli.md#version-wechseln-und-arve-entfernen) mit `npm install --save-dev --save-exact arve-cli@0.9.1`. Ein erneutes `init` entfällt.
+**Arve ist bereits eingerichtet?** [Aktualisiere die lokale CLI](docs/cli.md#version-wechseln-und-arve-entfernen) mit `npm install --save-dev --save-exact arve-cli@0.10.0`. Ein erneutes `init` entfällt.
 
 Mit einer [gemeinsamen Konfigurationsdatei](storybook/README.md#firmenlogo-und-schriftzug-ersetzen) kannst du in Portal und Studio das Firmenlogo, den Schriftzug, die mobile Kurzform und das Browser-Icon ersetzen. Bei einer fertigen Wortbildmarke kannst du den zusätzlichen Text ausblenden.
 

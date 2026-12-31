@@ -13,9 +13,9 @@ npx arve-cli init
 npx arve dev
 ```
 
-Mit `npx arve-cli@0.9.1 init` wählst du beim Einstieg eine bestimmte Version aus. In einem eindeutigen npm-Projekt kann der Assistent die genaue Version als Entwicklungsabhängigkeit eintragen. Bei mehreren Manifesten wähle das Projekt im Dialog oder mit `--root .`. Arbeite danach mit der lokalen CLI. Ohne Registry kannst du das [Paketarchiv](#paketarchiv) installieren.
+Mit `npx arve-cli@0.10.0 init` wählst du beim Einstieg eine bestimmte Version aus. In einem eindeutigen npm-Projekt kann der Assistent die genaue Version als Entwicklungsabhängigkeit eintragen. Bei mehreren Manifesten wähle das Projekt im Dialog oder mit `--root .`. Arbeite danach mit der lokalen CLI. Ohne Registry kannst du das [Paketarchiv](#paketarchiv) installieren.
 
-Heisst dein Projekt in der `package.json` selbst `arve-cli`, verwende beim ersten Start `npx arve-cli@latest init`. So lädt npm den Assistenten aus der Registry. Für eine feste Version bei gleichem Namen installiere zuerst `npm install -D -E arve-cli@0.9.1` und starte dann `npx arve init --no-install`.
+Heisst dein Projekt in der `package.json` selbst `arve-cli`, verwende beim ersten Start `npx arve-cli@latest init`. So lädt npm den Assistenten aus der Registry. Für eine feste Version bei gleichem Namen installiere zuerst `npm install -D -E arve-cli@0.10.0` und starte dann `npx arve init --no-install`.
 
 1. **Wähle den Einstieg.** Beginne mit Markdown, einem vorhandenen Storybook oder beidem. Für das Handbuch erhältst du einen Systemstart und fünf Kapitel. `starter` ergänzt neutrale Beispiele, darunter Layout-Unterkapitel.
 2. **Benenne die Quellen.** Der Titel erscheint in der Navigation. Kennungen sind dauerhaft in Links enthalten. Das Handbuch verwendet die Systemkennung. Eine zusätzliche Bibliothek braucht ihre eigene Kennung.
@@ -24,7 +24,7 @@ Heisst dein Projekt in der `package.json` selbst `arve-cli`, verwende beim erste
 
 ### Ohne Dialog
 
-Die folgenden Befehle setzen die lokal installierte CLI voraus. Für ein neues npm-Projekt kannst du sie mit `npm install -D -E arve-cli@0.9.1` installieren.
+Die folgenden Befehle setzen die lokal installierte CLI voraus. Für ein neues npm-Projekt kannst du sie mit `npm install -D -E arve-cli@0.10.0` installieren.
 
 Mit `--dry-run` prüfst du die geplanten Dateien ohne Schreibzugriff auf das Projekt. `--yes` bestätigt die angegebenen Werte samt Vorgaben. Ohne Terminal brauchst du eine vollständige Auswahl. `--non-interactive` erzwingt diesen Modus auch im Terminal.
 
@@ -39,13 +39,13 @@ Die gleiche Auswahl kannst du wiederholen. Für ein weiteres System wiederhole `
 
 ### Paketarchiv
 
-Lade mit `npm pack arve-cli@0.9.1 --ignore-scripts` das veröffentlichte Archiv herunter oder verwende ein [lokal geprüftes Paketarchiv](releases.md#paket-lokal-prüfen). Übertrage die Datei bei Bedarf ins Zielprojekt und passe den Pfad an. Verwende den vorhandenen Paketmanager. Bei pnpm, Yarn oder uneindeutiger Paketverwaltung installierst du Arve selbst und startest den Assistenten mit `--no-install`.
+Lade mit `npm pack arve-cli@0.10.0 --ignore-scripts` das veröffentlichte Archiv herunter oder verwende ein [lokal geprüftes Paketarchiv](releases.md#paket-lokal-prüfen). Übertrage die Datei bei Bedarf ins Zielprojekt und passe den Pfad an. Verwende den vorhandenen Paketmanager. Bei pnpm, Yarn oder uneindeutiger Paketverwaltung installierst du Arve selbst und startest den Assistenten mit `--no-install`.
 
 | Paketverwaltung | Installieren | Assistent |
 | --- | --- | --- |
-| npm | `npm install -D ./arve-cli-0.9.1.tgz` | `npx arve init --no-install` |
-| pnpm | `pnpm add -D ./arve-cli-0.9.1.tgz` | `pnpm exec arve init --no-install` |
-| Yarn Plug’n’Play | `yarn add -D arve-cli@file:./arve-cli-0.9.1.tgz` | `yarn arve init --no-install` |
+| npm | `npm install -D ./arve-cli-0.10.0.tgz` | `npx arve init --no-install` |
+| pnpm | `pnpm add -D ./arve-cli-0.10.0.tgz` | `pnpm exec arve init --no-install` |
+| Yarn Plug’n’Play | `yarn add -D arve-cli@file:./arve-cli-0.10.0.tgz` | `yarn arve init --no-install` |
 
 `--help` funktioniert auch pro Befehl. Erfolg liefert Exitcode `0`, falsche Eingaben oder eine unpassende Konfiguration `2`, ein fehlgeschlagener Betrieb `1` und ein abgebrochener Dialog `130`. Bei unterbrochener Einrichtung zuerst die [Hinweise zum Wiederanlauf](../packages/arve-cli/README.md#nach-einem-abbruch) lesen. Das private Verzeichnis `.arve-init` darf nicht ins Repository.
 
@@ -262,7 +262,7 @@ Beende die Dienste. Sichere Projektdatei, Quellen, persönliche Anpassungen der 
 Teste die neue Version in einer isolierten Projektkopie. Wechsle in das Paket, dessen `package.json` bereits `arve-cli` enthält. Mit npm genügen diese Schritte. Deine `arve.config.ts` und die Inhalte bleiben erhalten. Du musst `init` nicht erneut ausführen.
 
 ```sh
-npm install --save-dev --save-exact arve-cli@0.9.1
+npm install --save-dev --save-exact arve-cli@0.10.0
 npx arve --version
 npx arve dev
 ```

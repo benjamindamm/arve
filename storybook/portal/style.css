@@ -68,6 +68,10 @@ header {
   border-bottom: 1px solid var(--line);
   gap: 13px;
 }
+header a.brand {
+  padding-inline: 10px;
+  margin-inline-start: -6px;
+}
 #toggle {
   flex: none;
   justify-content: center;
@@ -368,7 +372,7 @@ h2 {
   padding: 10px 13px;
   box-shadow: 0 1px 2px #2221;
 }
-aside nav {
+aside .sidebar-links {
   overflow: auto;
   max-height: calc(100dvh - 228px);
   scrollbar-width: thin;
@@ -380,10 +384,6 @@ aside nav a {
 }
 .back {
   transform: rotate(180deg);
-}
-aside nav a:has(.back) {
-  font-weight: 550;
-  margin-bottom: 10px;
 }
 aside nav a:has(.chapter-icon) {
   min-height: 46px;
@@ -426,7 +426,7 @@ aside nav a:has(.lucide-bookmark) {
   flex: 1;
   min-width: 0;
   overflow: auto;
-  padding: clamp(26px, 5vw, 76px) clamp(20px, 5vw, 72px);
+  container: manual / inline-size;
   color: #202725;
   font:
     16px/1.7 system-ui,
@@ -434,22 +434,26 @@ aside nav a:has(.lucide-bookmark) {
   overflow-wrap: anywhere;
 }
 .manual > div {
-  max-width: 46rem;
+  /* Match the Storybook docs canvas including its 40px side gutters. */
+  max-width: 1080px;
   margin: 0 auto;
+  padding: 64px 40px;
 }
-.manual a.eyebrow {
-  display: flex;
-  align-items: center;
-  gap: 9px;
-  color: var(--accent);
-  font-size: 14px;
-  font-weight: 600;
+@container manual (max-width: 600px) {
+  .manual > div { padding: 24px 14px; }
+}
+.manual > div > :is(p, ol:not(.knowledge-flow), ul:not(.manual-directory), blockquote) {
+  max-width: 76ch;
+}
+.manual > div > .lead {
+  max-width: 65ch;
+  line-height: 1.55;
 }
 .manual h1 {
   font-size: clamp(30px, 3.2vw, 42px);
   letter-spacing: -0.045em;
   line-height: 1.15;
-  margin: 24px 0;
+  margin: 8px 0 12px;
 }
 .manual h2 {
   font-size: 22px;
@@ -457,7 +461,7 @@ aside nav a:has(.lucide-bookmark) {
   letter-spacing: -0.025em;
   line-height: 1.3;
   color: inherit;
-  margin: 40px 0 16px;
+  margin: var(--arve-section-gap) 0 16px;
   font-weight: 650;
 }
 .manual p {
@@ -551,12 +555,32 @@ aside nav a:has(.lucide-bookmark) {
 .manual h2 a {
   text-decoration: none;
 }
-.manual .parent-link {
-  display: inline-flex;
+:is(.manual, aside nav) a:has(> .back) {
+  display: flex;
+  width: fit-content;
+  max-width: 100%;
+  min-height: 44px;
   align-items: center;
+  gap: 5px;
+  padding: 0;
+  margin-bottom: var(--arve-back-gap, 16px);
+  background: transparent;
+  color: var(--accent);
   font-size: 14px;
-  gap: 8px;
-  margin: 16px 0;
+  line-height: 1.45;
+  font-weight: 500;
+  text-decoration: none;
+  text-underline-offset: 3px;
+}
+:is(.manual, aside nav) a:is(:hover, :focus-visible) > .back + span {
+  text-decoration: underline;
+}
+aside nav a:has(> .back) {
+  margin-inline-start: 10px;
+  max-width: calc(100% - 10px);
+}
+.manual .parent-link {
+  margin-top: 16px;
 }
 
 .search-filters {

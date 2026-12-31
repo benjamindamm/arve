@@ -11,7 +11,7 @@ npx arve-cli init
 npx arve dev
 ```
 
-Mit `npx arve-cli@0.9.1 init` wählst du die Version gezielt aus. Für eine lokale Archivprobe installierst du zuerst `npm install -D ./arve-cli-0.9.1.tgz` und verwendest `npx arve init --no-install`.
+Mit `npx arve-cli@0.10.0 init` wählst du die Version gezielt aus. Für eine lokale Archivprobe installierst du zuerst `npm install -D ./arve-cli-0.10.0.tgz` und verwendest `npx arve init --no-install`.
 
 Heisst dein Projekt in der `package.json` selbst `arve-cli`, verwende beim ersten Start `npx arve-cli@latest init`. So lädt npm den Assistenten aus der Registry.
 
@@ -37,7 +37,7 @@ In pnpm und Yarn das Paket direkt mit dem Paketmanager des Projekts installieren
 Beende die laufenden Dienste und teste den Wechsel in einer Projektkopie. Im Ordner mit der bisherigen `arve-cli`-Abhängigkeit genügt ein Paketupdate. Deine `arve.config.ts` und deine Quellen bleiben erhalten. Du brauchst kein zweites `init`.
 
 ```sh
-npm install --save-dev --save-exact arve-cli@0.9.1
+npm install --save-dev --save-exact arve-cli@0.10.0
 npx arve --version
 npx arve dev
 ```

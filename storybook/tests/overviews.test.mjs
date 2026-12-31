@@ -59,6 +59,8 @@ test('two new systems have neutral, complete starts, with and without sample con
     const html = render(book)
     assert.equal(html.match(/data-icon=/g)?.length, 5)
     assert.equal(html.match(/class="home-topics"/g)?.length, 1)
+    assert.match(html, /home-eyebrow">Designsystem</)
+    assert.doesNotMatch(html, /Arves Referenzsystem/)
     assert.doesNotMatch(html, /shadcn|Projektpilot|Datenvisualisierung/i)
     assert.match(files.get('navigation.yaml').toString(), /Agenten.*Vorlage/i)
     assert.doesNotMatch(html, /home-tasks|home-references|home-shortcuts/)

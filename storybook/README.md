@@ -39,7 +39,7 @@ Die [Startseite](portal/Home.jsx) zeigt die Arbeitswege des Teams und das Verzei
 
 Öffne oben rechts die drei Punkte und wähle **Arve-Handbuch** für die Produktanleitung. Unter [docs/arve-handbuch](../docs/arve-handbuch/) liegt je Seite eine Markdown-Datei. Übernimm den YAML-Kopf einer Anleitung, verwende einen eindeutigen Titel und verlinke andere Kapitel mit ihrem Dateinamen. `index.md` bildet die Übersicht. Dateinamen bestimmen die Direktlinks. Änderungen am Markdown werden bei `dev:arve` neu gebaut. Lade das Portal danach neu. Fehler im Seitenkopf und ungültige Kapitelverweise stoppen den Build.
 
-Die [Leitfäden](../docs/arve-handbuch/wissen/index.md) liegen im Unterordner `wissen/`. Das Feld `parent` verweist relativ zur aktuellen Datei auf eine Übersicht mit kleinerem `order`. Ohne Angabe ist die Handbuchwurzel das Ziel. Für Tabellen steht die Markdown-Syntax von GitHub zur Verfügung. Ein Codeblock mit der Sprache `arve-demo` und einer registrierten Kennung verbindet eine Seite mit einer lokalen Übung. Die [Migrationsübersicht](../docs/arve-handbuch-migration.md) erklärt, welche Inhalte übernommen wurden.
+Das [Arve-Handbuch](../docs/arve-handbuch/index.md) umfasst fünf Kapitel. `manualTarget` führt ältere Direktlinks zum passenden Abschnitt. Der [Skill-Katalog](../docs/arve-handbuch/autoren-skills.md) lädt die Anleitungen aus der [geprüften Paketliste](../packages/arve-cli/skills.json). Das Feld `parent` verweist relativ zur aktuellen Datei auf eine Übersicht mit kleinerem `order`. Ohne Angabe ist die Handbuchwurzel das Ziel. Für Tabellen steht die Markdown-Syntax von GitHub zur Verfügung. Ein Codeblock mit der Sprache `arve-demo` und einer registrierten Kennung verbindet eine Seite mit einer lokalen Übung. Die [Migrationsübersicht](../docs/arve-handbuch-migration.md) erklärt, welche Inhalte übernommen wurden.
 
 Die [Navigation](portal/index.js) liest Seiten und Stories aus dem jeweiligen `index.json`. Als Einstieg dient die konfigurierte Docs-Seite `start`, sonst der erste Eintrag. Fehlt eine konfigurierte Seite nach einem Update, meldet das Portal dies und öffnet den ersten verfügbaren Eintrag. „Übersicht“ bleibt das Kapitelziel. Das Portal lädt die Indizes unabhängig voneinander. Ein langsames oder unerreichbares System blockiert die übrigen Seiten nicht.
 
@@ -69,7 +69,7 @@ Der [Projektgenerator](systems/shadcn/project.mjs) ermittelt die Abhängigkeiten
 Unter `storybook/` startet `npm run studio:core` eine eigenständige [lokale Prüfung](http://127.0.0.1:6406/) am Beispiel „Button“. Für Textkorrekturen und Bilder zusätzlich `npm ci --prefix studio/editor` ausführen und dann `npm run studio` verwenden. Die Demo arbeitet auf einer privaten Kopie. Sie benötigt weder Payload noch eine Datenbank oder Git.
 
 - [Einrichtung und Rollen](studio/README.md) für eine eigene Ablage, einen Git-Adapter oder mehrere Systeme
-- [Anleitung für die Redaktion](../docs/arve-handbuch/studio.md) für Vergleich, Bilder und Seitenfreigaben
+- [Anleitung für die Redaktion](../docs/arve-handbuch/freigabe.md) für Vergleich, Bilder und Seitenfreigaben
 - [Dateiformat](studio/format.md) und [Betrieb](studio/betrieb.md) für externe Beiträge und bestätigte Ausgaben
 
 Mit `ARVE_STUDIO_ORIGIN=http://127.0.0.1:6406 npm run preview:arve` erhält das Portal den Einstieg **⋯ → Änderungen prüfen**. Ohne diese Option bleibt der Portal-Build eigenständig.

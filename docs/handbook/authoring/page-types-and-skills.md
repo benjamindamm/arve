@@ -4,6 +4,10 @@ Die Struktur gilt für alle dokumentierten Design-Systeme. Autorinnen und Autore
 
 Wenn du ein System anlegst oder migrierst, beginne mit den [sechs Übersichtsvorlagen](../../contracts/overview-templates.md). Auch ein Kapitel vom Typ `pattern` oder `layout` kann eine Übersicht sein. Die Rolle legt die Vorlage fest. Der fachliche Skill bleibt unabhängig davon. Erhalte beim Überarbeiten die Abschnittskennungen und prüfe den Weg von der Aufgabe zur passenden Unterseite und zurück.
 
+## Vor der Seitenplanung
+
+Für ein neues System oder eine Migration vergleicht der [Discovery-Skill](../../../.agents/skills/arve-design-system-discovery/SKILL.md) bestehende Quellen und empfiehlt Zielseiten und Fachskills. Der [Builder-Skill](../../../.agents/skills/arve-design-system-builder/SKILL.md) koordiniert daraus die Arbeit an mehreren Seitenentwürfen. Die Bindung einzelner Seiten bleibt beim jeweiligen Fachskill.
+
 ## Grundsätze
 
 1. Jede Seite hat genau **einen Seitentyp**.

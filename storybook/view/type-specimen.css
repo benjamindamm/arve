@@ -1,0 +1,56 @@
+.type-specimen {
+  container-type: inline-size;
+  font-synthesis: none;
+  overflow-wrap: anywhere;
+  line-height: 1.5;
+}
+.type-specimen h2 { margin: var(--arve-section-gap) 0 1rem; font-size: 1.35rem; line-height: 1.3; }
+.type-specimen small { display: block; font-size: .875rem; color: var(--muted-foreground,inherit); }
+.ts-grid, .ts-controls {
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(min(100%,15rem),1fr));
+  gap: .8rem;
+  margin-bottom: .85rem;
+}
+.ts-card, .ts-style, .ts-editor, .ts-numbers {
+  padding: clamp(1rem,3cqi,1.6rem);
+  border: 1px solid var(--border);
+  border-radius: .85rem;
+  min-width: 0;
+}
+.ts-card { display: flex; flex-direction: column; }
+.ts-card > div, .ts-style > div:first-of-type {
+  font-size: 1.7rem; line-height: 1.35; margin-top: auto; padding-top: 1.4rem;
+}
+.ts-style > div:first-of-type { font-size: 2rem; margin-bottom: .7rem; padding-top: .75rem; }
+.ts-row {
+  display: grid; grid-template-columns: 12rem 1fr; align-items: center;
+  gap: .45rem; border-bottom: 1px solid var(--border); padding: 1.35rem 0;
+}
+.ts-row span { font-size: 1.5rem; }
+.ts-row b { display: block; font-weight: 500; font-variant-numeric: tabular-nums; }
+.type-specimen small + small { margin-top: .65rem; }
+.ts-controls { grid-template-columns: 1fr 1fr; column-gap: 2rem; }
+.ts-controls label, .ts-numbers dl > div {
+  display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between;
+  font-size: .875rem; column-gap: .4rem;
+}
+.ts-controls span { font-variant-numeric: tabular-nums; }
+.ts-controls input { width: 100%; height: 44px; margin: 0; accent-color: currentColor; cursor: pointer; }
+.ts-reading { font-size: 1rem; margin: 1.4rem auto; }
+.ts-reading div { margin-top: 1em; }
+.ts-reading strong { font-size: 1.4em; line-height: 1.25; }
+.ts-editor button {
+  background: transparent; border: 1px solid var(--border); border-radius: .5rem;
+  padding: .5rem .9rem; color: inherit; min-height: 44px; font: inherit; font-size: .875rem; cursor: pointer;
+}
+.ts-numbers dl { margin: 1rem 0 0; }
+.ts-numbers dl > div { padding: .6rem 0; border-top: 1px solid var(--border); }
+.ts-numbers dd { margin: 0 0 0 auto; font-size: 1.25rem; }
+@container (max-width: 36rem) {
+  .ts-row, .ts-controls { grid-template-columns: 100%; }
+  .ts-row small { display: flex; flex-wrap: wrap; justify-content: space-between; }
+  .ts-row { padding: 1.1rem 0; }
+  .ts-controls { gap: .15rem; }
+}
+.ts-measure { max-width: 60ch; margin-inline: auto; }

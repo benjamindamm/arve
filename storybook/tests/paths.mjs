@@ -105,7 +105,6 @@ export async function testLinks({ base, host, openPage, open, targets }) {
     await inViewport(frame, 'keyboard')
   }
   const frame = await open(page, base, 'themes-und-zustaende')
-  await frame.locator('#col-evidence summary').click()
   await frame.getByRole('link', { name: 'Farbskalen', exact: true }).click()
   await frame.locator('[data-page=shadcn-farben]').waitFor()
   await inViewport(frame, 'col-scales')

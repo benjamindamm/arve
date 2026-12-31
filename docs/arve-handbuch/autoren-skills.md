@@ -1,41 +1,45 @@
 ---
-title: Autoren-Skills auswählen
-summary: Wähle die passende Anleitung für eine Aufgabe und gib dem Agenten die erforderlichen Quellen mit.
+title: Autoren-Skills
+icon: conversation
+summary: Vergleiche Quellen, plane mehrere Seiten mit dem Builder oder öffne die Anleitung für eine einzelne Seite.
 pageScope: global
-pageType: guide
-order: 31
-keywords: Autoren-Skills Anleitungen Auftrag
+pageType: overview
+order: 3
+keywords: Autoren-Skills Anleitungen Auftrag Agenten Rückfragen Prompt Farben Varianten Markdown YAML
 ---
 
-## Welche Entscheidung steht an?
+## Mit Autoren-Skills Seiten erstellen
 
-Im Repository enthält jeder Ordner unter `.agents/skills/` eine Anleitung in `SKILL.md`. Beginne mit der wichtigsten offenen Frage und ergänze weitere Themen nur bei Bedarf.
+Gebt dem [Builder-Skill](skills/arve-design-system-builder.md) eure [Bestandsaufnahme](einstieg.md#vorhandene-quellen-einordnen) und den Arbeitsordner. Er ordnet die Belege den passenden Fachthemen zu.
 
-| Aufgabe | Skill |
-| --- | --- |
-| Farbrollen und Kontraste einordnen | `arve-color-handbook` |
-| Typografie und Textstufen vergleichen | `arve-typography-handbook` |
-| Abstände und Grössen prüfen | `arve-spacing-handbook` |
-| Form und Ebenen erklären | `arve-shape-layers-handbook` |
-| Icons auswählen | `arve-icons-handbook` |
-| Bewegung und reduzierte Bewegung beschreiben | `arve-animation-handbook` |
-| Fokus, Tastatur und Berührung prüfen | `arve-interaction-handbook` |
-| Seitentyp nach der Aufgabe wählen | `arve-page-types-handbook` |
-| Seitenrahmen und Bereiche anordnen | `arve-page-layouts-handbook` |
-| Inhalte innerhalb eines Abschnitts anordnen | `arve-content-layouts-handbook` |
-| Diagramme und Datenvergleiche planen | `arve-data-visualization-handbook` |
-| Einen Ablauf über mehrere Schritte beschreiben | `arve-pattern-handbook` |
-| Eine einzelne Komponente dokumentieren | `arve-component-handbook` |
-| Erwartete und ungewisse Wartezeiten darstellen | `arve-loading-handbook` |
+```arve-demo
+builder
+```
 
-Für die Arbeit mit einem vorhandenen [UI Contract](ui-contracts.md) gibt es ergänzend den Skill `arve-ui-contracts`. Prüfe zuerst, welches Paket und welche Revision zur Seite gehören.
+> Nutze arve-design-system-builder für [System und Plattform] in [Arbeitsordner]. Erstelle aus [Bestandsaufnahme] einen Seitenplan. Beginne mit den Grundlagen. Ergänze vorhandene Seiten und lege fehlende als Entwurf an. Zeige mir bei Widersprüchen die Alternativen. Prüfe die Entwürfe und gib mir für jede Seite die Fundstellen und offenen Fragen.
 
-## Den Auftrag formulieren
+## Einen Agenten beauftragen
 
-> Lies für [System] den Skill [Name]. Vergleiche [Seite] mit [Quelle] und [Story]. Trenne bestehende Vorgaben von Vorschlägen. Frage nach, wenn zwei Quellen einander widersprechen. Zeige die geplante Änderung und nenne die Zustände, die du prüfen würdest.
+Für eine einzelne Regel reicht der Fachskill. Gebt dem Agenten nur die benötigten Quellen und den Stand, den ihr prüfen wollt.
 
-## Vom Vorschlag zur Seite
+> Nutze [Skill] für [Seite und System]. Vergleiche [Quelle und Version] mit [Story]. Was ist beschlossen, was ist umgesetzt und was bleibt offen? Zeige mir den Entwurf mit Fundstellen.
 
-Kläre offene Regeln mit der zuständigen Person. Halte die Entscheidung und ihre Quelle im Markdown fest. Zeige Unterschiede direkt im Beispiel und prüfe die geänderten Zustände. Wenn ein Skill für diese Seite nicht passt, halte die abweichende Wahl und den Grund fest.
+Prüft die genannte Fassung selbst. Regeln aus einem anderen Designsystem sind Vorschläge, solange euer Team sie nicht übernommen hat.
 
-[Mit Agenten arbeiten](agenten.md), [Entwurf prüfen](aenderungen-pruefen.md)
+## Entscheidungen mit Agenten klären
+
+Ein Team verwendet Rot als Markenfarbe. Vergleicht die beiden Vorschläge. Wie unterscheidet ihr im Formular eine Aktion von einem Fehler?
+
+```arve-demo
+colors
+```
+
+Kopiert den Ergebnistext ins Gespräch. Nennt bei einer Korrektur die Entscheidung, die sie ersetzt.
+
+## Handbuchseiten schreiben
+
+- **Markdown** enthält Regeln und Quellen. Behaltet Seitenkennung, Seitentyp, Skill-Zuordnung und Abschnittsmarkierungen bei.
+- **YAML** ergänzt Beispieldaten und Story-Verweise. Die Datei `navigation.yaml` beschreibt die Navigation.
+- **Bilder** liegen im Ordner `assets/`. Verwendet nur freigegebene Dateien.
+
+Übernehmt die Vorlagen für Systemstart und Kapitel. Prüft Links, Bilder, Suche und Rückweg auf breiten und schmalen Bildschirmen. [Entwurf in Studio prüfen](freigabe.md)

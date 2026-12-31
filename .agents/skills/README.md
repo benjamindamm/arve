@@ -8,6 +8,8 @@ Zeige alle zu vergleichenden Ansichten direkt nebeneinander oder bei wenig Platz
 
 | Thema | Einstieg für den Agenten |
 | --- | --- |
+| Bestandsaufnahme vor der Seitenplanung | [arve-design-system-discovery](./arve-design-system-discovery/SKILL.md) |
+| Vom Inventar zu Seitenentwürfen | [arve-design-system-builder](./arve-design-system-builder/SKILL.md) |
 | Farben und Farbrollen | [arve-color-handbook](./arve-color-handbook/SKILL.md) |
 | Typografie | [arve-typography-handbook](./arve-typography-handbook/SKILL.md) |
 | Abstände und Grössen | [arve-spacing-handbook](./arve-spacing-handbook/SKILL.md) |

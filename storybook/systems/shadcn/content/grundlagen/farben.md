@@ -17,9 +17,10 @@ sources:
   - label: "Carbon: Farbrollen"
     url: https://www.carbondesignsystem.com/building-blocks/foundations/color/overview
     type: documentation
-authoringSkillMode: inherit
-skill: null
-skillSource: none
+authoringSkillMode: override
+authoringSkill: arve-color-handbook
+skill: arve-color-handbook
+skillSource: override
 path: /systems/shadcn/grundlagen/farben
 presentation:
   key: arve.color-page

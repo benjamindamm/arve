@@ -97,7 +97,7 @@
 }
 .handbook .home-intro {
   color: var(--muted-foreground);
-  margin-bottom: 26px;
+  margin-bottom: clamp(40px, 6cqi, 56px);
   font-size: 17px;
   line-height: 1.6;
 }
@@ -382,7 +382,7 @@
   margin: 32px 0 12px;
   font-size: 20px;
 }
-.handbook .component-group + .component-group h2 { margin-top: 44px; }
+.handbook .component-group + .component-group h2 { margin-top: var(--arve-section-gap); }
 .handbook .component-group h2 small { font-variant-numeric: tabular-nums; }
 .handbook .observations > p {
   margin-bottom: 24px;
@@ -499,9 +499,6 @@
     max-width: 156px;
     height: 90px;
   }
-  .handbook .home-intro {
-    margin-bottom: 22px;
-  }
   .handbook .observations details details summary {
     gap: 8px;
   }
@@ -511,8 +508,12 @@
 }
 
 .handbook .global-links {
-  margin-top: 2rem;
+  margin-top: var(--arve-section-gap);
+  padding-top: var(--arve-section-gap);
   border-top: 1px solid var(--line);
+}
+.handbook .global-links > h2 {
+  margin-top: 0;
 }
 .handbook .handbook-exercise {
   --accent: var(--ring);
@@ -684,7 +685,7 @@
 .handbook .overview-followups {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
-  margin-top: 32px;
+  margin-top: var(--arve-section-gap);
   padding-top: 20px;
   border-top: 1px solid var(--border);
   gap: 20px 32px;

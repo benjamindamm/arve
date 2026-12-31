@@ -1,0 +1,87 @@
+.manual > div > ol.knowledge-flow {
+  display: grid;
+  grid-template-columns: repeat(5,minmax(0,1fr));
+  gap: 1.5rem;
+  padding: 0;
+  margin: 2rem 0 3rem;
+  list-style: none;
+  max-width: none;
+  counter-reset: stage;
+}
+.manual .knowledge-flow li {
+  position: relative;
+  counter-increment: stage;
+  margin: 0;
+  line-height: 1.5;
+  font-size: 15px;
+  color: #43504d;
+}
+.manual .knowledge-flow strong {
+  display: block;
+  font-size: 16px;
+  line-height: 1.25;
+  color: #1d2927;
+  margin-bottom: .5rem;
+}
+.knowledge-flow strong::before {
+  content: counter(stage, decimal-leading-zero);
+  display: block;
+  font-size: 13px;
+  color: #386953;
+  margin-bottom: .45rem;
+  font-variant-numeric: tabular-nums;
+}
+.knowledge-flow .knowledge-picture {
+  display: block;
+  width: min(100%, 144px);
+  height: 120px;
+  margin: 0 auto 1.3rem;
+}
+.knowledge-flow li:not(:last-child)::after {
+  content: '';
+  position: absolute;
+  width: 28px;
+  height: 14px;
+  top: 53px;
+  left: calc(100% + .75rem - 14px);
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 14'%3E%3Cpath d='M1 7H26L20 1M26 7L20 13' stroke='%235d806e' stroke-width='1.8' fill='none'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+@container manual (max-width: 940px) {
+  .manual > div > ol.knowledge-flow { grid-template-columns: 1fr; gap: 30px; }
+  .manual .knowledge-flow li {
+    display: grid;
+    grid-template-columns: clamp(76px,23cqi,130px) 1fr;
+    gap: clamp(12px,4cqi,36px);
+    align-items: center;
+  }
+  .knowledge-flow .knowledge-picture { height: auto; margin: 0; }
+  .knowledge-flow li:not(:last-child)::after {
+    top: calc(100% + 8px);
+    left: calc(clamp(76px,23cqi,130px) / 2 - 14px);
+    transform: rotate(90deg);
+  }
+  .knowledge-flow strong::before { display:inline; margin-right:.45rem; }
+}
+
+/* Keep the source inventory separate from the five illustrated steps. */
+.manual > div:has(> .knowledge-flow) > .lead + h2 + ul {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+  gap: 1.5rem;
+  max-width: none;
+  list-style: none;
+  padding: 0;
+  margin: 2rem 0 3rem;
+}
+.manual > div:has(> .knowledge-flow) > .lead + h2 + ul li {
+  border-top: 2px solid #bed6ca;
+  margin: 0;
+  padding-top: 1rem;
+  color: #43504d;
+  line-height: 1.5;
+}
+.manual > div:has(> .knowledge-flow) > .lead + h2 + ul strong {
+  display: block;
+  color: var(--accent);
+  margin-bottom: .5rem;
+}

@@ -1,8 +1,6 @@
 # Farbkapitel in Arve pflegen
 
-Diese Bausteine gelten für alle Design-Systeme. Die Daten bleiben im CMS und
-werden im Portal, im statischen Export und über MCP gelesen. Vorhandene
-Referenzstudien sind keine automatisch auf das Zielsystem angepassten Beispiele.
+Pflege die Seiten in Markdown und die benannten Beispiele in der gleichnamigen YAML-Datei. Verwende nur lokale Belege oder ausdrücklich gekennzeichnete Entwürfe. Die statischen MCP-Archivdaten sind kein Nachweis für den aktuellen Stand.
 
 ## Farbproben: `colorPalette`
 
@@ -18,7 +16,43 @@ Bausteine oder eindeutig beschriftete Stufen verwendet werden. Verfügbare Farbe
 und ihre semantische Zuordnung bleiben fachlich unterscheidbar. Eine Probe ist
 kein Nachweis, dass dieselbe Farbe in einer Bibliothek implementiert ist.
 
-## Kontrastvergleich: `contrastComparison`
+## Interaktiver Textkontrast auf der Farbseite
+
+Verwende die Darstellung `arve.color-page` in Version `1.0.0`. Füge in Markdown einen Textabschnitt mit dieser Markierung vor der gewünschten Startpalette ein.
+
+```markdown
+<!-- text: palette-contrast -->
+
+## Welche Kombinationen lassen sich lesen?
+
+Wähle eine Hintergrundfarbe und vergleiche die Textfarben.
+
+<!-- block: meine-skala -->
+```
+
+- `meine-skala` steht für den Schlüssel eines befüllten `colorPalette`-Blocks in YAML. Gib jeder Palette einen eindeutigen Titel und jeder Stufe innerhalb der Palette einen eindeutigen Namen.
+- Arve startet mit der nächsten befüllten Palette, am Ende wieder mit der ersten. Hintergrund, Stufe und Textpalette lassen sich unabhängig wählen. Ohne Palette erscheint kein Vergleich.
+- Prüfe eine nahe und eine kontrastreiche Stufe sowie, falls vorhanden, eine zweite Farbfamilie. Für normalen Text entscheidet das ungerundete Verhältnis zum gewählten Hintergrund über das Erreichen von 4,5:1. Aus den Stufennummern folgt keine feste Grenze.
+- Nutze die vorhandenen Paletten direkt. Keine zusätzlichen Paare für jede mögliche Kombination pflegen.
+
+## Themes und visuelle Zustände
+
+Binde in Markdown beispielsweise `<!-- block: theme-comparison -->` ein. Die kleinste zugehörige YAML-Probe sieht so aus. Die Farben dienen nur der Illustration.
+
+```yaml
+theme-comparison:
+  type: themeComparison
+  themes:
+    - {name: Tag, surface: "#FFFFFF", text: "#222222"}
+```
+
+- Ergänze unter `themes` nur belegte oder als Entwurf ausgewiesene Modi mit eindeutigen Namen. Nutze pro Rolle deckende sechsstellige Hexwerte. Vergleiche denselben Inhalt in den verfügbaren Modi.
+- `item` und `toggle` zeigen eine bedienbare Auswahl. Unterscheide `hover`, `pressed`, `selected` und `selectedHover`. Prüfe per Touch und Tastatur, dass die Auswahl nach Verlassen sichtbar bleibt und sich wieder aufheben lässt. Ein Hover darf keine Voraussetzung für Bedienung sein.
+- Für Felder `field`, `value`, `invalid` und `hint` zusammen mit `border`, `focus` und `error` prüfen. Zeige den Fokus getrennt vom Fehler.
+- `messages` enthält bei Bedarf Texte für `info`, `success`, `warning` und `error`. Gleiche die gleichnamigen Farben je Theme ab. Prüfe in Graustufen, ob Symbol und Wortlaut verständlich bleiben. Die destruktive Aktion `remove` mit `danger` und `onDanger` ist eine Handlung, keine Fehlermeldung.
+- Prüfe die tatsächliche Nachbarfläche jedes wichtigen Merkmals. Der Palettenvergleich für Lesetext allein belegt weder Fokus noch Feldgrenzen. Prüfe schmale Ansichten und kennzeichne simulierte Touchprüfungen.
+
+## Einzelne begründete Messpaare mit `contrastComparison`
 
 Unter `pairs` die tatsächlich benötigten Anwendungen anlegen:
 
@@ -34,7 +68,7 @@ Unter `pairs` die tatsächlich benötigten Anwendungen anlegen:
 
 Titel, gemeinsame Bedingungen (`description`) und Herkunft (`source`) gelten für
 den ganzen Vergleich. `initiallyVisible` bestimmt die Zahl direkt sichtbarer
-Paare (Vorgabe 4); weitere bleiben aufklappbar und vollständig über MCP lesbar.
+Paare (Vorgabe 4). Weitere bleiben aufklappbar.
 Zeige die für die Entscheidung wichtigsten Fälle zuerst. Ein Farbwert ist hier ausdrücklich ein aufgelöster Wert;
 ein Text wie `var(--text)` wird nicht als gemessene Farbe akzeptiert. Ändert sich
 eine zentrale Palette, müssen betroffene Paare bewusst aktualisiert werden.

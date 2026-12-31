@@ -1,0 +1,85 @@
+.arch-guide {
+  container: architecture / inline-size;
+  font-size: 15px;
+  line-height: 1.5;
+  color: #374842;
+  margin: 1.8rem 0;
+}
+.arch-map {
+  display: grid;
+  gap: 1.25rem;
+  background: #e8f5ee;
+  color: var(--accent);
+  border-radius: 16px;
+  padding: clamp(.85rem, 3cqi, 1.75rem);
+}
+.arch-source {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  max-width: 84ch;
+}
+.arch-base {
+  background: #eaf3ff;
+  color: #264d73;
+  border-radius: 10px;
+  border: 2px solid white;
+  padding: clamp(.8rem, 2.2cqi, 1.3rem);
+  display: grid;
+  gap: 1rem;
+}
+.arch-base dl {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: .7rem 1.25rem;
+  border-top: 1px solid #c7daef;
+  margin: 0;
+  padding-top: 1rem;
+}
+.arch-base dt { font-weight: 650; }
+.arch-base dd { margin: 0; }
+.arch-features, .manual .arch-work {
+  display: grid;
+  grid-template-columns: repeat(3,minmax(0,1fr));
+  gap: 1rem;
+}
+.arch-features span {
+  display: flex;
+  gap: .55rem;
+  align-items: flex-start;
+  font-weight: 600;
+  line-height: 1.4;
+}
+.arch-features svg { margin-top: .12rem; width: 19px; height: 19px; }
+.manual .arch-work {
+  list-style: none;
+  padding: 0;
+  margin: 1.6rem 0;
+  gap: 1.6rem;
+}
+.manual .arch-work li { border-top: 1px solid var(--line); padding-top: 1rem; margin: 0; }
+.arch-work svg, .arch-history svg { width: 23px; height: 23px; color: var(--accent); }
+.arch-work svg { display: block; margin-bottom: .65rem; }
+.arch-history {
+  display: flex;
+  gap: .9rem;
+  padding: 1rem;
+  border-radius: 10px;
+  background: #f2f6f5;
+}
+.arch-history svg { margin-top: .15rem; }
+.arch-source svg { width: clamp(48px,10cqi,82px); height: auto; }
+.manual .arch-guide strong { display: block; font-size: 1.1rem; margin-bottom: .25rem; }
+.manual .arch-source h2 { margin: 0 0 .45rem; font-size: 1.25rem; }
+@container architecture (max-width: 660px) {
+  .arch-base dl { grid-template-columns: 1fr; gap: .25rem; }
+  .arch-base dd + dt { margin-top: .5rem; }
+  .arch-features, .manual .arch-work { grid-template-columns: 1fr; gap: .7rem; }
+  .manual .arch-work li { padding-left: 2.2rem; }
+  .arch-work svg { float: left; margin: .15rem 0 0 -2.2rem; }
+  .arch-source { display: block; }
+  .arch-source svg { float: left; margin-right: .6rem; }
+}
+
+/* Align the four starting points even when only some guides have an icon. */
+.manual .arch-guide ~ .manual-directory .topic-symbol { display: none; }

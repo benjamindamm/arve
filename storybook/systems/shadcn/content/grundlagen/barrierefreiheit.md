@@ -36,6 +36,14 @@ Prüfe den gesamten Weg von der ersten Eingabe bis zum Ergebnis.
 3. Ergebnis. Prüfe die Ansagen für laufende Übermittlung, Erfolg, Ablehnung und unklare Antwort. Kläre einen ungewissen Stand vor einem weiteren Versuch.
 4. Vergrösserung und Kontrast. Prüfe bei 200 Prozent Textgrösse und separat bei 320 CSS-Pixeln Breite. Bleiben Fokus und Fehler gleichzeitig sichtbar?
 
+<!-- text: fokus-im-theme -->
+
+### Fokus bei einem Eingabefehler
+
+Ersetze in einem Feld den ersten Punkt durch @. Die gestrichelte Fehlergrenze verschwindet. Der äussere Fokusrahmen bleibt.
+
+<!-- block: sample-foundations-theme -->
+
 <!-- text: zustaende-und-grenzen -->
 
 ## Was die Übung offenlässt

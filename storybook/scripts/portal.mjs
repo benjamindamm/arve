@@ -1,3 +1,4 @@
+import { skillDocuments } from './manual-skills.mjs'
 import { execFileSync } from 'node:child_process'
 import { existsSync } from 'node:fs'
 import { resolve } from 'node:path'
@@ -45,7 +46,11 @@ export async function buildPortal(
   }
   await build({
     root: resolve(root, 'portal'),
-    plugins: [branding(portable)],
+    plugins: [branding(portable), {
+      name: 'arve-skill-documents',
+      resolveId(id) { if (id === 'virtual:arve-skills') return id },
+      load(id) { if (id === 'virtual:arve-skills') return 'export default ' + JSON.stringify(skillDocuments()) },
+    }],
     resolve: {
       dedupe: [
         'react',

@@ -139,6 +139,12 @@ export function search(items, query, { system = '', chapter = '', type = '' } = 
   }
   return items
     .map((item) => {
+      // Former guide titles still identify a specific section after consolidation.
+      const alias = item.viewMode === 'manual' && item.aliases?.find(a => normalize(a.title) === text)
+      if (alias) return {
+        item: { ...item, heading: alias.title, manualAnchor: alias.anchor },
+        rank: 100,
+      }
       const hit = item.content && results.get(item.ref + '/' + item.content.id)
       const direct = score(item)
       return hit
@@ -240,7 +246,7 @@ export function manualEntries(pages, guide = pages[0].title) {
       viewMode: 'manual',
       name: normalize(title),
       trail: normalize([guide, ...parts].join(' ')),
-      terms: normalize([page.summary, page.keywords, text].join(' ')),
+      terms: normalize([page.summary, page.keywords, ...(page.aliases ?? []).map(a => a.title), text].join(' ')),
     }
   })
 }

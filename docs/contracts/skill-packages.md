@@ -39,3 +39,13 @@ Die [Paketprüfung](../../src/docs/skill-packages.ts) verarbeitet versionierte P
 - Keine Payload-Hooks, Shell-Skripte oder dynamisch geladenen Agentencode in Paketen.
 - Keine private Zugriffsebene: nur ausdrücklich zur öffentlichen Dokumentation bestimmte Pakete einbinden.
 - Ein Skill ist Arbeitsanleitung und Quellenmaterial; er ersetzt keine fachliche Prüfung, Rechteprüfung oder Freigabe.
+
+## Autoren-Skills im Arve-Handbuch
+
+Die zweite Gruppe der Systemnavigation führt zur Handbuchübersicht und ihren fünf Bereichen. Bestehende Seiten behalten ihre Pfade. Die Gruppierung folgt dem Feld `parent` der Markdown-Dateien.
+
+Der [Katalog](../arve-handbuch/autoren-skills.md) ordnet die mitgelieferten Anleitungen nach Seitenthema. [Die Zuordnung](../../storybook/scripts/manual-skills.mjs) erzeugt pro Skill ein internes Ziel. Sie ist unabhängig von der wirksamen Skill-Bindung einer konkreten Systemseite. Der Katalog zeigt keine privaten Projektordner und keine zusätzlich installierten Pakete.
+
+- Der Portalbuild liest nur Markdown-Dateien aus der [geprüften CLI-Dateiliste](../../packages/arve-cli/skills.json) und prüft deren SHA-256-Werte. Nach einer inhaltlichen Prüfung nur die betroffenen Prüfsummen aktualisieren.
+- Die Leseansicht lädt die Originaltexte ohne YAML-Kopf beim ersten Öffnen eines Skills. Begleitdokumente sind über die Dokumentauswahl erreichbar. Relative Verweise ausserhalb der freigegebenen Skill-Dateien erscheinen als Text.
+- Die Tests in `storybook/tests/manual.test.mjs` prüfen die Zuordnung. Die Browserprüfung in `storybook/tests/manual-browser.mjs` öffnet jede Handbuchseite bei schmaler Breite.

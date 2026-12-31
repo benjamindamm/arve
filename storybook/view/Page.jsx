@@ -13,6 +13,7 @@ import {
 import { HandbookContext, useHandbook } from './Context'
 import { focusSection, Link, sectionTarget, StoryLink } from './Links'
 import { Cards, Specimen } from './Specimens'
+import './reading.css'
 import './page.css'
 import './overviews.css'
 import './native-select.css'
@@ -265,7 +266,7 @@ function Page({ data: page }) {
       data-template={colorPage ? templateId(page.presentation) : kind && templateId(overviewTemplates[kind])}
     >
       {parent && <Ancestors parent={parent} />}
-      {kind === 'home' && <p className="home-eyebrow">Designsystem-Handbuch</p>}
+      {kind === 'home' && <p className="home-eyebrow">Designsystem</p>}
       <h1>{page.title}</h1>
       {kind !== 'home' && !(kind === 'pattern' && page.patternIndex?.records.length) &&
         !(kind === 'component' && notes.length && entries.length) &&

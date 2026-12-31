@@ -1,3 +1,4 @@
+import { KnowledgeFlow } from './KnowledgeFlow'
 import React, { useEffect, useRef, useState } from 'react'
 import Markdown from 'react-markdown'
 import remarkGfm from 'remark-gfm'
@@ -32,18 +33,30 @@ import {
   search,
 } from './index.js'
 import { Editorial, Marker, StudioLink, ReviewIndicator, useEditorial } from './editorial'
+import '../view/reading.css'
 import './style.css'
 import '../view/native-select.css'
 import { Home, SearchButton } from './Home'
 import { ManualDirectory } from './ManualDirectory'
 
+const SkillReader = React.lazy(() => import('./SkillReader.jsx'))
 const Exercise = React.lazy(() => import('./exercises.jsx'))
 const manual = manualEntries(__MANUAL__, brand.guide)
+// Only the manual landing page and its primary sections belong in navigation.
+// Every guide and skill stays in the searchable index.
+const manualLinks = manual
+  .filter(item => !item.parentFile || item.parentFile === manual[0].file)
+  .map(item => ({item, label: item.parentFile ? item.title : 'Übersicht'}))
+
+const skillCatalog = manual.find(page => page.skillId)?.parentFile
+const catalog = manual.find(page => page.file === skillCatalog)
+
 const mobile = matchMedia('(max-width: 800px)')
 const pathUrl = (item) =>
-  '?path=' +
+  item.skillId ? pathUrl(catalog) + '#' + item.skillId : '?path=' +
   item.path.split('/').map(encodeURIComponent).join('/') +
-  (item.section ? '&section=' + encodeURIComponent(item.section) : '')
+  (item.section ? '&section=' + encodeURIComponent(item.section) : '') +
+  (item.manualAnchor ? '#' + encodeURIComponent(item.manualAnchor) : '')
 const embeddedUrl = (item) =>
   __MANAGER__ +
   pathUrl(item) +
@@ -82,13 +95,21 @@ function Entry({ item, selected, go, children }) {
   )
 }
 
+function BackLabel({ children }) {
+  return (
+    <>
+      <ChevronRight className="back" aria-hidden="true" />
+      <span>{children}</span>
+    </>
+  )
+}
+
 function QuickAccess({ links, selected, go }) {
   const link = ({ item, label, back, variant }) => (
     <Entry key={item.path} item={item} selected={selected} go={go}>
-      {back && <ChevronRight className="back" />}
       {!back && item.content?.overview && <ChapterIcon item={item} />}
       {variant && <Bookmark />}
-      {label}
+      {back ? <BackLabel>{label}</BackLabel> : label}
     </Entry>
   )
   return links.map(link)
@@ -333,7 +354,9 @@ function Finder({ system, items, go, selected, close }) {
                   </li>
                 ))
               ) : !system ? (
-                <ManualTree parent={null} selected={selected} go={go} />
+                manualLinks.map(({ item, label }) => (
+                  <li key={item.path}><Entry item={item} selected={selected} go={go}>{label}</Entry></li>
+                ))
               ) : (
                 [...system.root.children.values()].map((node) => (
                   <Branch key={node.name} node={node} selected={selected} go={go} />
@@ -390,34 +413,6 @@ function Finder({ system, items, go, selected, close }) {
   )
 }
 
-function ManualTree({ parent, selected, go }) {
-  return manual
-    .filter((item) => item.parentFile === parent)
-    .map((item) => (
-      <li key={item.path}>
-        <Entry item={item} selected={selected} go={go}>
-          {item.label}
-        </Entry>
-        {item.pageType === 'overview' && (
-          <ul>
-            <ManualTree parent={item.file} selected={selected} go={go} />
-          </ul>
-        )}
-      </li>
-    ))
-}
-
-function nearby(page) {
-  const parent = manual.find((item) => item.file === page.parentFile)
-  const group = page.pageType === 'overview' ? page : parent
-  const back = manual.find((item) => item.file === group.parentFile)
-  return [
-    ...(back ? [{ item: back, label: back.title, back: true }] : []),
-    { item: group, label: group === manual[0] ? 'Übersicht' : group.title },
-    ...manual.filter((item) => item.parentFile === group.file).map((item) => ({ item, label: item.title })),
-  ]
-}
-
 function TextExample({ children, tag }) {
   const ref = useRef()
   const [message, setMessage] = useState('')
@@ -443,6 +438,7 @@ function TextExample({ children, tag }) {
 
 function ManualCode({ children }) {
   const code = React.Children.only(children)
+  if (code.props.className === 'language-arve-flow') return <KnowledgeFlow source={String(code.props.children)} />
   if (code.props.className === 'language-arve-demo')
     return (
       <React.Suspense fallback={<p>Übung wird geladen …</p>}>
@@ -463,13 +459,33 @@ function ManualQuote({ children }) {
   return <TextExample tag="blockquote">{children}</TextExample>
 }
 
+// Markdown encodes non-ASCII fragments, while the manual stores the heading text.
+function decodedLink(value) {
+  try {
+    return decodeURI(value)
+  } catch {
+    return value
+  }
+}
+
 function Manual({ page, previous }) {
+  const [fragment, setFragment] = useState(() => decodedLink(location.hash.slice(1)))
+  const [id, ...parts] = fragment.split('/')
+  const skill = page === catalog && manual.find(item => item.skillId === id)
   useEffect(() => {
-    if (location.hash) document.getElementById(location.hash.slice(1))?.scrollIntoView()
-  }, [page])
-  const parent = manual.find((item) => item.file === page.parentFile)
+    const update = () => setFragment(decodedLink(location.hash.slice(1)))
+    window.addEventListener('hashchange', update)
+    return () => window.removeEventListener('hashchange', update)
+  }, [])
+  useEffect(() => {
+    if (fragment) document.getElementById(skill ? id : fragment)?.scrollIntoView()
+  }, [fragment, skill, id])
+  const parent = page.parentFile && manual[0]
   const isOverview = page.pageType === 'overview'
-  const localPage = (href) => manual.find((m) => m.path === page.links[href])
+  const localPage = (href) => {
+    const path = page.links[href] ?? page.links[decodedLink(href)]
+    return path && manual.find(m => m.path === path)
+  }
 
   return (
     <article
@@ -480,13 +496,18 @@ function Manual({ page, previous }) {
     >
       <div>
         {previous && (
-          <a className="eyebrow" href={pathUrl(previous)}>
-            <ChevronRight className="back" />
-            Zurück zu {previous.system}: {previous.label}
+          <a href={pathUrl(previous)}>
+            <BackLabel>Zurück zu {previous.system}: {previous.label}</BackLabel>
           </a>
         )}
         <h1 id="manual-title">{page.title}</h1>
         <p className="lead">{page.summary}</p>
+        {skill && <section className="manual-instruction" id={id}>
+          <a href={pathUrl(page)}><BackLabel>Zurück zum Katalog</BackLabel></a>
+          <React.Suspense fallback={<p>Anleitung wird geladen …</p>}>
+            <SkillReader id={id} part={parts.join('/')} base={pathUrl(page)} />
+          </React.Suspense>
+        </section>}
         <Markdown
           remarkPlugins={[remarkGfm]}
           components={{
@@ -519,8 +540,7 @@ function Manual({ page, previous }) {
         </Markdown>
         {parent && (
           <a className="parent-link" href={pathUrl(parent)}>
-            <ChevronRight className="back" />
-            {parent.title}
+            <BackLabel>{parent.title}</BackLabel>
           </a>
         )}
       </div>
@@ -745,6 +765,7 @@ function App({ systems, items, initial, notices }) {
     <Editorial.Provider value={review.rows}>
       <div className="editorial-frame" data-status={review.rows?.[selected.ref]?.[selected.id]?.status} />
       <header>
+        <Brand />
         <button
           id="toggle"
           aria-controls="sidebar"
@@ -754,7 +775,6 @@ function App({ systems, items, initial, notices }) {
         >
           <PanelLeft />
         </button>
-        <Brand />
         <SearchButton onClick={() => find(true)} />
         <HeaderMenu
           dialog={finding}
@@ -834,13 +854,19 @@ function App({ systems, items, initial, notices }) {
           {notices.map(({ ref, problem }) => (
             <p key={ref}>{problem}</p>
           ))}
-          <nav aria-label="Schnellzugriff">
-            <QuickAccess
-              links={reading ? nearby(selected) : quickLinks(system, selected)}
-              selected={selected}
-              go={go}
-            />
-          </nav>
+          <div className="sidebar-links">
+            <nav aria-label="Schnellzugriff">
+              <QuickAccess
+                links={reading ? manualLinks : quickLinks(system, selected)}
+                selected={selected}
+                go={go}
+              />
+            </nav>
+            {!reading && <nav className="manual-shortcuts" aria-label={brand.guide}>
+              <h2>{brand.guide}</h2>
+              <QuickAccess links={manualLinks.slice(1)} selected={selected} go={go} />
+            </nav>}
+          </div>
         </aside>
         {reading ? (
           <Manual page={selected} previous={previous} />
@@ -855,7 +881,21 @@ function App({ systems, items, initial, notices }) {
   )
 }
 const root = createRoot(document.getElementById('root'))
-const path = new URLSearchParams(location.search).get('path')
+const requestedPath = new URLSearchParams(location.search).get('path')
+const legacy = manual.find(item => item.skillId && item.path === requestedPath ||
+  item.aliases?.some(alias => alias.path === requestedPath))
+const path = legacy?.skillId ? catalog.path : legacy?.path ?? requestedPath
+if (legacy) {
+  const before = decodedLink(location.hash.slice(1))
+  const anchor = legacy.skillId
+    ? [legacy.skillId, before].filter(Boolean).join('/')
+    : legacy.body.split('\n').some(line => line.startsWith('## ') && line.slice(3).toLowerCase().replaceAll(' ', '-') === before)
+      ? before : legacy.aliases.find(a => a.path === requestedPath).anchor
+  const url = new URL(location.href)
+  url.searchParams.set('path', path)
+  url.hash = anchor
+  history.replaceState(null, '', url)
+}
 const formerGuide = __FORMER_GUIDES__?.[path]
 const requestedRef = path?.match(/^\/(?:docs|story)\/([a-z][a-z0-9-]*)_/)?.[1]
 const refs = Object.entries(__REFS__)

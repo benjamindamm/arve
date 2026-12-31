@@ -4,6 +4,20 @@
 
 ## [Unreleased]
 
+## [0.10.0] - 2026-12-31
+
+### Hinzugefügt
+- Mit dem Discovery-Skill vergleicht ihr Figma, Confluence und Code. Der Builder ordnet die Ergebnisse den passenden Handbuchseiten zu und hilft beim Erstellen von Entwürfen. Der Katalog zeigt alle 17 mitgelieferten Autoren-Skills samt Vorlagen.
+- Die Farbseite berechnet den Kontrast der eigenen Paletten. Der Theme-Vergleich zeigt Auswahl, Fokus und Rückmeldungen in Hell und Dunkel. Mit der Typografieprobe lassen sich Schriftgrössen, Abstände und Ziffern vergleichen.
+
+### Verbessert
+- Das Arve-Handbuch bündelt die Anleitungen in fünf Kapiteln. Die bisherigen Adressen führen zu den zugehörigen Abschnitten. Die Navigation trennt das eigene Designsystem von der Arve-Hilfe.
+- Die Komponenten stehen in der Navigation alphabetisch und im Katalog nach Aufgaben gruppiert. Alle Gruppen sind gleichzeitig sichtbar. Der UX-Pattern-Katalog durchsucht Entscheidungen, Synonyme und Beobachtungen.
+- Die gemeinsamen Vorlagen für Grundlagen, Layouts und Datenvisualisierung führen direkt zu den Themen. Zurück-Links, Kopfzeile und Abstände sind auf kleinen und grossen Bildschirmen einheitlich.
+
+### Hinweise zum Update
+- Die Darstellung der Handbuchseiten hat sich geändert. Prüft betroffene Seiten in Studio erneut und erstellt für den nächsten Export einen aktuellen Freigabenachweis. Das statische MCP-Archiv bleibt unverändert.
+
 ## [0.9.1] - 2026-12-28
 
 ### Behoben

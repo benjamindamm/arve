@@ -33,7 +33,11 @@ test('public inventory, paths, chapter structure, metadata, skills and block cov
   const manual = readManual(undefined, redirects)
   assert.equal(redirects.size, 11)
   assert.equal(guidance.length, 3)
-  for (const link of guidance) assert(manual.some((entry) => entry.path === link.url))
+  for (const link of guidance) {
+    const target = manual.find(entry => entry.path === link.url || entry.aliases?.some(a => a.path === link.url))
+    assert(target, link.url)
+    assert.equal(target.parentFile, 'index.md')
+  }
   for (const id of redirects.values()) assert(pages.some((p) => p.id === id))
   assert.deepEqual(
     countBy(pages, (p) => p.type),
@@ -44,24 +48,25 @@ test('public inventory, paths, chapter structure, metadata, skills and block cov
   assert.deepEqual(
     countBy(blocks, (b) => b.type),
     {
-      workflowStudy: 41,
-      extensionExample: 208,
+      workflowStudy: 40,
+      extensionExample: 202,
       spacingRelations: 2,
       spacingInset: 2,
       spacingScale: 1,
       motionRoles: 1,
       motionDuration: 1,
       motionCurves: 1,
-      contrastComparison: 5,
+      themeComparison: 1,
+      typeSpecimen: 1,
       colorPalette: 8,
       externalEmbed: 3,
       presentationCard: 15,
-      study: 7,
+      study: 5,
       layoutSpecimen: 6,
     },
   )
   const examples = blocks.filter((s) => s.type === 'extensionExample')
-  assert.equal(new Set(examples.map((s) => s.packageId + '/' + s.packageVersion)).size, 11)
+  assert.equal(new Set(examples.map((s) => s.packageId + '/' + s.packageVersion)).size, 10)
   const source = library(snapshot)
   for (const p of pages) {
     if ([...redirects.values()].includes(p.id)) continue
@@ -98,6 +103,19 @@ test('public inventory, paths, chapter structure, metadata, skills and block cov
       for (const example of expected) example[1] = '3.0.15'
     }
     if (p.id === 'shadcn-grundlagen') expected.pop()
+    if (p.id === "shadcn-typografie") {
+      assert.deepEqual(expected.map(row => row[2]), ["schriften","skala","hierarchie","foundations","foundations","zahlen"])
+      assert.equal(p.sections.find(s => s.data?.type === "typeSpecimen").data.scale.length, 8)
+      expected.length = 0
+    }
+    if (p.id === 'shadcn-themes-und-zustaende') {
+      assert.deepEqual(expected.map(row => row.at(-1).part), ['theme', 'layers'])
+      expected.length = 0
+    }
+    if (p.id === 'shadcn-form-und-ebenen') {
+      const themes = source.pages.find(b => b.slug === 'shadcn-themes-und-zustaende')
+      expected.splice(1, 0, params(themes.content.find(b => b.props?.part === 'layers')))
+    }
     if (p.id === 'shadcn-interaktion')
       expected.push(params(source.pages.find((b) => b.slug === 'shadcn-grundlagen').content.find((b) => b.blockType === 'extensionExample')))
     if (p.id === 'shadcn-datenvisualisierung') {

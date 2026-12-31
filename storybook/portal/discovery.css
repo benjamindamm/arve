@@ -1,0 +1,64 @@
+.discovery {
+  container: discovery / inline-size;
+  font-size: 15px;
+  line-height: 1.5;
+  --ds-rule: 1px solid var(--line);
+}
+.ds-sources {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0,1fr));
+  gap: clamp(1rem, 3cqi, 2rem);
+  margin-bottom: 1.5rem;
+}
+.ds-sources > div {
+  display: grid;
+  grid-template-rows: subgrid;
+  grid-row: span 4;
+  row-gap: .45rem;
+  padding: 1rem 0;
+  border-block: var(--ds-rule);
+}
+.ds-sources h3 { margin: 0; font-size: 1.18rem; }
+.ds-source { width: 104px; height: 72px; color: var(--accent); }
+.ds-sources dl, .ds-sources dd { margin: 0; }
+.ds-sources dt { font-size: .9rem; margin-top: .7rem; color: var(--accent); font-weight: 650; }
+.manual .discovery p { color: #475852; max-width: 75ch; }
+.discovery figure { margin: 0 0 2rem; }
+.discovery figcaption, .manual .discovery .ds-result {
+  display: flex;
+  gap: .45rem;
+  align-items: center;
+  margin-bottom: .6rem;
+  color: var(--accent);
+}
+.discovery figcaption { font-size: 14px; color: #475852; }
+.manual .discovery :is(th,td) { min-width: 0; padding: 1rem .7rem; }
+.discovery td:last-child { width: 38%; }
+.manual .discovery .conflict { color: #944918; }
+.manual .discovery .missing { color: #345980; }
+.ds-source-label { display: none; }
+@container discovery (max-width: 760px) {
+  .discovery thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    clip-path: inset(50%);
+    overflow: hidden;
+  }
+  .discovery :is(table,tbody,tr,th,td) { display: block; }
+  .discovery tr { margin-top: 1.5rem; }
+  .manual .discovery :is(th,td) { padding: .45rem .7rem; width: 100%; }
+  .manual .discovery th { background: #f1f5f3; }
+  .manual .discovery td:not(:last-child) { display: flex; justify-content: space-between; gap: .7rem; }
+  .ds-source-label { display: inline; color: #475852; }
+  .manual .discovery td:last-child { padding-block: .9rem; }
+}
+@container discovery (max-width: 620px) {
+  .ds-sources { grid-template-columns: 1fr; gap: 0; }
+  .ds-sources > div { grid-template: auto auto auto / 64px 1fr; border-bottom: 0; column-gap: .9rem; }
+  .ds-source { width: 64px; height: auto; grid-row: span 2; }
+  .ds-sources dl { grid-column: 1/-1; }
+  .ds-sources dt { display: inline; font-size: inherit; }
+  .ds-sources dd { display: inline; margin-left: .45rem; }
+  .ds-sources dd::after { content: ''; display: block; margin-bottom: .25rem; }
+}

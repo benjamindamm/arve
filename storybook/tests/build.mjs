@@ -16,7 +16,7 @@ const index = json(join(dir, 'index.json')).entries
 const hostEntries = Object.values(json(join(host, 'index.json')).entries)
 const hostConfig = text(join(host, 'index.html'))
 const version = json(join(root, 'package.json')).devDependencies.storybook
-const manualPaths = new Set(readManual().map((page) => page.path))
+const manualPaths = new Set(readManual().flatMap(page => [page.path, ...(page.aliases ?? []).map(a => a.path)]))
 const external = new Set(guidance.map((g) => g.url).filter((url) => !url.startsWith('/handbuch/')))
 const docs = []
 const stories = new Set()
@@ -55,6 +55,9 @@ for (const page of pages) {
         else assert(Object.hasOwn(page.links, href), page.id + ' → ' + href)
       }
     const block = s.data
+    if (block?.type === "typeSpecimen")
+      for (const family of block.families)
+        for (const face of family.faces) if (face.file) asset(block.fontRoot + "/" + face.file)
     if (!block?.asset) continue
     asset(block.asset)
     if (block.type === 'externalEmbed') html++
@@ -108,9 +111,9 @@ assert.equal(docs.length, 126)
 assert.equal(stories.size, 144)
 await renderExamples(stories.size)
 assert.equal(Object.keys(index).length, docs.length + stories.size)
-assert.equal(embedded, 208)
+assert.equal(embedded, 202)
 assert.equal(html, 3)
-assert.equal(packages.size, 11)
+assert.equal(packages.size, 10)
 assert.equal(packages.get('dev.arve.shadcn-examples/3.0.15'), 2)
 for (const [path, id] of targets) {
   assert(index[id], id)

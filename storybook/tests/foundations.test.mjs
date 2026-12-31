@@ -220,3 +220,78 @@ test('the source contract examples resolve to the documented slot and the Animat
       .map(({ data }) => [data.title, data.preview]),
   )
 })
+
+test('theme comparisons use the supplied system values and work with a single theme', () => {
+  const files = scaffold('fjord', 'Fjord', 'starter')
+  const name = 'foundation/start.md'
+  files.set(name, markdown(metadata(files, name), '<!-- block: beispiel -->'))
+  const theme = { name: 'Sand', surface: '#FFFFEE', text: '#444433' }
+  const build = () => {
+    files.set('foundation/start.yaml', Buffer.from(stringify({
+      beispiel: { type: 'themeComparison', themes: [theme] },
+    })))
+    const book = parseHandbook(files)
+    return renderHandbook(book, book.pages.find(p => p.file === name))
+  }
+  const html = build()
+  assert.match(html, /Sand/)
+  assert.match(html, /#FFFFEE/)
+  assert.doesNotMatch(html, /Monatsbericht|Merken|Graustufen|#23483C/)
+  theme.text = '#FFFFEE'
+  assert.match(build(), /zu gering/)
+  theme.text = 'invalid'
+  assert.throws(build, /Hexwert/)
+})
+
+test('theme specimens move to the appropriate topics and use the same source data in both modes', () => {
+  const book = readHandbook()
+  const page = slug => book.pages.find(p => p.id === 'shadcn-' + slug)
+  const html = renderHandbook(book, page('themes-und-zustaende'))
+  assert.equal(html.match(/data-state="selectedHover"/g)?.length, 2)
+  assert.equal(html.match(/aria-pressed="false"/g)?.length, 2)
+  assert.match(html, /Graustufen/)
+  assert.doesNotMatch(html, /<details|zu gering|contrast-pair-card/)
+  assert(page('barrierefreiheit').sections.some(s => s.name === 'sample-foundations-theme'))
+  assert(page('form-und-ebenen').sections.some(s => s.name === 'sample-foundations-layers'))
+})
+
+test('type samples follow the supplied roles, families and sizes across systems', () => {
+  const book = readHandbook()
+  const page = book.pages.find(p => p.id === 'shadcn-typografie')
+  const html = renderHandbook(book, page)
+  assert.match(html, /tabular-nums/)
+  assert.match(html, /proportional-nums/)
+  assert.doesNotMatch(html, /Noto Naskh|Arabisch|dir="rtl"/)
+  assert.doesNotMatch(html, /<details|Studie Typografie/)
+  const files = scaffold('fjord', 'Fjord', 'starter')
+  const name = 'foundation/start.md'
+  files.set(name, markdown(metadata(files, name), '<!-- block: beispiel -->'))
+  const face = {weight: 400, style: 'italic'}
+  const data = {
+    type: 'typeSpecimen', title: 'Buchschrift',
+    families: [{name: 'serif', sample: 'Im Norden', faces: [face]}],
+    scale: [{role: 'Vorspann', sample: 'In den Bergen', size: 28, height: 36, ...face}],
+  }
+  const build = () => {
+    files.set('foundation/start.yaml', Buffer.from(stringify({beispiel: data})))
+    const other = parseHandbook(files)
+    return renderHandbook(other, other.pages.find(p => p.file === name))
+  }
+  const custom = build()
+  assert.match(custom, /Vorspann/)
+  assert.match(custom, /font-size:1.75rem/)
+  assert.doesNotMatch(custom, /Stadtgarten|Geist Mono|tabular-nums/)
+  data.fontRoot = 'fonts'
+  face.file = '../extern.ttf'
+  assert.throws(build, /Schriftdatei/)
+})
+
+test('color and visual states resolve the color skill independently of other foundations', () => {
+  const { pages } = readHandbook()
+  for (const id of ['shadcn-farben', 'shadcn-themes-und-zustaende']) {
+    const page = pages.find(p => p.id === id)
+    assert.equal(page.skill, 'arve-color-handbook', id)
+    assert.equal(page.skillSource, 'override', id)
+  }
+  assert.equal(pages.find(p => p.id === 'shadcn-typografie').skill, 'arve-typography-handbook')
+})

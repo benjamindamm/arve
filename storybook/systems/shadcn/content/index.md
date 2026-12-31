@@ -5,7 +5,7 @@ type: overview
 role: home
 order: 0
 pathMode: flat
-summary: Die fünf Kapitel des shadcn-Handbuchs.
+summary: Arves Referenzsystem auf Basis von shadcn/ui gibt dir einen Startpunkt für dein eigenes Designsystem.
 authoringSkillMode: inherit
 skill: null
 skillSource: none
@@ -15,4 +15,4 @@ presentation:
   version: 1.0.0
 ---
 
-Die fünf Kapitel des shadcn-Handbuchs.
+Arves Referenzsystem auf Basis von shadcn/ui gibt dir einen Startpunkt für dein eigenes Designsystem.

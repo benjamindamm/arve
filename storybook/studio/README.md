@@ -2,7 +2,7 @@
 
 Studio vergleicht Änderungen an Markdown, Beispielen, Bildern und Navigation. Ein kleiner Node-Dienst liest die zugelassenen Quellen und hält Entscheidungen und persönliche Daten in einer privaten Ablage. Das Portal, der native Storybook-Manager und Studio lassen sich unabhängig voneinander betreiben.
 
-[Anleitung für die Redaktion](../../docs/arve-handbuch/studio.md) · [Format und Agenten](format.md) · [Betrieb und Wiederanlauf](betrieb.md) · [Prüfbericht](../../openspec/changes/add-arve-studio/verification.md)
+[Anleitung für die Redaktion](../../docs/arve-handbuch/freigabe.md) · [Format und Agenten](format.md) · [Betrieb und Wiederanlauf](betrieb.md) · [Prüfbericht](../../openspec/changes/add-arve-studio/verification.md)
 
 ## Vergleich und Freigabe
 
